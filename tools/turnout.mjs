@@ -197,8 +197,8 @@ for (const [key, m] of Object.entries(MOVES))
 
        node tools/turnout.mjs --break=cusp
 */
-const ALONG = 4;
-let cuspFrames = 0, still = 0, unresolved = 0, worstAlong = 0;
+const ALONG = 4, SKID_ONSET = 0.15;
+let cuspFrames = 0, still = 0, unresolved = 0, worstAlong = 0, onset = 0;
 for (const [key, m] of Object.entries(MOVES)) {
   /* EVERY MOVE, NOT ONLY THOSE WITH A TURN — 05/10/2026, Session 35. The leak half of this
      holds anywhere a reference blade grips, and reading it only where a turn was found 70
@@ -219,6 +219,14 @@ for (const [key, m] of Object.entries(MOVES)) {
     if (!w || onIceOf(pose, w) !== 'blade') continue;
     const yaw = pose[w].yaw || 0, cu = cuspAt(m, t);
     if (!cu) {
+      /* A BLADE BEGINNING TO SKID — 18/10/2026, the mohawk's gliding foot. A skid is
+         declared on a key, and the state is held from that key on, so the frames before it
+         have the blade still gripping while its yaw already rises toward the skid's: that is
+         the skid starting, not a leak. Allowed only where the next key declares this foot a
+         skid and is at most SKID_ONSET seconds away; any other yaw on a gripping reference
+         blade still fails. */
+      const nk = m.keys.find(k => k.t > t + 1e-9);
+      if (yaw && nk && onIceOf(nk, w) === 'skid' && (nk.t - t) * m.duration <= SKID_ONSET + 1e-9) { onset++; continue; }
       if (yaw) {
         bad++;
         console.log(`  LEAK    ${key.padEnd(13)} ${w} frame ${i}  the reference blade is yawed ` +

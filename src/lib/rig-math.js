@@ -527,8 +527,16 @@ export const ANKLE_POINT = 10;                     // degrees, an unauthored foo
    it — which is what they are taught to do.
 
    NOT A COACH'S NUMBER, like the other two. A study of what a hip does is not a
-   study of what a skater's hip does after ten years of turnout. */
-export const HIP_OUT = 40;                         // degrees, toe away from the midline
+   study of what a skater's hip does after ten years of turnout.
+
+   RAISED TO A TRAINED SKATER'S, 18/10/2026 — A PROTOTYPE, on the mohawk branch. Martyn's
+   description of the mohawk from coaches' videos (moves.js, MOHAWK_PIVOT) has the gliding
+   foot turn only slightly as the new foot lands lined up backwards, which a 40° hip cannot
+   do: it would need the gliding foot to pivot 64°. The figure used is pre-professional
+   dancers' mean static hip external rotation, 53.9 ± 10.1° (PeerJ 2025, "Lower limb joints'
+   contributions to ballet turnout"), measured prone and so NOT weight-bearing: the generous
+   end of what a trained skater's hip gives standing on it. Martyn to decide. */
+export const HIP_OUT = 54;                         // degrees, toe away from the midline
 export const HIP_IN  = 20;                         // degrees, toe toward it
 
 /* AND THE KNEE ADDS TO IT, BUT ONLY WHEN IT IS BENT.

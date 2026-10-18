@@ -15,7 +15,7 @@
    touching, which is most of what distinguishes one edge from another. A foot that
    really is on the picks says so with PICK() below, not with a pitch nobody flagged. */
 
-import { anterior, lateral, ANKLE_POINT, buildPath, pinRuns, pinnedAt, reframe } from './rig-math.js';
+import { anterior, lateral, ANKLE_POINT, buildPath, pinRuns, pinnedAt, reframe, HIP_OUT, KNEE_TWIST_OUT } from './rig-math.js';
 
 /* `point` is how hard the free foot is pointed, in degrees from the right angle
    you stand at, and it is clamped to the boot's allowance in bootDir. It is
@@ -3341,6 +3341,12 @@ const FO_THREE = 'Forward outside three turn', FI_THREE = 'Forward inside three 
    A choice, not the default: MOVES.loop is the second jump of every combination. */
 const BACK_X = 'Backward crossovers', FI_MOHAWK = 'Forward inside mohawk';
 const MOHAWK_ANGLE = -72;
+/* HOW FAR THE GLIDING FOOT TURNS AS IT HANDS OVER, in the mohawk (18/10/2026, below). At the
+   instant both blades touch, the new one points straight back and the old one forward
+   turned by this much, and the hips between them take half the difference each: so it is
+   180 less twice the turnout a bent, weight-bearing leg allows (HIP_OUT + KNEE_TWIST_OUT,
+   rig-math.js), with 4° to spare. */
+const MOHAWK_PIVOT = 180 - 2 * (HIP_OUT + KNEE_TWIST_OUT) + 4;
 /* ENTRANCES THAT ARE NOT MOVES OF THEIR OWN: a run written only to be joined to an element,
    with no page and no place on /rig. `from: [name, j]` reads MOVES first, then here. */
 export const ENTRANCES = {};
@@ -3371,26 +3377,50 @@ export const ENTRANCES = {};
   for (const id of ['salchow', 'flip']) {
     /* The jump's key where its three-turn entrance ends (ENTRIES' join, segment 2). */
     const tj = boundsOf(MOVES[id])[2], end = copyKey(MOVES[id].keys.find(k => Math.abs(k.t - tj) < 1e-6));
-    const step = reframe({ ...base, t: at(G), hipZ: 92, hipYaw: 54, shYaw: 62, skate: 'L', edge: 'I', dir: 'B',
-      ph: 'The mohawk: the left blade down backwards at the right instep, on its own line',
-      R: { ...ON(3, 8, 0, -0.5, 'F'), yaw: 0 }, L: { ...ON(-5, 0, 0, -0.5, 'B'), yaw: MOHAWK_ANGLE } }, -MOHAWK_ANGLE);
+    /* THE MOHAWK AS MARTYN DESCRIBED IT, 18/10/2026, from coaches' videos — replacing the
+       turning step (the new blade on a line 72° off the old, a corner in the tracing):
+
+       "The gliding foot faces forward, the body turns into the circle, and the free foot is
+       90 degrees from the gliding foot in a T position", heel at the instep, "pointed towards
+       the centre of the circle, not behind". "The rotation happens at the transition point,
+       so the free foot steps onto the ice backwards" and lands "lined up" with the circle;
+       "the gliding foot does a slight rotation" as it hands over; "the skater can turn the
+       foot slightly more than 90".
+
+       So the tracing has no corner: the left blade lands running back along the circle. At
+       that instant both blades touch, so the hips sit between a left toe pointing straight
+       back and a right toe still near forward; what closes the gap is the gliding foot
+       turning with the hips as the weight leaves it, a brief pivot declared as a skid (its
+       mark is a scrape, not a line). How far it must turn is 180 less both hips' turnout:
+       MOHAWK_PIVOT. */
+    const P_T = 1.12, P_S = G - 0.16;
     ENTRANCES[`rfiMohawk_${id}`] = {
       name: 'A right forward inside edge and a mohawk onto the left back inside edge',
       path: [{ kind: 'arc', foot: 'R', edge: 'I', dir: 'F', sweep: deg(G), span: G, radius: r },
-             { kind: 'arc', foot: 'L', edge: 'I', dir: 'B', sweep: deg(SET), span: SET, radius: r, step: MOHAWK_ANGLE }],
+             { kind: 'arc', foot: 'L', edge: 'I', dir: 'B', sweep: deg(SET), span: SET, radius: r }],
       radius: r, duration: D,
       keys: [
         { ...copyKey(MOVES.toeLoop.keys[0]), t: 0 },
         { ...base, t: at(0.8), hipYaw: 15, shYaw: 26, skate: 'R', edge: 'I', dir: 'F',
-          ph: 'The hips opening, the free foot coming forward to the right heel',
+          ph: 'The hips turning into the circle, the free foot coming forward to the right heel',
           R: P(-1, 14, 0, -0.5), L: P(-16, 2, 10, 0, NEUTRAL) },
-        { ...base, t: at(1.2), hipZ: 92, hipYaw: 44, shYaw: 54, skate: 'R', edge: 'I', dir: 'F',
-          ph: 'Open: the left foot turned out, heel to the right instep',
-          R: P(0, 9, 0, -0.5), L: { ...P(-7, 1, 6, 0, NEUTRAL), yaw: MOHAWK_ANGLE } },
-        step,
+        { ...base, t: at(P_T), hipZ: 92, hipYaw: 44, shYaw: 54, skate: 'R', edge: 'I', dir: 'F',
+          ph: 'The T: the left heel at the right instep, the toe pointing to the centre of the circle',
+          R: P(0, 9, 0, -0.5), L: { ...P(-7, 1, 6, 0, NEUTRAL), yaw: -80 } },
+        { ...base, t: at(P_S), hipZ: 92, hipYaw: 80, shYaw: 88, skate: 'R', edge: 'I', dir: 'F',
+          ph: 'The transition: the gliding foot starting to turn with the hips, the left foot coming down',
+          R: { ...SKID(4, 9, 0, MOHAWK_PIVOT / 2, 'I'), dir: 'F' }, L: { ...P(-6, 1, 5, 0, NEUTRAL), yaw: -100 } },
+        /* The hips half way between the left toe (straight back, 180) and the right
+           (forward, turned MOHAWK_PIVOT): each foot then asks the same turnout of its hip. */
+        { ...base, t: at(G), hipZ: 92, hipYaw: 90 + MOHAWK_PIVOT / 2, shYaw: 98 + MOHAWK_PIVOT / 2,
+          skate: 'L', edge: 'I', dir: 'B',
+          ph: 'The mohawk: the left blade down backwards at the right instep, lined up with the circle',
+          L: ON(-5, 0, 0, -0.5, 'B'), R: { ...SKID(9, 5, 0, MOHAWK_PIVOT, 'I'), dir: 'F' } },
         { ...base, t: at(G + 0.12), hipZ: 93, hipYaw: 140, shYaw: 138, skate: 'L', edge: 'I', dir: 'B',
           ph: 'The right foot lifting in front, the hips coming round',
-          L: P(-2, 9, 0, -0.5), R: { ...P(9, 6, 6, 0, NEUTRAL), yaw: 50 } },
+          /* The departing right foot turns on round with the hips as it leaves (its yaw the
+             direction it is lifting toward, so the boot does not swing as it clears). */
+          L: P(-2, 9, 0, -0.5), R: { ...P(9, 6, 6, 0, NEUTRAL), dir: 'F', yaw: 135 } },
         { ...base, t: at(G + 0.35), hipYaw: 168, shYaw: 156, skate: 'L', edge: 'I', dir: 'B',
           ph: 'Settling on the back inside edge',
           L: P(-4, 12, 0, -0.5), R: P(7, 8, 13, 0, NEUTRAL) },
