@@ -3947,6 +3947,102 @@ const THREE_STEP = 72;
                { move: 'lboCrossover', upto: 1, from: yAt, to: yAt + Y.duration / m.duration }];
   m.frames = Math.max(m.frames, Math.round(ENTRY_FPS * m.duration));
 }
+/* THE CROSSOVER FIGURE EIGHT, BACKWARDS — 18/10/2026 (src/data/drills/crossover-figure-eight.md).
+   The rig has no forward crossovers, so the drill's backward half is drawn: back crossovers
+   anticlockwise, the change of foot at the centre, back crossovers clockwise, and the change
+   back. The change is the back stroke onto a new lobe without its held edge: from the key
+   where the free foot comes in beside the skating foot (rboBackStrokeLbo's second boundary).
+   At both changes the crossovers' own last key is kept (keep 'entry'), the free blade
+   already down beside, so the foot slides in on the ice rather than lifting to come down
+   again. Verified against a coach: NO. */
+{
+  /* SIX CROSSOVERS A CIRCLE: one set of three covers 165°, so each circle is a set without
+     its closing glide and then a whole set, about 300°, before the change. */
+  const X = MOVES.rboCrossover, Y = MOVES.lboCrossover, S = ENTRANCES.rboBackStrokeLbo;
+  const nX = X.path.length - 1, nY = Y.path.length - 1;
+  const Xs = sliceMove(X, 0, nX), Ys = sliceMove(Y, 0, nY);
+  const cs = sliceMove(S, 1, S.path.length);
+  const csm = mirrorMove(cs, 'A back stroke onto the right, onto the other circle', '');
+  /* Between the two sets the first set's last key is kept too: the next set's first key
+     has the free blade beside and turned, which would turn the still-skating blade into
+     it on the frames before the join (turnout.mjs, LEAK). */
+  const second = withEntry(Ys, withEntry(Y, csm, '', '', {}, 'entry'), '', '', {}, 'entry');
+  const m = withEntry(Xs, withEntry(X, withEntry(cs, second, '', ''), '', '', {}, 'entry'), 'Crossover figure eight, backwards',
+    'Back crossovers anticlockwise · back stroke onto the other circle · back crossovers clockwise · back stroke', {}, 'entry');
+  delete m.entrance;
+  const T = m.duration, a1 = Xs.duration / T, a2 = a1 + X.duration / T;
+  const y0 = a2 + cs.duration / T, y1 = y0 + Ys.duration / T, y2 = y1 + Y.duration / T;
+  m.borrows = [{ move: 'rboCrossover', upto: boundsOf(X)[nX], to: a1 },
+               { move: 'rboCrossover', upto: 1, from: a1, to: a2 },
+               { move: 'lboCrossover', upto: boundsOf(Y)[nY], from: y0, to: y1 },
+               { move: 'lboCrossover', upto: 1, from: y1, to: y2 }];
+  m.frames = Math.max(m.frames, Math.round(ENTRY_FPS * m.duration));
+  MOVES.crossoverEightBack = m;
+}
+/* THE WALTZ EIGHT — 18/10/2026 (src/data/drills/waltz-eight.md). Round one circle, clockwise:
+   a right forward outside three to the right back inside edge, a step back onto the left
+   back outside edge, held, and a step forward onto the right forward outside edge; a forward
+   stroke onto the other circle and the same on the other foot, anticlockwise. Karen Olson's
+   preview names the pieces: "the back outside edge after the three turn and step", then "the
+   back outside mohawk (or the step forward to outside edge)".
+
+   Three of the four pieces are drawn already. The three is rfoThree. The held back outside
+   edge and the step forward are the crossover entrance's (rboCrossoverLfo from its held edge
+   on, the coach-checked hold, step and settle) in a mirror. The stroke onto the other circle
+   is consecutive edges' forward stroke. New here is only the step back: out of the three's
+   check the free left foot comes in behind, goes down inside the right, and takes the weight
+   on its back outside edge, ending exactly on lboCrossover's key where the weight goes onto
+   the left foot — the crossover's own uncrossing step, without the under-push before it.
+   RBI, LBO and RFO all curve the same way, so the circle carries on through both steps.
+   One set per circle; tests ask for the pattern once round each. Verified against a coach: NO. */
+{
+  const T3 = MOVES.rfoThree, s0 = T3.duration, SB = 0.5, D = s0 + SB, v = 100, r = T3.radius;
+  const at = s => +(s / D).toFixed(5), deg = (v, s, r) => v * s / r * 180 / Math.PI;
+  const Y = MOVES.lboCrossover, yb = boundsOf(Y)[Y.path.length - 1];
+  const onto = copyKey(Y.keys.find(k => Math.abs(k.t - yb) < 1e-4));
+  onto.hipYaw -= 360; onto.shYaw -= 360;
+  const base = { hipZ: 93, sh: P(-2, 0, 146), arm: [60, 6, 18] };
+  const stepBack = {
+    name: 'Right forward outside three turn, then a step back onto the left back outside edge',
+    path: [...secsPath(T3), { kind: 'arc', foot: 'R', edge: 'I', dir: 'B', sweep: deg(v, SB, r), span: SB, radius: r }],
+    radius: r, duration: D,
+    keys: [
+      ...T3.keys.map(k => ({ ...copyKey(k), t: +(k.t * s0 / D).toFixed(5) })),
+      { ...base, t: at(s0 + 0.22), hipYaw: -179, shYaw: -168, skate: 'R', edge: 'I', dir: 'B',
+        ph: 'The left foot drawing in behind the right, the knee bending',
+        R: P(0, -14, 0, -0.5), L: P(14, -4, 10, 0, NEUTRAL) },
+      { ...base, t: at(s0 + 0.38), hipYaw: -180, shYaw: -172, skate: 'R', edge: 'I', dir: 'B',
+        ph: 'The left blade down inside the right',
+        R: P(-4, -14, 0, -0.5), L: ON(4, -2, 0, -0.5) },
+      { ...onto, t: 1, ph: 'Stepping back: the weight onto the left back outside edge, the right outside it' },
+    ] };
+  const S = ENTRANCES.rboCrossoverLfo, nS = S.path.length;
+  const hold = mirrorMove(sliceMove(S, nS - 3, nS), 'A held left back outside edge and a step forward onto the right', '');
+  hold.path = hold.path.map(g => g.step ? { ...g, step: -g.step } : g);
+  /* The waltz eight holds its back outside edge for a count with the free leg extended
+     behind (the drill page; Olson isolates this edge "including the arm, leg, and head
+     switch"), so the held key reaches the leg back before the step draws it in. */
+  hold.keys = hold.keys.map(k => /^Held on/.test(k.ph || '')
+    ? { ...k, ph: 'Held on the left back outside edge, the right leg extended behind', R: P(36, -12, 18, 0, NEUTRAL) } : k);
+  const C = MOVES.consecutiveEdges;
+  const toL = sliceMove(C, 4, 6), toR = sliceMove(C, 1, 3);
+  const stepBackL = mirrorMove(stepBack, 'Left forward outside three turn, then a step back onto the right back outside edge', '');
+  const holdR = mirrorMove(hold, 'A held right back outside edge and a step forward onto the left', '');
+  holdR.path = holdR.path.map(g => g.step ? { ...g, step: -g.step } : g);
+  const m = [stepBack, hold, toL, stepBackL, holdR].reduceRight((core, entry) => withEntry(entry, core, '', ''), toR);
+  /* ONE RADIUS FOR THE WHOLE CIRCLE. The pieces come from moves skated on circles of 1.3 to
+     4 m, and joined as they are the tracing curled tight and ran wide by turns and read as
+     no circle at all. Each arc is put on a 2 m circle with its length, and so its speed and
+     timing, unchanged: only how sharply it bends. */
+  const RW = 200;
+  m.path = m.path.map(g => g.kind === 'arc' && g.radius ? { ...g, sweep: g.sweep * g.radius / RW, radius: RW } : g);
+  m.radius = RW;
+  m.name = 'Waltz eight';
+  m.note = 'RFO three RBI · step back to LBO · step forward to RFO · stroke · LFO three LBI · step back to RBO · step forward to LFO · stroke';
+  delete m.entrance;
+  m.frames = Math.max(m.frames, Math.round(ENTRY_FPS * m.duration));
+  MOVES.waltzEight = m;
+}
 /* BACKWARD POWER THREES — 10/10/2026, Session 37 (src/data/drills/backward-power-threes.md).
    LBO three to LFI, a forward inside mohawk to RBI, and the left foot's under-push and step
    back onto LBO for the next three, all on one circle. Every piece is drawn already:

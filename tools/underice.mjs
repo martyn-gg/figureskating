@@ -159,6 +159,9 @@ handover.lboCrossover = [
     { foot: 'R', from: 0.054, to: 0.058, cm: 0.1, entered: 0.2, why: DEPART },
     { foot: 'R', from: 0.327, to: 0.331, cm: 0.1, entered: 0.2, why: DEPART },
     { foot: 'R', from: 0.600, to: 0.604, cm: 0.1, entered: 0.2, why: DEPART },
+    /* Met only in the backward crossover figure eight (18/10/2026), which samples the first
+       crossover's under-push at its own rate: rboCrossover's first UNDER_PUSH, mirrored. */
+    { foot: 'L', from: 0.190, to: 0.202, cm: 0, why: UNDER_PUSH },
 ];
 /* Session 37, backward power threes: the under-push after each mohawk is lboCrossover's last
    crossover, and lifts the way rboCrossover's under-push does when the loop's entrance replays it. */

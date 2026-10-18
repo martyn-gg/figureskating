@@ -9,15 +9,17 @@ uses: [rbi, lbi]
 trace:
   radius: 260
   path:
-  - {kind: arc, foot: R, edge: O, dir: F, sweep: 90}
+  - {kind: arc, foot: R, edge: O, dir: F, sweep: 80}
   - {kind: arc, foot: R, edge: O, dir: F, sweep: 10, turn: three}
-  - {kind: arc, foot: R, edge: I, dir: B, sweep: 90}
-  - {kind: arc, foot: L, edge: O, dir: B, sweep: 170}
-  - {kind: arc, foot: L, edge: O, dir: F, sweep: 90, newLobe: true}
+  - {kind: arc, foot: R, edge: I, dir: B, sweep: 80}
+  - {kind: arc, foot: L, edge: O, dir: B, sweep: 120}
+  - {kind: arc, foot: R, edge: O, dir: F, sweep: 60}
+  - {kind: arc, foot: L, edge: O, dir: F, sweep: 80, newLobe: true}
   - {kind: arc, foot: L, edge: O, dir: F, sweep: 10, turn: three}
-  - {kind: arc, foot: L, edge: I, dir: B, sweep: 90}
-  - {kind: arc, foot: R, edge: O, dir: B, sweep: 170}
-notDrawn: the change of foot onto a new lobe, which the body frame is gaining next.
+  - {kind: arc, foot: L, edge: I, dir: B, sweep: 80}
+  - {kind: arc, foot: R, edge: O, dir: B, sweep: 120}
+  - {kind: arc, foot: L, edge: O, dir: F, sweep: 60}
+rig: waltzEight
 variants: The step forward off the back outside edge is taught as a plain step by some coaches and as a mohawk by others.
 sources: 3
 verified: {checked: false}
@@ -33,3 +35,6 @@ with the free leg extended behind and the shoulders still, rather than curling i
 
 The rhythm keeps the pieces even: each part gets its count, so a rushed turn or a short
 edge shows at once.
+
+The drawing skates each circle once, with a forward stroke from one circle onto the other
+where they meet.

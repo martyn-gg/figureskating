@@ -26,7 +26,7 @@ trace:
   - {kind: arc, foot: L, edge: I, dir: F, sweep: 45}
   - {kind: arc, foot: R, edge: O, dir: F, sweep: 45}
   - {kind: arc, foot: L, edge: I, dir: F, sweep: 45}
-notDrawn: the change of foot at the centre, where one circle hands over to the other.
+rig: crossoverEightBack
 variants: 'Tests differ on the change at the centre: a swing roll, an open mohawk or a plain step onto the new circle.'
 sources: 7
 verified: {checked: false}
@@ -42,3 +42,6 @@ rhythm. A circle that drifts outward shows the lean is not over the blade.
 
 The change at the centre is where most skaters lose speed and shape: the new circle starts
 on the other edge of the other foot, and the body has to turn to face it.
+
+The drawing skates the backward version: three back crossovers round each circle, and at the
+centre the feet come together and a back stroke takes the skater onto the other circle.
