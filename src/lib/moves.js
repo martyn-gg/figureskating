@@ -846,7 +846,13 @@ export const MOVES = {
     path:[
       at(0.70, {kind:'arc', foot:'L', edge:'I', dir:'B', sweep:180, radius:R_WIDE}),
       at(1.30, {kind:'arc', foot:'L', edge:'I', dir:'B', sweep:250, radius:R_TIGHT}),
-      at(1.80, {kind:'arc', foot:'L', edge:'I', dir:'B', sweep:400, radius:R_SPIN, position:'upright'}),
+      /* TWO TURNS CENTRED BEFORE ANYTHING COMES IN — 18/10/2026, after the coach check of
+         10/10: ISI waits "for at least two revolutions before starting to bring the arms
+         and legs in". This arc was 400°, with the free foot already drawing in at its end;
+         it is now 720° at the centred rate with the arms and free leg held where centring
+         left them, and the draw-in moved into the arc after it. Key times below are the
+         arcs' boundaries on the new clock. */
+      at(1.80, {kind:'arc', foot:'L', edge:'I', dir:'B', sweep:720, radius:R_SPIN, position:'upright'}),
       at(2.10, {kind:'arc', foot:'L', edge:'I', dir:'B', sweep:400, radius:R_SPIN, position:'upright'}),
       at(2.90, {kind:'arc', foot:'L', edge:'I', dir:'B', sweep:560, radius:R_SPIN, windup:true}),
       at(1.40, {kind:'arc', foot:'L', edge:'I', dir:'B', sweep:150, radius:R_OUT}),
@@ -858,15 +864,17 @@ export const MOVES = {
          travelling. Before it the hip orbits, which is what an entrance is. */
       {arm:[70,10,16], t:0.0000, ph:'Back inside edge, still travelling', hipZ:96, hipYaw:180, shYaw:166,
        sh:P(0,0,146), L:P(0,16,0,1.6), R:P(-30,24,20), skate:'L', edge:'I', dir:'B'},
-      {arm:[64,9,17], t:0.2200, ph:'The circle tightening, rotation gathering', hipZ:96, hipYaw:180, shYaw:170,
+      {arm:[64,9,17], t:0.1918, ph:'The circle tightening, rotation gathering', hipZ:96, hipYaw:180, shYaw:170,
        sh:P(0,0,146), L:P(-4.3,15,0,1.9), R:P(-26,22,20), skate:'L', edge:'I', dir:'B'},
-      {arm:[54,8,18], t:0.3800, ph:'Centred - the hip stops travelling', hipZ:96, hipYaw:180, shYaw:174,
+      {arm:[54,8,18], t:0.3353, ph:'Centred - the hip stops travelling', hipZ:96, hipYaw:180, shYaw:174,
        sh:P(0,0,146), L:P(-3.9,12,0,2.2), R:P(-22,18,18), skate:'L', edge:'I', dir:'B'},
-      {arm:[44,6,18], t:0.5800, ph:'Upright, free foot drawing in', hipZ:97, hipYaw:180, shYaw:178,
+      {arm:[54,8,18], t:0.6338, ph:'Two turns centred, the arms and free leg still out', hipZ:96, hipYaw:180, shYaw:176,
+       sh:P(0,0,146), L:P(-3.9,12,0,2.2), R:P(-22,18,18), skate:'L', edge:'I', dir:'B'},
+      {arm:[44,6,18], t:0.7050, ph:'Upright, free foot drawing in', hipZ:97, hipYaw:180, shYaw:178,
        sh:P(0,0,147), L:P(-3.0,12,0,2.2), R:P(-16,14,16), skate:'L', edge:'I', dir:'B'},
-      {arm:[34,4,18], t:0.7400, ph:'Held - spinning upright', hipZ:98, hipYaw:180, shYaw:180,
+      {arm:[34,4,18], t:0.7759, ph:'Held - spinning upright', hipZ:98, hipYaw:180, shYaw:180,
        sh:P(0,0,148), L:P(-2.3,12,0,2.2), R:P(-12,10,15), skate:'L', edge:'I', dir:'B'},
-      {arm:[18,2,12], t:0.9100, ph:'Wind-up - everything to the axis, and it quickens', hipZ:99, hipYaw:180, shYaw:180,
+      {arm:[18,2,12], t:0.9200, ph:'Wind-up - everything to the axis, and it quickens', hipZ:99, hipYaw:180, shYaw:180,
        sh:P(0,0,149), L:P(-1.5,12,0,2.2), R:P(-8,6,14), skate:'L', edge:'I', dir:'B'},
       {arm:[52,8,18], t:1.0000, ph:'Exit - opening out and stepping off', hipZ:96, hipYaw:180, shYaw:176,
        sh:P(0,0,146), L:P(-3.9,15,0,1.6), R:P(-18,20,20), skate:'L', edge:'I', dir:'B'},
@@ -3466,7 +3474,25 @@ export const CORES = {};
    from the hip, straight, and this rig's knee bends whenever the foot is short of full
    reach. entries.mjs declares it. */
 {
-  const entry = sliceMove(MOVES.salchow, 0, 2);
+  /* THE ENTRY EDGE IS HALF A CIRCLE, TIGHTENING — 18/10/2026, after the coach check of
+     10/10. The Salchow's 60° of forward outside edge was about a fifth of what coaches
+     skate into a spin: ISI's skater goes "a half circle back to the line", Brusch comes
+     "around 3/4 of a circle before spinning", and the edge should "progressively diminish
+     in diameter as it approaches the three". Two wider arcs now come before the Salchow's
+     own, 2.4 m then 1.7 m then its 1.3, 180° in all, slowing from 1.9 m/s to its 1.04. */
+  const three = sliceMove(MOVES.salchow, 0, 2), k0 = three.keys[0];
+  const s1 = 240 * 70 * Math.PI / 180 / 190, s2 = 170 * 50 * Math.PI / 180 / 145;
+  const wide = {
+    name: 'The spin entry edge, tightening',
+    path: [{ kind: 'arc', foot: 'L', edge: 'O', dir: 'F', sweep: 70, span: s1, radius: 240 },
+           { kind: 'arc', foot: 'L', edge: 'O', dir: 'F', sweep: 50, span: s2, radius: 170 }],
+    radius: 240, duration: s1 + s2,
+    keys: [{ ...copyKey(k0), t: 0, hipZ: 95, ph: 'Onto the entry edge, the circle wide' },
+           { ...copyKey(k0), t: +(s1 / (s1 + s2)).toFixed(5), ph: 'The entry edge tightening towards the three' },
+           { ...copyKey(k0), t: 1 }] };
+  const entry = withEntry(wide, three, 'Forward outside edge and three turn', '');
+  delete entry.entrance;
+  ENTRANCES.spinEntry = entry;
   for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin']) {
     const m = CORES[id] = MOVES[id];
     MOVES[id] = withEntry(entry, m, m.name, `forward outside edge and three turn · ${m.note}`, {}, 'entry');
@@ -3474,7 +3500,7 @@ export const CORES = {};
     /* The skating-side arm in front on the entry edge, as on the crossover entrance below. */
     for (const k of MOVES[id].keys)
       if (k.skate === 'L' && k.edge === 'O' && k.dir === 'F') { k.armL = [34, 40, 22]; k.armR = [64, 2, 18]; }
-    ENTRIES[id] = { join: 2, list: [{ id: 'three', name: FO_THREE, from: ['salchow', 2] }] };
+    ENTRIES[id] = { join: entry.path.length, list: [{ id: 'three', name: FO_THREE, from: ['spinEntry', entry.path.length] }] };
   }
 }
 const STEP_FORWARD_DRAWN = true;
@@ -3562,7 +3588,8 @@ const STEP_ANGLE = -72;
     ] };
   ENTRANCES.rboCrossoverLfo = step;
   /* And the Salchow's three after it: the whole run a spin is joined to. */
-  const run = withEntry(step, sliceMove(MOVES.salchow, 0, 2), step.name + ' and a three turn', '');
+  /* Onto the spins' half-circle entry edge (ENTRANCES.spinEntry, 18/10/2026). */
+  const run = withEntry(step, ENTRANCES.spinEntry, step.name + ' and a three turn', '');
   run.borrows = { ...step.borrows, to: step.borrows.to * step.duration / run.duration };
   ENTRANCES.rboCrossoverThree = run;
   /* Registered since 06/10/2026 (Session 36): drawn in Session 35 with the blades opposed,
