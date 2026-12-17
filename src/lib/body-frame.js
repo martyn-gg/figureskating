@@ -2,11 +2,11 @@
    views are three projections of one state and cannot contradict each other.
    Top-down owns yaw, side owns pitch, from-behind owns roll. */
 
-import { MOVES } from './moves.js';
+import { MOVES, PAIRS, placedAt } from './moves.js';
 import {
   D2R, anterior, lateral, THIGH, SHIN, UPPER, FORE,
   ankleOf, twoBone, kneeFace, shoulderJoint, elbowFace, bootDir, buildPath, poseAt, profilePoseAt,
-  contactAlongOf, PICK_ALONG, bladeZone, onIceOf, edgeOf, BLADE_FRONT, BLADE_BACK,
+  contactAlongOf, PICK_ALONG, bladeZone, onIceOf, edgeOf, BLADE_FRONT, BLADE_BACK, reframe,
 } from './rig-math.js';
 
 /* ═══ drawing helpers ════════════════════════════════════════ */
@@ -331,9 +331,14 @@ function bootEnd(edge, contact, foot, facing, dotSide){
 }
 
 /* ═══ view: top-down ═════════════════════════════════════════ */
-function viewTop(svg, move, path, frames, SHOW){
+/* OPTS, 17/12/2026 (docs/spec-pairs.md): a pair scene draws two of these into one svg.
+   `box` is the scene's world bounds and `pad` its margin, so both partners share one scale;
+   `place` sets this move's frame in the world, `{x, y, deg}`; `bs` is the body's scale,
+   life size in a pair, so that two hands that meet in the model meet on the page. */
+function viewTop(svg, move, path, frames, SHOW, OPTS = {}){
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   for(const p of path){x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y);}
+  if (OPTS.box) ({x0, y0, x1, y1} = OPTS.box);
   /* The panel takes the shape of what it holds. A fixed landscape box was
      letterboxing a lobe, which is portrait — hence a top-down card that was half
      empty on a phone, with the tracing shrunk to a hairline to fit the one axis
@@ -357,7 +362,7 @@ function viewTop(svg, move, path, frames, SHOW){
      (knee, elbow) can bow outside the line between their ends, hence the 1.15;
      JOINT covers the stroke and joint-circle radii, which are drawn in screen
      units and so are not scaled by BS. */
-  const BS = 1.2;
+  const BS = OPTS.bs ?? 1.2;
   let reach = 0;
   for(const fr of frames){
     const ps = fr.pose;
@@ -393,13 +398,14 @@ function viewTop(svg, move, path, frames, SHOW){
     }
   }
   const JOINT = 14;
-  const VBASE=440, pad = Math.max(55, reach * BS * 1.15 + JOINT);
+  const VBASE=440, pad = OPTS.pad ?? Math.max(55, reach * BS * 1.15 + JOINT);
   const wRaw=x1-x0+pad*2, hRaw=y1-y0+pad*2;
   const ar=Math.min(2.2,Math.max(0.85,wRaw/hRaw));
   const VW=VBASE, VH=Math.round(VBASE/ar);
   const w=wRaw, h=hRaw, s=Math.min(VW/w,VH/h);
   svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`); svg.textContent='';
-  const root=el('g',{transform:`translate(${(VW-w*s)/2-(x0-pad)*s} ${(VH-h*s)/2-(y0-pad)*s}) scale(${s})`});
+  const place = OPTS.place ? ` translate(${OPTS.place.x} ${OPTS.place.y}) rotate(${OPTS.place.deg})` : '';
+  const root=el('g',{transform:`translate(${(VW-w*s)/2-(x0-pad)*s} ${(VH-h*s)/2-(y0-pad)*s}) scale(${s})${place}`});
   svg.appendChild(root);
 
   const d = pts => pts.map((p,i)=>`${i?'L':'M'}${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
@@ -701,7 +707,7 @@ function viewTop(svg, move, path, frames, SHOW){
 
 /* ═══ views: side and rear (orthographic, cm) ════════════════ */
 let profileCount = 0;
-function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false){   // mode 'side' | 'rear'
+function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   // mode 'side' | 'rear'
   /* One id per painter, for the head's clip path: several rigs can share a page, and a
      clip path is found by id across the whole document. */
   const uid = ++profileCount;
@@ -710,12 +716,21 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false){   // mode 'side
   /* Fit the whole skater, at the tallest point of the move — the peak of a jump
      was pushing head and shoulders off the top of the card. Capped so a low move
      like a teapot does not blow up to fill the frame. */
-  const S = Math.min(mode==='side' ? 1.45 : 1.65, (GROUND - 22) / Math.max(60, maxZ));
+  /* OPTS.scale (17/12/2026): a pair scene sets its own, wide enough for both skaters. */
+  const S = OPTS.scale ?? Math.min(mode==='side' ? 1.45 : 1.65, (GROUND - 22) / Math.max(60, maxZ));
   svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
   return frame => {
-    const {p, dist} = frame, pose = frame.cam ?? frame.pose;
+    const {p, dist} = frame, pose0 = frame.cam ?? frame.pose;
     svg.textContent='';
-    const g=el('g'); svg.appendChild(g);
+    /* MORE THAN ONE SKATER — 17/12/2026, docs/spec-pairs.md. `g` is where a painter draws,
+       and a second skater is the first one's drawing moved along the view: so `g` is
+       swapped for a translated group around each of that skater's items as they paint,
+       and every item from every skater goes into ONE sorted list, so an arm behind the
+       other skater is drawn behind them by the same rule that orders one skater's limbs.
+       With one skater nothing is moved and nothing is swapped. */
+    const root=el('g'); svg.appendChild(root); let g=root;
+    const items = [], bars = [];
+    let curDepth = 0;
 
     const win = mode==='side' ? 300 : 150;                 // half-width of view, cm
     const originX = VW/2;
@@ -741,6 +756,8 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false){   // mode 'side
       g.appendChild(el('line',{x1:originX,y1:20,x2:originX,y2:GROUND,stroke:'var(--ice-line)','stroke-width':1,'stroke-dasharray':'3 5'}));
     }
 
+    const drawSkater = (pose, off = { x: 0, depth: 0 }) => {
+    const firstItem = items.length;
     const ax = q => mode==='side' ? X(q.t) : X(q.n);
     const near = NEARER[mode];
     const hipPt = {x:originX, y:H(pose.hipZ)};
@@ -807,14 +824,12 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false){   // mode 'side
        An item is {part, depth, paint}; paint receives whether it is the first
        thing drawn, because casing belongs to whatever is in front of something
        and the furthest thing is in front of nothing. */
-    const items = [];
 
     /* The sorted value, emitted onto every segment it paints. It is the one
        thing items.sort() consumes and was the one thing the markup threw away —
        the same argument that put data-limb on the legs. Without it a checker
        cannot ask the question this exists to answer: is the drawn order
        consistent with the stated camera? */
-    let curDepth = 0;
 
     /* CASING, retracted rather than suppressed.
 
@@ -1236,6 +1251,20 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false){   // mode 'side
       }
     }
 
+    /* This skater's items and bars, moved to where the skater stands in the view. */
+    const moved = paint => off.x ? (...a) => {
+      const gg = el('g', {transform: `translate(${(off.x * S).toFixed(2)} 0)`, 'data-skater': off.who || ''});
+      root.appendChild(gg); const keep = g; g = gg; paint(...a); g = keep; } : paint;
+    for (let k = firstItem; k < items.length; k++) {
+      items[k].depth += off.depth; items[k].paint = moved(items[k].paint); }
+    bars.push(moved(() => {
+      if(SHOW.hip) bar(hipPt, pose.hipYaw, 17, 'var(--hip)');
+      if(SHOW.sh)  bar(shPt,  pose.shYaw,  21, 'var(--shoulder)');
+    }));
+    };
+    if (frame.pair) for (const sk of frame.pair) drawSkater(sk.pose, sk.off);
+    else drawSkater(pose0);
+
     /* Casing says "I am in front of this", so the furthest item gets none. That is
        the whole rule — the sibling exception is gone, because retraction removes
        the notch it was there to prevent. */
@@ -1247,11 +1276,10 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false){   // mode 'side
     const bar=(pt,yaw,halfCm,col)=>{
       const half = Math.abs(barF(yaw))*halfCm*S;
       g.appendChild(el('line',{x1:pt.x-half,y1:pt.y,x2:pt.x+half,y2:pt.y,
-        stroke:col,'stroke-width':BODY ? 3 : 4.5,'stroke-linecap':'round'}));
-      g.appendChild(el('circle',{cx:pt.x,cy:pt.y,r:BODY ? 2.4 : 3,fill:col}));
+        stroke:col,'stroke-width':SHOW.body ? 3 : 4.5,'stroke-linecap':'round'}));
+      g.appendChild(el('circle',{cx:pt.x,cy:pt.y,r:SHOW.body ? 2.4 : 3,fill:col}));
     };
-    if(SHOW.hip) bar(hipPt, pose.hipYaw, 17, 'var(--hip)');
-    if(SHOW.sh)  bar(shPt,  pose.shYaw,  21, 'var(--shoulder)');
+    for (const b of bars) b();
   };
 }
 
@@ -1376,5 +1404,120 @@ export function mount(host, {
     setShow(k, v) { SHOWN[k] = v; seek(i); },
     destroy() { cancelAnimationFrame(raf); },
     note: m.note,
+  };
+}
+
+/* ═══ mountPair — TWO SKATERS IN ONE SCENE ═══════════════════
+   17/12/2026, docs/spec-pairs.md. Each partner is drawn by the renderers above,
+   unchanged: the top view twice into one svg, sharing one box and placed in the ice
+   frame; the side and rear views once, with both bodies in one sorted list. The side
+   and rear cameras stand still, beside and at the end of the pair's ground, looking at
+   the centre, because a camera riding on either partner would hide the orbit. */
+export function mountPair(host, {
+  pair = 'pivotFigure', views = ['top', 'side', 'rear'], show = {}, onFrame, autoplay = true, scale = 0.8,
+} = {}) {
+  const SHOWN = { hip: true, sh: true, free: true, arm: true, ...show };
+  const P = PAIRS[pair];
+  if (!P) throw new Error(`unknown pair: ${pair}`);
+  const who = { lead: MOVES[P.lead], follow: MOVES[P.follow] };
+  const N = 320;
+  const sample = (role, t) => {
+    const m = who[role], path = buildPath(m), idx = Math.round(t * (path.length - 1));
+    return { m, path, idx, p: path[idx], pose: poseAt(m, t), w: placedAt(m, P.place[role], t) };
+  };
+  const paths = { lead: buildPath(who.lead), follow: buildPath(who.follow) };
+  const framesOf = role => paths[role].map((p, i) => { const t = i / (paths[role].length - 1);
+    return { p, idx: i, dist: 0, pose: poseAt(who[role], t), cam: poseAt(who[role], t) }; });
+  const own = { lead: framesOf('lead'), follow: framesOf('follow') };
+  const C = P.centre;
+  const camFor = (role, t) => {
+    const s = sample(role, t), D = -s.w.th * 180 / Math.PI;
+    const pose = reframe(s.pose, D), dx = s.w.hip.x - C.x, dy = s.w.hip.y - C.y;
+    return { side: { pose, off: { x: dx, depth: dy, who: role } },
+             rear: { pose, off: { x: dy, depth: -dx, who: role } } };
+  };
+
+  /* One box for both, in the world. */
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const role of ['lead', 'follow']) for (const p of paths[role]) {
+    const pl = P.place[role], a = pl.deg * Math.PI / 180;
+    const x = p.x * Math.cos(a) - p.y * Math.sin(a) + pl.x, y = p.x * Math.sin(a) + p.y * Math.cos(a) + pl.y;
+    x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+  }
+  const box = { x0, y0, x1, y1 }, pad = 90;
+
+  const painters = [];
+  host.textContent = '';
+  const card = (title, sub) => {
+    const c = document.createElement('div');
+    c.className = 'bf-card';
+    const h = document.createElement('p');
+    h.className = 'bf-h';
+    h.innerHTML = `${title} <span>· ${sub}</span>`;
+    const s = document.createElementNS(NS, 'svg');
+    c.append(h, s);
+    return { c, s };
+  };
+  if (views.includes('top')) {
+    const { c, s } = card('Top-down', 'both tracings, and the hold');
+    host.appendChild(c);
+    const gs = [];
+    const tops = ['lead', 'follow'].map(role => {
+      const g = el('g', { 'data-skater': role }); s.appendChild(g); gs.push(g);
+      return viewTop(g, who[role], paths[role], own[role], SHOWN,
+        { box, pad, place: P.place[role], bs: 1 });
+    });
+    /* Each half set its own viewBox on its group, the same one, since the box is shared. */
+    s.setAttribute('viewBox', gs[0].getAttribute('viewBox'));
+    painters.push(f => { tops[0](f.lead); tops[1](f.follow); });
+  }
+  if (views.includes('side') || views.includes('rear')) {
+    const row = document.createElement('div');
+    row.className = 'bf-pair';
+    host.appendChild(row);
+    for (const [mode, title, sub] of [['side', 'Beside the rink', 'height, knees and the hold'],
+                                      ['rear', 'From the end', 'lean and alignment']]) {
+      if (!views.includes(mode)) continue;
+      const { c, s } = card(title, sub);
+      row.appendChild(c);
+      const paint = viewProfile(s, mode, SHOWN, 190, true, { scale });
+      painters.push(f => paint({ p: f.lead.p, dist: 0, pose: f.lead.pose, pair: f.pairs[mode] }));
+    }
+  }
+
+  const frames = N;
+  const frameAt = i => {
+    const t = i / (frames - 1);
+    const at = role => own[role][Math.round(t * (own[role].length - 1))];
+    const L = camFor('lead', t), F = camFor('follow', t);
+    return { t, lead: at('lead'), follow: at('follow'),
+             pairs: { side: [L.side, F.side], rear: [L.rear, F.rear] } };
+  };
+  let i = 0, playing = autoplay, last = 0, raf = 0, speed = 1;
+  const seek = n => {
+    i = Math.min(frames - 1, Math.max(0, n));
+    const f = frameAt(Math.round(i));
+    for (const paint of painters) paint(f);
+    onFrame?.(i, f.lead.pose, Math.round(f.lead.pose.shYaw - f.lead.pose.hipYaw), '');
+  };
+  const tick = now => {
+    const dt = Math.min(64, now - (last || now));
+    last = now;
+    if (playing) {
+      i += (dt / 1000) * (frames - 1) / P.duration * speed;
+      if (i >= frames - 1) i = 0;
+      seek(i);
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  seek(0);
+  raf = requestAnimationFrame(tick);
+  return {
+    frames, seek,
+    set playing(v) { playing = v; }, get playing() { return playing; },
+    set speed(v) { speed = v; }, get speed() { return speed; },
+    setShow(k, v) { SHOWN[k] = v; seek(i); },
+    destroy() { cancelAnimationFrame(raf); },
+    note: P.note,
   };
 }

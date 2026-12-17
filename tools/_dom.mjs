@@ -38,7 +38,15 @@ globalThis.cancelAnimationFrame = () => {};
 /* Imported only after the stub is installed — body-frame.js touches document at
    module scope through el(), so the order here is load-bearing. */
 export const bodyFrame = await import('../src/lib/body-frame.js');
-export const { mount, armsAuthored, ARM_END_ON } = bodyFrame;
+export const { mount, mountPair, armsAuthored, ARM_END_ON } = bodyFrame;
+
+/* A pair scene, the same way (17/12/2026, docs/spec-pairs.md). */
+export function pairFor(pair, views = ['top', 'side', 'rear'], show = {}) {
+  svgs.length = 0;
+  const rig = mountPair(node('div'), { pair, views, autoplay: false, show });
+  const byView = Object.fromEntries(views.map((v, i) => [v, svgs[i]]));
+  return { rig, svgs: svgs.slice(), byView, views };
+}
 
 /* Mount a move once and hand back the view SVGs plus the rig handle. Seeking
    repaints into the same nodes, so a whole-move sweep costs one mount. */

@@ -71,6 +71,12 @@ const unpublished = {
   spiralCheck: 'the spiral with its arms checked, cloned from MOVES.spiral rather than '
              + 'authored — a variation of one element, not a second one. The spiral '
              + 'page mounts `spiral`.',
+  /* The two halves of a pair are mounted together by a pair scene (docs/spec-pairs.md),
+     never alone, and no page mounts the pivot figure yet. 17/12/2026. */
+  pivotFigureLead:   'half of PAIRS.pivotFigure, the novice pivot figure; drawn as a pair, '
+                   + 'not alone, and no element page mounts a pair yet.',
+  pivotFigureFollow: 'half of PAIRS.pivotFigure, the novice pivot figure; drawn as a pair, '
+                   + 'not alone, and no element page mounts a pair yet.',
 };
 if (BREAK === 'orphan') delete unpublished.toePick;
 if (BREAK === 'stale')  unpublished.waltz = 'a deliberately stale declaration';

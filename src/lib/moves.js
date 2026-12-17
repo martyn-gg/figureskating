@@ -15,7 +15,7 @@
    touching, which is most of what distinguishes one edge from another. A foot that
    really is on the picks says so with PICK() below, not with a pitch nobody flagged. */
 
-import { anterior, lateral, ANKLE_POINT, buildPath, pinRuns, pinnedAt, reframe, HIP_OUT, KNEE_TWIST_OUT } from './rig-math.js';
+import { anterior, lateral, ANKLE_POINT, buildPath, pinRuns, pinnedAt, reframe, HIP_OUT, KNEE_TWIST_OUT, poseAt, shoulderJoint, UPPER, FORE } from './rig-math.js';
 
 /* `point` is how hard the free foot is pointed, in degrees from the right angle
    you stand at, and it is clamped to the boot's allowance in bootDir. It is
@@ -4165,4 +4165,102 @@ for(const m of Object.values(MOVES)) for(const k of m.keys){
     const [out, fwd, drop] = k['arm'+w] || both;
     k[w+'H'] = P(k.sh.t + R[0]*out*side + F[0]*fwd, k.sh.n + R[1]*out*side + F[1]*fwd, k.sh.z - drop);
   }
+}
+/* ═══ PAIRS — TWO SKATERS ON ONE CLOCK ═══════════════════════════════════════
+   17/12/2026, docs/spec-pairs.md. A pair is two ordinary moves sampled at the same t and
+   placed in one ice frame, with a hold between two named hands. Both moves are entries in
+   MOVES, so every checker that reads MOVES checks each partner exactly as it checks anyone
+   skating alone. Only the placement and the hold are new, and the hold is computed here,
+   not authored: the two hands are put at the midpoint between the two holding shoulders,
+   in world terms, at each partner's own keys. tools/hold.mjs holds it to that.
+
+   Words: lead and follow, as on the dance hold pages (Martyn, 17/12/2026). */
+export const PAIRS = {};
+
+/* A move's frame in the world: `place` turns and moves it, {x, y, deg}, the way an SVG
+   `translate(x y) rotate(deg)` does, y down the page. */
+const rotXY = (x, y, deg) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  return { x: x * c - y * s, y: x * s + y * c }; };
+const pathCache = new Map();
+const pathOf = m => { if (!pathCache.has(m)) pathCache.set(m, buildPath(m)); return pathCache.get(m); };
+/** Where a partner's hip is and which way its track runs, in the world, at time t. */
+export function placedAt(move, place, t) {
+  const path = pathOf(move), p = path[Math.round(t * (path.length - 1))];
+  const T = { x: Math.cos(p.th), y: Math.sin(p.th) }, N = { x: -Math.sin(p.th), y: Math.cos(p.th) };
+  const hx = p.x - (p.ot || 0) * T.x - (p.on || 0) * N.x, hy = p.y - (p.ot || 0) * T.y - (p.on || 0) * N.y;
+  const h = rotXY(hx, hy, place.deg), th = p.th + place.deg * Math.PI / 180;
+  return { hip: { x: h.x + place.x, y: h.y + place.y }, th,
+           T: { x: Math.cos(th), y: Math.sin(th) }, N: { x: -Math.sin(th), y: Math.cos(th) } };
+}
+/** A hip-relative point of a partner's pose, in the world. */
+export const toWorld = (w, q) => ({ x: w.hip.x + w.T.x * q.t + w.N.x * q.n, y: w.hip.y + w.T.y * q.t + w.N.y * q.n, z: q.z });
+const fromWorld = (w, X) => { const dx = X.x - w.hip.x, dy = X.y - w.hip.y;
+  return { t: dx * w.T.x + dy * w.T.y, n: dx * w.N.x + dy * w.N.y, z: X.z }; };
+/* The centre of a move's arc: the mean of a whole turn of its path. */
+const arcCentre = m => { const path = pathOf(m); let n = 0, x = 0, y = 0, turned = 0;
+  for (let i = 1; i < path.length && turned < 2 * Math.PI; i++) {
+    turned += Math.abs(path[i].th - path[i - 1].th); x += path[i].x; y += path[i].y; n++; }
+  return { x: x / n, y: y / n }; };
+
+/* THE HOLD, COMPUTED. Both hands at the midpoint of the two holding shoulders, at every key
+   of each partner. Written as authored hands, so the carriage loop leaves them be. */
+function joinHands(pair) {
+  const L = MOVES[pair.lead], F = MOVES[pair.follow];
+  const side = h => (h === 'RH' ? 1 : -1);
+  for (const [me, other, myPlace, theirPlace, myHand, theirHand] of [
+      [L, F, pair.place.lead, pair.place.follow, pair.hold.lead, pair.hold.follow],
+      [F, L, pair.place.follow, pair.place.lead, pair.hold.follow, pair.hold.lead]]) {
+    for (const k of me.keys) {
+      const wMe = placedAt(me, myPlace, k.t), wOther = placedAt(other, theirPlace, k.t);
+      const a = toWorld(wMe, shoulderJoint(poseAt(me, k.t), side(myHand)));
+      const b = toWorld(wOther, shoulderJoint(poseAt(other, k.t), side(theirHand)));
+      const M = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 };
+      const q = fromWorld(wMe, M);
+      k[myHand] = PH(q.t, q.n, q.z);
+    }
+  }
+}
+
+/* THE PIVOT FIGURE (Novice). ISU Technical Panel Handbook, Pair Skating 2026/27: the lead
+   pivots holding the follow, who follows hand to hand in a spiral, spread eagle or an
+   extended leg position. The lead is MOVES.pivot's circle and nothing else, slowed to the
+   pair's pace; the follow holds an extended forward inside edge on a circle about the same
+   pick, the same way round, at the lead's angular rate, so the two stay a hold apart.
+   Verified against a coach: NO. */
+{
+  const DUR = 8;
+  const lead = sliceMove(MOVES.pivot, 1, 2);
+  MOVES.pivotFigureLead = { ...lead, name: 'Pivot figure, the lead', duration: DUR,
+    note: 'the right toe pick fixed at the centre · the left foot round it on a forward inside edge' };
+  const RF = 175, sweep = lead.path[0].sweep;
+  const base = { hipZ: 92, hipYaw: -18, shYaw: -30, sh: P(-4, 0, 142), skate: 'L', edge: 'I', dir: 'F',
+                 L: P(0, -14, 0, -0.5), R: P(-52, 6, 26, 0, NEUTRAL), arm: [62, 6, 18] };
+  MOVES.pivotFigureFollow = { name: 'Pivot figure, the follow', duration: DUR, radius: RF,
+    note: 'a forward inside edge round the lead, the free leg extended behind',
+    path: [{ kind: 'arc', foot: 'L', edge: 'I', dir: 'F', sweep, radius: RF, span: DUR }],
+    keys: [0, 0.5, 1].map(t => ({ ...copyKey(base), t, ph: 'Held on the forward inside edge, round the lead' })) };
+  for (const k of MOVES.pivotFigureFollow.keys) {
+    const R_ = lateral(k.shYaw), F_ = anterior(k.shYaw);
+    for (const [s, w] of [[-1, 'L'], [1, 'R']]) {
+      const [out, fwd, drop] = k.arm;
+      k[w + 'H'] = P(k.sh.t + R_[0] * out * s + F_[0] * fwd, k.sh.n + R_[1] * out * s + F_[1] * fwd, k.sh.z - drop);
+    }
+  }
+  /* Placed so the follow's circle shares the lead's centre and, half way through, the
+     follow stands off the lead's right shoulder. */
+  const cL = arcCentre(MOVES.pivotFigureLead), cF = arcCentre(MOVES.pivotFigureFollow);
+  const at = 0.5, wL = placedAt(MOVES.pivotFigureLead, { x: 0, y: 0, deg: 0 }, at);
+  const sR = toWorld(wL, shoulderJoint(poseAt(MOVES.pivotFigureLead, at), 1));
+  const want = Math.atan2(sR.y - cL.y, sR.x - cL.x);
+  const wF0 = placedAt(MOVES.pivotFigureFollow, { x: 0, y: 0, deg: 0 }, at);
+  const have = Math.atan2(wF0.hip.y - cF.y, wF0.hip.x - cF.x);
+  const deg = (want - have) * 180 / Math.PI, r = rotXY(cF.x, cF.y, deg);
+  PAIRS.pivotFigure = {
+    name: 'Pivot figure', lead: 'pivotFigureLead', follow: 'pivotFigureFollow', duration: DUR,
+    centre: cL,
+    place: { lead: { x: 0, y: 0, deg: 0 }, follow: { x: cL.x - r.x, y: cL.y - r.y, deg } },
+    hold: { lead: 'RH', follow: 'RH' },
+    note: 'the lead pivoting on one toe pick · the follow round the lead on a forward inside edge, hand in hand',
+  };
+  joinHands(PAIRS.pivotFigure);
 }

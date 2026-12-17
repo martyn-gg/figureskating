@@ -69,7 +69,7 @@
  * because the numbers moved when the spins gained entrances and a stale count in
  * a header is worse than no count.
  */
-import { MOVES } from '../src/lib/moves.js';
+import { MOVES, PAIRS } from '../src/lib/moves.js';
 import { THIGH, SHIN, anterior, twoBone, kneeFace, bootDir, ankleOf, poseAt } from '../src/lib/rig-math.js';
 import { lobeSense } from '../src/lib/skating.js';
 
@@ -105,8 +105,15 @@ function mutated(m) {
   return { ...m, path };
 }
 
-/* Every segment an arc, all curving the same way, at least a full turn. */
-const isSpin = m => m.path.every(s => s.kind === 'arc')
+/* Every segment an arc, all curving the same way, at least a full turn.
+   AND NOT HALF OF A PAIR (17/12/2026, docs/spec-pairs.md). A pivot figure's lead circles
+   a pinned pick and its follow circles the lead at arm's length, both a full turn on one
+   curve, and neither is a spin: they turn about a point between two people. A pair's
+   members are judged as a pair by tools/hold.mjs, which fails if a pair names a move that
+   is not in MOVES, so the exemption cannot outlive the pair it names. */
+const PAIRED = new Set(Object.values(PAIRS).flatMap(p => [p.lead, p.follow]));
+const isSpin = m => !PAIRED.has(Object.keys(MOVES).find(k => MOVES[k] === m))
+  && m.path.every(s => s.kind === 'arc')
   && new Set(m.path.map(s => lobeSense(s.foot, s.edge, s.dir))).size === 1
   && m.path.reduce((a, s) => a + s.sweep, 0) >= 360;
 
