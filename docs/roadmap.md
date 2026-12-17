@@ -48,7 +48,16 @@ guide and tell us what is wrong with it.
    - pair spins round a shared axis.
    Side-by-side jumps and spins are singles content skated in unison and link to the
    existing pages.
-4. **The watcher's guide: synchro.** The same shape. The formation elements (lines, blocks,
+   *Done 17/12/2026*: the Pairs tab with five element-family pages (lead and follow, never
+   man and woman), the two-skater scene (`PAIRS`, `mountPair`, `tools/hold.mjs`), all four
+   death spirals and the pair camel spin drawn, and two watching pages, `watching/pairs/`
+   and `watching/singles/`: the short programme and free skate requirements (ISU Rules
+   611/612/620/621), levels and GOE (Communication 2788), base values and component factors
+   (2786), and competing in Britain (BIS Singles Generic Criteria 2026/27).
+4. **The watcher's guide: synchro.** *Next, agreed 17/12/2026, then the National tests.*
+   Sources asked for the same day: ISU Communications 2779 (WBP Synchro12-16), 2787
+   (difficulty groups), 2792 (GOE), 2776 (scale of values), 2784 (Synchro9) and the SYS
+   Technical Panel Handbook; BIS Synchro Criteria 2026/27 already held. The same shape. The formation elements (lines, blocks,
    circles, wheels, intersections, pivoting shapes) are holds and paths on the 60 × 30 m
    rink, which the pattern dances already draw; twizzle, spin and moves elements link to
    singles pages. Group lifts are the one new family. **Write from the current ISU
@@ -74,8 +83,11 @@ tracks its own foot, then the pivot, and the Euler for the three-jump combinatio
 
 - **Competition dance elements**: dance lifts, dance spins and the choreographic elements.
   They belong with the watcher's guide.
-- **Scoring for watchers**: levels, grade of execution and what a technical panel looks for,
-  in a page or two.
+- **Scoring for watchers** *Done 17/12/2026, on the two watching pages.*
+- **English Style skating**, once the guides are complete (Martyn, 17/12/2026). Build it from
+  what the National Skating Association and the English Style clubs publish.
+- **A watching page for ice dance**, with the competition dance elements below. BIS allows
+  same-sex couples in every ice dance event from 2026/27.
 - **Pairs and dance tests**: BIS and US Figure Skating both run them. Read the syllabuses
   before sizing the pairs section.
 - **Equipment** *Done 04/10/2026: `/kit/` (blade, boot, care), the rocker and the hollow drawn by `BladeRocker` and `BladeHollow`.* (04/10/2026, from reading adultsskatetoo.com's guides for gaps). The
