@@ -5,7 +5,7 @@ summary: "The team splits, usually into two lines, and skates through itself, ev
 aliases: ["synchro intersection", "whip intersection", "angled intersection", "box intersection", "point of intersection"]
 sourceUrl: https://www.isu.org/isu-communications/
 verified: { checked: false }
-synchro: twoLineIntersection, veeIntersection, whipIntersection
+synchro: twoLineIntersection, veeIntersection, boxIntersection, whipIntersection
 ---
 
 The team splits, usually into two lines, which skate at each other and pass through. It

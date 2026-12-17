@@ -288,6 +288,40 @@ function whip(u) {
   return { skaters, holds, phase };
 }
 
+/* BOX INTERSECTION — 17/12/2026. The rules say only that a collapsing intersection passes
+   "at different times using at least two different axis", with all corners intersecting
+   "at approximately the same time" (Sports Rules 841, 2787). The geometry is checked
+   against a coach's bird's-eye demonstration that Martyn found, used the way the guide
+   uses coaches' material, as a check and not a source to quote: four lines of four, each
+   side of the square skating straight across to the opposite side, backwards; the
+   corners cross first, all four lines then meet as a cross in the middle, and the square
+   comes out again with every line on the far side. Each line sits a little to one side
+   of the centre, all the same way round (a pinwheel), so every skater meets a gap. The
+   offsets were searched for: with 1.8 m between skaters the closest any two come is
+   0.64 m, among the middle four, who come closest of all. Two separate backward 360s,
+   the first starting before the corners cross, as 2787 asks of a collapsing
+   intersection's point of intersection. */
+function box(u) {
+  const G = 1.8, H = 7, IN = 3.8;
+  const k = (G / 1.6);
+  const off = { top: -0.5 * k, left: 0.3 * k, right: -0.3 * k, bottom: 0.5 * k };
+  const h = H * (1 - 2 * u);
+  const along = o => [-1.5, -0.5, 0.5, 1.5].map(v => v * G + o);
+  const r1 = ease((IN - h) / (IN - 1));      /* h from IN to 1 */
+  const r2 = ease((0.4 - h) / 2.4);                                      /* h from 0.4 to -2 */
+  const t = (r1 + r2) * TAU;
+  const skaters = [];
+  along(off.top).forEach(x => skaters.push({ x, y: -h, face: -Math.PI / 2 + t, group: 0 }));
+  along(off.left).forEach(y => skaters.push({ x: -h, y, face: Math.PI + t, group: 1 }));
+  along(off.bottom).forEach(x => skaters.push({ x, y: h, face: Math.PI / 2 + t, group: 2 }));
+  along(off.right).forEach(y => skaters.push({ x: h, y, face: t, group: 3 }));
+  const inside = Math.abs(h) < IN;
+  const holds = inside ? [] : [0, 4, 8, 12].flatMap(o => chain(o, 4));
+  const phase = !inside ? (h > 0 ? 'Approach: a box of four lines' : 'Exit: the box again, each line on the far side')
+    : Math.abs(h) > 1.2 ? 'Point of intersection: the corners cross' : 'Point of intersection: the cross';
+  return { skaters, holds, phase };
+}
+
 export const FORMATIONS = {
   twoLineIntersection: {
     name: 'Two-line intersection',
@@ -298,6 +332,11 @@ export const FORMATIONS = {
     name: 'Whip intersection',
     note: 'two half circles pivot about their lead skaters, unroll into straight lines with a whipping action, and pass through each other',
     dur: 11, team: 16, at: whip,
+  },
+  boxIntersection: {
+    name: 'Box intersection',
+    note: 'four lines of four cross the square to its far sides, the corners passing first, then all four lines together as a cross in the middle',
+    dur: 10, team: 16, at: box,
   },
   veeIntersection: {
     name: 'V intersection',
