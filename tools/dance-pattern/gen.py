@@ -144,6 +144,16 @@ def usfs(slug, page, label, dashed=None, follow_page=None):
     if dashed:
         pp = partners(page, np.vstack([pts(s['segs']) for s in R['steps']]) if circuit == 'half' else None)
         if pp: rec['dashed'] = {'is': dashed, 'd': pp}
+    # A STEP WHOSE START IS DRAWN ONLY DASHED (17/12/2026, the Golden Waltz's 26c, both of
+    # whose options the diagram dashes where it leaves 26a): the dashed stroke nearest the
+    # step's start is joined to the front of it, so the step runs on from the one before.
+    if slug in JOIN_DASHED and rec.get('dashed'):
+        n = JOIN_DASHED[slug]; i = [x['n'] for x in rec['steps']].index(n)
+        prev_end = np.array([float(v) for v in re.findall(r'-?[\d.]+', rec['steps'][i-1]['d'])[-2:]])
+        first = lambda d: np.array([float(v) for v in re.findall(r'-?[\d.]+', d)[:2]])
+        last = lambda d: np.array([float(v) for v in re.findall(r'-?[\d.]+', d)[-2:]])
+        best_d = min(rec['dashed']['d'], key=lambda d: min(np.linalg.norm(first(d) - prev_end), np.linalg.norm(last(d) - prev_end)))
+        rec['steps'][i]['d'] = best_d + ' ' + rec['steps'][i]['d']
     both_numbered = chart and not same_steps(slug) and circuit == 'half'
     rec['check'] = checks(R, slug, chart, circuit, not both_numbered)
     # THE FOLLOW. Where the partners skate different steps, the follow's are read
@@ -352,7 +362,10 @@ DANCES = [  # slug, rulebook page index (1-based in the PDF), the page's own lab
  ('tango', 365, 'page Dance-37', None),
  ('tango-romantica', 438, "page Dance-110, the lead's diagram", None),
  ('tea-time-foxtrot', 445, "page Dance-117, the lead's diagram", None),
+ ('golden-waltz', 417, "page Dance-89, the lead's diagram",
+  "the start of the lead's step 26c, which the diagram draws dashed for both its options, the spread eagle and the rocker"),
 ]
+JOIN_DASHED = {'golden-waltz': '26c'}
 CROSS = {'dutch-waltz': ('dutch', [300,562], [58,120], []),
          'canasta-tango': ('canasta', [228,538], [140,140], []),
          'fiesta-tango': ('fiesta', [320,578], [82,136], [1, 8])}
@@ -360,7 +373,7 @@ only = set(sys.argv[1:])
 out = {}
 FOLLOW_PAGE = {'paso-doble': 378, 'starlight-waltz': 382, 'viennese-waltz': 386, 'westminster-waltz': 390,
                'argentine-tango': 397, 'ravensburger-waltz': 427, 'silver-samba': 434, 'yankee-polka': 451,
-               'tango-romantica': 439, 'tea-time-foxtrot': 446}
+               'tango-romantica': 439, 'tea-time-foxtrot': 446, 'golden-waltz': 418}
 for slug, page, label, dashed in DANCES:
     if only and slug not in only: continue
     rec = usfs(slug, page, label, dashed, FOLLOW_PAGE.get(slug)); rec['slug'] = slug

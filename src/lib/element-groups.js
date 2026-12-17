@@ -65,7 +65,7 @@ export const LEARN = {
     'willow-waltz', 'swing-dance', 'foxtrot', 'fourteenstep', 'rocker-foxtrot',
     'european-waltz', 'blues', 'silver-samba', 'american-waltz', 'tango', 'kilian',
     'quickstep', 'argentine-tango', 'starlight-waltz', 'paso-doble', 'rhumba',
-    'cha-cha-congelado', 'ravensburger-waltz', 'cha-cha', 'ten-fox', 'tea-time-foxtrot',
+    'cha-cha-congelado', 'ravensburger-waltz', 'golden-waltz', 'cha-cha', 'ten-fox', 'tea-time-foxtrot',
     'yankee-polka', 'tango-romantica', 'viennese-waltz', 'westminster-waltz'
   ],
 };
