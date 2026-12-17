@@ -244,11 +244,60 @@ const groupLift = u => {
   return { skaters, holds: [], phase: u < 0.15 ? 'Lifting' : u > 0.85 ? 'Setting down' : 'Four lifts, gliding' };
 };
 
+/* WHIP INTERSECTION. Rule 841 (ISU Sports Rules, Synchronized Skating 2026): "the two
+   lines approach each other starting from a curve until the lead Skaters of each line
+   become back to back with the Axis of intersection and then start to straighten before
+   intersecting". 2787 adds that each curved line pivots no more than 180 degrees before
+   the lead skaters are back to back, and that the curves must not straighten before
+   then; earlier ISU communications (2091, 2317, 2482) describe the curve as a half
+   circle, pivoting backwards at least 90 degrees, the two lines turning opposite ways,
+   then unrolling "with a whipping action just before the two lines pass".
+   So each line is drawn as an arc from its lead skater: a half circle that pivots 135
+   degrees about the lead, then unrolls into a straight line along the axis, and the two
+   straight lines pass through each other as in the two-line intersection. Line B is
+   line A mirrored across the axis, which turns it the opposite way, and shifted half a
+   gap so its skaters meet the gaps. */
+function whip(u) {
+  const N = 8, PI_R = 2.6;
+  const K0 = Math.PI / ((N - 1) * GAP);                    /* a half circle */
+  const p1 = ease(u / 0.4), p2 = ease((u - 0.4) / 0.2);
+  const th = lerp(Math.PI * 0.75, 0, p1);                  /* 135 degree pivot */
+  const k = K0 * (1 - p2);                                 /* then unroll */
+  const yP = u < 0.6 ? lerp(8, 3.2, ease(u / 0.6)) : lerp(3.2, -8.8, (u - 0.6) / 0.4);
+  const xP = -(N - 1) * GAP / 2 - GAP / 4;
+  const arc = sk => {
+    if (k < 1e-6) return { x: xP + sk * Math.cos(th), y: yP + sk * Math.sin(th), d: th };
+    const d = th + k * sk;
+    return { x: xP + (Math.sin(d) - Math.sin(th)) / k, y: yP + (Math.cos(th) - Math.cos(d)) / k, d };
+  };
+  const turn = s => ease((PI_R - s) / (2 * PI_R)) * TAU;
+  const skaters = [];
+  for (let i = 0; i < N; i++) {
+    const q = arc(i * GAP), crossing = u > 0.6;
+    const f = q.d + Math.PI / 2;
+    skaters.push({ x: q.x, y: q.y, face: crossing ? f - turn(q.y) : f, group: 0 });
+  }
+  for (let i = 0; i < N; i++) {
+    const a = skaters[i];
+    skaters.push({ x: a.x + GAP / 2, y: -a.y, face: -a.face, group: 1 });
+  }
+  const near = i => u > 0.6 && Math.abs(skaters[i].y) < PI_R;
+  const holds = [...chain(0, N), ...chain(N, N)].filter(([a, b]) => !near(a) && !near(b));
+  const phase = u < 0.4 ? 'Approach: the curves pivot' : u < 0.6 ? 'Approach: the curves unroll'
+    : skaters.some((_, i) => near(i)) ? 'Point of intersection' : yP > 0 ? 'Approach' : 'Exit';
+  return { skaters, holds, phase };
+}
+
 export const FORMATIONS = {
   twoLineIntersection: {
     name: 'Two-line intersection',
     note: 'two lines of eight pass through each other on the long axis, each skater turning a backward 360 as they cross',
     dur: 9, team: 16, at: twoLine,
+  },
+  whipIntersection: {
+    name: 'Whip intersection',
+    note: 'two half circles pivot about their lead skaters, unroll into straight lines with a whipping action, and pass through each other',
+    dur: 11, team: 16, at: whip,
   },
   veeIntersection: {
     name: 'V intersection',
