@@ -3,6 +3,7 @@ name: Pair spin
 kind: pair
 summary: "The two partners spin together round one shared axis, holding on, which is what separates it from side-by-side spins skated apart."
 aliases: ["pair spin combination"]
+pair: pairCamelSpin
 prerequisites: [upright-spin, sit-spin, camel-spin]
 sourceUrl: https://www.isu.org/en/figure-skating-rules/figure-skating-rule/handbooks-single-and-pair-skating
 verified: { checked: false }

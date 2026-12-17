@@ -85,7 +85,6 @@ const cannotDraw = {
    two-skater scene exists (docs/spec-pairs.md); the lifts, twist and throws until a body
    in the air held up by another does, which the roadmap leaves until readers ask. */
 Object.assign(cannotDraw, {
-  'pair-spin':     'two skaters turning about one shared axis: docs/spec-pairs.md, not built yet',
   'pair-lift':     'a body in the air held up by another: roadmap item 5, if readers ask',
   'twist-lift':    'a body in the air thrown and caught by another: roadmap item 5, if readers ask',
   'throw-jump':    'a jump launched by a partner: roadmap item 5, if readers ask',

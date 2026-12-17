@@ -4401,3 +4401,46 @@ function placePair(lead, follow, leadHand, followHand, apart, at = 0.5) {
     'LH', 'Leaning sideways to the ice on the forward outside edge, the arm straight',
     'the follow round the lead on a forward outside edge, leaning sideways to the ice');
 }
+
+/* THE PAIR CAMEL SPIN. ISU Technical Panel Handbook, Pair Skating 2026/27: a pair spin is
+   both partners turning together about one axis, in camel, sit or upright positions; three
+   turns make it a spin. The camel is MOVES.camelSpin's held key, verified on its own page:
+   the body along the line of travel, the free knee above the hip. Each partner holds it on
+   a small circle about the shared axis, on opposite sides of it, so the two lie side by side
+   facing opposite ways, the hands nearer the axis joined across it. Anticlockwise on the
+   left back inside edge, as the single camel is. The lean each would need on a 30 cm circle
+   at this rate is carried by the hold, as in the death spirals; tools/hold.mjs holds the
+   hold. A pair spin with no change of foot or position is what the handbook calls a pair
+   spin (a combination needs both). Three turns in 3 s. Verified against a coach: NO. */
+{
+  const DUR = 3, SWEEP = 1080, RS = 50;
+  const held = MOVES.camelSpin.keys.find(k => /^Held/.test(k.ph));
+  const base = { ...copyKey(held), arm: [52, 10, 14] };
+  delete base.LH; delete base.RH;
+  const one = role => ({ name: `Pair camel spin, the ${role}`, duration: DUR, radius: RS,
+    note: 'a camel on the left back inside edge, on a small circle about the shared axis',
+    path: [{ kind: 'arc', foot: 'L', edge: 'I', dir: 'B', sweep: SWEEP, radius: RS, span: DUR }],
+    keys: [0, 0.5, 1].map(t => ({ ...copyKey(base), t, ph: 'Both in a camel, turning about the axis between them, hands joined across it' })) });
+  MOVES.pairCamelSpinLead = one('lead');
+  MOVES.pairCamelSpinFollow = one('follow');
+  for (const m of [MOVES.pairCamelSpinLead, MOVES.pairCamelSpinFollow]) for (const k of m.keys) {
+    const R_ = lateral(k.shYaw), F_ = anterior(k.shYaw);
+    for (const [s, w] of [[-1, 'L'], [1, 'R']]) {
+      const [out, fwd, drop] = k.arm;
+      k[w + 'H'] = P(k.sh.t + R_[0] * out * s + F_[0] * fwd, k.sh.n + R_[1] * out * s + F_[1] * fwd, k.sh.z - drop);
+    }
+  }
+  /* Opposite sides of the axis: the follow's hip where the lead's is, turned half a turn. */
+  const L = MOVES.pairCamelSpinLead, F = MOVES.pairCamelSpinFollow;
+  const cL = arcCentre(L), cF = arcCentre(F), at = 0.5;
+  const hL = placedAt(L, { x: 0, y: 0, deg: 0 }, at).hip, hF = placedAt(F, { x: 0, y: 0, deg: 0 }, at).hip;
+  const deg = (Math.atan2(hL.y - cL.y, hL.x - cL.x) + Math.PI - Math.atan2(hF.y - cF.y, hF.x - cF.x)) * 180 / Math.PI;
+  const r = rotXY(cF.x, cF.y, deg);
+  PAIRS.pairCamelSpin = {
+    name: 'Pair camel spin', lead: 'pairCamelSpinLead', follow: 'pairCamelSpinFollow', duration: DUR,
+    centre: cL, place: { lead: { x: 0, y: 0, deg: 0 }, follow: { x: cL.x - r.x, y: cL.y - r.y, deg } },
+    hold: { lead: 'RH', follow: 'RH' },
+    note: 'both partners in a camel on opposite sides of one axis, facing opposite ways, hands joined across it',
+  };
+  joinHands(PAIRS.pairCamelSpin);
+}
