@@ -8,11 +8,11 @@ yet; this is the design to build from.
 
 From the ISU Technical Panel Handbook, Pair Skating 2026/27 (sources/isu):
 
-- **Death spiral.** The man in a pivot: one toe pick anchored, both knees clearly bent, the
-  other blade circling it on a back outside edge, the holding arm fully extended. The woman
-  circles him on one edge, her head down to her skating knee (and on the inside ones her
-  lowest hip too), "supported by the force of the spiralling edge and the hold of the Man".
-  Revolutions count from the moment his toe is stationary.
+- **Death spiral.** The lead in a pivot: one toe pick anchored, both knees clearly bent, the
+  other blade circling it on a back outside edge, the holding arm fully extended. The follow
+  circles the lead on one edge, head down to the skating knee (and on the inside ones the
+  lowest hip too), held up by the edge and the hand together.
+  Revolutions count from the moment the lead's toe is stationary.
 - **Pair spin.** Both partners turning about one shared axis, holding, in camel, sit or
   upright positions; a combination changes foot and position, three turns either side of a
   change of foot.
@@ -21,6 +21,11 @@ Both are a rotation about a point with a hand hold, which is why they are first:
 leaves the ice, and the rig already has both halves of it, the pinned pick (docs/spec-anchor.md,
 `pivot`) and spins as an arc onto a point (figure-skating spins notes in moves.js).
 
+## Words
+
+Lead and follow, as on the dance hold pages, never man and woman (Martyn, 17/12/2026: do not
+assume mixed-sex couples). The ISU handbook's own words appear only where it is quoted.
+
 ## Design
 
 ### A. A pair is two moves and a hold, on one clock
@@ -28,9 +33,9 @@ leaves the ice, and the rig already has both halves of it, the pinned pick (docs
 ```
 PAIRS['deathSpiralBO'] = {
   duration, frames,
-  man:   { move: <keys and path, as any move>, at: { x, y, heading } },
-  woman: { move: <keys and path>,               at: { x, y, heading } },
-  hold:  [{ man: 'RH', woman: 'RH', from: t0, to: t1, extended: true }],
+  lead:   { move: <keys and path, as any move>, at: { x, y, heading } },
+  follow: { move: <keys and path>,               at: { x, y, heading } },
+  hold:   [{ lead: 'RH', follow: 'RH', from: t0, to: t1, extended: true }],
 }
 ```
 
@@ -41,8 +46,8 @@ clock is shared: both are sampled at the same t. Nothing in moves.js changes sha
 ### B. The cameras stand still
 
 A single skater's side and rear views travel with the skater, which is right for one body and
-wrong for two: in a death spiral the woman orbits the man, and a camera riding on either of
-them hides the orbit. A pair scene uses fixed cameras, one beside the rink and one at its end,
+wrong for two: in a death spiral the follow orbits the lead, and a camera riding on either
+of them hides the orbit. A pair scene uses fixed cameras, one beside the rink and one at its end,
 looking at the centre of the pair's ground, which is what a spectator sees. Both bodies go
 into ONE depth-sorted draw list per view, so an arm behind the other skater is drawn behind
 them by the same rule that orders one skater's limbs today.
@@ -59,12 +64,12 @@ scene is wrong, not the drawing.
 
 ### D. A held lean is allowed only where the hold carries it
 
-The woman's lean in a death spiral is far past what her edge alone could hold at her speed:
-lean.mjs and balance.mjs would fail her, correctly, as a lone skater. The hand pulls her
-towards the pivot, and that force is what holds her up. So balance and lean read the hold:
+The follow's lean in a death spiral is far past what the edge alone could hold at that speed:
+lean.mjs and balance.mjs would fail the follow, correctly, as a lone skater. The hand pulls
+the follow towards the pivot, and that force is what holds them up. So balance and lean read the hold:
 over the frames where a hold is extended, the required lean is computed with the arm's pull
-along the line from her hand to his, and outside a hold she is held to the edge alone, as
-now. This is an accounted exception: it applies only where `hold.mjs` has passed the hold.
+along the line between the two hands, and outside a hold the follow is held to the edge
+alone, as now. This is an accounted exception: it applies only where `hold.mjs` has passed the hold.
 
 ### E. What stays out
 
@@ -76,7 +81,7 @@ readers ask". Their pages are prose.
 1. The scene: `PAIRS`, placement, fixed cameras, one draw list for two bodies, joined hands
    drawn. Test with two copies of an existing move side by side in a hand-in-hand hold.
 2. `tools/hold.mjs`, broken on purpose before it is wired in.
-3. The back outside death spiral: the man on `pivot`, the woman on a circle about his pick.
+3. The back outside death spiral: the lead on `pivot`, the follow on a circle about the lead's pick.
 4. The held lean in balance and lean (part D).
 5. The forward inside death spiral (the 2026/27 short programme's), then the other two.
 6. The pair spin: two spin arcs onto one shared point.

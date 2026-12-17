@@ -1,21 +1,21 @@
 ---
 name: Twist lift
 kind: pair
-summary: "The man sends the woman up, she turns free of his hands, and he catches her at the waist before she lands."
+summary: "The lead sends the follow up, the follow turns free of the lead's hands, and the lead catches the follow at the waist before landing."
 aliases: ["twist", "triple twist", "double twist"]
 sourceUrl: https://www.isu.org/en/figure-skating-rules/figure-skating-rule/handbooks-single-and-pair-skating
 verified: { checked: false }
 ---
 
-She takes off, he lifts and lets go, she turns two or three times in the air with nobody
-holding her, and he catches her at the waist and sets her down on one foot. In the short
-programme the take-off is a Lutz or flip; in the free skate it may be a toe loop or an Axel
-take-off, and the count is open.
+The follow takes off, the lead lifts and lets go, the follow turns two or three times free
+in the air, and the lead catches the follow at the waist and sets them down on
+one foot. In the short programme the take-off is a Lutz or flip; the free skate also allows a toe
+loop or Axel take-off and any count.
 
-Watch whether she is still turning when he takes her weight: with half a turn or more of her
-upper body still to come, the panel calls it one count lower.
+Watch whether the follow is still turning when the lead takes the weight: with half a turn or
+more of the follow's upper body still to come, the panel calls it one count lower.
 
-Levels come from a split before she rotates, each straight leg at least 45° from her body; a
-catch at the waist with no part of her arms or upper body touching him; her arms above her head
-for a full turn; a difficult take-off or exit; and his arms going out to the side, straight,
-between the release and the catch.
+Levels come from a split before the rotation, each straight leg at least 45° from the body; a
+catch at the waist with the follow's arms and upper body off the lead; the
+follow's arms above the head for a full turn; a difficult take-off or exit; and the lead's arms
+going out to the side, straight, between the release and the catch.

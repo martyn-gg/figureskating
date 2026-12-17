@@ -19,4 +19,4 @@ apart in unison, and they are the singles spins in this guide.
 
 Levels come from difficult variations, at least one by each partner, a flying or difficult
 entrance, a difficult exit, spinning both ways one after the other, six turns without changing
-anything, and the man lifting the woman off the ice for two turns while he stays on one foot.
+anything, and the lead lifting the follow off the ice for two turns while staying on one foot.
