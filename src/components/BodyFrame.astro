@@ -36,6 +36,8 @@ const [, rateText, rateWords] = RATES[rate0];
       <button type="button" class="spd" data-speed data-rate={rate0} data-slow={rate0 ? '' : undefined}
             aria-label={`Playback speed, currently ${rateWords}`}>{rateText}</button>
       <input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub" />
+      <button type="button" class="fig" data-figure aria-pressed="true"
+            aria-label="Draw the skater as a body; press for the stick figure">Body</button>
     </div>
     {bar && (
       <div class="bf-phases" aria-hidden="true" data-phases>
@@ -59,6 +61,30 @@ const [, rateText, rateWords] = RATES[rate0];
 <script>
   import { mount, RATES } from '../lib/body-frame.js';
 
+  /* Body or stick figure, 17/12/2026. The body is the default; the stick figure is
+     the drawing the rig was built and checked in, and some readers will prefer its
+     plainness. The choice is remembered per browser and applies to every rig on the
+     page, so it reads as a setting rather than a per-element switch. */
+  const FIG_KEY = 'fsg-figure';
+  const figureBody = () => { try { return localStorage.getItem(FIG_KEY) !== 'stick'; } catch { return true; } };
+  const rigs = [];
+  const paintFigureButtons = body => {
+    for (const b of document.querySelectorAll('[data-figure]')) {
+      b.textContent = body ? 'Body' : 'Stick';
+      b.setAttribute('aria-pressed', String(body));
+      b.setAttribute('aria-label', body ? 'Draw the skater as a body; press for the stick figure'
+                                        : 'Draw the skater as a stick figure; press for the body');
+    }
+  };
+  paintFigureButtons(figureBody());
+  document.addEventListener('click', e => {
+    if (!(e.target instanceof Element) || !e.target.closest('[data-figure]')) return;
+    const body = !figureBody();
+    try { localStorage.setItem(FIG_KEY, body ? 'body' : 'stick'); } catch {}
+    paintFigureButtons(body);
+    for (const get of rigs) get().setShow('body', body);
+  });
+
   for (const fig of document.querySelectorAll('.bf')) {
     const host = fig.querySelector('.bf-views');
     const play = fig.querySelector('[data-play]');
@@ -70,6 +96,7 @@ const [, rateText, rateWords] = RATES[rate0];
 
     const start = id => mount(host, {
       move: id,
+      show: { body: figureBody() },
       views: fig.dataset.views.split(','),
       onFrame(i, pose, tw, zone) {
         /* Ten updates a second is unreadable. Write at most eight, and only when
@@ -84,6 +111,7 @@ const [, rateText, rateWords] = RATES[rate0];
       },
     });
     let rig = start(fig.dataset.move);
+    rigs.push(() => rig);
     if (scrub) scrub.max = String(rig.frames - 1);
 
     play?.addEventListener('click', () => {

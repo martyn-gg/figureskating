@@ -42,9 +42,9 @@ export const { mount, armsAuthored, ARM_END_ON } = bodyFrame;
 
 /* Mount a move once and hand back the view SVGs plus the rig handle. Seeking
    repaints into the same nodes, so a whole-move sweep costs one mount. */
-export function rigFor(move, views = ['top', 'side', 'rear']) {
+export function rigFor(move, views = ['top', 'side', 'rear'], show = {}) {
   svgs.length = 0;
-  const rig = mount(node('div'), { move, views, autoplay: false });
+  const rig = mount(node('div'), { move, views, autoplay: false, show });
   const byView = Object.fromEntries(views.map((v, i) => [v, svgs[i]]));
   return { rig, svgs: svgs.slice(), byView, views };
 }

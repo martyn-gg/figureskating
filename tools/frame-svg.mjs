@@ -31,10 +31,12 @@ if (!SCHEMES[scheme]) { console.error(`unknown scheme: ${scheme}`); process.exit
 
 mkdirSync(out, { recursive: true });
 const views = ['top', 'side', 'rear'];
-const { rig, svgs } = rigFor(moveId, views);
+/* --body draws the inked body instead of the stick figure (17/12/2026). */
+const body = process.argv.includes('--body');
+const { rig, svgs } = rigFor(moveId, views, { body });
 rig.seek(Math.round((rig.frames - 1) * at));
 
-const tag = `${moveId}-${String(Math.round(at * 100)).padStart(3, '0')}${scheme === 'light' ? '' : '-' + scheme}`;
+const tag = `${moveId}-${String(Math.round(at * 100)).padStart(3, '0')}${scheme === 'light' ? '' : '-' + scheme}${body ? '-body' : ''}`;
 views.forEach((name, i) => {
   const f = join(out, `${tag}-${name}.svg`);
   writeFileSync(f, standalone(svgs[i], scheme));

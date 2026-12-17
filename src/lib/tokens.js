@@ -53,6 +53,10 @@ export const LIGHT = {
      channel, and no per-scheme reasoning left in the limbs. */
   limb: '#26094f', hip: '#12303f', shoulder: '#5a7386',
   free: '#6f8da2',
+  /* THE BODY — 17/12/2026. The figure drawn with volume: a pale fill inside an ink line,
+     the nearer limb in `body` and the further in `body-shade`, so depth reads from tone
+     where the stick figure used a casing. */
+  body: '#e6edf3', 'body-shade': '#c9d6e1',
 };
 
 /* The dark ground is darker than a straight inversion would give, for two
@@ -67,6 +71,7 @@ export const DARK = {
   'edge-out': '#9df3e6', 'edge-in': '#a04c08',
   limb: '#e9e5ff', hip: '#e6f0f5', shoulder: '#8ba6b5',
   free: '#64748b',
+  body: '#1b2a36', 'body-shade': '#111c25',
 };
 
 export const SCHEMES = { light: LIGHT, dark: DARK };
@@ -116,6 +121,9 @@ export const NOTEBOOK_LIGHT = {
   ruling: '#dfe7f0', margin: '#e8a7a1', tape: 'rgba(214,226,236,.8)',
   sticky: '#fff3a6', 'sticky-ink': '#3d3410', highlight: 'rgba(246,199,107,.55)',
   hole: '#e9e3d3',
+  /* The body on the page: warm paper tones, the further limb a shade darker, like pencil
+     shading under the pen line. */
+  body: '#f6efe1', 'body-shade': '#e3d7c1',
   dust: 'linear-gradient(transparent,transparent)', 'chalk-glow': 'none',
   'head-font': "Kalam,'Bradley Hand','Segoe Print',cursive",
   ...NB_SHARED,
@@ -141,6 +149,9 @@ export const NOTEBOOK_DARK = {
   ruling: 'transparent', margin: 'transparent', tape: 'rgba(200,210,200,.35)',
   sticky: '#3b3517', 'sticky-ink': '#f1e7b4', highlight: 'rgba(250,230,130,.30)',
   hole: 'transparent',
+  /* The body in chalk: a faint chalk wash inside a chalk line, the further limb barely
+     washed at all. */
+  body: '#1d3027', 'body-shade': '#142219',
   /* Chalk dust: three wiped patches, tiled. And the faintest bloom on handwriting,
      which is what makes white text on green read as chalk rather than paint. */
   dust: 'radial-gradient(ellipse 340px 120px at 22% 30%,rgba(255,255,255,.045),transparent 70%),' +

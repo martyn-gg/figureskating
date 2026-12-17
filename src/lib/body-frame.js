@@ -4,7 +4,7 @@
 
 import { MOVES } from './moves.js';
 import {
-  D2R, anterior, THIGH, SHIN, UPPER, FORE,
+  D2R, anterior, lateral, THIGH, SHIN, UPPER, FORE,
   ankleOf, twoBone, kneeFace, shoulderJoint, elbowFace, bootDir, buildPath, poseAt, profilePoseAt,
   contactAlongOf, PICK_ALONG, bladeZone, onIceOf, edgeOf, BLADE_FRONT, BLADE_BACK,
 } from './rig-math.js';
@@ -659,7 +659,11 @@ function viewTop(svg, move, path, frames, SHOW){
 }
 
 /* ═══ views: side and rear (orthographic, cm) ════════════════ */
+let profileCount = 0;
 function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false){   // mode 'side' | 'rear'
+  /* One id per painter, for the head's clip path: several rigs can share a page, and a
+     clip path is found by id across the whole document. */
+  const uid = ++profileCount;
   // the rear view only needs ±1.5 m of width, so it can afford to zoom in
   const VW=430, VH=310, GROUND=VH-40;
   /* Fit the whole skater, at the tallest point of the move — the peak of a jump
@@ -700,6 +704,46 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false){   // mode 'side
     const near = NEARER[mode];
     const hipPt = {x:originX, y:H(pose.hipZ)};
     const shPt  = {x:ax(pose.sh), y:H(pose.sh.z)};
+
+    /* ═══ THE BODY — 17/12/2026 ═════════════════════════════════
+
+       Martyn: build the stick figure out to a body, "without looking like a clone" of
+       the flat vector people in coaching apps. Chosen with him: an inked figure, as if
+       drawn on the notebook page, chalk on the board. Limbs are tapered capsules, a pale
+       fill inside a pen line; the torso is a cross-section with depth, so it keeps its
+       thickness side-on; a head with its back shaded shows which way the skater faces.
+       No face, hair, skin or clothes.
+
+       It is drawn from exactly the joints the stick figure is drawn from, in the same
+       sorted list, so every depth claim the stick figure makes, the body makes too. Depth
+       is carried by tone instead of a casing: the nearer limb in `--body`, the further in
+       `--body-shade`. The stick figure stays one switch away (SHOW.body false), and is
+       still what every checker that reads the drawing measures. */
+    const BODY = !!SHOW.body;
+    const rad = cm => cm * S / 2;                      // a diameter in cm, as a radius in px
+    const P2 = q => ({x: ax(q), y: H(q.z)});
+    /* A tapered capsule from a (radius ra) to b (radius rb), as one closed path. The
+       ends are arcs about each joint, so two capsules meeting at a joint overlap in a
+       round knuckle rather than a notch. */
+    const capsule = (a, b, ra, rb, fill, lw, attrs = {}) => {
+      const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1e-6;
+      const ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+      const f = v => v.toFixed(2);
+      const a1 = [a.x + nx*ra, a.y + ny*ra], a2 = [a.x - nx*ra, a.y - ny*ra];
+      const b1 = [b.x + nx*rb, b.y + ny*rb], b2 = [b.x - nx*rb, b.y - ny*rb];
+      g.appendChild(el('path',{d:`M ${f(a1[0])} ${f(a1[1])} L ${f(b1[0])} ${f(b1[1])} ` +
+        `A ${f(rb)} ${f(rb)} 0 0 0 ${f(b2[0])} ${f(b2[1])} L ${f(a2[0])} ${f(a2[1])} ` +
+        `A ${f(ra)} ${f(ra)} 0 0 0 ${f(a1[0])} ${f(a1[1])} Z`,
+        fill, stroke:LIMB, 'stroke-width':lw, 'stroke-linejoin':'round',
+        'data-depth':curDepth.toFixed(2), 'data-body':'', ...attrs}));
+    };
+    /* Where each hip joint is: the pelvis is drawn with width, so the thighs leave it from
+       its sides. The legs' own geometry is still solved from the hip centre, as the rig
+       always has; 9 cm is far less than a thigh, so the knee does not move visibly. */
+    const HIP_HALF = 9;
+    const hipJoint = side => { const R = lateral(pose.hipYaw);
+      return {t: R[0]*HIP_HALF*side, n: R[1]*HIP_HALF*side, z: pose.hipZ}; };
+    const fillOf = nearer => nearer ? 'var(--body)' : 'var(--body-shade)';
 
     /* ═══ ONE sorted list, one granularity ═════════════════════
 
@@ -887,14 +931,22 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false){   // mode 'side
          with the shin, because both are attached to it. */
       const hipD = near({t:0, n:0}), kneeD = near(kn), ankD = near(ank);
 
+      /* In the body the weight-bearing leg carries the heavier pen line, as the stick
+         figure gave it the heavier stroke: weight still says which leg bears the skater. */
+      const nearerLeg = which === byDepth[1], bodyLw = onIce ? 2.3 : 1.4;
       items.push({part:'leg'+which, depth:(hipD + kneeD)/2, paint: cased => {
-        seg(hipPt, kp, LIMB, wid, {'data-limb':role,'data-leg':'thigh'}, [0, back(wid)])(cased && SHOW.free);
+        if (BODY) capsule(P2(hipJoint(which === 'L' ? -1 : 1)), kp, rad(15), rad(10.5), fillOf(nearerLeg), bodyLw,
+          {'data-limb':role,'data-leg':'thigh'});
+        else seg(hipPt, kp, LIMB, wid, {'data-limb':role,'data-leg':'thigh'}, [0, back(wid)])(cased && SHOW.free);
       }});
 
       items.push({part:'leg'+which, depth:(kneeD + ankD)/2, paint: cased => {
-        seg(kp, pt, LIMB, wid, {'data-limb':role,'data-leg':'shin'}, [back(wid), 0])(cased && SHOW.free);
-        g.appendChild(el('circle',{cx:kp.x,cy:kp.y,r:wid*0.62,fill:'var(--ice)',
-          stroke:LIMB,'stroke-width':onIce?2.2:1.7}));
+        if (BODY) capsule(kp, pt, rad(10.5), rad(6.5), fillOf(nearerLeg), bodyLw, {'data-limb':role,'data-leg':'shin'});
+        else {
+          seg(kp, pt, LIMB, wid, {'data-limb':role,'data-leg':'shin'}, [back(wid), 0])(cased && SHOW.free);
+          g.appendChild(el('circle',{cx:kp.x,cy:kp.y,r:wid*0.62,fill:'var(--ice)',
+            stroke:LIMB,'stroke-width':onIce?2.2:1.7}));
+        }
 
         /* data-boot and data-foot for tools/boot.mjs, on the same argument that
            put data-limb on the legs: role and side are facts the renderer knows
@@ -1000,10 +1052,66 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false){   // mode 'side
     const waist = {t: pose.sh.t/2, n: pose.sh.n/2, z: (pose.hipZ + pose.sh.z)/2};
     const waistPt = {x:ax(waist), y:H(waist.z)};
     const hipD = near({t:0,n:0}), shD = near(pose.sh), waistD = near(waist);
-    items.push({part:'torso', depth:(hipD + waistD)/2,
-      paint: seg(hipPt, waistPt, 'var(--ink)', 5, {opacity:.85,'data-torso':'lower'}, [0, back(5)])});
-    items.push({part:'torso', depth:(waistD + shD)/2,
-      paint: seg(waistPt, shPt, 'var(--ink)', 5, {opacity:.85,'data-torso':'upper'}, [back(5), 0])});
+    if (BODY) {
+      /* THE TORSO AS A CROSS-SECTION WITH DEPTH. At each level up the spine it is an
+         ellipse, wide across and shallower front to back, turned by the yaw at that level
+         (the hips' at the bottom, the shoulders' at the top). What the view sees of it is
+         that ellipse's extent across the screen, so a skater side-on keeps a body's
+         thickness and one square to the camera shows the shoulders' full width. */
+      const sx = mode === 'side' ? 0 : 1;            // which of t, n is screen x
+      const extent = (yaw, wide, deep) => {
+        const R = lateral(yaw), A = anterior(yaw);
+        return Math.hypot(R[sx] * wide / 2, A[sx] * deep / 2) * S;
+      };
+      const yawAt = f => pose.hipYaw + (pose.shYaw - pose.hipYaw) * f;
+      /* level: fraction up from hip to shoulder, width and depth in cm */
+      const LV = [[-0.08, 30, 20], [0.5, 25, 17], [0.86, 36, 21], [1.0, 30, 18]];
+      const at = ([f, w, d]) => {
+        const c = {t: pose.sh.t * f, n: pose.sh.n * f, z: pose.hipZ + (pose.sh.z - pose.hipZ) * f};
+        const cp = P2(c), e = extent(yawAt(f), w, d);
+        /* perpendicular to the spine as drawn, so a leaning torso stays a torso */
+        const dx = shPt.x - hipPt.x, dy = shPt.y - hipPt.y, L = Math.hypot(dx, dy) || 1;
+        return { l: {x: cp.x - dy / L * -e, y: cp.y + dx / L * -e}, r: {x: cp.x + dy / L * -e, y: cp.y - dx / L * -e} };
+      };
+      const ring = lv => { const pts = lv.map(at); const f = v => v.toFixed(2);
+        return `M ${pts.map(p => `${f(p.l.x)} ${f(p.l.y)}`).join(' L ')} L ` +
+          `${pts.slice().reverse().map(p => `${f(p.r.x)} ${f(p.r.y)}`).join(' L ')} Z`; };
+      const torsoPart = (lv, which) => () => g.appendChild(el('path',{d:ring(lv), fill:'var(--body)',
+        stroke:LIMB, 'stroke-width':1.6, 'stroke-linejoin':'round', 'data-torso':which, 'data-body':'',
+        'data-depth':curDepth.toFixed(2)}));
+      items.push({part:'torso', depth:(hipD + waistD)/2, paint: torsoPart(LV.slice(0, 2), 'lower')});
+      items.push({part:'torso', depth:(waistD + shD)/2, paint: torsoPart(LV.slice(1), 'upper')});
+
+      /* THE HEAD, on a short neck up the line of the spine, with the back of it shaded
+         so it says which way the skater faces. The head turns with the shoulders: the
+         rig has no head of its own yet. */
+      const up = unit([pose.sh.t, pose.sh.n, pose.sh.z - pose.hipZ]);
+      const neckTop = {t: pose.sh.t + up[0]*9, n: pose.sh.n + up[1]*9, z: pose.sh.z + up[2]*9};
+      const headC = {t: pose.sh.t + up[0]*22, n: pose.sh.n + up[1]*22, z: pose.sh.z + up[2]*22};
+      items.push({part:'head', depth: shD + 0.01, paint: () => {
+        capsule(shPt, P2(neckTop), rad(10), rad(8.5), 'var(--body)', 1.4, {'data-neck':''});
+        const hc = P2(headC), r = rad(21);
+        const A = anterior(pose.shYaw), fx = A[sx];
+        const toward = mode === 'side' ? A[1] : -A[0];        // + = face toward the viewer
+        /* The head as a ball whose front half is pale and back half shaded. The line
+           between them is a great circle, which the view sees as an ellipse as tall as
+           the head and |toward| as wide: face-on it is the whole head, side-on a half,
+           from behind none of it. */
+        g.appendChild(el('circle', {cx:hc.x, cy:hc.y, r, fill:'var(--body-shade)', 'data-head':''}));
+        const s = fx >= 0 ? 1 : -1, rx = Math.max(0.01, r * Math.abs(toward));
+        const f = v => v.toFixed(2), top = `${f(hc.x)} ${f(hc.y - r)}`, bot = `${f(hc.x)} ${f(hc.y + r)}`;
+        const sweepFace = s > 0 ? 1 : 0;
+        const sweepBack = (toward >= 0) === (s > 0) ? 1 : 0;
+        g.appendChild(el('path', {d:`M ${top} A ${f(r)} ${f(r)} 0 0 ${sweepFace} ${bot} ` +
+          `A ${f(rx)} ${f(r)} 0 0 ${sweepBack} ${top} Z`, fill:'var(--body)', 'data-face':''}));
+        g.appendChild(el('circle', {cx:hc.x, cy:hc.y, r, fill:'none', stroke:LIMB, 'stroke-width':1.6}));
+      }});
+    } else {
+      items.push({part:'torso', depth:(hipD + waistD)/2,
+        paint: seg(hipPt, waistPt, 'var(--ink)', 5, {opacity:.85,'data-torso':'lower'}, [0, back(5)])});
+      items.push({part:'torso', depth:(waistD + shD)/2,
+        paint: seg(waistPt, shPt, 'var(--ink)', 5, {opacity:.85,'data-torso':'upper'}, [back(5), 0])});
+    }
 
     /* ─── arms ──────────────────────────────────────────────── */
     /* Four segments, sorted individually. The elbow circle travels with whichever
@@ -1048,7 +1156,21 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false){   // mode 'side
           }
         };
 
-        if(endOn){
+        if (BODY) {
+          /* The arm as two tapered capsules and a hand. Foreshortening needs no special
+             case here: an arm pointing at the camera draws as the knuckle of its own two
+             capsules, which is what it looks like. */
+          const nearerArm = near(shoulderJoint(pose, side)) >= near(shoulderJoint(pose, -side));
+          items.push({part:'arm'+which, depth:(jd + ed)/2, paint: () => {
+            capsule(jp, ep, rad(9), rad(7), fillOf(nearerArm), 1.4, {'data-arm':'upper','data-arm-side':which});
+          }});
+          items.push({part:'arm'+which, depth:(ed + hd)/2, paint: () => {
+            capsule(ep, hp, rad(7), rad(5.5), fillOf(nearerArm), 1.4, {'data-arm':'fore','data-arm-side':which});
+            if (ASYM) dot();
+            else g.appendChild(el('circle',{cx:hp.x,cy:hp.y,r:rad(8.5),fill:fillOf(nearerArm),stroke:LIMB,
+              'stroke-width':1.4,'data-hand':which}));
+          }});
+        } else if(endOn){
           /* One segment, no joint, no joint circle. Past this threshold the arm
              points at or away from the camera and the bend is unrepresentable;
              drawing an elbow here draws a fact the panel cannot carry. */
@@ -1084,8 +1206,8 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false){   // mode 'side
     const bar=(pt,yaw,halfCm,col)=>{
       const half = Math.abs(barF(yaw))*halfCm*S;
       g.appendChild(el('line',{x1:pt.x-half,y1:pt.y,x2:pt.x+half,y2:pt.y,
-        stroke:col,'stroke-width':4.5,'stroke-linecap':'round'}));
-      g.appendChild(el('circle',{cx:pt.x,cy:pt.y,r:3,fill:col}));
+        stroke:col,'stroke-width':BODY ? 3 : 4.5,'stroke-linecap':'round'}));
+      g.appendChild(el('circle',{cx:pt.x,cy:pt.y,r:BODY ? 2.4 : 3,fill:col}));
     };
     if(SHOW.hip) bar(hipPt, pose.hipYaw, 17, 'var(--hip)');
     if(SHOW.sh)  bar(shPt,  pose.shYaw,  21, 'var(--shoulder)');
