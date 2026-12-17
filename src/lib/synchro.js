@@ -360,11 +360,13 @@ const danceSpin = u => {
   const sk = [0, 1].map(k => ({ x: glide + 0.27 * Math.cos(a + k * Math.PI), y: 0.27 * Math.sin(a + k * Math.PI), face: a + k * Math.PI + Math.PI / 2, group: k }));
   return { skaters: sk, holds: [[0, 1]], phase: u < 0.2 ? 'Entry' : u > 0.8 ? 'Exit' : 'Spinning together' };
 };
-/* Synchronized twizzles: both partners twizzle side by side, apart, at the same time,
-   three for seniors in the free dance (Handbook), each set followed by steps. */
+/* Synchronized twizzles: both partners twizzle side by side, apart, at the same time.
+   For seniors in the free dance, 2795: at least three twizzles each of at least four
+   rotations, two to four steps between the first and second, up to one between the
+   second and third, and two of them turning different ways. */
 const twizzleCouple = u => {
-  const sets = [[0.12, 0.27], [0.42, 0.57], [0.72, 0.87]];
-  const t = sets.reduce((acc, [a, b], i) => acc + (i % 2 ? -1 : 1) * ease((u - a) / (b - a)) * 2 * TAU, 0);
+  const sets = [[0.1, 0.3], [0.5, 0.68], [0.73, 0.91]];
+  const t = sets.reduce((acc, [a, b], i) => acc + (i === 1 ? -1 : 1) * ease((u - a) / (b - a)) * 4 * TAU, 0);
   const x = lerp(-12, 12, u), tw = sets.some(([a, b]) => u > a && u < b);
   return { skaters: [{ x, y: -0.8, face: t, group: 0 }, { x, y: 0.8, face: t, group: 1 }], holds: [], phase: tw ? 'Twizzling together' : 'Steps between' };
 };
@@ -443,7 +445,7 @@ export const FORMATIONS = {
   pairElement: { name: 'Pair element', note: 'eight pairs skating death spirals together, the senior pair element for 2026/27, the follows drawn hollow', dur: 9, team: 16, at: pairEl },
   groupLift: { name: 'Group lift', note: 'four groups of three each lifting a fourth skater, drawn in colour, as they glide', dur: 9, team: 16, at: groupLift },
   danceSpin: { ...COUPLE, name: 'Dance spin', note: 'the couple turns together on the spot about one axis, in a hold', dur: 8, at: danceSpin },
-  synchronizedTwizzles: { ...COUPLE, name: 'Synchronized twizzles', note: 'both partners twizzle at once, apart and side by side, three sets as seniors skate them in the free dance', dur: 10, at: twizzleCouple },
+  synchronizedTwizzles: { ...COUPLE, name: 'Synchronized twizzles', note: 'both partners twizzle at once, apart and side by side: three twizzles of four rotations, as seniors skate them in the free dance', dur: 10, at: twizzleCouple },
   stepMidline: { ...COUPLE, name: 'Midline', note: 'a step sequence along the long axis, from one end of the rink to the other', dur: 14, at: stepSeq('midline') },
   stepDiagonal: { ...COUPLE, name: 'Diagonal', note: 'a step sequence from corner to corner', dur: 14, at: stepSeq('diagonal') },
   stepCircular: { ...COUPLE, name: 'Circular', note: 'a step sequence round a circle using the width of the rink, here clockwise as the senior rhythm dance asks in 2026/27', dur: 16, at: stepSeq('circular') },
