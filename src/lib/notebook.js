@@ -46,6 +46,10 @@ export const TABS = [
      other discipline with two people in it. */
   { id: 'pair', label: 'Pairs', href: 'elements/in/pair/',
     kinds: ['pair'], sections: ['pair'] },
+  /* SYNCHRO — 17/12/2026, Martyn: the watcher's guide to synchronized skating, after
+     Pairs, the other discipline a beginner need not meet first. */
+  { id: 'synchro', label: 'Synchro', href: 'elements/in/synchro/',
+    kinds: ['synchro'], sections: ['synchro'] },
   /* DRILLS — 10/10/2026, Session 37, Martyn: practice drills like continuous three turns.
      After the dances and before Off-ice: the drills train what the tabs above name.
      Found by path, like the grades. */
@@ -69,6 +73,7 @@ export const tabFor = (pathname, kind) => {
   /* The watcher's pages on the two programmes (17/12/2026): pairs under Pairs, singles
      under Jumps, the tab whose elements fill most of a singles programme. */
   if (/\/watching\/pairs\//.test(pathname)) return 'pair';
+  if (/\/watching\/synchro\//.test(pathname)) return 'synchro';
   if (/\/watching\/singles\//.test(pathname)) return 'jump';
   /* The first session is the floor below the basics, so it lights the Basics tab. */
   if (/\/first-session\//.test(pathname)) return 'basic';

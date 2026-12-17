@@ -54,6 +54,9 @@ export const LEARN = {
      lifts, the twist, throws, death spirals, pair spins. A watcher's order, not a
      learner's: nobody is taught these from this guide. */
   pair: ['pair-lift', 'twist-lift', 'throw-jump', 'death-spiral', 'pair-spin'],
+  /* The synchro families, the shapes first and the intersection first of them, the
+     element a television viewer knows synchro by (17/12/2026). */
+  synchro: ['synchro-intersection'],
   hold: ['kilian-hold', 'reversed-kilian-hold', 'closed-hold', 'open-hold', 'outside-hold', 'hand-in-hand-hold'],
   /* In British Ice Skating's pattern dance order, National 1 to Gold Star, then the
      U.S. Figure Skating dances British Ice Skating does not test. */
@@ -270,6 +273,7 @@ export function elementGroups(elements, exercises = []) {
     /* PAIRS — 17/12/2026. Its own tab, like dance, and after it on the all-elements page:
        a watcher's guide to a discipline, read after everything a single skater meets. */
     pair: 15,
+    synchro: 16,
   };
   const rankOf = id => {
     const r = SECTION_RANK[id];
@@ -308,7 +312,7 @@ export function sectionOf(d) {
 const SECTION_LABEL = {
   edges: 'Edges', 'one-foot': 'One-foot turns', 'two-foot': 'Two-foot turns', twizzles: 'Twizzles',
   transitions: 'Transitions', clusters: 'Clusters', position: 'Positions', dance: 'Pattern dances',
-  combo: 'Jump combinations',
+  combo: 'Jump combinations', synchro: 'Synchro elements',
 };
 export const sectionLabel = id => SECTION_LABEL[id] ?? `${id.charAt(0).toUpperCase()}${id.slice(1)}s`;
 
@@ -332,6 +336,7 @@ export const SECTION_NOTE = {
   sequence:    'Step sequences and choreographic sequences: runs of turns, steps and movements judged as one element.',
   hold:        'How the two partners hold each other: where each stands, which way each faces, and where every hand goes.',
   dance:       'Pattern dances: set steps to set music, each step an edge held for a count of beats.',
+  synchro:     'Synchronized skating as a watcher sees it: a team of up to sixteen making shapes on the ice, and how to tell each element from the stands.',
   pair:        'Pair skating as a watcher sees it: the lifts, the twist, throws, death spirals and pair spins, and how to tell each from the stands.',
 };
 

@@ -32,7 +32,10 @@ const elements = defineCollection({
     kind: z.enum(['edge', 'turn', 'twizzle', 'transition', 'combination', 'jump', 'spin', 'position', 'step', 'dance', 'hold', 'basic', 'sequence', 'combo',
       /* `pair` added 17/12/2026: the pairs watcher's guide, one page per element family,
          from the ISU's Technical Panel Handbook, Pair Skating 2026/27. */
-      'pair']),
+      'pair',
+      /* `synchro` added 17/12/2026: the synchro watcher's guide, one page per element
+         family, from ISU Communications 2779 and 2787 (2026/27). */
+      'synchro']),
     summary: z.string(),
     entry: z.object({ foot, edge, dir }).optional(),
     /* One-foot turns first, then the two-foot ones. A mohawk and a choctaw change
@@ -116,6 +119,10 @@ const elements = defineCollection({
        PairFrame. tools/rig-names.mjs reads it as a claim on both partners' moves. Several,
        comma-separated, are offered as buttons, the first shown first. */
     pair: z.string().optional(),
+    /* A SYNCHRO FORMATION — 17/12/2026: entries in src/lib/synchro.js's FORMATIONS, drawn
+       from above by SynchroFrame, several comma-separated offered as buttons.
+       tools/synchro.mjs holds every formation to the rink and to a body's width. */
+    synchro: z.string().optional(),
     /* A PATTERN DANCE — 03/10/2026. The steps as the dance diagram writes them: the edge
        (a change of edge as four letters, RFOI), the beats it is held for (two numbers
        for a change of edge), and how it is reached, as an abbreviation src/lib/dance.js

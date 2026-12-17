@@ -1,0 +1,88 @@
+---
+/* A SYNCHRO TEAM ON THE RINK — 17/12/2026. One formation from src/lib/synchro.js, drawn
+   from above, on the body frame's controls: play, speed and scrub. Several formations
+   are offered as buttons, the first shown first. The first frame is drawn at build
+   time, so the page has a picture before any script runs. */
+import { FORMATIONS, synchroSVG } from '../lib/synchro.js';
+import { RATES } from '../lib/body-frame.js';
+const { ids = [] } = Astro.props;
+const id = ids[0], F = FORMATIONS[id];
+const [, rateText, rateWords] = RATES[1];
+---
+{F && (
+<figure class="bf sy" data-synchro={id}>
+  {ids.length > 1 && (
+    <div class="bf-entries" role="group" aria-label="Which one">
+      <span>Which</span>
+      {ids.map((k, i) => (
+        <button type="button" data-which={k} aria-pressed={i === 0 ? 'true' : 'false'}
+                data-name={FORMATIONS[k].name} data-note={FORMATIONS[k].note}>{FORMATIONS[k].name.replace(/ intersection$/, '')}</button>
+      ))}
+    </div>
+  )}
+  <div class="sy-view" set:html={synchroSVG(id, 0.3)} />
+  <div class="bf-ctl">
+    <button type="button" data-play aria-label="Play or pause">❚❚</button>
+    <button type="button" class="spd" data-speed data-rate="1" data-slow=""
+          aria-label={`Playback speed, currently ${rateWords}`}>{rateText}</button>
+    <input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub" />
+  </div>
+  <figcaption><span data-cap>{F.name}: {F.note}</span>. Seen from above, the judges' side at
+    the bottom; each mark is a skater, its tick the way they face, and a line between two
+    marks a hold. The faint lines are where every skater goes.</figcaption>
+</figure>
+)}
+
+<style is:global>
+  .sy-view svg { width: 100%; height: auto; display: block; }
+  .sy-rink { fill: var(--ice); stroke: var(--ink-soft); stroke-width: 0.18; }
+  .sy-axis { stroke: var(--ink-soft); stroke-width: 0.08; stroke-dasharray: 1.2 0.5 0.2 0.5; opacity: 0.6; }
+  .sy-trail path { fill: none; stroke: var(--ink-soft); stroke-width: 0.07; opacity: 0.45; }
+  .sy-hold line, .sy-team line { stroke: var(--ink); stroke-width: 0.16; stroke-linecap: round; }
+  .sy-team circle { stroke: var(--ink); stroke-width: 0.14; }
+  .sy-g0 circle { fill: var(--ink); }
+  .sy-g1 circle { fill: var(--ice); }
+  .sy-g2 circle { fill: var(--tab-pair); }
+  .sy-g3 circle { fill: var(--tab-jump); }
+  .sy-phase { font-size: 1.1px; fill: var(--ink); font-family: inherit; }
+</style>
+
+<script>
+  import { mountSynchro } from '../lib/synchro.js';
+  import { RATES } from '../lib/body-frame.js';
+  for (const fig of document.querySelectorAll('.bf[data-synchro]')) {
+    const host = fig.querySelector('.sy-view');
+    const play = fig.querySelector('[data-play]');
+    const scrub = fig.querySelector('[data-scrub]');
+    const cap = fig.querySelector('[data-cap]');
+    const spd = fig.querySelector('[data-speed]');
+    let rate = Number(spd?.dataset.rate ?? 0);
+    const start = id => {
+      const r = mountSynchro(host, { id,
+        onFrame(i) { if (scrub && document.activeElement !== scrub) scrub.value = String(Math.round(i)); } });
+      if (scrub) scrub.max = String(r.frames - 1);
+      r.speed = RATES[rate][0];
+      return r;
+    };
+    let rig = start(fig.dataset.synchro);
+    for (const b of fig.querySelectorAll('[data-which]')) b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      const playing = rig.playing;
+      rig.destroy(); rig = start(b.dataset.which); rig.playing = playing;
+      for (const o of fig.querySelectorAll('[data-which]')) o.setAttribute('aria-pressed', String(o === b));
+      if (cap) cap.textContent = `${b.dataset.name}: ${b.dataset.note}`;
+    });
+    play?.addEventListener('click', () => { rig.playing = !rig.playing; play.textContent = rig.playing ? '❚❚' : '▶'; });
+    scrub?.addEventListener('input', () => { rig.playing = false; if (play) play.textContent = '▶'; rig.seek(Number(scrub.value)); });
+    spd?.addEventListener('click', () => {
+      rate = (rate + 1) % RATES.length;
+      const [v, text, words] = RATES[rate];
+      spd.textContent = text; spd.setAttribute('aria-label', `Playback speed, currently ${words}`);
+      if (rate) spd.setAttribute('data-slow', ''); else spd.removeAttribute('data-slow');
+      rig.speed = v;
+    });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      rig.playing = false; if (play) play.textContent = '▶'; rig.seek(Math.round(rig.frames * 0.45));
+    }
+  }
+</script>

@@ -120,8 +120,9 @@ for (const slug of dirs) {
      also had an entry edge and therefore an EdgeDiagram to find. A pattern that
      has never matched anything cannot fail, which is this file's own subject
      turning up inside the file. `data-move` is what the renderer actually reads. */
-  /* A PAIR is mounted the same way, by PairFrame, off `data-pair` (17/12/2026). */
-  const draws = /<svg/.test(stripped) || /data-move=/.test(stripped) || /data-pair=/.test(stripped);
+  /* A PAIR is mounted the same way, by PairFrame, off `data-pair` (17/12/2026), and a
+     synchro formation by SynchroFrame, off `data-synchro`. */
+  const draws = /<svg/.test(stripped) || /data-move=/.test(stripped) || /data-pair=/.test(stripped) || /data-synchro=/.test(stripped);
   const excused = Object.prototype.hasOwnProperty.call(cannotDraw, slug);
 
   if (draws) { drew++; if (excused) {

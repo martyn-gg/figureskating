@@ -13,6 +13,7 @@ import { familyOf, teachRank, syllabusRank, sectionOf, sectionLabel } from '../.
 import { FOUNDATIONS, reasonFor } from '../../../lib/foundations.js';
 import BodyFrame from '../../../components/BodyFrame.astro';
 import PairFrame from '../../../components/PairFrame.astro';
+import SynchroFrame from '../../../components/SynchroFrame.astro';
 import { DANCE_KEY, stepLink, patternBeats } from '../../../lib/dance.js';
 import Edge from '../../../components/Edge.astro';
 import { label, mirror, describeTurn, describeChain, describeEdge, exitState, chainStates, chainReturns, lobeContinues, lobeSense, LANDING, JUMPS, ALL_TURNS, confusableAt, jumpAt, maxCount, comboAt, ALL_COMBOS, SECONDS, AFTER_EULER } from '../../../lib/skating.js';
@@ -265,7 +266,7 @@ const crumbs = [
       unhides it; without JavaScript it stays hidden. */}
   {/* Not on the pairs pages (17/12/2026): they are a watcher's guide, and nobody learns a
       death spiral from this site. */}
-  {d.kind !== 'pair' && <label class="can" hidden><input type="checkbox" data-tick={`can:${entry.id}`} /> I can do this</label>}
+  {d.kind !== 'pair' && d.kind !== 'synchro' && <label class="can" hidden><input type="checkbox" data-tick={`can:${entry.id}`} /> I can do this</label>}
 
   {others.length > 0 && (
     <details class="variations">
@@ -389,6 +390,7 @@ const crumbs = [
   {d.rig && <BodyFrame move={d.rig} />}
   {d.alsoRig && <BodyFrame move={d.alsoRig} />}
   {d.pair && <PairFrame pairs={d.pair.split(',').map(s => s.trim())} />}
+  {d.synchro && <SynchroFrame ids={d.synchro.split(',').map(s => s.trim())} />}
 
   {/* A PATTERN DANCE'S STEPS — 03/10/2026. The rink pattern where it has been measured
       (components/DancePattern.astro), then the step table. src/lib/dance.js says where
