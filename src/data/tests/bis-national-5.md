@@ -14,7 +14,7 @@ content is as at National 4: up to five elements, one Axel-type, no triples.
 The spins change. The combination spin can no longer start with a flying entrance, and the
 one-position spin may now change foot, with eight revolutions, or stay on one foot with six,
 and may have a flying entrance. The step sequence is as at National 4, levels are capped at
-2, and the jump variety bonus of 2.0 still applies.
+2, and the two-point bonus for all six types of jump still applies.
 
 This is the first level where the pass mark differs: girls and boys need the same TES, but
 boys need a higher PCS, which British Ice Skating sets so that the scores come out right once

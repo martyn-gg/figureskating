@@ -17,7 +17,8 @@ repeated. Triples are not allowed. The combination spin needs eight revolutions 
 of foot or six without, and the one-position spin six, in a camel, sit, layback or upright.
 
 The step sequence is as at National 3, with the turns now on clean edges, and a twizzle counts
-only with at least two revolutions. Levels are capped at 2. A jump variety bonus of 2.0 can be
-added, under the ISU's rules for novice competitions.
+only with at least two revolutions. Levels are capped at 2. A free programme with all six types
+of jump in it, each one valid, earns a variety bonus of two points, under the ISU's rules for
+novice competitions.
 
 To pass: TES 10.30 and PCS 10.00.

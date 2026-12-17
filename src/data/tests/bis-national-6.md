@@ -18,7 +18,8 @@ The free programme is 3 minutes: up to five jump elements, one Axel-type, with o
 combination or sequence of up to three jumps; only two triples may be repeated, and no quads.
 It has a combination spin with a change of foot, a flying camel and a choreographic sequence.
 
-Levels reach 3. Bonus points come for a double Axel and triples, with the variety bonus. The
-pass mark is set for the free programme only.
+Levels reach 3. Bonus points come for a double Axel and up to two different triples, and the
+two-point bonus for all six types of jump still applies. The pass mark is set for the free
+programme only.
 
 To pass: TES 15.00, with PCS 16.00 for girls and 18.00 for boys.
