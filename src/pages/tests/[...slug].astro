@@ -40,7 +40,7 @@ const WHEN = { current: 'before 01/10/2026 only', october2026: 'new 01/10/2026',
   <h1>{d.name}</h1>
   <div class="meta">
     <span class="chip">{d.governingBody}</span>
-    <span class="chip">{d.discipline}</span>
+    <span class="chip">{({ freeSkating: 'free skating', patternDance: 'pattern dance', freeDance: 'free dance' })[d.discipline] ?? d.discipline}</span>
     <span class="chip">level <b>{d.level}</b></span>
   </div>
   <Unverified verified={d.verified} what="requirements" title={d.name} />
