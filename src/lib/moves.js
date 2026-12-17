@@ -3392,7 +3392,18 @@ export const ENTRANCES = {};
        back and a right toe still near forward; what closes the gap is the gliding foot
        turning with the hips as the weight leaves it, a brief pivot declared as a skid (its
        mark is a scrape, not a line). How far it must turn is 180 less both hips' turnout:
-       MOHAWK_PIVOT. */
+       MOHAWK_PIVOT.
+
+       CHECKED AGAINST THE SOURCES, 17/12/2026. BIS (Skills, Definition of Steps, Turns &
+       Movements): a mohawk's entry and exit curves are "continuous and of equal depth"; in an
+       open mohawk "the heel of the free foot is placed on the ice at the inner side of the
+       skating foot, the angle between the two feet being optional", and after the weight
+       transfer "the immediate position of the new free foot is behind the heel of the new
+       skating foot". Aussie Skate (Instructors Manual, FI open mohawk): "places the free leg
+       inside the circle at instep of skating foot (right angle) and transfers weight to free
+       foot on BI edge. Shoulders should remain on circle at all times." All of it is what
+       Martyn described. With HIP_OUT back at 40 the pivot is 68°: the step is lined up, and
+       the gliding foot turns further than "slight" as the weight leaves it. Coach question. */
     const P_T = 1.12, P_S = G - 0.16;
     ENTRANCES[`rfiMohawk_${id}`] = {
       name: 'A right forward inside edge and a mohawk onto the left back inside edge',
@@ -3407,17 +3418,17 @@ export const ENTRANCES = {};
         { ...base, t: at(P_T), hipZ: 92, hipYaw: 44, shYaw: 54, skate: 'R', edge: 'I', dir: 'F',
           ph: 'The T: the left heel at the right instep, the toe pointing to the centre of the circle',
           R: P(0, 9, 0, -0.5), L: { ...P(-7, 1, 6, 0, NEUTRAL), yaw: -80 } },
-        { ...base, t: at(P_S), hipZ: 92, hipYaw: 80, shYaw: 88, skate: 'R', edge: 'I', dir: 'F',
+        { ...base, t: at(P_S), hipZ: 94, hipYaw: 80, shYaw: 88, skate: 'R', edge: 'I', dir: 'F',
           ph: 'The transition: the gliding foot starting to turn with the hips, the left foot coming down',
           R: { ...SKID(4, 9, 0, MOHAWK_PIVOT / 2, 'I'), dir: 'F' }, L: { ...P(-6, 1, 5, 0, NEUTRAL), yaw: -100 } },
         /* The hips half way between the left toe (straight back, 180) and the right
            (forward, turned MOHAWK_PIVOT): each foot then asks the same turnout of its hip. */
-        { ...base, t: at(G), hipZ: 92, hipYaw: 90 + MOHAWK_PIVOT / 2, shYaw: 98 + MOHAWK_PIVOT / 2,
+        { ...base, t: at(G), hipZ: 94, hipYaw: 90 + MOHAWK_PIVOT / 2, shYaw: 98 + MOHAWK_PIVOT / 2,
           skate: 'L', edge: 'I', dir: 'B',
           ph: 'The mohawk: the left blade down backwards at the right instep, lined up with the circle',
           L: ON(-5, 0, 0, -0.5, 'B'), R: { ...SKID(9, 5, 0, MOHAWK_PIVOT, 'I'), dir: 'F' } },
         { ...base, t: at(G + 0.12), hipZ: 93, hipYaw: 140, shYaw: 138, skate: 'L', edge: 'I', dir: 'B',
-          ph: 'The right foot lifting in front, the hips coming round',
+          ph: 'The right foot lifting behind the left heel, the hips coming round',
           /* The departing right foot turns on round with the hips as it leaves (its yaw the
              direction it is lifting toward, so the boot does not swing as it clears). */
           L: P(-2, 9, 0, -0.5), R: { ...P(9, 6, 6, 0, NEUTRAL), dir: 'F', yaw: 135 } },

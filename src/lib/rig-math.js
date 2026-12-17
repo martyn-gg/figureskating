@@ -535,8 +535,17 @@ export const ANKLE_POINT = 10;                     // degrees, an unauthored foo
    do: it would need the gliding foot to pivot 64°. The figure used is pre-professional
    dancers' mean static hip external rotation, 53.9 ± 10.1° (PeerJ 2025, "Lower limb joints'
    contributions to ballet turnout"), measured prone and so NOT weight-bearing: the generous
-   end of what a trained skater's hip gives standing on it. Martyn to decide. */
-export const HIP_OUT = 54;                         // degrees, toe away from the midline
+   end of what a trained skater's hip gives standing on it. Martyn to decide.
+
+   BACK TO 40, 17/12/2026, decided on the evidence. Standing, weight-bearing turnout is the
+   number that applies to a skater on one foot, and professional ballet dancers' functional
+   turnout is about 134° for both feet together, with a mean passive hip external rotation of
+   50° and active of 35° (Physiopedia, "Turnout in Ballet Dancers"). 54 here gives 72 a foot
+   with the bent knee's twist, 144 in all: more than a professional dancer stands in. 40
+   gives 58 a foot, 116 in all, between the active and passive hip figures and generous for
+   an adult skater. The mohawk keeps the larger pivot of the gliding foot that this forces
+   (MOHAWK_PIVOT, moves.js), and that is the question for a coach, not this number. */
+export const HIP_OUT = 40;                         // degrees, toe away from the midline
 export const HIP_IN  = 20;                         // degrees, toe toward it
 
 /* AND THE KNEE ADDS TO IT, BUT ONLY WHEN IT IS BENT.
