@@ -56,6 +56,10 @@ export const LEARN = {
   pair: ['pair-lift', 'twist-lift', 'throw-jump', 'death-spiral', 'pair-spin'],
   /* The synchro families, the shapes first and the intersection first of them, the
      element a television viewer knows synchro by (17/12/2026). */
+  /* The competition ice dance elements, in the order the free dance lists them
+     (2795, 17/12/2026), the rhythm dance's own elements after. */
+  icedance: ['dance-lift', 'dance-spin', 'dance-step-sequence', 'one-foot-turns-sequence',
+    'dance-twizzles', 'dance-choreographic-elements', 'pattern-dance-element'],
   synchro: ['synchro-intersection', 'synchro-block-line', 'synchro-circle-wheel', 'synchro-pivoting', 'synchro-travelling', 'synchro-no-hold', 'synchro-twizzles-spins', 'synchro-lifts-pairs'],
   hold: ['kilian-hold', 'reversed-kilian-hold', 'closed-hold', 'open-hold', 'outside-hold', 'hand-in-hand-hold'],
   /* In British Ice Skating's pattern dance order, National 1 to Gold Star, then the
@@ -272,6 +276,7 @@ export function elementGroups(elements, exercises = []) {
     dance: 14,
     /* PAIRS — 17/12/2026. Its own tab, like dance, and after it on the all-elements page:
        a watcher's guide to a discipline, read after everything a single skater meets. */
+    icedance: 14.5,
     pair: 15,
     synchro: 16,
   };
@@ -312,7 +317,7 @@ export function sectionOf(d) {
 const SECTION_LABEL = {
   edges: 'Edges', 'one-foot': 'One-foot turns', 'two-foot': 'Two-foot turns', twizzles: 'Twizzles',
   transitions: 'Transitions', clusters: 'Clusters', position: 'Positions', dance: 'Pattern dances',
-  combo: 'Jump combinations', synchro: 'Synchro elements',
+  combo: 'Jump combinations', synchro: 'Synchro elements', icedance: 'Ice dance elements',
 };
 export const sectionLabel = id => SECTION_LABEL[id] ?? `${id.charAt(0).toUpperCase()}${id.slice(1)}s`;
 
@@ -336,6 +341,7 @@ export const SECTION_NOTE = {
   sequence:    'Step sequences and choreographic sequences: runs of turns, steps and movements judged as one element.',
   hold:        'How the two partners hold each other: where each stands, which way each faces, and where every hand goes.',
   dance:       'Pattern dances: set steps to set music, each step an edge held for a count of beats.',
+  icedance:    'Competition ice dance as a watcher sees it: the lifts, the dance spin, step sequences, twizzles and the choreographic elements a couple skates in the rhythm dance and free dance.',
   synchro:     'Synchronized skating as a watcher sees it: a team of up to sixteen making shapes on the ice, and how to tell each element from the stands.',
   pair:        'Pair skating as a watcher sees it: the lifts, the twist, throws, death spirals and pair spins, and how to tell each from the stands.',
 };

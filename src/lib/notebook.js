@@ -40,7 +40,7 @@ export const TABS = [
     kinds: ['spin', 'position'], sections: ['spin', 'position'] },
   /* DANCE — 03/10/2026, Martyn: a section for dance, to hold the pattern dances. */
   { id: 'dance', label: 'Dance', href: 'elements/in/dance/',
-    kinds: ['hold', 'dance'], sections: ['hold', 'dance'] },
+    kinds: ['hold', 'dance', 'icedance'], sections: ['hold', 'dance', 'icedance'] },
   /* PAIRS — 17/12/2026, Martyn: the watcher's guide to pairs, on its own tab so a
      beginner is not met by death spirals (docs/gaps-competition.md). After Dance, the
      other discipline with two people in it. */
@@ -74,6 +74,7 @@ export const tabFor = (pathname, kind) => {
      under Jumps, the tab whose elements fill most of a singles programme. */
   if (/\/watching\/pairs\//.test(pathname)) return 'pair';
   if (/\/watching\/synchro\//.test(pathname)) return 'synchro';
+  if (/\/watching\/ice-dance\//.test(pathname)) return 'dance';
   if (/\/watching\/singles\//.test(pathname)) return 'jump';
   /* The first session is the floor below the basics, so it lights the Basics tab. */
   if (/\/first-session\//.test(pathname)) return 'basic';

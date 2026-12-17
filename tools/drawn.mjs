@@ -90,6 +90,17 @@ Object.assign(cannotDraw, {
   'throw-jump':    'a jump launched by a partner: roadmap item 5, if readers ask',
 });
 
+/* THE ICE DANCE PAGES — 17/12/2026. A lift is a body in the air (roadmap item 5); the one
+   foot turns and the choreographic elements are a couple's choice of turns and movements
+   that a rink view cannot show; the pattern dance element is drawn on the pattern dance
+   pages it names. */
+Object.assign(cannotDraw, {
+  'dance-lift':                   'a body in the air held up by another: roadmap item 5, if readers ask',
+  'one-foot-turns-sequence':      'difficult turns by each partner, which the rink view shows only as a line',
+  'dance-choreographic-elements': 'a couple\'s choice of movement, which no one drawing stands for',
+  'pattern-dance-element':        'drawn on the Westminster Waltz and Golden Waltz pages it names',
+});
+
 if (BREAK === 'stale') cannotDraw.slalom = 'a deliberately stale exemption';
 
 /* Directories that are not element pages are not element pages. /elements/in/ holds

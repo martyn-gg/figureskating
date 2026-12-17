@@ -1,0 +1,78 @@
+---
+/* WATCHING ICE DANCE: THE PROGRAMMES — 17/12/2026. From ISU Communications 2795
+   (Requirements for Technical Specifications 2026/27), 2797 (levels), 2798 (marking guides)
+   and 2803 (Scale of Values and component factors), all in sources/isu, and British Ice
+   Skating's championship requirements for 2026/27. Partners, lead and follow, never man
+   and woman (Martyn, 17/12/2026). */
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url.js';
+const crumbs = [{ name: 'Elements', href: url('elements/') }, { name: 'Dance', href: url('elements/in/icedance/') }, { name: 'Watching ice dance' }];
+const summary = 'What a couple has to skate in the rhythm dance and the free dance in 2026/27, and how an ice dance score is made.';
+const el = s => url(`elements/${s}/`);
+---
+<Base title="Watching ice dance: the programmes" subtitle={summary} crumbs={crumbs}>
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><p class="lede"><a href={url('elements/')}>Elements</a> · <a href={url('elements/in/icedance/')}>Ice dance elements</a></p></div>
+  <h1>Watching ice dance: the programmes</h1>
+  <p class="lede">
+    An ice dance event is two dances added together: a rhythm dance, set to the season's
+    theme and built round a pattern dance, and a free dance with a set list of elements.
+  </p>
+
+  <h2>The rhythm dance</h2>
+  <p>
+    For 2026/27 the theme is "Rhythm and Waltz": any style of waltz, with at least one other
+    rhythm to support the couple's idea. The programme is 2 minutes 50 seconds. Juniors skate
+    one sequence of the Westminster Waltz and seniors a section of the <a href={el('golden-waltz')}>Golden
+    Waltz</a>, each judged as a <a href={el('pattern-dance-element')}>pattern dance element</a> at
+    key points.
+  </p>
+  <p>
+    Both also skate a short <a href={el('dance-lift')}>lift</a>, a <a href={el('dance-step-sequence')}>step
+    sequence</a> not touching (seniors on a clockwise circle, juniors on the midline or a
+    diagonal) and a set of sequential <a href={el('dance-twizzles')}>twizzles</a>. Seniors add a
+    creative dance element, with one dance stop and one acrobatic movement. Partners stay in
+    hold apart from the elements that allow otherwise.
+  </p>
+
+  <h2>The free dance</h2>
+  <p>
+    Four minutes for seniors and three and a half for juniors.
+    Seniors skate three different short lifts, or a short lift and a combination lift; a <a href={el('dance-spin')}>dance
+    spin</a>; a step sequence in hold; a <a href={el('one-foot-turns-sequence')}>one foot turns
+    sequence</a> with at least two turns in hold; a set of three synchronized twizzles; and two
+    different <a href={el('dance-choreographic-elements')}>choreographic elements</a>. Juniors
+    skate two short lifts or one combination, two twizzles, and their one foot turns not touching.
+  </p>
+
+  <h2>How it is scored</h2>
+  <p>
+    As in the other disciplines, each element has a base value from its level and a grade of
+    execution from -5 to +5. In ice dance each grade step is a fixed amount for that kind of
+    element, whatever its level: a short lift is worth 3.20 at level 1 and 5.45 at level 4,
+    and each step of its grade adds or takes off 0.48 either way. The twizzles, the one foot
+    turns and the step sequences give each partner a level of their own, and the element is
+    worth the two added together.
+  </p>
+  <p>
+    In 2026/27 a level 4 senior Golden Waltz element is worth 9.45, a level 4 dance spin 6.00,
+    and a level 4 creative dance element 5.75. The choreographic elements are worth 1.10 each,
+    but a positive grade adds 0.83 a step, up to 4.15 at +5, while a negative one takes off
+    only 0.22 a step: they reward what is done well far more than they punish what is not.
+  </p>
+  <p>
+    The programme components are multiplied by 1.33 in the rhythm dance and 2.00 in the free
+    dance, for juniors and seniors.
+  </p>
+
+  <h2>In Britain</h2>
+  <p>
+    From 2026/27 British Ice Skating allows same-sex couples in every ice dance event,
+    including the British Championships, and the championship ages follow the ISU's
+    regulations.
+  </p>
+  <p class="note">
+    The requirements are ISU Communication 2795, the levels 2797, the grades of execution 2798
+    and the base values and component factors 2803, all for 2026/27, with the British rules
+    from British Ice Skating's championship requirements for 2026/27.
+  </p>
+</Base>

@@ -35,7 +35,10 @@ const elements = defineCollection({
       'pair',
       /* `synchro` added 17/12/2026: the synchro watcher's guide, one page per element
          family, from ISU Communications 2779 and 2787 (2026/27). */
-      'synchro']),
+      'synchro',
+      /* `icedance` added 17/12/2026: the competition ice dance elements, the watcher's guide
+         to ice dance, from ISU Communications 2795 and 2797 (2026/27). */
+      'icedance']),
     summary: z.string(),
     entry: z.object({ foot, edge, dir }).optional(),
     /* One-foot turns first, then the two-foot ones. A mohawk and a choctaw change
