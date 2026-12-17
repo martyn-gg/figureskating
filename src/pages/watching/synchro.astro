@@ -1,0 +1,100 @@
+---
+/* WATCHING SYNCHRO: THE PROGRAMMES — 17/12/2026, Martyn: synchro on the watcher's
+   pattern set by the singles and pairs pages. From ISU Communications 2779 (Well
+   Balanced Program Content 2026/27), 2787 (Difficulty Groups), 2792 (GOE and
+   deductions), 2776 (Scale of Values and component factors, updated 14/06/2026) and
+   2784 (Synchro9), all in sources/isu, and British Ice Skating's Synchronized Skating
+   Criteria 2026/27 (last updated 12/05/2026) in sources/bis. */
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url.js';
+const crumbs = [{ name: 'Elements', href: url('elements/') }, { name: 'Synchro', href: url('elements/in/synchro/') }, { name: 'The programmes' }];
+const summary = 'What a synchro team has to skate in the short programme and the free skate, how it is scored, and how synchro is organised in Britain.';
+const el = s => url(`elements/${s}/`);
+---
+<Base title="Watching synchro: the programmes" subtitle={summary} crumbs={crumbs}>
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><p class="lede"><a href={url('elements/')}>Elements</a> · <a href={url('elements/in/synchro/')}>Synchro</a></p></div>
+  <h1>Watching synchro: the programmes</h1>
+  <p class="lede">
+    A synchro team is twelve to sixteen skaters, and every element is the whole team making one
+    shape, or several, at the same time. Senior and junior teams skate a short programme and a
+    free skate; most other categories skate a free skate only.
+  </p>
+
+  <h2>The short programme</h2>
+  <p>
+    Five required elements, set for the season. For seniors in 2026/27 they are a whip <a href={el('synchro-intersection')}>intersection</a> with
+    a point of intersection, a <a href={el('synchro-twizzles-spins')}>move element</a> that
+    includes a block, a <a href={el('synchro-no-hold')}>no hold element</a> as one closed block
+    with a step sequence, a <a href={el('synchro-twizzles-spins')}>synchronized spin</a> and a <a href={el('synchro-travelling')}>travelling element</a>.
+  </p>
+  <p>
+    Juniors skate an angled intersection, a move element, a no hold element in one block with
+    features, a <a href={el('synchro-pivoting')}>pivoting block</a> of four equal lines, and a <a href={el('synchro-twizzles-spins')}>twizzle element</a>.
+    The programme is at most 2 minutes 50 seconds for both.
+  </p>
+
+  <h2>The free skate</h2>
+  <p>
+    Longer, with more room for the team's own ideas. Seniors skate eight required elements: a
+    creative dance element, a creative lift element, a <a href={el('synchro-lifts-pairs')}>group
+    lift</a>, two different intersections, neither the one from the short programme, a <a href={el('synchro-lifts-pairs')}>pair element</a>,
+    a pivoting block and a twizzle element, in 4 minutes. Juniors skate seven in 3 minutes 30:
+    a creative dance element, creative group lifts, an intersection, a no hold element, a pair
+    element, a synchronized spin and a travelling element.
+  </p>
+  <p>
+    Novice and mixed age teams skate six or seven elements built from the same list, with
+    some levels capped. The basic novice list includes a <a href={el('synchro-block-line')}>block</a>, and
+    the mixed age list a <a href={el('synchro-circle-wheel')}>circle or wheel</a>.
+  </p>
+
+  <h2>How it is scored</h2>
+  <p>
+    As in singles and pairs, each element has a base value from its level, and the judges give
+    a grade of execution from -5 to +5, each step adding or taking off a tenth of the base
+    value. Most elements are levelled by counting features, one per level, up to level 4. The
+    intersection is valued on a single table that combines the intersection's level with the
+    level of the turn at the crossing, from 0.25 up to 7.50.
+  </p>
+  <p>
+    In 2026/27 a level 4 group lift is worth 8.00; a move element, pair element, synchronized
+    spin or twizzle element 7.00; a pivoting block or line 6.50; a travelling element 5.00; and
+    a block, line, circle or wheel 4.00.
+  </p>
+  <p>
+    What every judge looks at first is the same across all the elements: the shape achieved and
+    held, spacing kept between skaters and lines, unison, speed, flow, and clean turns and
+    edges. A fall costs a point for each skater who falls. The programme components are
+    multiplied by 1.33 in the short programme and 2.67 in the free skate.
+  </p>
+
+  <h2>Synchro9</h2>
+  <p>
+    New for 2026/27 and 2027/28, Synchro9 is a format for nine skaters, judged as one continuous
+    performance built around making shapes, unison across the whole team, and being easy for an
+    audience to see and follow. Teams have to show set shapes and patterns and movements the whole
+    team does together, and one to three skaters may stand out from the rest for a moment.
+  </p>
+
+  <h2>Competing in Britain</h2>
+  <p>
+    British Ice Skating runs the British Championships and the BIS Cup in senior, junior and
+    advanced novice categories to the ISU's criteria, with Synchro9 categories at senior and
+    junior level, and "B" categories at senior and junior that skate the free skate only.
+    Below those come basic novice, juvenile, pre-novice, mixed age and pre-mixed age, and two
+    adult categories.
+  </p>
+  <p>
+    The test requirements are low by the standard of the other disciplines. A senior team needs
+    every skater to have passed Skills 4, a junior team Skills 3, an advanced novice team Skills
+    2, and most categories below that need only a completed Skate UK passport. Teams of eight
+    to sixteen are allowed below advanced novice, so synchro is where a club skater can most easily get
+    to compete as part of a team.
+  </p>
+  <p class="note">
+    The requirements are ISU Communication 2779, the elements' levels 2787, the grades of
+    execution and deductions 2792, the base values and component factors 2776 and Synchro9 2784,
+    all for 2026/27. The British categories are British Ice Skating's Synchronized Skating
+    Criteria for 2026/27, last updated 12/05/2026.
+  </p>
+</Base>
