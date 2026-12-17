@@ -56,7 +56,7 @@ export const LEARN = {
   pair: ['pair-lift', 'twist-lift', 'throw-jump', 'death-spiral', 'pair-spin'],
   /* The synchro families, the shapes first and the intersection first of them, the
      element a television viewer knows synchro by (17/12/2026). */
-  synchro: ['synchro-intersection'],
+  synchro: ['synchro-intersection', 'synchro-block-line', 'synchro-circle-wheel', 'synchro-pivoting', 'synchro-travelling', 'synchro-no-hold'],
   hold: ['kilian-hold', 'reversed-kilian-hold', 'closed-hold', 'open-hold', 'outside-hold', 'hand-in-hand-hold'],
   /* In British Ice Skating's pattern dance order, National 1 to Gold Star, then the
      U.S. Figure Skating dances British Ice Skating does not test. */
