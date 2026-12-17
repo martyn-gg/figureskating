@@ -134,6 +134,10 @@ function bootTop(edge, contact, foot){
   g.appendChild(el('path',{d:'M -15 -6.5 L 4 -8 Q 13.5 -7 15.5 0 Q 13.5 7 4 8 L -15 6.5 Q -18 0 -15 -6.5 Z',
     fill:'var(--paper)',stroke:LIMB,'stroke-width':planted(contact)?2.6:1.7,
     'stroke-linejoin':'round'}));
+  /* Looking down into the boot: the cuff opening at the heel end and the tongue
+     running forward from it (17/12/2026). */
+  g.appendChild(el('path',{d:'M -6.5 0 Q -6.5 -4.6 -11 -4.6 Q -15.2 -4.6 -15.2 0 Q -15.2 4.6 -11 4.6 Q -6.5 4.6 -6.5 0 Z M -6.5 -2.4 L 2 -3 M -6.5 2.4 L 2 3',
+    fill:'none',stroke:LIMB,'stroke-width':1,opacity:.5}));
   g.appendChild(el('line',{x1:-14,y1:0,x2:16,y2:0,
     stroke:bladed(contact)?edgeCol(edge):planted(contact)?'var(--ink)':'var(--free)',
     'stroke-width':2.8,'stroke-linecap':'round'}));
@@ -208,13 +212,39 @@ function bootSide(edge, contact, along, foot){
   const under = [];
   for (let x = -12; x <= 18.001; x += 1.5) under.push(`${x.toFixed(1)} ${bladeY(x).toFixed(2)}`);
 
-  g.appendChild(el('path',{d:'M -11 -21 L -9 -3 L 15 -3 L 17 -8 L 6 -13 L 3 -21 L -1 -16 L -7 -16 Z',
-    fill:'var(--paper)',stroke:LIMB,'stroke-width':weight?2.6:1.7,
-    'stroke-linejoin':'round'}));
-
+  /* THE BOOT, DRAWN AS A BOOT — 17/12/2026. Martyn asked for something more natural,
+     with the Axel shorts as the reference. It was an eight-point polygon with a notch
+     in the top. It is now the silhouette of a figure boot: a heel cup that bulges
+     behind, a tall shaft, the tongue standing above the cuff, the instep falling to
+     a rounded toe box, a stacked heel and a thin sole. Under it the blade is a blade:
+     two stanchions down from the sole and the heel, and the runner below them, which
+     is what carries the edge colour. The shaft opening sits where the old one did, so
+     the leg still enters the boot where the ankle is; the runner's underside, the
+     contact point and the pick teeth are unchanged to the hundredth. The shaft rakes
+     forward a little, as a figure boot's does, which also centres the opening on the
+     shin of a bent knee: the ankle is at (-5, -11) here (ANKLE_BACK, ANKLE_UP). */
+  const ink = weight ? 1 : .55;
+  /* The blade first, so the boot's sole overlaps the tops of the stanchions. */
+  for (const d of ['M -9.6 -3.2 L -4.6 -3.2 L -5.8 0.4 L -9.2 0.4 Z',
+                   'M 6 -3.2 L 15.6 -3.2 L 14.4 0.4 L 8.2 0.4 Z'])
+    g.appendChild(el('path',{d, fill:LIMB, opacity:.38*ink, 'data-stanchion':''}));
   g.appendChild(el('path',{
-    d:`M -12 -3 L 18 -3 L ${under.slice().reverse().join(' L ')} Z`,
-    fill:skating?edgeCol(edge):LIMB,stroke:'none',opacity:skating?1:picked?.6:.32}));
+    d:`M -12 0.2 Q -12.6 1.4 -12 ${bladeY(-12).toFixed(2)} L ${under.slice(1).join(' L ')} L 18 0.2 Z`,
+    fill:skating?edgeCol(edge):LIMB,stroke:'none',opacity:skating?1:picked?.6:.32,'data-runner':''}));
+
+  g.appendChild(el('path',{d:'M -9.6 -6 C -11.2 -8.5 -11.8 -12 -11.2 -15.5 C -10.8 -18.4 -10.2 -20.6 -9.6 -22.6 ' +
+    'Q -9.3 -23.6 -8.3 -23.4 L 3.8 -22.4 Q 6.4 -23.8 7.2 -22.2 Q 7.3 -21.4 6.8 -20.4 ' +
+    'C 6.6 -16.6 7.6 -12.2 10.8 -9.6 C 13.8 -7.6 17.4 -7.4 17.6 -5.4 Q 17.4 -3.9 15.2 -3.9 ' +
+    'L -3 -3.9 Q -3.6 -5.6 -4.8 -6 Z',
+    fill:'var(--paper)',stroke:LIMB,'stroke-width':weight?1.9:1.3,
+    'stroke-linejoin':'round','data-boot-shell':''}));
+  /* Stacked heel and sole, in the outline's own colour. */
+  g.appendChild(el('path',{d:'M -10 -6.2 L -4.6 -6.2 L -4.3 -3 L -9.7 -3 Z M -3.2 -4.1 L 15.4 -4.1 L 15 -3 L -3 -3 Z',
+    fill:LIMB, opacity:.85*ink}));
+  /* Laces down the instep, and the line of the cuff's padding: enough to read as a
+     laced boot at this size without drawing every eyelet. */
+  g.appendChild(el('path',{d:'M 4.8 -19.6 L 7 -19 M 5.2 -16.6 L 7.4 -15.8 M 6.2 -13.6 L 8.4 -12.4 M -10.2 -19.8 Q -3 -19.2 4.2 -19.9',
+    fill:'none',stroke:LIMB,'stroke-width':.9,opacity:.5,'stroke-linecap':'round'}));
 
   /* Toe pick: teeth at the front, reaching to about the blade's lowest plane.
      That is why engaging them takes a real pitch — they are barely proud of the ice. */
@@ -262,10 +292,12 @@ function bootEnd(edge, contact, foot, facing, dotSide){
     g.appendChild(el('path',{d:'M -3 -4 L -3 1.4 L -1.5 -0.2 L 0 1.4 L 1.5 -0.2 L 3 1.4 L 3 -4 Z',
       fill:stroke}));                                   // toe pick, head-on
   } else {
-    g.appendChild(el('path',{d:'M -8.4 -25 L 8.4 -25 L 9.6 -4 L -9.6 -4 Z',
+    /* The heel cup is rounded and the shaft flares a little at the collar, as a real
+       boot does; the stacked heel sits under it (17/12/2026). */
+    g.appendChild(el('path',{d:'M -8.8 -25 Q 0 -26.2 8.8 -25 L 8.2 -17 Q 9.6 -8.6 6.2 -6.6 L -6.2 -6.6 Q -9.6 -8.6 -8.2 -17 Z',
       fill:'var(--paper)',stroke,'stroke-width':sw,'stroke-linejoin':'round'}));
-    g.appendChild(el('line',{x1:0,y1:-24,x2:0,y2:-5,stroke,'stroke-width':1.35,opacity:.5}));
-    g.appendChild(el('line',{x1:-8.9,y1:-11,x2:8.9,y2:-11,stroke,'stroke-width':1.35,opacity:.4}));
+    g.appendChild(el('path',{d:'M -6 -6.6 L 6 -6.6 L 5.4 -4 L -5.4 -4 Z',fill:stroke,opacity:.85}));
+    g.appendChild(el('line',{x1:0,y1:-24.6,x2:0,y2:-7.4,stroke,'stroke-width':1.2,opacity:.45}));
     g.appendChild(el('line',{x1:0,y1:-4,x2:0,y2:1.4,stroke:'var(--ink-soft)','stroke-width':2.6,opacity:.6}));
   }
   /* The dot marks the BITING edge, which is a fact about a blade that is on the
