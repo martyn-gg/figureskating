@@ -1,0 +1,84 @@
+# Spec: two skaters in one scene
+
+Written 17/12/2026 for the pairs watcher's guide (docs/roadmap.md, item 3). Martyn: build out
+the pairs guide, death spirals and pair spins drawn, lifts and throws as pages only. Not built
+yet; this is the design to build from.
+
+## What the handbook asks the drawing to show
+
+From the ISU Technical Panel Handbook, Pair Skating 2026/27 (sources/isu):
+
+- **Death spiral.** The man in a pivot: one toe pick anchored, both knees clearly bent, the
+  other blade circling it on a back outside edge, the holding arm fully extended. The woman
+  circles him on one edge, her head down to her skating knee (and on the inside ones her
+  lowest hip too), "supported by the force of the spiralling edge and the hold of the Man".
+  Revolutions count from the moment his toe is stationary.
+- **Pair spin.** Both partners turning about one shared axis, holding, in camel, sit or
+  upright positions; a combination changes foot and position, three turns either side of a
+  change of foot.
+
+Both are a rotation about a point with a hand hold, which is why they are first: nobody
+leaves the ice, and the rig already has both halves of it, the pinned pick (docs/spec-anchor.md,
+`pivot`) and spins as an arc onto a point (figure-skating spins notes in moves.js).
+
+## Design
+
+### A. A pair is two moves and a hold, on one clock
+
+```
+PAIRS['deathSpiralBO'] = {
+  duration, frames,
+  man:   { move: <keys and path, as any move>, at: { x, y, heading } },
+  woman: { move: <keys and path>,               at: { x, y, heading } },
+  hold:  [{ man: 'RH', woman: 'RH', from: t0, to: t1, extended: true }],
+}
+```
+
+Each partner is an ordinary move, authored hip-relative in its own track frame and checked by
+every existing checker as it stands. `at` places that move's path start in the ice frame. The
+clock is shared: both are sampled at the same t. Nothing in moves.js changes shape.
+
+### B. The cameras stand still
+
+A single skater's side and rear views travel with the skater, which is right for one body and
+wrong for two: in a death spiral the woman orbits the man, and a camera riding on either of
+them hides the orbit. A pair scene uses fixed cameras, one beside the rink and one at its end,
+looking at the centre of the pair's ground, which is what a spectator sees. Both bodies go
+into ONE depth-sorted draw list per view, so an arm behind the other skater is drawn behind
+them by the same rule that orders one skater's limbs today.
+
+The top-down view draws both tracings, both figures and the joined hands.
+
+### C. The hold is a constraint, checked
+
+A hold names two hands that are one point. The renderer draws them joined; a checker,
+`tools/hold.mjs`, asserts on every frame of every hold that the two hands are within 3 cm of
+each other, and that where the hold says `extended` the holding arms are straight (elbow
+angle within the arms checker's straight tolerance). If the authored arms do not meet, the
+scene is wrong, not the drawing.
+
+### D. A held lean is allowed only where the hold carries it
+
+The woman's lean in a death spiral is far past what her edge alone could hold at her speed:
+lean.mjs and balance.mjs would fail her, correctly, as a lone skater. The hand pulls her
+towards the pivot, and that force is what holds her up. So balance and lean read the hold:
+over the frames where a hold is extended, the required lean is computed with the arm's pull
+along the line from her hand to his, and outside a hold she is held to the edge alone, as
+now. This is an accounted exception: it applies only where `hold.mjs` has passed the hold.
+
+### E. What stays out
+
+Lifts, the twist and throws: a body in the air held up by another, roadmap item 5, "only if
+readers ask". Their pages are prose.
+
+## Order of work
+
+1. The scene: `PAIRS`, placement, fixed cameras, one draw list for two bodies, joined hands
+   drawn. Test with two copies of an existing move side by side in a hand-in-hand hold.
+2. `tools/hold.mjs`, broken on purpose before it is wired in.
+3. The back outside death spiral: the man on `pivot`, the woman on a circle about his pick.
+4. The held lean in balance and lean (part D).
+5. The forward inside death spiral (the 2026/27 short programme's), then the other two.
+6. The pair spin: two spin arcs onto one shared point.
+
+Every step gets frames for Martyn before anything is pushed.

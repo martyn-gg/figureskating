@@ -81,6 +81,17 @@ const cannotDraw = {
   'falling-and-getting-up':      'the body on the ice: the rig has hips over blades and no pose sitting or kneeling',
 };
 
+/* THE PAIRS PAGES — 17/12/2026, the watcher's guide. Each draws nothing until the
+   two-skater scene exists (docs/spec-pairs.md); the lifts, twist and throws until a body
+   in the air held up by another does, which the roadmap leaves until readers ask. */
+Object.assign(cannotDraw, {
+  'death-spiral':  'two skaters on one clock: docs/spec-pairs.md, not built yet',
+  'pair-spin':     'two skaters turning about one shared axis: docs/spec-pairs.md, not built yet',
+  'pair-lift':     'a body in the air held up by another: roadmap item 5, if readers ask',
+  'twist-lift':    'a body in the air thrown and caught by another: roadmap item 5, if readers ask',
+  'throw-jump':    'a jump launched by a partner: roadmap item 5, if readers ask',
+});
+
 if (BREAK === 'stale') cannotDraw.slalom = 'a deliberately stale exemption';
 
 /* Directories that are not element pages are not element pages. /elements/in/ holds

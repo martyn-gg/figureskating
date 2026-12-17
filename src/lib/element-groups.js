@@ -50,6 +50,10 @@ export const LEARN = {
   /* The holds in the order U.S. Figure Skating's rule 8107 builds them: the Kilian
      first because the first dances are skated in it, then its mirror, then the
      closed hold and the two holds made from it, then hand in hand. */
+  /* The pairs families in the order the roadmap set them (docs/roadmap.md, 04/10/2026):
+     lifts, the twist, throws, death spirals, pair spins. A watcher's order, not a
+     learner's: nobody is taught these from this guide. */
+  pair: ['pair-lift', 'twist-lift', 'throw-jump', 'death-spiral', 'pair-spin'],
   hold: ['kilian-hold', 'reversed-kilian-hold', 'closed-hold', 'open-hold', 'outside-hold', 'hand-in-hand-hold'],
   /* In British Ice Skating's pattern dance order, National 1 to Gold Star, then the
      U.S. Figure Skating dances British Ice Skating does not test. */
@@ -263,6 +267,9 @@ export function elementGroups(elements, exercises = []) {
        meets. The holds come first, because every dance names one. */
     hold: 13,
     dance: 14,
+    /* PAIRS — 17/12/2026. Its own tab, like dance, and after it on the all-elements page:
+       a watcher's guide to a discipline, read after everything a single skater meets. */
+    pair: 15,
   };
   const rankOf = id => {
     const r = SECTION_RANK[id];
@@ -325,6 +332,7 @@ export const SECTION_NOTE = {
   sequence:    'Step sequences and choreographic sequences: runs of turns, steps and movements judged as one element.',
   hold:        'How the two partners hold each other: where each stands, which way each faces, and where every hand goes.',
   dance:       'Pattern dances: set steps to set music, each step an edge held for a count of beats.',
+  pair:        'Pair skating as a watcher sees it: the lifts, the twist, throws, death spirals and pair spins, and how to tell each from the stands.',
 };
 
 /* THE ONE TAUGHT FIRST — 19/09/2026, Martyn: a link to "a three turn" should land

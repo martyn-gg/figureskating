@@ -29,7 +29,10 @@ const elements = defineCollection({
        most of them are two-foot or straight, and the derived machinery keys off
        `entry` — so a basic is written rather than generated, and that is the point
        of it being its own kind rather than an edge with a missing field. */
-    kind: z.enum(['edge', 'turn', 'twizzle', 'transition', 'combination', 'jump', 'spin', 'position', 'step', 'dance', 'hold', 'basic', 'sequence', 'combo']),
+    kind: z.enum(['edge', 'turn', 'twizzle', 'transition', 'combination', 'jump', 'spin', 'position', 'step', 'dance', 'hold', 'basic', 'sequence', 'combo',
+      /* `pair` added 17/12/2026: the pairs watcher's guide, one page per element family,
+         from the ISU's Technical Panel Handbook, Pair Skating 2026/27. */
+      'pair']),
     summary: z.string(),
     entry: z.object({ foot, edge, dir }).optional(),
     /* One-foot turns first, then the two-foot ones. A mohawk and a choctaw change

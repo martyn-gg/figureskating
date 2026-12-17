@@ -46,7 +46,9 @@ const {
 import { SECTION_NOTE } from '../../../../lib/element-groups.js';
 ---
 <Base title={sectionLabel} subtitle={SECTION_NOTE[section]}>
-  <p class="lede"><a href={url('elements/')}>Elements</a> · {n} {sectionLabel.toLowerCase()}</p>
+  {/* "5 pairs" would count couples; the section's label is a discipline there, not a
+      plural noun, so it says what it is counting (17/12/2026). */}
+  <p class="lede"><a href={url('elements/')}>Elements</a> · {n} {section === 'pair' ? 'pair elements' : sectionLabel.toLowerCase()}</p>
   <h1>{sectionLabel}</h1>
   {/* Each section used to repeat its own name as an h2 under the h1, carried over
       from when all of them shared one page (Martyn, 03/10/2026: the heading is

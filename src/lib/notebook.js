@@ -41,6 +41,11 @@ export const TABS = [
   /* DANCE — 03/10/2026, Martyn: a section for dance, to hold the pattern dances. */
   { id: 'dance', label: 'Dance', href: 'elements/in/dance/',
     kinds: ['hold', 'dance'], sections: ['hold', 'dance'] },
+  /* PAIRS — 17/12/2026, Martyn: the watcher's guide to pairs, on its own tab so a
+     beginner is not met by death spirals (docs/gaps-competition.md). After Dance, the
+     other discipline with two people in it. */
+  { id: 'pair', label: 'Pairs', href: 'elements/in/pair/',
+    kinds: ['pair'], sections: ['pair'] },
   /* DRILLS — 10/10/2026, Session 37, Martyn: practice drills like continuous three turns.
      After the dances and before Off-ice: the drills train what the tabs above name.
      Found by path, like the grades. */

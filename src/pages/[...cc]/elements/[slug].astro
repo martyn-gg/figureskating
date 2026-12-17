@@ -262,7 +262,9 @@ const crumbs = [
   </div>
   {/* The reader's own tick, kept in their browser. Base.astro wires it up and
       unhides it; without JavaScript it stays hidden. */}
-  <label class="can" hidden><input type="checkbox" data-tick={`can:${entry.id}`} /> I can do this</label>
+  {/* Not on the pairs pages (17/12/2026): they are a watcher's guide, and nobody learns a
+      death spiral from this site. */}
+  {d.kind !== 'pair' && <label class="can" hidden><input type="checkbox" data-tick={`can:${entry.id}`} /> I can do this</label>}
 
   {others.length > 0 && (
     <details class="variations">
