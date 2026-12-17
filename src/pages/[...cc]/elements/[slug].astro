@@ -12,6 +12,7 @@ import PathThumb from '../../../components/PathThumb.astro';
 import { familyOf, teachRank, syllabusRank, sectionOf, sectionLabel } from '../../../lib/element-groups.js';
 import { FOUNDATIONS, reasonFor } from '../../../lib/foundations.js';
 import BodyFrame from '../../../components/BodyFrame.astro';
+import PairFrame from '../../../components/PairFrame.astro';
 import { DANCE_KEY, stepLink, patternBeats } from '../../../lib/dance.js';
 import Edge from '../../../components/Edge.astro';
 import { label, mirror, describeTurn, describeChain, describeEdge, exitState, chainStates, chainReturns, lobeContinues, lobeSense, LANDING, JUMPS, ALL_TURNS, confusableAt, jumpAt, maxCount, comboAt, ALL_COMBOS, SECONDS, AFTER_EULER } from '../../../lib/skating.js';
@@ -387,6 +388,7 @@ const crumbs = [
   )}
   {d.rig && <BodyFrame move={d.rig} />}
   {d.alsoRig && <BodyFrame move={d.alsoRig} />}
+  {d.pair && <PairFrame pair={d.pair} />}
 
   {/* A PATTERN DANCE'S STEPS — 03/10/2026. The rink pattern where it has been measured
       (components/DancePattern.astro), then the step table. src/lib/dance.js says where

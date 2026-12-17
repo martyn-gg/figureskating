@@ -4264,3 +4264,64 @@ function joinHands(pair) {
   };
   joinHands(PAIRS.pivotFigure);
 }
+
+/* PLACING A PAIR. The follow's circle shares the lead's centre, and is turned about it until
+   the two holding shoulders are `apart` cm from each other at time `at`, 3D, so that each
+   arm reaches half of it. Searched a degree at a time; the nearest wins. */
+function placePair(lead, follow, leadHand, followHand, apart, at = 0.5) {
+  const cL = arcCentre(lead), cF = arcCentre(follow), side = h => (h === 'RH' ? 1 : -1);
+  const sL = toWorld(placedAt(lead, { x: 0, y: 0, deg: 0 }, at), shoulderJoint(poseAt(lead, at), side(leadHand)));
+  let best = null;
+  for (let deg = -180; deg < 180; deg += 1) {
+    const r = rotXY(cF.x, cF.y, deg), place = { x: cL.x - r.x, y: cL.y - r.y, deg };
+    const sF = toWorld(placedAt(follow, place, at), shoulderJoint(poseAt(follow, at), side(followHand)));
+    const d = Math.abs(Math.hypot(sL.x - sF.x, sL.y - sF.y, sL.z - sF.z) - apart);
+    if (!best || d < best.d) best = { d, place };
+  }
+  return { centre: cL, place: { lead: { x: 0, y: 0, deg: 0 }, follow: best.place } };
+}
+
+/* THE BACK OUTSIDE DEATH SPIRAL. ISU Technical Panel Handbook, Pair Skating 2026/27: both
+   partners on a back outside edge; the lead in a pivot, holding the follow's hand with the
+   arm on the side of the skating foot fully extended, both knees clearly bent; the follow
+   leaning back to the ice, arm fully extended, circling the lead, head down to the skating
+   knee, "supported by the force of the spiralling edge and the hold". The pivot itself from
+   coaches' descriptions of a back outside pivot: a back outside circle, the free leg reaching
+   back to set the toe pick, most of the weight on the moving blade. So the lead is a lunge
+   with the pick leg stretched behind toward the centre, the pelvis opened toward it so the
+   skating foot keeps inside its turnout. Anticlockwise, so both on the right back outside
+   edge, the lead's left pick at the centre. Verified against a coach: NO. */
+{
+  const DUR = 4.5, SWEEP = 540, RL = 60;
+  const lead = {
+    hipZ: 70, hipYaw: 225, shYaw: 215, sh: P(-14, 6, 120), skate: 'R', edge: 'O', dir: 'B',
+    R: P(-22, 14, 0, -0.5), L: { ...PIN(-22, 14 - RL, 0, 30), dir: 'B', yaw: 45 }, arm: [60, 8, 16],
+  };
+  MOVES.deathSpiralBOLead = { name: 'Back outside death spiral, the lead', duration: DUR, radius: RL,
+    note: 'a back outside pivot: the left toe pick at the centre, the right blade round it on a back outside edge',
+    path: [{ kind: 'arc', foot: 'R', edge: 'O', dir: 'B', sweep: SWEEP, radius: RL, span: DUR }],
+    keys: [0, 0.5, 1].map(t => ({ ...copyKey(lead), t, ph: 'The pivot: the toe pick anchored, both knees bent, the holding arm straight' })) };
+  const RF = 192;
+  const follow = {
+    hipZ: 52, hipYaw: 190, shYaw: 200, sh: P(36, -46, 50), skate: 'R', edge: 'O', dir: 'B',
+    R: P(-30, 12, 0, -0.5), L: P(-76, 20, 17, 0, 25), arm: [60, 0, 0],
+  };
+  MOVES.deathSpiralBOFollow = { name: 'Back outside death spiral, the follow', duration: DUR, radius: RF,
+    note: 'a back outside edge round the lead, leaning back to the ice, head down to the skating knee',
+    path: [{ kind: 'arc', foot: 'R', edge: 'O', dir: 'B', sweep: SWEEP, radius: RF, span: DUR }],
+    keys: [0, 0.5, 1].map(t => ({ ...copyKey(follow), t, ph: 'Leaning back to the ice on the back outside edge, the arm straight' })) };
+  for (const m of [MOVES.deathSpiralBOLead, MOVES.deathSpiralBOFollow]) for (const k of m.keys) {
+    const R_ = lateral(k.shYaw), F_ = anterior(k.shYaw);
+    for (const [s, w] of [[-1, 'L'], [1, 'R']]) {
+      const [out, fwd, drop] = k.arm;
+      k[w + 'H'] = P(k.sh.t + R_[0] * out * s + F_[0] * fwd, k.sh.n + R_[1] * out * s + F_[1] * fwd, k.sh.z - drop);
+    }
+  }
+  const at = placePair(MOVES.deathSpiralBOLead, MOVES.deathSpiralBOFollow, 'RH', 'RH', 2 * (UPPER + FORE) - 3);
+  PAIRS.deathSpiralBO = {
+    name: 'Back outside death spiral', lead: 'deathSpiralBOLead', follow: 'deathSpiralBOFollow', duration: DUR,
+    ...at, hold: { lead: 'RH', follow: 'RH' },
+    note: 'the lead in a back outside pivot · the follow round the lead on a back outside edge, leaning back to the ice',
+  };
+  joinHands(PAIRS.deathSpiralBO);
+}

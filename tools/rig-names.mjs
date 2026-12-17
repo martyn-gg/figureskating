@@ -51,7 +51,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MOVES } from '../src/lib/moves.js';
+import { MOVES, PAIRS } from '../src/lib/moves.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ELEMENTS = join(ROOT, 'src/data/elements');
@@ -100,6 +100,14 @@ for (const [DIR, f, pre] of pages) {
   for (const [, field, val] of front(join(DIR, f)).matchAll(/^(rig|alsoRig):\s*(.+)$/gm)) {
     const rig = val.trim().replace(/^["']|["']$/g, '');
     claims.push({ slug, rig: BREAK === 'ghost' && slug === 'slip-step' && field === 'rig' ? 'slipStepp' : rig });
+  }
+  /* A PAIR IS A CLAIM ON BOTH ITS MOVES — 17/12/2026, docs/spec-pairs.md. A page's `pair:`
+     names an entry in PAIRS, and the page mounts the lead's move and the follow's. A pair
+     that does not exist is a ghost like any other. */
+  for (const [, val] of front(join(DIR, f)).matchAll(/^pair:\s*(.+)$/gm)) {
+    const id = val.trim().replace(/^["']|["']$/g, ''), P = PAIRS[id];
+    if (!P) { claims.push({ slug, rig: `PAIRS.${id}` }); continue; }
+    claims.push({ slug, rig: P.lead }, { slug, rig: P.follow });
   }
 }
 

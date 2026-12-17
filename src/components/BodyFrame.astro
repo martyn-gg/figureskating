@@ -79,6 +79,7 @@ const [, rateText, rateWords] = RATES[rate0];
   paintFigureButtons(figureBody());
   document.addEventListener('click', e => {
     if (!(e.target instanceof Element) || !e.target.closest('[data-figure]')) return;
+    if (e.target.closest('[data-pair]')) return;   // a pair's button is PairFrame's
     const body = !figureBody();
     try { localStorage.setItem(FIG_KEY, body ? 'body' : 'stick'); } catch {}
     paintFigureButtons(body);

@@ -112,6 +112,9 @@ const elements = defineCollection({
        taught twice, the side push and then the T, and the page draws both, one after the
        other. tools/rig-names.mjs reads it beside `rig`. */
     alsoRig: z.string().optional(),
+    /* A PAIR SCENE — 17/12/2026, docs/spec-pairs.md: an entry in moves.js's PAIRS, drawn by
+       PairFrame. tools/rig-names.mjs reads it as a claim on both partners' moves. */
+    pair: z.string().optional(),
     /* A PATTERN DANCE — 03/10/2026. The steps as the dance diagram writes them: the edge
        (a change of edge as four letters, RFOI), the beats it is held for (two numbers
        for a change of edge), and how it is reached, as an abbreviation src/lib/dance.js

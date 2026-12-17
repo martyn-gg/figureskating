@@ -85,7 +85,6 @@ const cannotDraw = {
    two-skater scene exists (docs/spec-pairs.md); the lifts, twist and throws until a body
    in the air held up by another does, which the roadmap leaves until readers ask. */
 Object.assign(cannotDraw, {
-  'death-spiral':  'two skaters on one clock: docs/spec-pairs.md, not built yet',
   'pair-spin':     'two skaters turning about one shared axis: docs/spec-pairs.md, not built yet',
   'pair-lift':     'a body in the air held up by another: roadmap item 5, if readers ask',
   'twist-lift':    'a body in the air thrown and caught by another: roadmap item 5, if readers ask',
@@ -122,7 +121,8 @@ for (const slug of dirs) {
      also had an entry edge and therefore an EdgeDiagram to find. A pattern that
      has never matched anything cannot fail, which is this file's own subject
      turning up inside the file. `data-move` is what the renderer actually reads. */
-  const draws = /<svg/.test(stripped) || /data-move=/.test(stripped);
+  /* A PAIR is mounted the same way, by PairFrame, off `data-pair` (17/12/2026). */
+  const draws = /<svg/.test(stripped) || /data-move=/.test(stripped) || /data-pair=/.test(stripped);
   const excused = Object.prototype.hasOwnProperty.call(cannotDraw, slug);
 
   if (draws) { drew++; if (excused) {

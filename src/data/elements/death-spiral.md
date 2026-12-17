@@ -3,6 +3,7 @@ name: Death spiral
 kind: pair
 summary: "The follow circles the lead's anchored toe pick on one edge at arm's length, head down at the height of the skating knee."
 aliases: []
+pair: deathSpiralBO
 sourceUrl: https://www.isu.org/en/figure-skating-rules/figure-skating-rule/handbooks-single-and-pair-skating
 verified: { checked: false }
 ---

@@ -1,0 +1,67 @@
+---
+/* TWO SKATERS ON ONE CLOCK — 17/12/2026, docs/spec-pairs.md. BodyFrame's markup and
+   controls for a pair scene: the same card styles, play, speed, scrub and the body or
+   stick figure switch, mounting mountPair instead of mount. */
+import { PAIRS } from '../lib/moves.js';
+import { RATES } from '../lib/body-frame.js';
+const { pair, views = 'top,side,rear' } = Astro.props;
+const P = PAIRS[pair];
+const rate0 = 1;
+const [, rateText, rateWords] = RATES[rate0];
+---
+{P && (
+<figure class="bf" data-pair={pair} data-views={views}>
+  <div class="bf-views"></div>
+  <div class="bf-ctl">
+    <button type="button" data-play aria-label="Play or pause">❚❚</button>
+    <button type="button" class="spd" data-speed data-rate={rate0} data-slow=""
+          aria-label={`Playback speed, currently ${rateWords}`}>{rateText}</button>
+    <input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub" />
+    <button type="button" class="fig" data-figure aria-pressed="true"
+          aria-label="Draw the skaters as bodies; press for stick figures">Body</button>
+  </div>
+  <figcaption>{P.name}: {P.note}. The cameras beside the rink and at its end stand still, so
+    the follow is seen circling the lead.</figcaption>
+</figure>
+)}
+
+<script>
+  import { mountPair, RATES } from '../lib/body-frame.js';
+  const FIG_KEY = 'fsg-figure';
+  const figureBody = () => { try { return localStorage.getItem(FIG_KEY) !== 'stick'; } catch { return true; } };
+  for (const fig of document.querySelectorAll('.bf[data-pair]')) {
+    const host = fig.querySelector('.bf-views');
+    const play = fig.querySelector('[data-play]');
+    const scrub = fig.querySelector('[data-scrub]');
+    const rig = mountPair(host, { pair: fig.dataset.pair, views: fig.dataset.views.split(','),
+      show: { body: figureBody() },
+      onFrame(i) { if (scrub && document.activeElement !== scrub) scrub.value = String(Math.round(i)); } });
+    if (scrub) scrub.max = String(rig.frames - 1);
+    play?.addEventListener('click', () => { rig.playing = !rig.playing; play.textContent = rig.playing ? '❚❚' : '▶'; });
+    scrub?.addEventListener('input', () => { rig.playing = false; play.textContent = '▶'; rig.seek(Number(scrub.value)); });
+    const spd = fig.querySelector('[data-speed]');
+    let rate = Number(spd?.dataset.rate ?? 0);
+    rig.speed = RATES[rate][0];
+    spd?.addEventListener('click', () => {
+      rate = (rate + 1) % RATES.length;
+      const [v, text, words] = RATES[rate];
+      spd.textContent = text; spd.setAttribute('aria-label', `Playback speed, currently ${words}`);
+      if (rate) spd.setAttribute('data-slow', ''); else spd.removeAttribute('data-slow');
+      rig.speed = v;
+    });
+    /* The figure switch shares BodyFrame's stored choice, and handles its own click:
+       BodyFrame's listener leaves a pair's button alone. */
+    const fb = fig.querySelector('[data-figure]');
+    const paintFig = body => { if (!fb) return; fb.textContent = body ? 'Body' : 'Stick';
+      fb.setAttribute('aria-pressed', String(body)); };
+    paintFig(figureBody());
+    fb?.addEventListener('click', () => {
+      const body = !figureBody();
+      try { localStorage.setItem(FIG_KEY, body ? 'body' : 'stick'); } catch {}
+      paintFig(body); rig.setShow('body', body);
+    });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      rig.playing = false; if (play) play.textContent = '▶'; rig.seek(Math.round(rig.frames * 0.45));
+    }
+  }
+</script>
