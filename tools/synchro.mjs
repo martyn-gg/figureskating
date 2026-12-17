@@ -2,7 +2,8 @@
    every frame, the way the page draws it. Five claims:
 
      1  THE TEAM IS ALL THERE. Every frame has `team` skaters, between 8 and 16 (ISU
-        Communication 2779 and the BIS criteria: teams of 12 to 16, 8 to 16 below junior).
+        Communication 2779 and the BIS criteria: teams of 12 to 16, 8 to 16 below junior),
+        or exactly 2 for an ice dance couple, which also carries its own body and reach.
      2  EVERYONE IS ON THE ICE. Each skater stays inside the 60 x 30 m rink, corners
         rounded, with half a metre to the boards.
      3  NOBODY SKATES THROUGH ANYBODY. No two skaters' centres come closer than BODY.
@@ -20,7 +21,7 @@
        node tools/synchro.mjs
        node tools/synchro.mjs --break=offset|hold|out
 */
-import { FORMATIONS, RINK, BODY, REACH } from '../src/lib/synchro.js';
+import { FORMATIONS, RINK, BODY as TEAM_BODY, REACH as TEAM_REACH } from '../src/lib/synchro.js';
 
 const BREAK = (/--break=(\w+)/.exec(process.argv.join(' ')) || [])[1];
 const N = 600, MAXV = 12;
@@ -44,10 +45,14 @@ for (const [id, F] of Object.entries(FORMATIONS)) {
   const faults = new Map();
   const fault = (k, msg) => { if (!faults.has(k)) faults.set(k, msg); };
   let prev = null, closest = Infinity, far = 0;
+  /* An ice dance couple (17/12/2026) is two skaters in a dance hold, closer than a synchro
+     team's arm-length holds: its formation carries its own limits. */
+  const BODY = F.body ?? TEAM_BODY, REACH = F.reach ?? TEAM_REACH;
+  const teamOk = F.couple ? F.team === 2 : F.team >= 8 && F.team <= 16;
   for (let i = 0; i <= N; i++) {
     const u = i / N, { skaters, holds } = F.at(u);
     frames++;
-    if (skaters.length !== F.team || F.team < 8 || F.team > 16) fault('team', `${skaters.length} skaters, team says ${F.team}`);
+    if (skaters.length !== F.team || !teamOk) fault('team', `${skaters.length} skaters, team says ${F.team}`);
     skaters.forEach((s, k) => { if (!inRink(s.x, s.y)) fault('rink', `skater ${k} off the ice at u=${u.toFixed(3)} (${s.x.toFixed(1)}, ${s.y.toFixed(1)})`); });
     for (let a = 0; a < skaters.length; a++) for (let b = a + 1; b < skaters.length; b++) {
       const d = Math.hypot(skaters[a].x - skaters[b].x, skaters[a].y - skaters[b].y);

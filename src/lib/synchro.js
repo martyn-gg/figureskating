@@ -322,6 +322,53 @@ function box(u) {
   return { skaters, holds, phase };
 }
 
+/* AN ICE DANCE COUPLE ON THE SAME RINK — 17/12/2026. Two marks instead of sixteen, with
+   their own limits: partners in a dance hold stand closer than synchro's arm-length
+   holds, so a couple formation sets `couple: true` and its own body and reach, which
+   tools/synchro.mjs reads in place of the team's. From the ISU's Ice Dance Technical
+   Panel Handbook 2026/27. */
+const COUPLE = { team: 2, couple: true, body: 0.35, reach: [0.35, 1.9] };
+/* The couple side by side on a path, in hold, the lead on the left of the travel. */
+const onPath = (P, u, sep = 0.5) => {
+  const a = P(u), b = P(Math.min(1, u + 0.002)), c = P(Math.max(0, u - 0.002));
+  const th = Math.atan2(b.y - c.y, b.x - c.x), nx = -Math.sin(th), ny = Math.cos(th);
+  return {
+    skaters: [
+      { x: a.x + nx * sep / 2, y: a.y + ny * sep / 2, face: th, group: 0 },
+      { x: a.x - nx * sep / 2, y: a.y - ny * sep / 2, face: th, group: 1 },
+    ],
+    holds: [[0, 1]],
+  };
+};
+/* The four step sequence patterns the Handbook names ("Circular or Serpentine, Midline or
+   Diagonal"): midline (along the long axis), diagonal
+   (corner to corner), circular (a circle using the width of the rink) and serpentine
+   (two lobes or more from one end to the other across the long axis). */
+const PATTERNS = {
+  midline: u => ({ x: lerp(-24, 24, u), y: 0 }),
+  diagonal: u => ({ x: lerp(-23, 23, u), y: lerp(-10, 10, u) }),
+  circular: u => { const a = Math.PI / 2 - u * TAU * 0.97; return { x: 11 * Math.cos(a), y: 11 * Math.sin(a) }; },
+  serpentine: u => ({ x: lerp(-24, 24, u), y: 9 * Math.sin(u * Math.PI * 2) }),
+};
+const stepSeq = name => u => ({ ...onPath(PATTERNS[name], u), phase: `Step sequence, ${name}` });
+/* Dance spin: "a spin skated by the Couple together in any hold ... on the spot around a
+   common axis" (Handbook, novice free dance table). Drawn in a hold, half a metre apart,
+   turning together. */
+const danceSpin = u => {
+  const glide = u < 0.2 ? lerp(-5, 0, ease(u / 0.2)) : u > 0.8 ? lerp(0, 5, ease((u - 0.8) / 0.2)) : 0;
+  const a = ease((u - 0.2) / 0.6) * 5 * TAU;
+  const sk = [0, 1].map(k => ({ x: glide + 0.27 * Math.cos(a + k * Math.PI), y: 0.27 * Math.sin(a + k * Math.PI), face: a + k * Math.PI + Math.PI / 2, group: k }));
+  return { skaters: sk, holds: [[0, 1]], phase: u < 0.2 ? 'Entry' : u > 0.8 ? 'Exit' : 'Spinning together' };
+};
+/* Synchronized twizzles: both partners twizzle side by side, apart, at the same time,
+   three for seniors in the free dance (Handbook), each set followed by steps. */
+const twizzleCouple = u => {
+  const sets = [[0.12, 0.27], [0.42, 0.57], [0.72, 0.87]];
+  const t = sets.reduce((acc, [a, b], i) => acc + (i % 2 ? -1 : 1) * ease((u - a) / (b - a)) * 2 * TAU, 0);
+  const x = lerp(-12, 12, u), tw = sets.some(([a, b]) => u > a && u < b);
+  return { skaters: [{ x, y: -0.8, face: t, group: 0 }, { x, y: 0.8, face: t, group: 1 }], holds: [], phase: tw ? 'Twizzling together' : 'Steps between' };
+};
+
 export const FORMATIONS = {
   twoLineIntersection: {
     name: 'Two-line intersection',
@@ -356,6 +403,12 @@ export const FORMATIONS = {
   syncSpin: { name: 'Synchronized spin', note: 'the team glides into a block, spins together on the spot and glides out', dur: 9, team: 16, at: syncSpin },
   pairElement: { name: 'Pair element', note: 'eight pairs skating death spirals together, the senior pair element for 2026/27, the follows drawn hollow', dur: 9, team: 16, at: pairEl },
   groupLift: { name: 'Group lift', note: 'four groups of three each lifting a fourth skater, drawn in colour, as they glide', dur: 9, team: 16, at: groupLift },
+  danceSpin: { ...COUPLE, name: 'Dance spin', note: 'the couple turns together on the spot about one axis, in a hold', dur: 8, at: danceSpin },
+  synchronizedTwizzles: { ...COUPLE, name: 'Synchronized twizzles', note: 'both partners twizzle at once, apart and side by side, three sets as seniors skate them in the free dance', dur: 10, at: twizzleCouple },
+  stepMidline: { ...COUPLE, name: 'Midline', note: 'a step sequence along the long axis, from one end of the rink to the other', dur: 14, at: stepSeq('midline') },
+  stepDiagonal: { ...COUPLE, name: 'Diagonal', note: 'a step sequence from corner to corner', dur: 14, at: stepSeq('diagonal') },
+  stepCircular: { ...COUPLE, name: 'Circular', note: 'a step sequence round a circle using the width of the rink, here clockwise as the senior rhythm dance asks in 2026/27', dur: 16, at: stepSeq('circular') },
+  stepSerpentine: { ...COUPLE, name: 'Serpentine', note: 'a step sequence in lobes across the long axis, from one end to the other', dur: 14, at: stepSeq('serpentine') },
   noHold: { name: 'No hold block', note: 'a closed block with nobody holding, crossing the ice on a diagonal', dur: 10, team: 16, at: noHold },
 };
 
