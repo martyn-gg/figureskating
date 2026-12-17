@@ -13,8 +13,11 @@ const count = t => {
     : t.data.elements.length;
 };
 const exCount = t => exercises.filter(x => x.data.test.id === t.id).length;
+/* The Skills ladder, then the National free skating ladder (17/12/2026), each in level order. */
+const ORDER = { skills: 0, freeSkating: 1 };
+tests.sort((a, b) => (ORDER[a.data.discipline] ?? 9) - (ORDER[b.data.discipline] ?? 9) || Number(a.data.level) - Number(b.data.level));
 ---
-<Base title="Tests" subtitle="British Ice Skating's National Skills tests, exercise by exercise, each linked to the elements it asks for.">
+<Base title="Tests" subtitle="British Ice Skating's Skills tests, exercise by exercise, and its National free skating tests, level by level, each linked to the elements it asks for.">
   <h1>Tests</h1>
   <p class="lede">
     A test is an ordered list of references to elements. Adding Skate Canada or US Figure
