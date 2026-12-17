@@ -4,13 +4,22 @@
    stick figure switch, mounting mountPair instead of mount. */
 import { PAIRS } from '../lib/moves.js';
 import { RATES } from '../lib/body-frame.js';
-const { pair, views = 'top,side,rear' } = Astro.props;
-const P = PAIRS[pair];
+const { pairs = [], views = 'top,side,rear' } = Astro.props;
+const pair = pairs[0], P = PAIRS[pair];
 const rate0 = 1;
 const [, rateText, rateWords] = RATES[rate0];
 ---
 {P && (
 <figure class="bf" data-pair={pair} data-views={views}>
+  {pairs.length > 1 && (
+    <div class="bf-entries" role="group" aria-label="Which one">
+      <span>Which</span>
+      {pairs.map((id, i) => (
+        <button type="button" data-which={id} aria-pressed={i === 0 ? 'true' : 'false'}
+                data-name={PAIRS[id].name} data-note={PAIRS[id].note}>{PAIRS[id].name.replace(/ death spiral$/, '')}</button>
+      ))}
+    </div>
+  )}
   <div class="bf-views"></div>
   <div class="bf-ctl">
     <button type="button" data-play aria-label="Play or pause">❚❚</button>
@@ -20,8 +29,8 @@ const [, rateText, rateWords] = RATES[rate0];
     <button type="button" class="fig" data-figure aria-pressed="true"
           aria-label="Draw the skaters as bodies; press for stick figures">Body</button>
   </div>
-  <figcaption>{P.name}: {P.note}. The cameras beside the rink and at its end stand still, so
-    the follow is seen circling the lead.</figcaption>
+  <figcaption><span data-cap>{P.name}: {P.note}</span>. The cameras beside the rink and at its end
+    stand still, so the follow is seen circling the lead.</figcaption>
 </figure>
 )}
 
@@ -33,9 +42,18 @@ const [, rateText, rateWords] = RATES[rate0];
     const host = fig.querySelector('.bf-views');
     const play = fig.querySelector('[data-play]');
     const scrub = fig.querySelector('[data-scrub]');
-    const rig = mountPair(host, { pair: fig.dataset.pair, views: fig.dataset.views.split(','),
+    const start = id => mountPair(host, { pair: id, views: fig.dataset.views.split(','),
       show: { body: figureBody() },
       onFrame(i) { if (scrub && document.activeElement !== scrub) scrub.value = String(Math.round(i)); } });
+    let rig = start(fig.dataset.pair);
+    const cap = fig.querySelector('[data-cap]');
+    for (const b of fig.querySelectorAll('[data-which]')) b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      const playing = rig.playing, speed = rig.speed;
+      rig.destroy(); rig = start(b.dataset.which); rig.playing = playing; rig.speed = speed;
+      for (const o of fig.querySelectorAll('[data-which]')) o.setAttribute('aria-pressed', String(o === b));
+      if (cap) cap.textContent = `${b.dataset.name}: ${b.dataset.note}`;
+    });
     if (scrub) scrub.max = String(rig.frames - 1);
     play?.addEventListener('click', () => { rig.playing = !rig.playing; play.textContent = rig.playing ? '❚❚' : '▶'; });
     scrub?.addEventListener('input', () => { rig.playing = false; play.textContent = '▶'; rig.seek(Number(scrub.value)); });

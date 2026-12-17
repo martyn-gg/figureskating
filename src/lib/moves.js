@@ -4325,3 +4325,79 @@ function placePair(lead, follow, leadHand, followHand, apart, at = 0.5) {
   };
   joinHands(PAIRS.deathSpiralBO);
 }
+
+/* THE FORWARD INSIDE DEATH SPIRAL — the 2026/27 short programme's. ISU Technical Panel
+   Handbook, Pair Skating 2026/27: the lead on a backward outside edge in a pivot, holding the
+   follow's hand with the arm on the side of the skating foot fully extended; the follow on
+   a forward inside edge, "leaning sideways to the ice", arm fully extended, circling the
+   lead. The lead's pivot is the back outside death spiral's, as its own move because the
+   hold writes its hand. Anticlockwise, so the follow is on the right forward inside edge,
+   the centre on the follow's left, and the hold is the lead's right hand in the follow's
+   left. Verified against a coach: NO. */
+{
+  const BO = MOVES.deathSpiralBOLead, DUR = BO.duration, SWEEP = BO.path[0].sweep;
+  MOVES.deathSpiralFILead = { ...BO, name: 'Forward inside death spiral, the lead',
+    keys: BO.keys.map(k => copyKey(k)) };
+  const RF = 190;
+  const follow = {
+    hipZ: 56, hipYaw: 12, shYaw: 22, sh: P(8, -46, 56), skate: 'R', edge: 'I', dir: 'F',
+    R: P(30, 16, 0, -0.5), L: P(-72, -4, 80, 0, 30), arm: [60, 0, 0],
+  };
+  MOVES.deathSpiralFIFollow = { name: 'Forward inside death spiral, the follow', duration: DUR, radius: RF,
+    note: 'a forward inside edge round the lead, leaning sideways to the ice, head down to the skating knee',
+    path: [{ kind: 'arc', foot: 'R', edge: 'I', dir: 'F', sweep: SWEEP, radius: RF, span: DUR }],
+    keys: [0, 0.5, 1].map(t => ({ ...copyKey(follow), t, ph: 'Leaning sideways to the ice on the forward inside edge, the arm straight' })) };
+  for (const k of MOVES.deathSpiralFIFollow.keys) {
+    const R_ = lateral(k.shYaw), F_ = anterior(k.shYaw);
+    for (const [s, w] of [[-1, 'L'], [1, 'R']]) {
+      const [out, fwd, drop] = k.arm;
+      k[w + 'H'] = P(k.sh.t + R_[0] * out * s + F_[0] * fwd, k.sh.n + R_[1] * out * s + F_[1] * fwd, k.sh.z - drop);
+    }
+  }
+  const at = placePair(MOVES.deathSpiralFILead, MOVES.deathSpiralFIFollow, 'RH', 'LH', 2 * (UPPER + FORE) - 3);
+  PAIRS.deathSpiralFI = {
+    name: 'Forward inside death spiral', lead: 'deathSpiralFILead', follow: 'deathSpiralFIFollow', duration: DUR,
+    ...at, hold: { lead: 'RH', follow: 'LH' },
+    note: 'the lead in a back outside pivot · the follow round the lead on a forward inside edge, leaning sideways to the ice',
+  };
+  joinHands(PAIRS.deathSpiralFI);
+}
+
+/* THE OTHER TWO DEATH SPIRALS. The handbook writes each as a variation of the first two:
+   the back inside "the same as for death spiral backward outside", the follow "on a firm
+   backward inside edge"; the forward outside "the same as for the death spiral forward
+   inside, except that the Woman circles around the Man on a firm forward outside edge"
+   (the handbook's words). Anticlockwise, like the others, the follow is on the LEFT foot in
+   both: the left back inside and the left forward outside are the two edges of the four
+   that curve anticlockwise on that foot. So each is its partner's pose with the feet
+   exchanged, and the lead's pivot is the same. Verified against a coach: NO. */
+{
+  const BO = MOVES.deathSpiralBOLead, DUR = BO.duration, SWEEP = BO.path[0].sweep;
+  const build = (id, name, edge, dir, follow, followHand, ph, note) => {
+    MOVES[`${id}Lead`] = { ...BO, name: `${name}, the lead`, keys: BO.keys.map(k => copyKey(k)) };
+    MOVES[`${id}Follow`] = { name: `${name}, the follow`, duration: DUR, radius: follow.RF, note,
+      path: [{ kind: 'arc', foot: 'L', edge, dir, sweep: SWEEP, radius: follow.RF, span: DUR }],
+      keys: [0, 0.5, 1].map(t => ({ ...copyKey(follow.pose), t, ph })) };
+    for (const k of MOVES[`${id}Follow`].keys) {
+      const R_ = lateral(k.shYaw), F_ = anterior(k.shYaw);
+      for (const [s, w] of [[-1, 'L'], [1, 'R']]) {
+        const [out, fwd, drop] = k.arm;
+        k[w + 'H'] = P(k.sh.t + R_[0] * out * s + F_[0] * fwd, k.sh.n + R_[1] * out * s + F_[1] * fwd, k.sh.z - drop);
+      }
+    }
+    const at = placePair(MOVES[`${id}Lead`], MOVES[`${id}Follow`], 'RH', followHand, 2 * (UPPER + FORE) - 3);
+    PAIRS[id] = { name, lead: `${id}Lead`, follow: `${id}Follow`, duration: DUR, ...at,
+      hold: { lead: 'RH', follow: followHand }, note: `the lead in a back outside pivot · ${note}` };
+    joinHands(PAIRS[id]);
+  };
+  build('deathSpiralBI', 'Back inside death spiral', 'I', 'B',
+    { RF: 192, pose: { hipZ: 52, hipYaw: 190, shYaw: 200, sh: P(36, -46, 50), skate: 'L', edge: 'I', dir: 'B',
+      L: P(-30, 12, 0, -0.5), R: P(-76, 20, 17, 0, 25), arm: [60, 0, 0] } },
+    'RH', 'Leaning back to the ice on the back inside edge, the arm straight',
+    'the follow round the lead on a back inside edge, leaning back to the ice');
+  build('deathSpiralFO', 'Forward outside death spiral', 'O', 'F',
+    { RF: 190, pose: { hipZ: 56, hipYaw: 12, shYaw: 22, sh: P(8, -46, 56), skate: 'L', edge: 'O', dir: 'F',
+      L: P(30, 16, 0, -0.5), R: P(-72, -4, 80, 0, 30), arm: [60, 0, 0] } },
+    'LH', 'Leaning sideways to the ice on the forward outside edge, the arm straight',
+    'the follow round the lead on a forward outside edge, leaning sideways to the ice');
+}

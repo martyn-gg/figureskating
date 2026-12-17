@@ -388,7 +388,7 @@ const crumbs = [
   )}
   {d.rig && <BodyFrame move={d.rig} />}
   {d.alsoRig && <BodyFrame move={d.alsoRig} />}
-  {d.pair && <PairFrame pair={d.pair} />}
+  {d.pair && <PairFrame pairs={d.pair.split(',').map(s => s.trim())} />}
 
   {/* A PATTERN DANCE'S STEPS — 03/10/2026. The rink pattern where it has been measured
       (components/DancePattern.astro), then the step table. src/lib/dance.js says where

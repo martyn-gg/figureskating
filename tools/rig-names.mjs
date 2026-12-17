@@ -105,9 +105,11 @@ for (const [DIR, f, pre] of pages) {
      names an entry in PAIRS, and the page mounts the lead's move and the follow's. A pair
      that does not exist is a ghost like any other. */
   for (const [, val] of front(join(DIR, f)).matchAll(/^pair:\s*(.+)$/gm)) {
-    const id = val.trim().replace(/^["']|["']$/g, ''), P = PAIRS[id];
-    if (!P) { claims.push({ slug, rig: `PAIRS.${id}` }); continue; }
-    claims.push({ slug, rig: P.lead }, { slug, rig: P.follow });
+    for (const one of val.split(',')) {
+      const id = one.trim().replace(/^["']|["']$/g, ''), P = PAIRS[id];
+      if (!P) { claims.push({ slug, rig: `PAIRS.${id}` }); continue; }
+      claims.push({ slug, rig: P.lead }, { slug, rig: P.follow });
+    }
   }
 }
 

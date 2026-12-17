@@ -712,7 +712,7 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
      clip path is found by id across the whole document. */
   const uid = ++profileCount;
   // the rear view only needs ±1.5 m of width, so it can afford to zoom in
-  const VW=430, VH=310, GROUND=VH-40;
+  const VW=430, VH=OPTS.vh ?? 310, GROUND=VH-40;   // OPTS.vh: a pair scene's shorter card
   /* Fit the whole skater, at the tallest point of the move — the peak of a jump
      was pushing head and shoulders off the top of the card. Capped so a low move
      like a teapot does not blow up to fill the frame. */
@@ -1480,7 +1480,7 @@ export function mountPair(host, {
       if (!views.includes(mode)) continue;
       const { c, s } = card(title, sub);
       row.appendChild(c);
-      const paint = viewProfile(s, mode, SHOWN, 190, true, { scale });
+      const paint = viewProfile(s, mode, SHOWN, 190, true, { scale, vh: 230 });
       painters.push(f => paint({ p: f.lead.p, dist: 0, pose: f.lead.pose, pair: f.pairs[mode] }));
     }
   }
