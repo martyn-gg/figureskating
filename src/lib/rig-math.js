@@ -1335,7 +1335,11 @@ const lpP = (a,b,u)=>({t:lp(a.t,b.t,u),n:lp(a.n,b.n,u),z:lp(a.z,b.z,u),pitch:lp(
                           which on a T-stop is the error coaches name. Same omission, same
                           line, same day. */
                        ...(a.onIce ? {onIce:a.onIce} : {}), ...(a.dir ? {dir:a.dir} : {}),
-                       ...(a.edge ? {edge:a.edge} : {})});
+                       ...(a.edge ? {edge:a.edge} : {}),
+                       /* `release` (17/12/2026) is a STATE of a skid and carries with it:
+                          a blade turning on the ice as its weight leaves it. See
+                          bootSide and tools/release.mjs. */
+                       ...(a.release ? {release:true} : {})});
 
 /* A FOOT ARRIVING ON THE ICE, OR LEAVING IT — 20/09/2026, and it is DERIVED rather
    than authored because the keys either side already say it. docs/model.md,

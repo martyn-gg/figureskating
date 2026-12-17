@@ -196,9 +196,14 @@ function bootSole(edge, contact, foot){
 const PICK_TOOTH_Y = 3.2;
 
 /* boot seen from the side: toe at +x, blade and pick beneath */
-function bootSide(edge, contact, along, foot){
+function bootSide(edge, contact, along, foot, release = false){
   const skating = bladed(contact), weight = planted(contact), picked = contact === 'pick';
-  const skid = contact === 'skid';
+  /* A RELEASE — 17/12/2026. A blade turning on the ice as its weight leaves it, the
+     gliding foot of a mohawk as the new foot lands. The ISU's answer on turns is that
+     they "must not be jumped or scraped", and Colledge (Skating, January 1965) has the
+     old foot "leave the ice simultaneously". So it is drawn as what it is: a blade
+     pivoting about its contact, ringed there, with no bar along the runner. */
+  const skid = contact === 'skid' && !release;
   /* The glyph is drawn with the blade's midpoint at x=0, then shifted so that
      whichever part of the blade is actually touching sits at the origin — which
      is the point the whole boot pivots about. */
@@ -536,7 +541,9 @@ function viewTop(svg, move, path, frames, SHOW){
       const on = po.skate ? onIceOf(po, po.skate) : null;
       if (!on) return { air:true, yaw:0, edge:po.edge };
       const q = po[po.skate];
-      const skid = on === 'skid';
+      /* A RELEASING blade (17/12/2026) turns where it stands as the weight comes off it:
+         it leaves no swept band, and the tracing runs on as an edge. */
+      const skid = on === 'skid' && !q.release;
       return { air:false, skid, yaw: skid ? (q.yaw || 0) : 0, edge:po.edge };
     };
     const keyOf = st => `${st.air?'a':st.skid?'s':'e'}${st.edge}`;
@@ -589,7 +596,7 @@ function viewTop(svg, move, path, frames, SHOW){
        not the path's (docs/model.md, *The second tracing*). */
     for (const w of ['L', 'R']) for (const r of secondRuns(w, idx)) {
       const stOf = pt => { const po = frames[pt.i].pose;
-        return { skid: onIceOf(po, w) === 'skid', edge: edgeOf(po, w) }; };
+        return { skid: onIceOf(po, w) === 'skid', release: !!(po[w] && po[w].release), edge: edgeOf(po, w) }; };
       const travel = k => { const a = r[Math.max(0, k - 1)], b = r[Math.min(r.length - 1, k + 1)];
         return Math.atan2(b.y - a.y, b.x - a.x); };
       const heading = pt => { const { p: pp, pose: po } = frames[pt.i], q = po[w];
@@ -598,6 +605,8 @@ function viewTop(svg, move, path, frames, SHOW){
       let sub = [], key = null;
       const out = (pts, st) => {
         if (pts.length < 2) return;
+        /* A releasing blade turns about where it stands and marks nothing to speak of. */
+        if (st.release) return;
         if (st.skid) {
           const lo = [], hi = [];
           pts.forEach(pt => {
@@ -1049,7 +1058,7 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false){   // mode 'side
           const p2 = Math.max(prof, 0.12);
           const gp = el('g',{transform:
             `matrix(${(tx*p2).toFixed(4)} ${(ty*p2).toFixed(4)} ${(-sx).toFixed(4)} ${(-sy).toFixed(4)} 0 0)`});
-          gp.appendChild(bootSide(edge, contact, along, which));
+          gp.appendChild(bootSide(edge, contact, along, which, !!(pose[which] && pose[which].release)));
           holder.appendChild(gp);
         } else {
           /* End-on the glyph is a CROSS-SECTION: what it rolls with is the boot's

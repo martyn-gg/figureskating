@@ -3403,7 +3403,20 @@ export const ENTRANCES = {};
        inside the circle at instep of skating foot (right angle) and transfers weight to free
        foot on BI edge. Shoulders should remain on circle at all times." All of it is what
        Martyn described. With HIP_OUT back at 40 the pivot is 68°: the step is lined up, and
-       the gliding foot turns further than "slight" as the weight leaves it. Coach question. */
+       the gliding foot turns further than "slight" as the weight leaves it. Coach question.
+
+       A RELEASE, NOT A SCRAPE, 17/12/2026, Martyn agreeing. Cecilia Colledge (Skating, January
+       1965, "Ice Tips: Mohawks"): the free foot is "drawn up to the instep ... and, at this
+       point, placed on the ice on the backward inside edge"; on the outside mohawk the old
+       foot "should leave the ice simultaneously"; and "It is most important that the rotation
+       be checked with the right hip and shoulder as the left foot takes the ice", after which
+       "the right shoulder and leg should be back with the right hip back, down and open".
+       IceBeat (09/12/2026) draws the ideal with the feet about 175° apart, which needs nearly
+       full turnout, and tells a skater with tight hips to keep the angle "modest". The ISU
+       (ice dance Q&A, NZIFSA handbook): a correct turn "must not be jumped or scraped". So the
+       gliding foot's turn is declared `release`: on the ice, turning as its weight goes, drawn
+       with no swept band and no bar (bootSide), and held by tools/release.mjs to leaving the
+       ice straight after. The hips stop where the left foot lands, the shoulders checking. */
     const P_T = 1.12, P_S = G - 0.16;
     ENTRANCES[`rfiMohawk_${id}`] = {
       name: 'A right forward inside edge and a mohawk onto the left back inside edge',
@@ -3420,20 +3433,20 @@ export const ENTRANCES = {};
           R: P(0, 9, 0, -0.5), L: { ...P(-7, 1, 6, 0, NEUTRAL), yaw: -80 } },
         { ...base, t: at(P_S), hipZ: 94, hipYaw: 80, shYaw: 88, skate: 'R', edge: 'I', dir: 'F',
           ph: 'The transition: the gliding foot starting to turn with the hips, the left foot coming down',
-          R: { ...SKID(4, 9, 0, MOHAWK_PIVOT / 2, 'I'), dir: 'F' }, L: { ...P(-6, 1, 5, 0, NEUTRAL), yaw: -100 } },
+          R: { ...SKID(4, 9, 0, MOHAWK_PIVOT / 2, 'I'), dir: 'F', release: true }, L: { ...P(-6, 1, 5, 0, NEUTRAL), yaw: -100 } },
         /* The hips half way between the left toe (straight back, 180) and the right
            (forward, turned MOHAWK_PIVOT): each foot then asks the same turnout of its hip. */
-        { ...base, t: at(G), hipZ: 94, hipYaw: 90 + MOHAWK_PIVOT / 2, shYaw: 98 + MOHAWK_PIVOT / 2,
+        { ...base, t: at(G), hipZ: 94, hipYaw: 90 + MOHAWK_PIVOT / 2, shYaw: 90 + MOHAWK_PIVOT / 2,
           skate: 'L', edge: 'I', dir: 'B',
           ph: 'The mohawk: the left blade down backwards at the right instep, lined up with the circle',
-          L: ON(-5, 0, 0, -0.5, 'B'), R: { ...SKID(9, 5, 0, MOHAWK_PIVOT, 'I'), dir: 'F' } },
-        { ...base, t: at(G + 0.12), hipZ: 93, hipYaw: 140, shYaw: 138, skate: 'L', edge: 'I', dir: 'B',
+          L: ON(-5, 0, 0, -0.5, 'B'), R: { ...SKID(9, 5, 0, MOHAWK_PIVOT, 'I'), dir: 'F', release: true } },
+        { ...base, t: at(G + 0.12), hipZ: 93, hipYaw: 128, shYaw: 122, skate: 'L', edge: 'I', dir: 'B',
           ph: 'The right foot lifting behind the left heel, the hips coming round',
           /* The departing right foot turns on round with the hips as it leaves (its yaw the
              direction it is lifting toward, so the boot does not swing as it clears). */
           L: P(-2, 9, 0, -0.5), R: { ...P(9, 6, 6, 0, NEUTRAL), dir: 'F', yaw: 135 } },
-        { ...base, t: at(G + 0.35), hipYaw: 168, shYaw: 156, skate: 'L', edge: 'I', dir: 'B',
-          ph: 'Settling on the back inside edge',
+        { ...base, t: at(G + 0.35), hipYaw: 142, shYaw: 132, skate: 'L', edge: 'I', dir: 'B',
+          ph: 'Checked on the back inside edge, the right hip back and open',
           L: P(-4, 12, 0, -0.5), R: P(7, 8, 13, 0, NEUTRAL) },
         { ...end, t: 1 },
       ] };
