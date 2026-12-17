@@ -162,11 +162,98 @@ const noHold = u => {
   return same('A block, no holds, on a diagonal')(blockAt(4, 4, lerp(-12, 12, u), lerp(5, -5, u), ang, false));
 };
 
+/* "V" INTERSECTION. "Two or more straight lines are pivoting and skating toward each
+   other and the axis of intersection from two opposite sides/ends. Skaters pass each
+   other at the same or different times" (9130 E 5). Drawn as two mirror-image lines of
+   eight, each slanting and pivoting as it comes, so together they make a V whose point
+   reaches the axis first; the crossing then runs along the axis from the point to the
+   open ends, every skater passing between two of the other line's. Each skater's 360
+   runs while that skater is within PI_R of the axis, and holds next to the crossing let
+   go, so the pi rotation travels along the lines with the crossing. */
+function vee(u) {
+  const N = 8, Y0 = 11, PI_R = 2.2;
+  const y = Y0 * (1 - 2 * u), th = lerp(0.2, 0.4, ease(u * 1.4));
+  const turn = s => ease((PI_R - s) / (2 * PI_R)) * TAU;
+  const skaters = [];
+  const along = off => Array.from({ length: N }, (_, k) => (k - (N - 1) / 2) * GAP + off);
+  for (const d of along(-GAP / 4)) {
+    const sy = y + d * Math.sin(th);
+    skaters.push({ x: d * Math.cos(th), y: sy, face: Math.PI / 2 - turn(sy), group: 0 });
+  }
+  for (const d of along(GAP / 4)) {
+    const sy = -(y + d * Math.sin(th));
+    skaters.push({ x: d * Math.cos(th), y: sy, face: -Math.PI / 2 + turn(-sy), group: 1 });
+  }
+  const near = i => Math.abs(skaters[i].y) < PI_R;
+  const holds = [...chain(0, N), ...chain(N, N)].filter(([a, b]) => !near(a) && !near(b));
+  const crossing = skaters.some((_, i) => near(i));
+  const phase = crossing ? 'Point of intersection' : y > 0 ? 'Approach' : 'Exit';
+  return { skaters, holds, phase };
+}
+
+/* SKATERS TURNING IN PLACE IN THE SHAPE. A mark cannot show a spiral or a spin
+   position, but its tick can show a rotation, so the twizzle and spin elements are
+   drawn as what a watcher sees from above: the shape held while every skater turns at
+   the same moment. */
+const grid = (rows, cols, gap, cx, cy) => {
+  const out = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++)
+    out.push({ x: cx + (c - (cols - 1) / 2) * gap, y: cy + (r - (rows - 1) / 2) * gap, group: (r + c) % 2 });
+  return out;
+};
+/* Twizzle element: a block with no holds travelling forward, every skater twizzling
+   twice, the second set the other way round. 2787: each twizzle in a different
+   rotational direction from the one before, at least two rotations each for level 2,
+   at most four foot placements in between. */
+const twizzles = u => {
+  const spin = (a, b, turns) => ease((u - a) / (b - a)) * turns * TAU;
+  const t = spin(0.18, 0.36, 2) - spin(0.58, 0.76, 2);
+  const tw = (u > 0.18 && u < 0.36) || (u > 0.58 && u < 0.76);
+  const skaters = grid(4, 4, 2.2, lerp(-10, 10, u), 0).map(p => ({ ...p, face: t }));
+  return { skaters, holds: [], phase: tw ? 'Twizzling' : 'Steps between' };
+};
+/* Synchronized spin: the team glides into a block, spins on the spot together, at
+   least three revolutions (9130 K 3), and glides out. Drawn with four. */
+const syncSpin = u => {
+  const glide = u < 0.25 ? lerp(-6, 0, ease(u / 0.25)) : u > 0.75 ? lerp(0, 6, ease((u - 0.75) / 0.25)) : 0;
+  const t = ease((u - 0.25) / 0.5) * 4 * TAU;
+  const skaters = grid(4, 4, 2.4, glide, 0).map(p => ({ ...p, face: t }));
+  return { skaters, holds: [], phase: u < 0.25 ? 'Entry' : u > 0.75 ? 'Exit' : 'Spinning together' };
+};
+/* Pair element: eight pairs doing the same thing at the same time. For seniors in
+   2026/27 the supported skater holds a death spiral position for at least 360 (2787),
+   so it is drawn as eight death spirals: each lead turning on the spot, each follow
+   circling at arm's length, the pairs in two lines of four gliding down the ice. */
+const pairEl = u => {
+  const skaters = [], holds = [], a = u * TAU * 1.5;
+  grid(2, 4, 4, lerp(-8, 8, u), 0).forEach((c, k) => {
+    skaters.push({ x: c.x, y: c.y, face: a, group: 0 });
+    skaters.push({ x: c.x + 1.4 * Math.cos(a), y: c.y + 1.4 * Math.sin(a), face: a + Math.PI / 2, group: 1 });
+    holds.push([2 * k, 2 * k + 1]);
+  });
+  return { skaters, holds, phase: 'Eight pairs, death spirals together' };
+};
+/* Group lift: four groups of three lifting a fourth, gliding. The lifted skater is
+   drawn in colour in the middle of the three; from above that is all a lift shows. */
+const groupLift = u => {
+  const skaters = [];
+  grid(2, 2, 6, lerp(-7, 7, u), 0).forEach(c => {
+    for (let k = 0; k < 3; k++) { const a = k * TAU / 3 + Math.PI / 2; skaters.push({ x: c.x + 0.8 * Math.cos(a), y: c.y + 0.8 * Math.sin(a), face: 0, group: 0 }); }
+    skaters.push({ x: c.x, y: c.y, face: 0, group: 2 });
+  });
+  return { skaters, holds: [], phase: u < 0.15 ? 'Lifting' : u > 0.85 ? 'Setting down' : 'Four lifts, gliding' };
+};
+
 export const FORMATIONS = {
   twoLineIntersection: {
     name: 'Two-line intersection',
     note: 'two lines of eight pass through each other on the long axis, each skater turning a backward 360 as they cross',
     dur: 9, team: 16, at: twoLine,
+  },
+  veeIntersection: {
+    name: 'V intersection',
+    note: 'two slanting lines pivot as they come, meet point first, and the crossing runs along the axis to the open ends',
+    dur: 10, team: 16, at: vee,
   },
   block: { name: 'Block', note: 'four lines of four, holding hands across, progressing down the ice', dur: 10, team: 16, at: block },
   line: { name: 'Line', note: 'two lines of eight, progressing down the ice', dur: 10, team: 16, at: line },
@@ -177,6 +264,10 @@ export const FORMATIONS = {
   pivotingLine: { name: 'Pivoting line', note: 'two lines of eight turn together about one point', dur: 10, team: 16, at: pivotLine },
   travellingCircle: { name: 'Travelling circle', note: 'a circle that keeps turning as it crosses more than half the rink', dur: 12, team: 16, at: travelCircle },
   travellingWheel: { name: 'Travelling wheel', note: 'a wheel that keeps turning as it crosses more than half the rink', dur: 12, team: 16, at: travelWheel },
+  twizzleElement: { name: 'Twizzles', note: 'a block with no holds, every skater twizzling twice, the second set the other way round', dur: 9, team: 16, at: twizzles },
+  syncSpin: { name: 'Synchronized spin', note: 'the team glides into a block, spins together on the spot and glides out', dur: 9, team: 16, at: syncSpin },
+  pairElement: { name: 'Pair element', note: 'eight pairs skating death spirals together, the senior pair element for 2026/27, the follows drawn hollow', dur: 9, team: 16, at: pairEl },
+  groupLift: { name: 'Group lift', note: 'four groups of three each lifting a fourth skater, drawn in colour, as they glide', dur: 9, team: 16, at: groupLift },
   noHold: { name: 'No hold block', note: 'a closed block with nobody holding, crossing the ice on a diagonal', dur: 10, team: 16, at: noHold },
 };
 
