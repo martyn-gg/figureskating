@@ -1,0 +1,82 @@
+---
+/* WATCHING SINGLES: THE TWO PROGRAMMES — 17/12/2026, Martyn: add the singles version of the
+   pairs page. From the ISU's Special Regulations & Technical Rules, Single & Pair Skating
+   (Rules 353, 611 and 612, the 2026 edition in sources/isu). Men's and women's are the
+   ISU's names for the two singles events, and the lists differ, so the page names them.
+   Base values and the GOE guidance are ISU Communications 2786 and 2788, not in sources/
+   yet, so the scoring here stays at what the rules say. */
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url.js';
+const crumbs = [{ name: 'Elements', href: url('elements/') }, { name: 'Jumps', href: url('elements/in/jump/') }, { name: 'The two programmes' }];
+const summary = 'What the short programme and the free skate ask of a single skater, and how the score is made.';
+---
+<Base title="Watching singles: the two programmes" subtitle={summary} crumbs={crumbs}>
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><p class="lede"><a href={url('elements/')}>Elements</a> · <a href={url('elements/in/jump/')}>Jumps</a></p></div>
+  <h1>Watching singles: the two programmes</h1>
+  <p class="lede">
+    A singles event is two skates added together: a short programme built from a fixed list, and
+    a free skate the skater puts together. Knowing which one you are watching tells you what
+    to look for.
+  </p>
+
+  <h2>The short programme</h2>
+  <p>
+    Seven elements, skated in any order. For seniors they are a double or triple <a href={url('elements/axel/')}>Axel</a>; a solo triple jump, or in the men's event a
+    triple or a quad; a <a href={url('elements/in/combo/')}>jump combination</a> of a double
+    and a triple or two triples, which the men may also make a quad and a double or triple; a <a href={url('elements/flying-spin/')}>flying spin</a>; one more spin; a <a href={url('elements/combination-spin/')}>spin combination</a> with one change of foot;
+    and a step sequence using the whole ice.
+  </p>
+  <p>
+    The one more spin is where the two events differ. The men skate a camel or sit spin with
+    one change of foot; the women a layback or sideways leaning spin, or a sit or camel spin,
+    with no change of foot. Juniors have their own list, part of which changes each season.
+  </p>
+  <p>
+    Because the list is fixed, an element that is not on it earns nothing, and still uses up
+    the place of the one it replaced.
+  </p>
+
+  <h2>The free skate</h2>
+  <p>
+    Longer, and the skater chooses, within limits: at most six jump elements, one of which
+    must be an Axel; at most three spins, one a spin combination, one a flying spin and one a <a href={url('elements/choreographic-spin/')}>choreographic spin</a>; one step sequence,
+    for seniors; and one choreographic sequence. Two of the jump elements may be combinations,
+    or one a combination and one a sequence, and one of the two may be three jumps long.
+    Anything past a limit is not counted.
+  </p>
+  <p>
+    The limits on repeating are what shape a free skate's jump content. No jump may appear more
+    than three times in any form, no double more than twice, and of the triples and quads only
+    two may be repeated, no more than one of them a quad.
+  </p>
+  <p>
+    Watch the clock, too. A jump started in the second half of a programme has its base value
+    multiplied by 1.1, for the last jump element in the short programme and the last three in
+    the free skate, which rewards putting jumps late in a programme.
+  </p>
+
+  <h2>How it is scored</h2>
+  <p>
+    Every element has a base value from the ISU's scale of values. Spins and step sequences
+    also get a level, from Base to 4, which the technical panel calls from the features the
+    handbook lists; jumps are called for their rotation and take-off edge instead. Each judge
+    then gives every element a grade of execution on an eleven-point scale from -5 to +5,
+    which raises or lowers its value. The panel's grades are averaged after the highest and
+    lowest are dropped.
+  </p>
+  <p>
+    Separately, the judges mark three programme components across the whole skate:
+    composition, presentation and skating skills, each from 0.25 to 10. The elements and the
+    factored components are added, any deductions taken off, and that is the segment score.
+    The two programmes' scores are added for the result. A tie in the short programme goes to
+    the higher element score, in the free skate to the higher components.
+  </p>
+  <p>
+    Pairs skate the same two programmes to their own lists, set out on <a href={url('watching/pairs/')}>watching pairs</a>.
+  </p>
+  <p class="note">
+    The requirements are the ISU's Special Regulations and Technical Rules for single and pair
+    skating, Rules 611 and 612, for 2026/27. The base values and the detail of the grades of
+    execution are in ISU Communications 2786 and 2788, which this guide does not quote.
+  </p>
+</Base>

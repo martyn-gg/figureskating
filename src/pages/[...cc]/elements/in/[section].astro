@@ -57,6 +57,10 @@ import { SECTION_NOTE } from '../../../../lib/element-groups.js';
   {section === 'basic' && <p class="note">New to the rink? <a href={url('first-session/')}>Your first
     session</a> covers getting on and off the ice, which way to skate and never standing on metal.</p>}
   {section === 'dance' && <HoldStrip url={url} heading="The holds these dances are skated in" />}
+  {section === 'pair' && <p class="note">What a pair has to skate in the short programme and the free
+    skate, and how it is scored: <a href={url('watching/pairs/')}>watching pairs</a>.</p>}
+  {section === 'jump' && <p class="note">Which jumps a singles skater has to put in each programme, and
+    how it is scored: <a href={url('watching/singles/')}>watching singles</a>.</p>}
   {section === 'hold' && <p class="note">The <a href={url('elements/in/dance/')}>pattern
     dances</a> name these holds step by step, and each name links back here.</p>}
 

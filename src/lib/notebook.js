@@ -66,6 +66,10 @@ export const tabFor = (pathname, kind) => {
   if (/\/(grades|tests)\//.test(pathname)) return 'grade';
   if (/\/off-ice\//.test(pathname)) return 'office';
   if (/\/drills\//.test(pathname)) return 'drill';
+  /* The watcher's pages on the two programmes (17/12/2026): pairs under Pairs, singles
+     under Jumps, the tab whose elements fill most of a singles programme. */
+  if (/\/watching\/pairs\//.test(pathname)) return 'pair';
+  if (/\/watching\/singles\//.test(pathname)) return 'jump';
   /* The first session is the floor below the basics, so it lights the Basics tab. */
   if (/\/first-session\//.test(pathname)) return 'basic';
   return null;

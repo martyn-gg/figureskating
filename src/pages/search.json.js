@@ -81,6 +81,13 @@ export async function GET() {
     { u: 'kit/', t: 'Kit', s: 'The blade, the boot and how to look after them', k: 'kit',
       a: ['equipment', 'skates', 'gear'], e: '' },
     ...KIT.map(k => ({ u: `kit/${k.slug}/`, t: k.name, s: k.summary, k: 'kit', a: [], e: '' })),
+    /* The watcher's pages on the two programmes (17/12/2026). */
+    { u: 'watching/pairs/', t: 'Watching pairs: the two programmes', k: 'pair',
+      s: 'What the short programme and the free skate ask of a pair, and how a pair skating score is made',
+      a: ['pairs short programme', 'pairs free skate', 'pairs scoring', 'pair skating scoring'], e: '' },
+    { u: 'watching/singles/', t: 'Watching singles: the two programmes', k: 'jump',
+      s: 'What the short programme and the free skate ask of a single skater, and how the score is made',
+      a: ['short programme', 'short program', 'free skate', 'free skating', 'long programme', 'scoring', 'grade of execution', 'GOE'], e: '' },
     { u: 'off-ice/', t: 'Off the ice', s: 'What the body needs for the elements, and which elements need it',
       k: 'off-ice', a: ['off-ice training', 'conditioning', 'fitness'], e: '' },
     ...conditioning.map(c => ({ u: `off-ice/${c.id}/`, t: c.data.name, s: c.data.summary, k: 'off-ice', a: [], e: '' })),

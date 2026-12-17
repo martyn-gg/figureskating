@@ -1,0 +1,85 @@
+---
+/* WATCHING PAIRS: THE TWO PROGRAMMES — 17/12/2026, Martyn: as watchers' guides, include the
+   short and long programmes. From the ISU's Special Regulations & Technical Rules, Single &
+   Pair Skating (Rules 353, 620 and 621, the 2026 edition in sources/isu) and the Technical
+   Panel Handbook, Pair Skating 2026/27. Lead and follow, never man and woman (Martyn,
+   17/12/2026). Base values and the GOE guidance are ISU Communications 2786 and 2788,
+   which are not in sources/ yet, so the scoring here stays at what the rules say. */
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url.js';
+const crumbs = [{ name: 'Elements', href: url('elements/') }, { name: 'Pairs', href: url('elements/in/pair/') }, { name: 'The two programmes' }];
+const summary = 'What the short programme and the free skate ask of a pair, and how a pair skating score is made.';
+---
+<Base title="Watching pairs: the two programmes" subtitle={summary} crumbs={crumbs}>
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><p class="lede"><a href={url('elements/')}>Elements</a> · <a href={url('elements/in/pair/')}>Pairs</a></p></div>
+  <h1>Watching pairs: the two programmes</h1>
+  <p class="lede">
+    A pairs event is two skates added together: a short programme built from a fixed list, and
+    a free skate the pair put together themselves. Knowing which one you are watching tells you
+    what to look for.
+  </p>
+
+  <h2>The short programme</h2>
+  <p>
+    Seven elements, set by the ISU for each season and skated in any order. For seniors in
+    2026/27 they are a <a href={url('elements/pair-lift/')}>group 3 lift</a> (a hand at the
+    hip or upper leg), a double or triple <a href={url('elements/twist-lift/')}>twist lift</a>,
+    a double or triple <a href={url('elements/throw-jump/')}>throw jump</a>, a double or triple
+    solo jump skated side by side, a <a href={url('elements/pair-spin/')}>pair spin
+    combination</a>, the forward inside <a href={url('elements/death-spiral/')}>death
+    spiral</a> and a step sequence using the whole ice.
+  </p>
+  <p>
+    Three of the seven rotate from season to season. In 2027/28 the lift is from group 4, the
+    spin is a solo spin combination skated side by side and the death spiral is the back
+    outside; in 2028/29 the lift is a lasso, the pair spin combination returns and the death
+    spiral is the back inside. Juniors have their own list.
+  </p>
+  <p>
+    Because the list is fixed, an element that is not on it earns nothing, and still uses up
+    the place of the one it replaced. A pair who skate a different death spiral from the one
+    asked for get no value for it.
+  </p>
+
+  <h2>The free skate</h2>
+  <p>
+    Longer, and the pair choose. The rules give limits, not a list: a senior free skate holds
+    at most two lifts, not both from the same group, and one choreographic lift; one twist;
+    two different throws; one solo jump and one jump combination or sequence; one
+    choreographic pair spin; and one death spiral, which must be a different one from the
+    short programme's. Anything past a limit is not counted.
+  </p>
+  <p>
+    So the free skate is where a pair show what they do best: the hardest throw they have, a
+    lasso lift, a death spiral of their own choosing. Watch how the elements are joined, too.
+    The rules describe a good programme as the moves of single skating skated side by side or
+    mirrored, and above all the moves only a pair can do, linked by steps.
+  </p>
+
+  <h2>How it is scored</h2>
+  <p>
+    Every element has a base value from the ISU's scale of values. Lifts, twists, death
+    spirals, spins and step sequences also get a level, from Base to 4, which the technical
+    panel calls from the features the handbook lists for each: a difficult entry, a change of
+    hold, a full turn with both partners low. Each judge then gives every element a grade of
+    execution on an eleven-point scale from -5 to +5, which raises or lowers its value. The
+    panel's grades are averaged after the highest and lowest are dropped.
+  </p>
+  <p>
+    Separately, the judges mark three programme components across the whole skate:
+    composition, presentation and skating skills, each from 0.25 to 10. In pairs both
+    partners have to show them equally. The elements and the factored components are added,
+    any deductions taken off, and that is the segment score. The short programme's and the
+    free skate's are added for the result. A tie in the short programme goes to the higher
+    element score, in the free skate to the higher components.
+  </p>
+  <p>
+    Singles skaters skate the same two programmes to different lists, set out on <a href={url('watching/singles/')}>watching singles</a>.
+  </p>
+  <p class="note">
+    The requirements are the ISU's Special Regulations and Technical Rules for single and pair
+    skating, Rules 620 and 621, and the Technical Panel Handbook for pair skating, both for
+    2026/27. The base values and the detail of the grades of execution are in ISU
+    Communications 2786 and 2788, which this guide does not quote.
+  </p>
+</Base>
