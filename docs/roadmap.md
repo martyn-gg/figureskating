@@ -54,7 +54,11 @@ guide and tell us what is wrong with it.
    and `watching/singles/`: the short programme and free skate requirements (ISU Rules
    611/612/620/621), levels and GOE (Communication 2788), base values and component factors
    (2786), and competing in Britain (BIS Singles Generic Criteria 2026/27).
-4. **The watcher's guide: synchro.** *Next, agreed 17/12/2026, then the National tests.*
+4. **The watcher's guide: synchro.** *Done 17/12/2026*: the Synchro tab, eight pages, the
+   team on the rink (`src/lib/synchro.js`, `SynchroFrame`, `tools/synchro.mjs`), all five
+   intersections (the box and angled checked against footage Martyn found), and
+   `watching/synchro/`. The National tests (item 2) were done the same day: eight pages held
+   to the criteria by `tools/national.mjs`.
    Sources asked for the same day: ISU Communications 2779 (WBP Synchro12-16), 2787
    (difficulty groups), 2792 (GOE), 2776 (scale of values), 2784 (Synchro9) and the SYS
    Technical Panel Handbook; BIS Synchro Criteria 2026/27 already held. The same shape. The formation elements (lines, blocks,
@@ -86,7 +90,9 @@ tracks its own foot, then the pivot, and the Euler for the three-jump combinatio
 - **Scoring for watchers** *Done 17/12/2026, on the two watching pages.*
 - **English Style skating**, once the guides are complete (Martyn, 17/12/2026). Build it from
   what the National Skating Association and the English Style clubs publish.
-- **A watching page for ice dance**, with the competition dance elements below. BIS allows
+- **A watching page for ice dance** *Done 17/12/2026*: seven element pages in an Ice dance
+  section on the Dance tab, couple formations on the synchro rink, the Golden Waltz, and
+  `watching/ice-dance/`, from ISU 2795, 2797, 2798 and 2803. BIS allows
   same-sex couples in every ice dance event from 2026/27.
 - **Pairs and dance tests**: BIS and US Figure Skating both run them. Read the syllabuses
   before sizing the pairs section.
