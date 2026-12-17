@@ -369,6 +369,40 @@ const twizzleCouple = u => {
   return { skaters: [{ x, y: -0.8, face: t, group: 0 }, { x, y: 0.8, face: t, group: 1 }], holds: [], phase: tw ? 'Twizzling together' : 'Steps between' };
 };
 
+/* ANGLED INTERSECTION — 17/12/2026, from frames of a world championship team that Martyn
+   captured, read against the rules. Sports Rules 841: "two lines are skating towards each
+   other and the Axis of Intersection, from opposite sides/ends of the ice surface while
+   remaining parallel to each other". 2787: a connected hold "before the lead Skaters
+   have started to overlap and/or the additional rotations begin", a corridor between
+   the lines of no more than about 2.5 m "from the moment the lead Skaters of each Line
+   begin to overlap", and additional backward rotations before the pi rotation. The
+   frames show the rest: the two lines come from opposite ends almost end-on, slide
+   alongside each other as the corridor closes, become one interleaved line, and pass
+   through, the lines swapping sides. Drawn that way: each line's travel along the axis
+   slows to nothing just as the lines meet (a cubic), while the gap across closes
+   steadily, so the skaters are lined up with the gaps by the time they cross. The
+   corridor is 2.5 m when the lead skaters draw level. Each skater turns a backward 360
+   of additional rotation, then the 360 of the point of intersection as the lines pass. */
+function angled(u) {
+  const N = 8, L = (N - 1) * GAP, D = 14;
+  const sgn = 1 - 2 * u, w = sgn ** 3;
+  /* the corridor is 2.5 m when the leads draw level: |2Dw + GAP/2| = L there */
+  const sLead = Math.cbrt((L - GAP / 2) / (2 * D)), Y = 1.25 / sLead;
+  const yA = Y * sgn, xA = -GAP / 4 - D * w, xB = GAP / 4 + D * w;
+  const a = Math.abs(sgn);
+  const abr = sgn > 0 ? ease((0.6 - a) / 0.3) : 1;                 /* s from 0.6 to 0.3 */
+  const pi = ease((0.25 - sgn) / 0.5);                              /* s from 0.25 to -0.25 */
+  const t = (abr + pi) * TAU;
+  const skaters = [];
+  for (const p of lineOf(N, GAP, xA, yA, 0)) skaters.push({ ...p, face: Math.PI / 2 - t, group: 0 });
+  for (const p of lineOf(N, GAP, xB, -yA, 0)) skaters.push({ ...p, face: -Math.PI / 2 + t, group: 1 });
+  const held = sgn > 0.6 || sgn < -0.6;
+  const holds = held ? [...chain(0, N), ...chain(N, N)] : [];
+  const phase = sgn > 0.6 ? 'Approach: the lines slide alongside, closing'
+    : sgn > 0.3 ? 'Additional rotations' : sgn > -0.3 ? 'Point of intersection' : 'Exit';
+  return { skaters, holds, phase };
+}
+
 export const FORMATIONS = {
   twoLineIntersection: {
     name: 'Two-line intersection',
@@ -379,6 +413,11 @@ export const FORMATIONS = {
     name: 'Whip intersection',
     note: 'two half circles pivot about their lead skaters, unroll into straight lines with a whipping action, and pass through each other',
     dur: 11, team: 16, at: whip,
+  },
+  angledIntersection: {
+    name: 'Angled intersection',
+    note: 'two lines come from opposite ends, slide alongside each other as the gap closes, and pass through, turning backwards as they go',
+    dur: 13, team: 16, at: angled,
   },
   boxIntersection: {
     name: 'Box intersection',
