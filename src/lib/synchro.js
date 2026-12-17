@@ -347,7 +347,8 @@ const onPath = (P, u, sep = 0.5) => {
 const PATTERNS = {
   midline: u => ({ x: lerp(-24, 24, u), y: 0 }),
   diagonal: u => ({ x: lerp(-23, 23, u), y: lerp(-10, 10, u) }),
-  circular: u => { const a = Math.PI / 2 - u * TAU * 0.97; return { x: 11 * Math.cos(a), y: 11 * Math.sin(a) }; },
+  /* On the page y runs down, so an angle that grows turns clockwise as drawn. */
+  circular: u => { const a = Math.PI / 2 + u * TAU * 0.97; return { x: 11 * Math.cos(a), y: 11 * Math.sin(a) }; },
   serpentine: u => ({ x: lerp(-24, 24, u), y: 9 * Math.sin(u * Math.PI * 2) }),
 };
 const stepSeq = name => u => ({ ...onPath(PATTERNS[name], u), phase: `Step sequence, ${name}` });
