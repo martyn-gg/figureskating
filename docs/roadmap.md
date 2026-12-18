@@ -79,16 +79,16 @@ their wrong-edge takeoffs, one clock); the hockey stop drawn after a re-sweep, t
 and the backward outside edge stop; Skate Canada's STAR freeskate, ice dance, pairs, synchro,
 artistic and element events from its public rules page; the Baby Blues.
 
-Build work still open, no research needed:
+Done the same afternoon, from the build list: every stop now slows to a halt; the toe loop
+has the three rotation calls (q, <, <<) beside it on one clock, with buttons to switch; and
+the re-sweep drew the Euler, the half Lutz, the swing roll and the progressive. A double no
+longer inherits its single's error pair.
 
-- **Re-sweep the undrawn elements.** `tools/drawn.mjs` lists eleven with a reason (spread eagle,
-  Ina Bauer, layback, the flying spins, the choreographic spin, half Lutz, cross strokes, power
-  pulls, falling and getting up). The hockey stop's reason had gone stale when the knee changed;
-  some of these may have too.
-- **More correct-against-error pairs.** The handbook also defines the quarter, the under-rotated
-  and the downgraded jump, and the cheated take-off. Each is the same jump with less rotation.
-- **Stops that stop.** The tango stop slows to a halt; the snowplough stops, T-stop and hockey
-  stop still travel at one speed throughout.
+Still undrawn, each for something the rig lacks (`tools/drawn.mjs` says which): the spread
+eagle and Ina Bauer (turnout past the rig's limit, a coach's question), the layback (no
+spine), the flying spins (no join from a take-off to a centred landing), the choreographic
+spin (no one pose), falling (no body on the ice), cross strokes (no forward crossover yet),
+power pulls (no rocker on the body rig), and the crossed step in front.
 
 ## Also on the list, unordered
 
