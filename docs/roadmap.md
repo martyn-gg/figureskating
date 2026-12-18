@@ -73,20 +73,26 @@ guide and tell us what is wrong with it.
 
 ## Next session
 
-**A contact pinned to the ice** (`docs/spec-anchor.md`). Unlocks the toe loop, flip and Lutz,
-their doubles, 19 undrawn combinations, the pivot and the bunny hop. Agreed with Martyn
-04/10/2026. *Steps 1 and 2 done 04/10/2026, Session 29*: the pin and the reach for the pick,
-on `toePick`, now a movement. *The toe loop drawn the same day*, after Martyn corrected
-which way a picking toe points, then the double toe loop and eleven more combinations
-(18 drawn), then the flip and the Lutz and every two-jump combination (26). *Stroking
-corrected 04/10/2026, Session 30*: `pushOff` is the side push, `pushOffT` the T over two
-alternating strokes, both on the forward stroking page. **Next session first:** a knee that
-tracks its own foot, then the pivot, and the Euler for the three-jump combinations.
+The October plan here (the pinned pick, the knee that tracks its foot, the pivot) is done.
+Done 18/12/2026: Skate UK Fundamentals 1 to 8; correct against error (the Lutz and flip beside
+their wrong-edge takeoffs, one clock); the hockey stop drawn after a re-sweep, the tango stop
+and the backward outside edge stop; Skate Canada's STAR freeskate, ice dance, pairs, synchro,
+artistic and element events from its public rules page; the Baby Blues.
+
+Build work still open, no research needed:
+
+- **Re-sweep the undrawn elements.** `tools/drawn.mjs` lists eleven with a reason (spread eagle,
+  Ina Bauer, layback, the flying spins, the choreographic spin, half Lutz, cross strokes, power
+  pulls, falling and getting up). The hockey stop's reason had gone stale when the knee changed;
+  some of these may have too.
+- **More correct-against-error pairs.** The handbook also defines the quarter, the under-rotated
+  and the downgraded jump, and the cheated take-off. Each is the same jump with less rotation.
+- **Stops that stop.** The tango stop slows to a halt; the snowplough stops, T-stop and hockey
+  stop still travel at one speed throughout.
 
 ## Also on the list, unordered
 
-- **Competition dance elements**: dance lifts, dance spins and the choreographic elements.
-  They belong with the watcher's guide.
+- **Competition dance elements** *Done 17/12/2026, with the ice dance watcher's guide.*
 - **Scoring for watchers** *Done 17/12/2026, on the two watching pages.*
 - **English Style skating**, once the guides are complete (Martyn, 17/12/2026). Build it from
   what the National Skating Association and the English Style clubs publish.
@@ -127,8 +133,7 @@ is written in its own words, and the rig carries the number.
 
 ## Small and ready
 
-- **Share images**: a 1200 × 630 card per page, built at build time like the tracings, in
-  place of the app icon that links currently show.
+- **Share images** *Done 18/12/2026: `tools/share.mjs`, committed cards, redrawn when a page's heading, description or first figure changes.*
 - **IndexNow on deploy**, once content changes weekly. The key file is already published.
 - **The Facebook username**: swap the numeric Page address in `SOCIAL` (`src/lib/site.js`)
   for `facebook.com/figureskatingguide` once Facebook grants it.
