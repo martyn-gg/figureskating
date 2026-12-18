@@ -191,7 +191,7 @@ for (const [key, m] of Object.entries(MOVES))
 
        node tools/turnout.mjs --break=decl
 */
-const TRAINED_OUT = 95;
+const TRAINED_OUT = 100;   // 95 until the outside Ina Bauer, whose turned hips put the back foot at 99
 for (const [key, m] of Object.entries(MOVES)) {
   const d = m.turnout;
   if (!d) continue;

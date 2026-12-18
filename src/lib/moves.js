@@ -3527,6 +3527,31 @@ MOVES.progressive = {
       IB(1.00, 'Holding the curve, the weight over the front foot', 0, 5, [70, 10, 16]),
     ]};
 }
+/* THE OUTSIDE INA BAUER — 18/12/2026, from Martyn's description of a coach's video (the
+   guidance only): the front leg turns the hips slightly and the front boot shifts onto its
+   outside edge, so the skater travels a straight line. The two blades bite towards each
+   other, LFO in front and RBI behind, the hip between them and the shoulders held back,
+   the swizzle's arrangement turned out. Each blade still runs an arc, because a blade on
+   an edge curves: two very shallow ones, curving towards each other, so the line between
+   them is straight to the eye. Verified against a coach: NO. */
+{
+  const RAD = 6000, SW = 3, Z = 97, HY = -84;
+  const OB = (t, ph, dz, arch, arm, ry, rt, dn) => ({ t, ph, hipZ: Z + dz, hipYaw: HY, shYaw: HY + 8, arm,
+    sh: P(0, -arch, Z + dz + 52), L: ON(2, 10, 0, -0.5), R: { ...ON(rt, -25 + dn, 0, -0.5, 'B'), yaw: ry },
+    skate: 'L', edge: 'O', dir: 'F' });
+  MOVES.outsideInaBauer = {
+    name: 'Outside Ina Bauer',
+    note: 'outside Ina Bauer: LFO in front and RBI behind, the blades biting towards each other along a straight line',
+    path: [{ kind: 'arc', foot: 'L', edge: 'O', dir: 'F', sweep: SW, span: 1 }],
+    radius: RAD, duration: 3.2, turnout: { out: 99, why: 'an Ina Bauer turns each foot out about ninety degrees, and the outside one turns the hips a little further' },
+    tracks: [{ foot: 'R', from: 0, to: 1, radius: RAD,
+               path: [{ kind: 'arc', foot: 'R', edge: 'I', dir: 'B', sweep: SW, span: 1 }] }],
+    keys: [
+      OB(0.00, 'The front blade on its outside edge, the back on its inside edge, biting towards each other', 0, 8, [70, 10, 16], 3, 2, 0),
+      OB(0.50, 'The hips turned a little, the shoulders held back over the line', -1, 11, [72, 10, 16], 0, 2.9, -4.1),
+      OB(1.00, 'Travelling straight, the hip between the feet', 0, 9, [70, 10, 16], -3, 3.8, 0),
+    ]};
+}
 /* THE BACK CAMEL AND THE FLYING CAMEL — 18/12/2026, checked against coaches' public
    material (the guidance only): a flying camel takes off from a forward outside edge, with
    no three turn first and the free leg behind on the entry edge, and lands in a back camel.
