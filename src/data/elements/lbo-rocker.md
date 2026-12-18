@@ -3,6 +3,7 @@ name: Left backward outside rocker
 kind: turn
 summary: "LBO to LFO: half a turn into the circle, holding the edge and leaving on a new one."
 entry: { foot: L, edge: O, dir: B }
+rig: lboRocker
 turn: rocker
 prerequisites: [lbo-three]
 verified: { checked: false }

@@ -3,6 +3,7 @@ name: Left forward outside counter
 kind: turn
 summary: "LFO to LBO: half a turn against the circle, holding the edge and leaving on a new one."
 entry: { foot: L, edge: O, dir: F }
+rig: lfoCounter
 turn: counter
 prerequisites: [lfo-bracket, lfo-rocker]
 verified: { checked: false }

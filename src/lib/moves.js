@@ -291,7 +291,16 @@ const turnFrom = (turn, foot, edge, dir, name, note) => {
   /* `n` puts the blade on the outside of the lobe; `s` is which way it turns, into the
      lobe for a three and against it for a bracket (TURNS.rotatesInto). For a three
      the two are the same number, so every three drawn before brackets is unchanged. */
-  const n = lobe, s = turn === 'three' ? lobe : -lobe, base = dir === 'F' ? 0 : 180;
+  /* ROCKERS AND COUNTERS — 18/12/2026, Martyn: "update the rig to draw ... other missing
+     elements". The two one-foot turns that keep their edge (TURNS in skating.js): a rocker
+     rotates into its lobe as a three does, a counter against it as a bracket does, and
+     both exit onto the other lobe, so after the cusp the blade sits on the outside of the
+     NEW lobe (`nx`). For a three or a bracket nx equals n and nothing they draw moves. The
+     shoulders wind as the turn's rotating partner does: a rocker as a three, a counter as
+     a bracket. Verified against a coach: NO. */
+  const rotatesInto = turn === 'three' || turn === 'rocker';
+  const edgeChanges = turn === 'three' || turn === 'bracket';
+  const n = lobe, s = rotatesInto ? lobe : -lobe, base = dir === 'F' ? 0 : 180;
   /* THE BRACKETS' SHOULDERS — 10/10/2026, Session 37. Until today every shoulder yaw
      here was written against `s`, the way the hips turn. For a bracket that wound the
      shoulders 40° out of the circle before a forward bracket, under a key captioned
@@ -312,10 +321,11 @@ const turnFrom = (turn, foot, edge, dir, name, note) => {
      after the edge change, and nothing read says otherwise. For a three w = s, so every
      three turn draws exactly as before; frame-hash confirms it. The hips still turn with
      `s`, against the lobe on a bracket, which is what makes it one. */
-  const w = turn === 'three' ? s : n * f;
+  const w = rotatesInto ? s : n * f;
   const into = w === n * f;
-  const exit = { edge: edge === 'O' ? 'I' : 'O', dir: dir === 'F' ? 'B' : 'F' };
+  const exit = { edge: edgeChanges ? (edge === 'O' ? 'I' : 'O') : edge, dir: dir === 'F' ? 'B' : 'F' };
   const g = exit.dir === 'F' ? 1 : -1;
+  const nx = (foot === 'L' ? 1 : -1) * (exit.edge === 'O' ? 1 : -1) * g;
   const R = (t, n, z) => P(t, n, z, 0, NEUTRAL);
   const on = (x) => ({ skate: foot, edge: x.edge, dir: x.dir });
   const inn = { edge, dir };
@@ -340,12 +350,12 @@ const turnFrom = (turn, foot, edge, dir, name, note) => {
       {arm:[50,8,18], t:0.467, ph:`Rising onto the turn, the free hip held ${dir === 'F' ? 'back' : 'forward, following'}`, hipZ:94, hipYaw:base - 2*s, shYaw:base + 40*w,
        sh:P(0,0,146), L:P(2*f,15*n,0,TURN_PITCH), R:R(-6*f,8*f,16), ...on(inn)},
       {arm:[52,8,18], t:0.533, ph:'Out of the cusp, the check holding', hipZ:92, hipYaw:base + 178*s, shYaw:base + 150*s,
-       sh:P(0,0,144), L:P(2.4*g,15*n,0,TURN_PITCH), R:R(-6*g,8*f,16), ...on(exit)},
+       sh:P(0,0,144), L:P(2.4*g,15*nx,0,TURN_PITCH), R:R(-6*g,8*f,16), ...on(exit)},
       {arm:[60,6,18], t:0.75, ph:'The check holding, the free leg extending back', hipZ:91, hipYaw:base + 176*s, shYaw:base + 160*s,
-       sh:P(-2*g,0,143), L:P(1.5*g,15*n,0,-0.5), R:R(-34*g,4*g,18), ...on(exit)},
+       sh:P(-2*g,0,143), L:P(1.5*g,15*nx,0,-0.5), R:R(-34*g,4*g,18), ...on(exit)},
       {arm:[62,6,18], t:1.00, ph:`Running out on the ${exit.dir === 'F' ? 'forward' : 'back'} ${exit.edge === 'O' ? 'outside' : 'inside'} edge`,
        hipZ:94, hipYaw:base + 178*s, shYaw:base + 164*s,
-       sh:P(-2*g,0,146), L:P(-1*g,15*n,0,-0.5), R:R(-40*g,6*g,20), ...on(exit)},
+       sh:P(-2*g,0,146), L:P(-1*g,15*nx,0,-0.5), R:R(-40*g,6*g,20), ...on(exit)},
     ]});
 };
 
@@ -564,6 +574,23 @@ export const MOVES = {
     'LBO · the blade turning half a circle against the curve, the cusp pointing out · LFI'),
   lbiBracket: turnFrom('bracket','L','I','B', 'Back inside bracket',
     'LBI · the blade turning half a circle against the curve, the cusp pointing out · LFO'),
+  /* Rockers and counters: the edge kept, the lobe reversed (turnFrom, above). */
+  lfoRocker: turnFrom('rocker','L','O','F', 'Forward outside rocker',
+    'LFO · the blade turning half a circle with the curve, onto the other lobe · LBO'),
+  lfiRocker: turnFrom('rocker','L','I','F', 'Forward inside rocker',
+    'LFI · the blade turning half a circle with the curve, onto the other lobe · LBI'),
+  lboRocker: turnFrom('rocker','L','O','B', 'Back outside rocker',
+    'LBO · the blade turning half a circle with the curve, onto the other lobe · LFO'),
+  lbiRocker: turnFrom('rocker','L','I','B', 'Back inside rocker',
+    'LBI · the blade turning half a circle with the curve, onto the other lobe · LFI'),
+  lfoCounter: turnFrom('counter','L','O','F', 'Forward outside counter',
+    'LFO · the blade turning half a circle against the curve, onto the other lobe · LBO'),
+  lfiCounter: turnFrom('counter','L','I','F', 'Forward inside counter',
+    'LFI · the blade turning half a circle against the curve, onto the other lobe · LBI'),
+  lboCounter: turnFrom('counter','L','O','B', 'Back outside counter',
+    'LBO · the blade turning half a circle against the curve, onto the other lobe · LFO'),
+  lbiCounter: turnFrom('counter','L','I','B', 'Back inside counter',
+    'LBI · the blade turning half a circle against the curve, onto the other lobe · LFI'),
 
   /* THE SALCHOW — 03/10/2026, Martyn: he is working towards it, so it is the first
      single jump to get a rig after the waltz.
@@ -2746,6 +2773,30 @@ MOVES.lboCrossover = { name: 'Backward crossovers, clockwise',
 MOVES.rboCrossover = mirrorMove(MOVES.lboCrossover, 'Backward crossovers, anticlockwise',
   'right back outside edge inside, the left foot crossing in front onto its back inside edge, three times');
 
+/* FORWARD CROSSOVERS — 18/12/2026, Martyn: "update the rig to draw the forward crossovers".
+   The backward crossover above, faced the other way: every hip-relative position turned
+   half a turn within the track (t and n both negated), the skater facing the travel, and
+   the feet kept. That keeps what matters true by construction: the inside foot stays
+   inside (the backward circle's centre is on the travel's right, LFO's on its left, and n
+   flips with it), the crossing foot still crosses on the skater's front, and every push,
+   under-push and handover lands where it did. So LFO inside, the right foot crossing in
+   front onto RFI, the left pushing out from under it; the anticlockwise one mirrored. The
+   shoulders keep their small turn into the circle. Verified against a coach: NO. */
+{
+  const turn = f => f && typeof f === 'object' && 't' in f ? { ...f, t: -f.t, n: -f.n } : f;
+  const B = MOVES.lboCrossover;
+  MOVES.lfoCrossover = {
+    ...B, name: 'Forward crossovers, anticlockwise',
+    note: 'left forward outside edge inside, the right foot crossing in front onto its forward inside edge, three times',
+    path: B.path.map(g => ({ ...g, dir: 'F' })),
+    keys: B.keys.map(k => ({ ...k, dir: 'F', hipYaw: k.hipYaw - 180, shYaw: k.shYaw - 180,
+      sh: turn(k.sh), L: turn(k.L), R: turn(k.R),
+      ph: k.ph.replace(/back outside/g, 'forward outside').replace(/back inside/g, 'forward inside') })),
+  };
+  MOVES.rfoCrossover = mirrorMove(MOVES.lfoCrossover, 'Forward crossovers, clockwise',
+    'right forward outside edge inside, the left foot crossing in front onto its forward inside edge, three times');
+}
+
 /* THE PIVOT — 04/10/2026, Session 32. One toe pick set in the ice at the centre while the
    other foot goes round it on a forward inside edge, one and a quarter turns (Ice Skating
    Australia: one to two, no pumping, the anchored foot's heel pointing at the foot going
@@ -2839,6 +2890,22 @@ Object.assign(MOVES, {
     'RBO · the blade turning half a circle against the curve, the cusp pointing out · RFI'),
   rbiBracket: mirrorMove(MOVES.lbiBracket, 'Right back inside bracket',
     'RBI · the blade turning half a circle against the curve, the cusp pointing out · RFO'),
+  rfoRocker: mirrorMove(MOVES.lfoRocker, 'Right forward outside rocker',
+    'RFO · the blade turning half a circle with the curve, onto the other lobe · RBO'),
+  rfiRocker: mirrorMove(MOVES.lfiRocker, 'Right forward inside rocker',
+    'RFI · the blade turning half a circle with the curve, onto the other lobe · RBI'),
+  rboRocker: mirrorMove(MOVES.lboRocker, 'Right back outside rocker',
+    'RBO · the blade turning half a circle with the curve, onto the other lobe · RFO'),
+  rbiRocker: mirrorMove(MOVES.lbiRocker, 'Right back inside rocker',
+    'RBI · the blade turning half a circle with the curve, onto the other lobe · RFI'),
+  rfoCounter: mirrorMove(MOVES.lfoCounter, 'Right forward outside counter',
+    'RFO · the blade turning half a circle against the curve, onto the other lobe · RBO'),
+  rfiCounter: mirrorMove(MOVES.lfiCounter, 'Right forward inside counter',
+    'RFI · the blade turning half a circle against the curve, onto the other lobe · RBI'),
+  rboCounter: mirrorMove(MOVES.lboCounter, 'Right back outside counter',
+    'RBO · the blade turning half a circle against the curve, onto the other lobe · RFO'),
+  rbiCounter: mirrorMove(MOVES.lbiCounter, 'Right back inside counter',
+    'RBI · the blade turning half a circle against the curve, onto the other lobe · RFI'),
 });
 
 /* THE DOUBLES, by adding a turn in the air — 04/10/2026, Martyn: doubles next, the

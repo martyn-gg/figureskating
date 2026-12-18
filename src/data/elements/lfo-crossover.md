@@ -4,6 +4,7 @@ kind: transition
 summary: "LFO to RFI: the free foot crosses in front of the skating foot onto the same lobe, still travelling forwards."
 entry: { foot: L, edge: O, dir: F }
 turn: crossover
+rig: lfoCrossover
 prerequisites: [lfo, half-swizzle-pumps]
 verified: { checked: false }
 ---

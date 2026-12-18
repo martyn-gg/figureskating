@@ -48,7 +48,7 @@
 
 import { MOVES } from '../src/lib/moves.js';
 import { lobeSense } from '../src/lib/skating.js';
-import { lateral, poseAt, edgeOf, dirOf, edgesDown, onIceOf, BOOT_HALF_W } from '../src/lib/rig-math.js';
+import { lateral, poseAt, edgeOf, dirOf, edgesDown, onIceOf, BOOT_HALF_W, cuspAt } from '../src/lib/rig-math.js';
 
 /* TWO MUTATIONS NOW, SO THE FLAG TAKES A NAME — 20/09/2026. It was a bare
    `--break` while there was one thing to break, and the flat's counter-assertion
@@ -62,7 +62,7 @@ const FRAMES = 320;
    it, the outside of the right foot the right side. +1 = the skater's right. */
 const bitingSide = (foot, edge) => ((foot === 'L') === (edge === 'O')) ? -1 : +1;
 
-let bad = 0, checked = 0, routes = 0, skids = 0;
+let bad = 0, checked = 0, routes = 0, skids = 0, reversing = 0;
 const fail = m => { bad++; console.error(`  x ${m}`); };
 
 console.log(`lean, ${BREAK === 'waltz' ? 'with the old waltz landing put back'
@@ -98,6 +98,14 @@ for (const [id, move] of Object.entries(MOVES)) {
        BOOT_HALF_W IS THE BOUND AND IT IS NOT A TOLERANCE. It is read off the boot
        glyph's own footprint, and it is the edge of the sole: past it the hip is
        outside the foot it is standing on, which is not a lean, it is a fall. */
+    /* A TURN THAT REVERSES ITS LOBE — 18/12/2026, the rockers and counters. A three or a
+       bracket keeps its curve, so the lean never changes sides. A rocker or a counter goes
+       from one circle to the other through its cusp, and the lean has to cross over: inside
+       the turn segment it is on neither side, and both sign tests below would ask it to be.
+       Only that segment is excused, and only for a turn that keeps its edge (which is what
+       reverses the lobe); every frame either side of it is still judged. */
+    const cusp = cuspAt(move, i / (FRAMES - 1));
+    if (cusp && cusp.exit.edge === cusp.entry.edge && BREAK !== 'cusp') { reversing = (reversing || 0) + 1; continue; }
     const flats = [];
     for (const w of edgesDown(pose)) {
       const q = { ...pose[w] };

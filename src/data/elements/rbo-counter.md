@@ -3,6 +3,7 @@ name: Right backward outside counter
 kind: turn
 summary: "RBO to RFO: half a turn against the circle, holding the edge and leaving on a new one."
 entry: { foot: R, edge: O, dir: B }
+rig: rboCounter
 turn: counter
 prerequisites: [rbo-bracket, rbo-rocker]
 verified: { checked: false }

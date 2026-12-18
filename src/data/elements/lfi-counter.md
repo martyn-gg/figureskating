@@ -3,6 +3,7 @@ name: Left forward inside counter
 kind: turn
 summary: "LFI to LBI: half a turn against the circle, holding the edge and leaving on a new one."
 entry: { foot: L, edge: I, dir: F }
+rig: lfiCounter
 turn: counter
 prerequisites: [lfi-bracket, lfi-rocker]
 verified: { checked: false }

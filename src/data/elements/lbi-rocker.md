@@ -3,6 +3,7 @@ name: Left backward inside rocker
 kind: turn
 summary: "LBI to LFI: half a turn into the circle, holding the edge and leaving on a new one."
 entry: { foot: L, edge: I, dir: B }
+rig: lbiRocker
 turn: rocker
 prerequisites: [lbi-three]
 verified: { checked: false }

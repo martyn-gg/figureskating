@@ -84,11 +84,16 @@ has the three rotation calls (q, <, <<) beside it on one clock, with buttons to 
 the re-sweep drew the Euler, the half Lutz, the swing roll and the progressive. A double no
 longer inherits its single's error pair.
 
+Later the same day: forward crossovers (the backward ones faced the other way), and the
+rocker and counter on the body rig, which gives all sixteen rocker and counter pages an
+animation. lean.mjs excuses only the turn segment of a turn that reverses its lobe, where the
+lean has to cross over.
+
 Still undrawn, each for something the rig lacks (`tools/drawn.mjs` says which): the spread
 eagle and Ina Bauer (turnout past the rig's limit, a coach's question), the layback (no
 spine), the flying spins (no join from a take-off to a centred landing), the choreographic
-spin (no one pose), falling (no body on the ice), cross strokes (no forward crossover yet),
-power pulls (no rocker on the body rig), and the crossed step in front.
+spin (no one pose), falling (no body on the ice), cross strokes and power pulls (both now
+waiting on a source for their edges, not on the rig), and the crossed step in front.
 
 ## Also on the list, unordered
 

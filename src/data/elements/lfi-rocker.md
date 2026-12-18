@@ -3,6 +3,7 @@ name: Left forward inside rocker
 kind: turn
 summary: "LFI to LBI: half a turn into the circle, holding the edge and leaving on a new one."
 entry: { foot: L, edge: I, dir: F }
+rig: lfiRocker
 turn: rocker
 prerequisites: [lfi-three]
 verified: { checked: false }

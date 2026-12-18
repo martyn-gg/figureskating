@@ -3,6 +3,7 @@ name: Right forward inside counter
 kind: turn
 summary: "RFI to RBI: half a turn against the circle, holding the edge and leaving on a new one."
 entry: { foot: R, edge: I, dir: F }
+rig: rfiCounter
 turn: counter
 prerequisites: [rfi-bracket, rfi-rocker]
 verified: { checked: false }

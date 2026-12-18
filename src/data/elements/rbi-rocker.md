@@ -3,6 +3,7 @@ name: Right backward inside rocker
 kind: turn
 summary: "RBI to RFI: half a turn into the circle, holding the edge and leaving on a new one."
 entry: { foot: R, edge: I, dir: B }
+rig: rbiRocker
 turn: rocker
 prerequisites: [rbi-three]
 verified: { checked: false }

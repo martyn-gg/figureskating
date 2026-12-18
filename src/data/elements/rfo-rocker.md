@@ -3,6 +3,7 @@ name: Right forward outside rocker
 kind: turn
 summary: "RFO to RBO: half a turn into the circle, holding the edge and leaving on a new one."
 entry: { foot: R, edge: O, dir: F }
+rig: rfoRocker
 turn: rocker
 prerequisites: [rfo-three]
 verified: { checked: false }
