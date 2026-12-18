@@ -4,6 +4,7 @@ kind: basic
 summary: Both feet turned sideways together, parallel, and skidded to a stop.
 aliases: ["side stop", "parallel stop", "parallel side stop"]
 names: {"nz": "Parallel side stop"}
+rig: hockeyStop
 prerequisites: [snowplough-stop]
 sourceUrl: https://www.nzifsa.org.nz/kiwiskate/
 verified: { checked: false }
@@ -13,7 +14,8 @@ Travelling forwards, you turn both feet sideways together, parallel, and skid to
 two-foot parallel side stop and assesses it both ways, turning to the left and to the right, at
 its Novice 2 badge. Ice Skating Australia teaches it in the second level of its hockey stream.
 
-All three name the stop, and none of them, in the documents this guide holds, describes how it
-is done: how far the blades tip, where the weight goes, what the upper body does as the feet
-turn. Those are a coach's to give. This page says what the stop is and where it sits, and no
-more until a published description or a coach fills it in.
+The feet and hips turn across the travel together while the shoulders stay facing the way
+you were going. Your weight
+sits back, away from the travel, so the blades bite: the leading one on its inside edge, the
+trailing one on its outside. None of the three programmes' documents describes this; the
+drawing follows how coaches teach it.

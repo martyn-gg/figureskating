@@ -55,8 +55,8 @@ const cannotDraw = {
      counter-rotating against each other and the upper body leaning away from the travel while the feet go across it. The boot is
      the right boot — Learn to Skate USA teaches this in Basic 5, in figure skates, and
      a hockey boot's extra 5 to 9 degrees of ankle is not the missing 30. */
-  'hockey-stop':                 'no legal pose in THIS rig: it wants counter-rotation and '
-                               + 'a free upper body, and the model has one hip yaw and no spine',
+  /* 'hockey-stop' drew nothing until 18/12/2026: the re-sweep this note asked for found a
+     legal pose once the knee followed its own foot (MOVES.hockeyStop). */
   'step-sequence':               'a run of elements, each drawn on its own page',
   'choreographic-sequence':      'a run of movements chosen by the skater, not one pose',
   /* Both feet turned out about ninety degrees each, against the weight-bearing hip's

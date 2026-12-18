@@ -3249,6 +3249,31 @@ const comboOf = (A, B, name, note) => {
   Lz.errorOf = [{ move: 'lutzWrongEdge', label: 'Wrong edge', call: 'e' }];
   F.errorOf = [{ move: 'flipWrongEdge', label: 'Wrong edge', call: 'e' }];
 }
+/* THE HOCKEY STOP — 18/12/2026, re-swept at Martyn's request. Ruled out on 19/09/2026
+   (tools/drawn.mjs) when the knee faced wherever the hip yaw pointed; since Session 31 it
+   follows its own foot, and the two-foot turn showed both blades can skid at ninety
+   degrees to the travel. Both blades turned across the line, parallel; the hips turned
+   with them and the shoulders left facing the travel, which is the counter-rotation; the
+   weight behind the feet, away from the travel, so the edges dig in. Like the two-foot
+   turn it starts already turned past SKID_MIN_YAW, because no keyframes can go from a
+   true-running blade to a skidding one without frames that lie.
+
+   Verified against a coach: NO. */
+MOVES.hockeyStop = {
+  name:'Hockey stop',
+  note:'both blades skidding across the travel, parallel · hips turned with them, shoulders facing the travel',
+  path:[{kind:'line', len:150}],
+  radius:200, duration:2.6,
+  keys:[
+    {t:0.00, ph:'The feet swinging across together', hipZ:94, hipYaw:30, shYaw:10, arm:[46,6,20],
+     sh:P(-2,0,146), L:SKID(-8,-10,0,30,'O'), R:SKID(8,10,0,30,'I'), skate:'L', edge:'O', dir:'F'},
+    {t:0.25, ph:'Square across the travel, knees bending, the edges biting', hipZ:92, hipYaw:85, shYaw:25, arm:[46,6,20],
+     sh:P(-10,0,140), L:SKID(-14,0,0,90,'O'), R:SKID(14,0,0,90,'I'), skate:'L', edge:'O', dir:'F'},
+    {t:0.65, ph:'Scraping: the weight back against the travel, shoulders still facing it', hipZ:92, hipYaw:85, shYaw:25, arm:[46,6,20],
+     sh:P(-14,0,138), L:SKID(-14,0,0,90,'O'), R:SKID(14,0,0,90,'I'), skate:'L', edge:'O', dir:'F'},
+    {t:1.00, ph:'Stopped, the knees taking the last of it', hipZ:92, hipYaw:85, shYaw:30, arm:[46,6,20],
+     sh:P(-10,0,140), L:SKID(-14,0,0,90,'O'), R:SKID(14,0,0,90,'I'), skate:'L', edge:'O', dir:'F'},
+  ]};
 MOVES.doubleToeLoop = doubleOf(MOVES.toeLoop, 'Double toe loop',
   'RBO takeoff, off the left toe pick · two rotations · RBO landing');
 MOVES.doubleFlip = doubleOf(MOVES.flip, 'Double flip',
