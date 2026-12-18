@@ -1,0 +1,86 @@
+---
+/* CORRECT AGAINST ERROR — 18/12/2026, docs/roadmap.md. The page's own jump beside the
+   same jump with one fault, on one clock: both rigs are mounted paused and a single loop
+   seeks them to the same fraction of the move, so stopping it stops both at the same
+   moment. The faulty move is named by `errorOf` on the correct one (moves.js), and every
+   error drawn here is one the ISU Technical Panel Handbook names, with its call. */
+import { MOVES } from '../lib/moves.js';
+import { RATES, rateIndex } from '../lib/body-frame.js';
+const { move } = Astro.props;
+const m = MOVES[move];
+const errs = m?.errorOf ?? [];
+const rate0 = rateIndex(m);
+const [, rateText, rateWords] = RATES[rate0];
+---
+{errs.map(e => (
+<figure class="bf ef" data-good={move} data-bad={e.move} data-dur={m.duration}>
+  <h2>Correct, and the {e.label.toLowerCase()}</h2>
+  <div class="ef-cols">
+    <div><p class="ef-tag">{m.name}</p><div class="bf-views" data-host="good"></div></div>
+    <div><p class="ef-tag ef-bad">{e.label} <span>called “{e.call}”</span></p><div class="bf-views" data-host="bad"></div></div>
+  </div>
+  <div class="bf-ctl">
+    <button type="button" data-play aria-label="Play or pause">❚❚</button>
+    <button type="button" class="spd" data-speed data-rate={rate0} data-slow={rate0 ? '' : undefined}
+            aria-label={`Playback speed, currently ${rateWords}`}>{rateText}</button>
+    <input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub both together" />
+  </div>
+  <p class="bf-phase" data-phase></p>
+  <figcaption>{MOVES[e.move].note}. Both skaters run on one clock: pause or scrub and they stay
+    at the same moment of the jump.</figcaption>
+</figure>
+))}
+
+<style>
+  .ef-cols{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .ef-cols :global(.bf-pair){grid-template-columns:1fr}
+  .ef-tag{margin:0 0 .35rem;font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.8rem;font-weight:600}
+  .ef-tag span{font-weight:400;color:var(--ink-soft)}
+  .ef-bad{color:var(--accent)}
+</style>
+
+<script>
+  import { mount, RATES } from '../lib/body-frame.js';
+  const body = () => { try { return localStorage.getItem('fsg-figure') !== 'stick'; } catch { return true; } };
+  for (const fig of document.querySelectorAll('.ef')) {
+    const phase = fig.querySelector('[data-phase]');
+    /* The phase line is the faulty jump's: where it differs from the correct one's, that
+       difference is the point of the figure. */
+    const rigs = ['good', 'bad'].map(k => mount(fig.querySelector(`[data-host=${k}]`), {
+      move: fig.dataset[k], views: ['top', 'rear'], show: { body: body() }, autoplay: false,
+      onFrame: k === 'bad' ? (i, pose) => { if (phase.textContent !== pose.ph) phase.textContent = pose.ph; } : undefined }));
+    const play = fig.querySelector('[data-play]'), scrub = fig.querySelector('[data-scrub]');
+    const spd = fig.querySelector('[data-speed]');
+    let rate = Number(spd.dataset.rate), speed = RATES[rate][0], playing = true, u = 0, last = 0;
+    /* One clock, as a fraction of the move. The two paths are not sampled identically
+       (the faulty one has an extra segment), so each rig is seeked by fraction, not index. */
+    const seek = v => {
+      u = v;
+      for (const r of rigs) r.seek(u * (r.frames - 1));
+      if (document.activeElement !== scrub) scrub.value = String(Math.round(u * 1000));
+    };
+    const dur = Number(fig.dataset.dur) || 6;
+    const tick = now => {
+      const dt = Math.min(64, now - (last || now)); last = now;
+      if (playing) { u += dt / 1000 / dur * speed; if (u >= 1) u = 0; seek(u); }
+      requestAnimationFrame(tick);
+    };
+    seek(0);
+    requestAnimationFrame(tick);
+    /* Follows the page's Body / Stick switch, which BodyFrame owns and remembers. Read
+       after BodyFrame's own handler has stored the new choice. */
+    document.addEventListener('click', ev => {
+      if (!(ev.target instanceof Element) || !ev.target.closest('[data-figure]')) return;
+      setTimeout(() => { for (const r of rigs) r.setShow('body', body()); });
+    });
+    play.addEventListener('click', () => { playing = !playing; play.textContent = playing ? '❚❚' : '▶'; });
+    scrub.addEventListener('input', () => { playing = false; play.textContent = '▶'; seek(Number(scrub.value) / 1000); });
+    spd.addEventListener('click', () => {
+      rate = (rate + 1) % RATES.length; const [v, text, words] = RATES[rate];
+      speed = v; spd.textContent = text; spd.setAttribute('aria-label', `Playback speed, currently ${words}`);
+      if (rate) spd.setAttribute('data-slow', ''); else spd.removeAttribute('data-slow');
+      playing = true; play.textContent = '❚❚';
+    });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { playing = false; play.textContent = '▶'; seek(0.45); }
+  }
+</script>

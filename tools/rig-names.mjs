@@ -77,6 +77,12 @@ const unpublished = {
                    + 'not alone, and no element page mounts a pair yet.',
   pivotFigureFollow: 'half of PAIRS.pivotFigure, the novice pivot figure; drawn as a pair, '
                    + 'not alone, and no element page mounts a pair yet.',
+  /* The wrong-edge takeoffs, 18/12/2026: drawn beside the correct jump by ErrorFrame,
+     which reads `errorOf` off the page's own rig, so no page names them directly. */
+  lutzWrongEdge: 'the Lutz taken off LBI, an error ("e"), not an element; ErrorFrame on the '
+               + 'Lutz page draws it beside the correct jump.',
+  flipWrongEdge: 'the flip taken off LBO, an error ("e"), not an element; ErrorFrame on the '
+               + 'flip page draws it beside the correct jump.',
 };
 if (BREAK === 'orphan') delete unpublished.toePick;
 if (BREAK === 'stale')  unpublished.waltz = 'a deliberately stale declaration';

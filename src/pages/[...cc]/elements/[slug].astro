@@ -12,6 +12,7 @@ import PathThumb from '../../../components/PathThumb.astro';
 import { familyOf, teachRank, syllabusRank, sectionOf, sectionLabel } from '../../../lib/element-groups.js';
 import { FOUNDATIONS, reasonFor } from '../../../lib/foundations.js';
 import BodyFrame from '../../../components/BodyFrame.astro';
+import ErrorFrame from '../../../components/ErrorFrame.astro';
 import PairFrame from '../../../components/PairFrame.astro';
 import SynchroFrame from '../../../components/SynchroFrame.astro';
 import { DANCE_KEY, stepLink, patternBeats } from '../../../lib/dance.js';
@@ -388,6 +389,7 @@ const crumbs = [
     <div class="holdviews"><HoldDiagram slug={entry.id} /><HoldRear slug={entry.id} /></div>
   )}
   {d.rig && <BodyFrame move={d.rig} />}
+  {d.rig && <ErrorFrame move={d.rig} />}
   {d.alsoRig && <BodyFrame move={d.alsoRig} />}
   {d.pair && <PairFrame pairs={d.pair.split(',').map(s => s.trim())} />}
   {d.synchro && <SynchroFrame ids={d.synchro.split(',').map(s => s.trim())} />}

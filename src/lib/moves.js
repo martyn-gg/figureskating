@@ -3197,6 +3197,58 @@ const comboOf = (A, B, name, note) => {
       ...L.keys.filter(k => k.t >= 0.5).map(copyKey),
     ]};
 }
+/* WRONG-EDGE TAKEOFFS — 18/12/2026, the correct-against-error view (docs/roadmap.md).
+   ISU Technical Panel Handbook, Singles 2026/27, "Taking off from wrong edge (Flip/Lutz)":
+   a flip takes off from a back inside edge and a Lutz from a back outside edge, and the
+   panel calls "e" when the takeoff edge is definitely the other one. These are the same
+   jumps with only that changed: the entry edge rolls over in the last stretch before the
+   pick, so the tracing changes the side it curves on, and every other key is the correct
+   jump's own. Nothing else about the error is modelled, because nothing else about it is
+   in the handbook. `errorOf` on the correct move names its pair for ErrorFrame.
+
+   Verified against a coach: NO. */
+{
+  const roll = (m, name, note, path, from, edge, ph, feet = {}) => ({
+    name, note, path, radius: m.radius, duration: m.duration, speed: m.speed,
+    /* The lean goes with the edge. The skating foot's sideways offset is the lean: the
+       correct flip holds it at +16 on LBI, the correct Lutz at −15 on LBO. A rolled edge
+       is a shallow one, so after the roll the foot passes upright and goes only a third
+       of the way across. Fully mirrored, the hip outran the pinned pick (tools/reach.mjs,
+       108%) and the takeoff jumped sideways into the correct jump's flight keys. */
+    keys: m.keys.map(k => { const c = copyKey(k);
+      /* Only the takeoff edge: up to the first key in the air. The landing is the
+         correct jump's, on the other foot, and must not be touched. */
+      const air = m.keys.find(q => q.t > from && !q.skate)?.t ?? 1;
+      if (k.t >= from && k.t < air && k.skate) { c.edge = edge;
+        c[k.skate] = { ...c[k.skate], n: k.t < from + 0.06 ? 0 : -c[k.skate].n / 3 }; }
+      if (ph[k.t]) c.ph = ph[k.t];
+      /* Where the pick goes in, re-authored for the new curve (`feet`, by key time). */
+      for (const [foot, q] of Object.entries(feet[k.t] ?? {})) c[foot] = { ...c[foot], ...q };
+      return c; }),
+  });
+  const Lz = MOVES.lutz, F = MOVES.flip;
+  MOVES.lutzWrongEdge = roll(Lz, 'Lutz, taken off the wrong edge',
+    'The edge rolls to LBI before the pick · called "e"',
+    [ {kind:'arc', foot:'L', edge:'O', dir:'B', sweep:40, span:0.34, radius:280},
+      {kind:'arc', foot:'L', edge:'I', dir:'B', sweep:14, span:0.14, radius:160},
+      ...Lz.path.slice(1).map(g => ({ ...g })) ],
+    0.34, 'I',
+    { 0.385: 'The edge rolls over to the inside as the pick comes down',
+      0.465: 'Takeoff from the inside edge, turning with the curve' },
+    { 0.425: { R: { t: 40 } }, 0.465: { R: { t: 40, n: -9.9 } } });
+  MOVES.flipWrongEdge = roll(F, 'Flip, taken off the wrong edge',
+    'The edge rolls to LBO before the pick · called "e"',
+    [ ...F.path.slice(0, 2).map(g => ({ ...g })),
+      {kind:'arc', foot:'L', edge:'I', dir:'B', sweep:90, span:0.36},
+      {kind:'arc', foot:'L', edge:'O', dir:'B', sweep:12, span:0.12},
+      ...F.path.slice(3).map(g => ({ ...g })) ],
+    0.50, 'O',
+    { 0.555: 'The edge has rolled to the outside as the pick goes in',
+      0.58: 'Takeoff from the outside edge, against the curve' },
+    { 0.555: { R: { t: 36 } }, 0.58: { R: { t: 39.8, n: -16.1 } } });
+  Lz.errorOf = [{ move: 'lutzWrongEdge', label: 'Wrong edge', call: 'e' }];
+  F.errorOf = [{ move: 'flipWrongEdge', label: 'Wrong edge', call: 'e' }];
+}
 MOVES.doubleToeLoop = doubleOf(MOVES.toeLoop, 'Double toe loop',
   'RBO takeoff, off the left toe pick · two rotations · RBO landing');
 MOVES.doubleFlip = doubleOf(MOVES.flip, 'Double flip',
