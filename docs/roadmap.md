@@ -117,12 +117,25 @@ descriptions:
   turned out through the flight; the lurch had been speed) and, with them, the camel spin's
   entrances and the flying spin page.
 
-Still undrawn (`tools/drawn.mjs` says why): falling and getting up (no pose on the ice yet;
-Martyn has supplied a coach's video: fall to the side onto the hip, never backwards, then
-one knee and a hand, one foot down, push up from the knee), the choreographic spin and the
-choreographic and step sequences (no one pose), and the lifts, twists and throws (parked
-until readers ask). The back spin and two-foot spin still wait for entrances. A smoother
-arch (a second bend in the spine) if the single bend reads as angular.
+Later that evening: the back spin's entrance (a right forward inside three turn, coaches).
+
+## Next session, in Martyn's order (18/12/2026)
+
+1. The two-foot spin's entrance, from backward crossovers (Ice Skating Australia). Tried: the
+   crossovers' speed can be matched, but where the left foot has just crossed in front the
+   spin opens with the feet the other way round. Write the spin's opening from the crossover.
+2. Named elements, in the order the sources support: the Biellmann spin (ISU singles and pairs
+   handbooks, U.S. Figure Skating rulebook) then the Charlotte spiral (ISU synchro difficulty
+   groups). The Besti squat is in no governing body's document; leave it unless Martyn says.
+   The 'Tano and Rippon are arm variations, likely a variant on the Lutz page.
+3. Falling and getting up: two new contacts, a seat on the ice and a knee on the ice (the way
+   SIDE was added for the lunge). Martyn's coach's video: fall to the side onto the hip, never
+   backwards; one knee and a hand on the ice, one foot flat, push up from the knee.
+
+English Style waits: it is no longer practised (Martyn, 18/12/2026). Still undrawn by design:
+the choreographic spin and sequences (no one pose) and the lifts, twists and throws (parked
+until readers ask). A smoother arch (a second bend in the spine) if the single bend reads as
+angular.
 
 ## Also on the list, unordered
 
