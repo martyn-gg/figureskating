@@ -3559,8 +3559,17 @@ MOVES.progressive = {
    The back camel is the camel spin carried onto the right back outside edge. LBI and RBO
    turn the same way round, so the camel's path and every position on it serve unchanged;
    the skating foot becomes the right and the free foot the left, kept on its own side of
-   the body (n mirrored). The flying camel itself is not drawn yet: joining the straight
-   flight to the spin's first curve made the body lurch (continuity.mjs), see drawn.mjs.
+   the body (n mirrored). The flying camel itself is not drawn yet, see drawn.mjs.
+
+   WHAT THE FLYING CAMEL HAS TAUGHT, 18/12/2026, two sessions. (1) The lurch was speed: the
+   waltz jump is drawn at about 1.1 m/s and the camel's entrance arc at about 4.8. Laying
+   the waltz jump's take-off and flight positions on a path of the entrance's speed (an LFO
+   arc, a straight flight, a short 220 cm RBO arc easing into the 110 cm one) passes
+   continuity's path checks. (2) What is left is the free leg rising from the landing into
+   the camel. A straight leg behind with the foot flexed goes past freefoot's 60° below about
+   43° from vertical; the camel's own bent-knee shape, lowered, goes past it above about 64°;
+   pointing the straight leg's toe to the boot's 30° did not close the gap. The draft is in
+   the session notes; the next try should start from bootDir's free branch, not the keys.
    Verified against a coach: NO. */
 {
   const C = MOVES.camelSpin, side = f => f && { ...f, n: -f.n };
