@@ -97,6 +97,9 @@ export function edgeOf(pose, which) {
      runner is not merely out of the ice, it is pointing sideways out of it. There is
      no biting side to name and no colour to give the glyph. */
   if (on === 'boot') return null;
+  /* NOR A KNEE ON THE ICE (18/12/2026): the steel is behind it in the air, the boot stood
+     on its toe. */
+  if (on === 'knee') return null;
   /* A SKID HAS AN EDGE AND IT IS AUTHORED. It cannot be derived: secondFoot below
      works because both blades are on one circle, and a skidding blade is not on
      the circle at all — it is across it. But the edge is real and it is the whole
@@ -701,7 +704,11 @@ export function bootDir(pose, which, knee, foot){
     const d = pickDir(foot, foot.pitch || 0, foot.yaw || 0);
     if(d) return d;
   }
-  if(on){
+  /* A KNEE ON THE ICE IS NOT PLANTED (18/12/2026): the knee and shin lie on the ice and
+     the boot is square to the shin as any free boot is, which with the shin flat puts it
+     toe-down on the ice behind the knee. That is the kneeling pose, and it is why the
+     contact is the knee's and not the boot's. */
+  if(on && on !== 'knee'){
     /* PLANTED: ALONG THE TRACING, PLUS WHATEVER THE SKATER HAS TURNED THE FOOT —
        19/09/2026. Until then this was the tracing and nothing else: nought or a
        hundred and eighty, with no value in between, because a blade on the ice can
@@ -1375,10 +1382,12 @@ const lpP = (a,b,u)=>({t:lp(a.t,b.t,u),n:lp(a.n,b.n,u),z:lp(a.z,b.z,u),pitch:lp(
    numbers. `dir` is a state and carries, so it has to be fetched. */
 const arrivalOf = (a, b, which, move, t, u) => {
   const onA = onIceOf(a, which), onB = onIceOf(b, which);
-  if (!onA && onB) return { phase: 'arriving',  dir: (b[which] && b[which].dir) || b.dir,
+  /* `contact` names what the foot is arriving at or leaving (18/12/2026): a boot coming
+     off a knee on the ice is toe-down because the kneel was, and freefoot.mjs reads it. */
+  if (!onA && onB) return { phase: 'arriving',  contact: onB, dir: (b[which] && b[which].dir) || b.dir,
                             ...pickReach(onB, b[which], (b.t - t) * (move.duration || 1), u,
                                          (b.t - a.t) * (move.duration || 1)) };
-  if (onA && !onB) return { phase: 'departing', dir: (a[which] && a[which].dir) || a.dir,
+  if (onA && !onB) return { phase: 'departing', contact: onA, dir: (a[which] && a[which].dir) || a.dir,
                             ...pickReach(onA, a[which], (t - a.t) * (move.duration || 1), 1 - u,
                                          (b.t - a.t) * (move.duration || 1)) };
   return null;
@@ -1450,6 +1459,10 @@ function poseFree(move, t){
     sh: lpP(a.sh,b.sh,u), spine: lpP(spineOf(a),spineOf(b),u), L: foot('L'), R: foot('R'),
     LH: lpP(a.LH,b.LH,u), RH: lpP(a.RH,b.RH,u),
     skate: a.skate, edge: a.edge, dir: a.dir, ph: a.ph,
+    /* A SEAT HOLDS ACROSS A SPAN ONLY WHERE BOTH KEYS DECLARE IT, for the contact rule's
+       reason above: it is a claim that the pelvis is on the ice, and a span interpolating
+       away from it falsifies it. */
+    ...(a.seat && (u <= 0 || b.seat) ? { seat: true } : {}),
   };
   /* INSIDE A ONE-FOOT TURN the reference blade's yaw, its offset from the circle and
      its edge and direction all come from cuspAt, so they cannot disagree with the
@@ -1644,3 +1657,43 @@ export const trackedAt = (run, t) => {
            yaw: wrap180(-(run.head + lth - h.th) / D2R),
            edge: seg.kind === 'arc' ? seg.edge : null, dir: seg.dir };
 };
+
+/* ═══ a body on the ice ══════════════════════════════════════════
+   18/12/2026, for falling and getting up. Until today every contact this model could
+   express was a foot's: a blade, a skid, a pick or a boot on its side. A skater who has
+   sat down or knelt is touching the ice with something else, and a pose with no blade
+   down was read as airborne, so neither could be drawn.
+
+   TWO NEW CONTACTS, declared the way every other one is:
+
+     `seat: true` on a pose     the pelvis is on the ice. The hip is lowered to SEAT_Z or
+                                below; nothing else changes, because the hip is already
+                                the origin everything hangs off.
+     `onIce: 'knee'` on a foot  that leg's knee and shin lie on the ice. The authored point
+                                stays the blade's, as for a free foot, and the boot is built
+                                square to the shin (bootDir), so with the shin flat it
+                                stands on its toe behind the knee. What touches is the
+                                knee, so what is held to the ice is the knee (kneeOf), within
+                                KNEE_ON_ICE: the joint's centre sits a kneecap above it.
+
+   Neither has an edge, a lean or a tracing. A pose held up by either is GROUNDED
+   (groundedBy): not airborne, so it may have other contacts with no reference blade, the
+   way a pinned pick may. tools/twofoot.mjs holds both. */
+export const SEAT_Z = 16;                           // cm, the hip's highest point sitting
+export const KNEE_ON_ICE = 7;                       // cm, the knee joint above the ice when kneeling
+
+/** Where the knee is, hip-relative in the track frame: the leg solved to the ankle, as the
+    renderer draws it. */
+export const kneeOf = (pose, which) => {
+  const q = pose[which], hip = { t: 0, n: 0, z: pose.hipZ };
+  const k0 = twoBone(hip, q, THIGH, SHIN, kneeFace(pose, which));
+  const bd = bootDir(pose, which, k0, q);
+  const an = ankleOf(pose, which, bd, [k0.t - q.t, k0.n - q.n, k0.z - q.z]);
+  return twoBone(hip, an, THIGH, SHIN, kneeFace(pose, which));
+};
+
+/** What holds a pose up when no blade does: 'seat', the knees on the ice, or nothing. */
+export const groundedBy = pose => [
+  ...(pose.seat ? ['seat'] : []),
+  ...['L', 'R'].filter(w => onIceOf(pose, w) === 'knee').map(w => `${w} knee`),
+];

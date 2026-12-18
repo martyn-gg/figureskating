@@ -71,8 +71,11 @@
    file could not produce until 20/09/2026 because it had no per-frame assertion to
    produce it with.
 
+   18/12/2026, a body on the ice: --break=perch lifts every seat 20 cm (2, the two seated
+   keys) and --break=hover lifts every kneeling hip 20 cm (6, the kneeling keys).
+
        node tools/twofoot.mjs
-       node tools/twofoot.mjs --break=air|float|apart|sense|bis|carry|dip|stray|shared|drift|yaw
+       node tools/twofoot.mjs --break=air|float|apart|sense|bis|carry|dip|stray|shared|drift|yaw|perch|hover
 */
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -81,7 +84,7 @@ import { ROOT } from './_rig.mjs';
 import { MOVES } from '../src/lib/moves.js';
 import { lobeSense, secondFoot, label } from '../src/lib/skating.js';
 import { onIceOf, edgeOf, dirOf, edgesDown, runnersDown, contactsDown, buildPath, poseAt, CLEAR,
-         trackRuns, trackedAt, TRACK_AGREE } from '../src/lib/rig-math.js';
+         trackRuns, trackedAt, TRACK_AGREE, kneeOf, groundedBy, SEAT_Z, KNEE_ON_ICE } from '../src/lib/rig-math.js';
 
 const BREAK = (/--break=(\w+)/.exec(process.argv.join(' ')) || [])[1];
 /* CLEAR MOVED TO rig-math.js ON 20/09/2026 and is imported. It became load-bearing in
@@ -131,11 +134,26 @@ for (const [id, m] of Object.entries(MOVES))
        where it went in, and the pin is what makes it (rig-math.js, pinRuns). A blade,
        a skid or an unpinned pick under a pose with no reference blade still fails. */
     const pickAlone = touching.length && touching.every(w => onIceOf(k, w) === 'pick' && k[w].pin);
-    if (!k.skate && touching.length && !pickAlone)
+    /* GROUNDED — 18/12/2026, falling and getting up. A skater sitting on the ice or
+       kneeling on it is held up by something that is not a blade, so a pose with no
+       reference blade is not airborne if it is grounded, and may have other contacts. */
+    if (!k.skate && touching.length && !pickAlone && !groundedBy(k).length)
       fail(`${where(id, k)}: airborne, but ${touching.join(' and ')} claims contact with the ice`);
+    /* A SEAT IS ON THE ICE: the hip down to sitting height (--break=perch lifts it). */
+    if (k.seat && (BREAK === 'perch' ? k.hipZ + 20 : k.hipZ) > SEAT_Z)
+      fail(`${where(id, k)}: seated with the hip at ${k.hipZ} cm, above the ${SEAT_Z} a seat on the ice allows`);
 
     for (const w of ['L', 'R']) {
-      const z = k[w].z, on = onIceOf(k, w);
+      const on = onIceOf(k, w);
+      /* A KNEE ON THE ICE puts the knee there, not the foot: the boot stands on its toe
+         behind it (rig-math.js, *a body on the ice*). --break=hover raises the hip 20 cm. */
+      if (on === 'knee') {
+        const kz = kneeOf(BREAK === 'hover' ? { ...k, hipZ: k.hipZ + 20 } : k, w).z;
+        if (kz < 0 || kz > KNEE_ON_ICE)
+          fail(`${where(id, k)}: ${w} knee claimed on the ice with the knee at z=${kz.toFixed(1)}, outside 0-${KNEE_ON_ICE}`);
+        continue;
+      }
+      const z = k[w].z;
       if (on) {
         if (Math.abs(z) > ON_ICE)
           fail(`${where(id, k)}: ${w} is on the ice at z=${z} — more than ${ON_ICE} cm above it`);
@@ -233,6 +251,11 @@ for (const [id, m] of Object.entries(MOVES)) {
       if (!f) continue;
       const on = onIceOf(pose, w);
       if (f.arrival) handoverFrames++;
+      if (on === 'knee') {
+        const kz = kneeOf(pose, w).z;
+        if (kz < 0 || kz > KNEE_ON_ICE) fail(`${at}: ${w} knee claimed on the ice at z=${kz.toFixed(2)}`);
+        continue;
+      }
       if (on) {
         if (Math.abs(f.z) > ON_ICE)
           fail(`${at}: ${w} is claimed ${on} at z=${f.z.toFixed(2)} — more than ${ON_ICE} cm above the ice`);

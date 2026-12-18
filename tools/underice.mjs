@@ -148,6 +148,21 @@ const handover = {
          + 'the boot glyph still on the line it has just come off' },
   ],
 };
+/* 18/12/2026, falling and getting up. A kneeling boot stands on its toe behind the knee
+   (rig-math.js, *a body on the ice*), and that is the contact the rig names the knee's: the
+   toe is on the ice as the knee goes down and as it comes up again, and the glyph's pick
+   reaches through the line there, as a contacting boot's does. Declared at its depth, span
+   by span, so a pose that sinks further fails as DEEPER. The two blades leaving the ice from
+   the seat do the same for a few frames as they tip onto their toes. */
+const KNEEL = 'the toe of a kneeling boot on the ice as the knee goes down or comes up';
+handover.fallingAndGettingUp = [
+  { foot: 'L', from: 0.430, to: 0.437, cm: 0.6, why: 'the left blade tipping onto its toe as it leaves the ice from the seat' },
+  { foot: 'R', from: 0.428, to: 0.437, cm: 0.4, why: 'the right blade tipping onto its toe as it leaves the ice from the seat' },
+  { foot: 'L', from: 0.543, to: 0.580, cm: 0.2, why: KNEEL },
+  { foot: 'R', from: 0.543, to: 0.607, cm: 2.2, why: KNEEL },
+  { foot: 'R', from: 0.641, to: 0.648, cm: 0.6, why: 'the right blade coming down flat between the hands, the frame before it lands' },
+  { foot: 'L', from: 0.880, to: 0.882, cm: 0.0, why: 'the left blade coming down beside the right, the frame before it lands' },
+];
 /* Session 34, the backward crossovers: the frame after the outside foot leaves the end of
    its push, three times, the boot glyph a millimetre through the line it has just come off.
    The departure case above, on a blade that was pushing with its heel turned out. */

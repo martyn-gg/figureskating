@@ -38,13 +38,14 @@
 
        node tools/blade.mjs
        node tools/blade.mjs --break=slack|lie|hover|shallow
+18/12/2026: --break=kneel puts every kneeling runner on the ice, 6 poses.
 */
 import { MOVES } from '../src/lib/moves.js';
 import { MAX_BLADE_PITCH, contactAlong, bladeZone, contactsDown, onIceOf, soleEdgeZ,
          THIGH, SHIN, anterior, twoBone, kneeFace, bootDir, ankleOf } from '../src/lib/rig-math.js';
 
 const BREAK = (/--break=(\w+)/.exec(process.argv.join(' ')) || [])[1];
-let bad = 0, blades = 0, picks = 0, sides = 0;
+let bad = 0, blades = 0, picks = 0, sides = 0, kneels = 0;
 console.log(`boot pitch against what a rockered blade allows (±${MAX_BLADE_PITCH.toFixed(1)}°)` +
   `${BREAK ? `, broken on purpose: ${BREAK}` : ''}\n`);
 
@@ -107,6 +108,16 @@ for (const [key, m] of Object.entries(MOVES))
         if (!(zz > 1e-9)) {
           bad++; console.log(line + '   ← declared on its side, but the runner still reaches the ice'); continue;
         }
+      } else if (on === 'knee') {
+        /* A KNEE ON THE ICE — 18/12/2026, the boot-on-its-side case one contact along, and
+           named here for the same reason: falling through would have judged it as a pick.
+           What touches is the knee, held to the ice by tools/twofoot.mjs. What this file
+           holds is the other half: the runner is clear of the ice, standing up behind the
+           knee, because a kneel with the blade still down is a lunge with a better name. */
+        kneels++;
+        if (!((BREAK === 'kneel' ? 0 : q.z) > 1e-9)) {
+          bad++; console.log(line + '   ← declared on its knee, but the runner still reaches the ice'); continue;
+        }
       } else {
         picks++;
         /* Toe down only. The other way round bladeZone says "off the heel", and
@@ -118,7 +129,7 @@ for (const [key, m] of Object.entries(MOVES))
       console.log(line);
     }
 
-console.log(`\n${blades} blades, ${picks} picks and ${sides} boots on their side, across the keyframes`);
+console.log(`\n${blades} blades, ${picks} picks, ${sides} boots on their side and ${kneels} knees on the ice, across the keyframes`);
 console.log(bad
   ? `\n${bad} pose${bad === 1 ? '' : 's'} whose geometry and whose declared contact disagree`
   : '\nevery blade is somewhere real on its rocker, every pick is past where a blade can reach,\nand every boot on its side has its sole on the ice and its runner clear of it');

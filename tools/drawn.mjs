@@ -67,8 +67,8 @@ const cannotDraw = {
   /* THE PAGES SESSION 32 ADDED FROM docs/gaps-grades.md, each with what the rig lacks.
      None of them has a rig that fits, which was the brief's condition for drawing one. */
   'choreographic-spin':          'any position by the skater\'s choice: there is no one pose to draw',
-  /* Re-swept 18/12/2026: still undrawn, each for something the rig does not have yet. */
-  'falling-and-getting-up':      'tried 18/12/2026 from a coach\'s video: needs a seat on the ice and a knee on the ice as contacts; with no blade down the rig reads the skater as airborne, and a kneeling shin points the free boot at the ice',
+  /* 'falling-and-getting-up' waited for a seat and a knee on the ice as contacts, and has
+     them since 18/12/2026 (rig-math.js, *a body on the ice*). */
 };
 
 /* THE PAIRS PAGES — 17/12/2026, the watcher's guide. Each draws nothing until the

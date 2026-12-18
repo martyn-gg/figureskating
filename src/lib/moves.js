@@ -3763,6 +3763,78 @@ MOVES.progressive = {
     ] };
 }
 /* END CHARLOTTE */
+/* FALLING AND GETTING UP — 18/12/2026. Ice Skating Australia and KiwiSkate: sink into a dip
+   with the arms in, sit down to one side of the bottom, roll forwards onto hands and knees,
+   bring the feet up, stand. Martyn's coach, the same order with the detail of the getting up
+   (the guidance only): fall to the side onto the hip, never backwards; then one knee and a
+   hand on the ice and one foot flat, and push up from that knee with a hand on it.
+
+   It needed two contacts the rig did not have (rig-math.js, *a body on the ice*): the seat,
+   and a knee on the ice. Drawn falling to the left from a slow two-foot glide; every pose is
+   facing the way the skater was going, which is the "roll forwards" of both documents.
+   - the glide and the dip, the hands coming in to the chest
+   - sitting down to the left: the hip goes down and a little to the side of the feet,
+     which stay on the ice and so travel inwards hip-relative (+n); no further than the
+     sole's edge while the skater is still on the blades (lean.mjs)
+   - seated, the knees up and the blades on the ice in front (seat, no reference blade)
+   - rolling forwards over the feet, then on hands and knees (both knees on the ice)
+   - the right foot up flat between the hands; the right hand onto the right knee
+   - pushing up from it, the right blade the reference again, the left knee leaving the ice
+   - standing on two feet.
+   The roll has no contact in it for the span between sitting and kneeling, where the hands
+   are really on the ice: the rig has no contact for a hand, and the span is short.
+   Verified against a coach: guidance from one video, not the pose. */
+{
+  const HZ = 96, chest = (t, n, z) => ({ LH: PH(t, n - 9, z), RH: PH(t, n + 9, z) });
+  const base = { hipYaw: 0, shYaw: 0, dir: 'F', edge: null };
+  const KN = (t, n, z) => ({ ...P(t, n, z, 0, 0), onIce: 'knee' });
+  MOVES.fallingAndGettingUp = {
+    name: 'Falling and getting up',
+    note: 'a dip, sitting down to the left, onto hands and knees, one foot up, pushing up from the knee, standing',
+    path: [{ kind: 'line', len: 150, span: 1.6 }, { kind: 'line', len: 40, span: 1.0 }, { kind: 'line', len: 3, span: 7.4 }],
+    radius: 200, duration: 10,
+    /* 160 frames a second, five times the default: a boot going down onto a kneel and
+       coming off it turns through near vertical in a fraction of a second, and the top
+       view's heading is only smooth there if the frames are close together. */
+    frames: 1600,
+    keys: [
+      { ...base, t: 0, ph: 'Gliding on two feet', hipZ: HZ, sh: P(-1, 0, 148),
+        L: P(0, -7, 0, -0.5), R: ON(0, 7, 0, -0.5), skate: 'L' },
+      { ...base, t: 0.08, ph: 'Bending the knees, the hands coming in to the chest', hipZ: 80, sh: P(8, 0, 128),
+        L: P(20, -7, 0, -0.5), R: ON(20, 7, 0, -0.5), skate: 'L', ...chest(22, 0, 120) },
+      { ...base, t: 0.16, ph: 'Down in the dip, the arms in', hipZ: 64, sh: P(14, 0, 112),
+        L: P(30, -7, 0, -0.5), R: ON(30, 7, 0, -0.5), skate: 'L', ...chest(28, 0, 104) },
+      { ...base, t: 0.26, ph: 'Sitting down to the left side, not backwards', hipZ: 34, shYaw: -6, sh: P(6, -6, 82),
+        L: P(36, 0, 0, -0.5), R: ON(36, 14, 0, -0.5), skate: 'L', ...chest(18, -4, 74) },
+      { ...base, t: 0.34, ph: 'Sitting on the ice, on the left hip', hipZ: 12, shYaw: -8, sh: P(-6, -6, 60),
+        L: ON(24, 0, 0, -0.5), R: ON(24, 14, 0, -0.5), skate: null, seat: true, ...chest(6, -6, 52) },
+      { ...base, t: 0.42, ph: 'Sitting, the knees up and the arms in', hipZ: 12, shYaw: -8, sh: P(-6, -6, 60),
+        L: ON(24, 0, 0, -0.5), R: ON(24, 14, 0, -0.5), skate: null, seat: true, ...chest(6, -6, 52) },
+      { ...base, t: 0.47, ph: 'Rolling forwards over the feet, the hands reaching for the ice', hipZ: 34, sh: P(34, 0, 58),
+        L: { ...P(22, -10, 22, 0, 0), turnout: 40 }, R: { ...P(22, 10, 22, 0, 0), turnout: 40 }, skate: null, LH: PH(52, -16, 14), RH: PH(52, 16, 14) },
+      { ...base, t: 0.58, ph: 'On hands and knees', hipZ: 48, sh: P(46, 0, 52),
+        L: KN(-54, -9, 20), R: KN(-54, 9, 20), skate: null, LH: PH(50, -16, 2), RH: PH(50, 16, 2) },
+      /* The knee leaves the ice before the blade takes it: two different contacts are not
+         one, and a contact carried across a span stays where the span leaves it. */
+      { ...base, t: 0.62, ph: 'The right knee lifting, the foot coming forward', hipZ: 50, sh: P(46, 0, 54),
+        L: KN(-54, -9, 20), R: { ...P(30, 9, 12, 0, 0), turnout: 40 }, skate: null, LH: PH(50, -16, 2), RH: PH(50, 16, 2) },
+      { ...base, t: 0.66, ph: 'The right foot up, flat on the ice between the hands', hipZ: 50, sh: P(44, 0, 56),
+        L: KN(-54, -9, 20), R: ON(34, 8, 0, -0.5), skate: null, LH: PH(50, -16, 2), RH: PH(50, 16, 2) },
+      { ...base, t: 0.74, ph: 'The left knee and left hand on the ice, the right hand on the right knee', hipZ: 50, sh: P(38, 0, 66),
+        L: KN(-54, -9, 20), R: ON(34, 8, 0, -0.5), skate: null, LH: PH(50, -16, 2), RH: PH(42, 8, 54) },
+      { ...base, t: 0.79, ph: 'Pressing down on the right knee, the left hand leaving the ice', hipZ: 50, sh: P(32, 0, 78),
+        L: KN(-54, -9, 20), R: ON(34, 8, 0, -0.5), skate: 'R', LH: PH(44, -20, 30), RH: PH(40, 8, 54) },
+      { ...base, t: 0.815, ph: 'Rising on the right foot, the left foot swinging through', hipZ: 67, sh: P(25, 0, 104),
+        L: { ...P(8, -9, 28, 0, 0), turnout: 40 }, R: ON(30, 7, 0, -0.5), skate: 'R', LH: PH(34, -22, 76), RH: PH(36, 8, 53) },
+      { ...base, t: 0.84, ph: 'Pushing up from the right knee, the left foot coming forward', hipZ: 74, sh: P(20, 0, 116),
+        L: P(26, -9, 10, 0, 0), R: P(24, 6, 0, -0.5), skate: 'R', LH: PH(28, -22, 92), RH: PH(34, 8, 53) },
+      { ...base, t: 0.92, ph: 'Standing up, the left blade down beside the right', hipZ: 90, sh: P(4, 0, 140),
+        L: ON(2, -7, 0, -0.5), R: P(2, 7, 0, -0.5), skate: 'R' },
+      { ...base, t: 1, ph: 'Standing on two feet', hipZ: HZ, sh: P(-1, 0, 148),
+        L: ON(0, -7, 0, -0.5), R: P(0, 7, 0, -0.5), skate: 'R' },
+    ] };
+}
+/* END FALLING */
 /* THE HOCKEY STOP — 18/12/2026, re-swept at Martyn's request. Ruled out on 19/09/2026
    (tools/drawn.mjs) when the knee faced wherever the hip yaw pointed; since Session 31 it
    follows its own foot, and the two-foot turn showed both blades can skid at ninety

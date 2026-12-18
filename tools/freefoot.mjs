@@ -50,6 +50,7 @@
 
        node tools/freefoot.mjs
        node tools/freefoot.mjs --break=point|standing|long
+18/12/2026: --break=kneel measures the boots going to and from a knee on the ice, 4 runs.
 */
 import { MOVES } from '../src/lib/moves.js';
 import { THIGH, SHIN, D2R, ANKLE_MAX, anterior, twoBone, kneeFace, bootDir, ankleOf, buildPath, poseAt,
@@ -63,7 +64,7 @@ const LIMIT = 60;
    (rig-math.js bootDir): with the toe back towards the skater the reach is the free leg's
    ordinary 40 to 55, and the excuse was taken out the same day. Written here so it is not
    put back for the same symptom. */
-let bad = 0, glyphs = 0;
+let bad = 0, glyphs = 0, kneeling = 0;
 /* --break=long carries the pin on into the release key, so the pick is held while the
    hip goes on past it — the pose a skater cannot make, and the per-frame ankle below
    must say so. */
@@ -100,6 +101,12 @@ for (const [key, m] of Object.entries(MOVES)) {
          `=== 'blade'` would do the same to a picked foot, which IS pointed steeply
          past this limit, deliberately, because that is what a pick is. */
       if (onIceOf(pose, w)) { flush(); continue; }
+      /* A BOOT COMING OFF A KNEE ON THE ICE, OR GOING DOWN ONTO ONE (18/12/2026): the
+         kneel stands the boot on its toe behind the knee (rig-math.js, *a body on the
+         ice*), so the span either side of it carries that boot and is not a pointe.
+         Only that span: the key either side is where the claim is made, and twofoot.mjs
+         holds the knee to the ice there. --break=kneel measures these too. */
+      if (pose[w] && pose[w].arrival && pose[w].arrival.contact === 'knee' && BREAK !== 'kneel') { flush(); kneeling++; continue; }
       glyphs++;
       const q = pose[w];
       const kn = twoBone({ t: 0, n: 0, z: pose.hipZ }, q, THIGH, SHIN, kneeFace(pose, w));
@@ -185,7 +192,7 @@ for (const [key, m] of Object.entries(MOVES))
       }
     }
 
-console.log(`\n${glyphs} free-boot frames measured, ${authored} authored ankle angles, ${picks} frames on a pick`);
+console.log(`\n${glyphs} free-boot frames measured (${kneeling} going to or from a knee on the ice), ${authored} authored ankle angles, ${picks} frames on a pick`);
 console.log(bad
   ? `${bad} stretch${bad === 1 ? '' : 'es'} of frames too steep — raise or extend the foot, not the constant`
   : 'every free boot sits at a plausible angle, in every frame');

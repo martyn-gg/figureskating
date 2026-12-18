@@ -267,7 +267,8 @@ function bootSide(edge, contact, along, foot, release = false){
        is the only mark in this file that means "not one place". */
     g.appendChild(el('line',{x1:-11,y1:5.4,x2:17,y2:5.4,stroke:'var(--ink)',
       'stroke-width':1.8,'stroke-linecap':'round',opacity:.85}));
-  } else if(weight){
+  } else if(weight && contact !== 'knee'){
+    /* A KNEE ON THE ICE is ringed at the knee, not here: the blade is in the air behind it. */
     g.appendChild(el('circle',{cx:along.toFixed(2),cy:(picked?PICK_TOOTH_Y:bladeY(along)).toFixed(2),r:2.6,
       fill:'none',stroke:'var(--ink)','stroke-width':1.3,opacity:.85}));
   }
@@ -1003,6 +1004,11 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
           g.appendChild(el('circle',{cx:kp.x,cy:kp.y,r:wid*0.62,fill:'var(--ice)',
             stroke:LIMB,'stroke-width':onIce?2.2:1.7}));
         }
+        /* The knee is the contact when it is on the ice (rig-math.js, *a body on the ice*):
+           ringed where it touches, the way a blade is ringed at its contact. */
+        if (contact === 'knee' && mode !== 'top')
+          g.appendChild(el('circle',{cx:kp.x,cy:H(0),r:3.2,fill:'none',stroke:'var(--ink)',
+            'stroke-width':1.3,opacity:.85,'data-contact':'knee'}));
 
         /* data-boot and data-foot for tools/boot.mjs, on the same argument that
            put data-limb on the legs: role and side are facts the renderer knows
