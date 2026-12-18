@@ -3580,7 +3580,7 @@ MOVES.progressive = {
    The back camel is the camel spin carried onto the right back outside edge. LBI and RBO
    turn the same way round, so the camel's path and every position on it serve unchanged;
    the skating foot becomes the right and the free foot the left, kept on its own side of
-   the body (n mirrored). The flying camel itself is not drawn yet, see drawn.mjs.
+   the body (n mirrored). The flying camel is drawn below (THE FLYING CAMEL, from a coach's video).
 
    WHAT THE FLYING CAMEL HAS TAUGHT, 18/12/2026, two sessions. (1) The lurch was speed: the
    waltz jump is drawn at about 1.1 m/s and the camel's entrance arc at about 4.8. Laying
@@ -3589,8 +3589,9 @@ MOVES.progressive = {
    continuity's path checks. (2) What is left is the free leg rising from the landing into
    the camel. A straight leg behind with the foot flexed goes past freefoot's 60° below about
    43° from vertical; the camel's own bent-knee shape, lowered, goes past it above about 64°;
-   pointing the straight leg's toe to the boot's 30° did not close the gap. The draft is in
-   the session notes; the next try should start from bootDir's free branch, not the keys.
+   pointing the straight leg's toe to the boot's 30° did not close the gap. SOLVED the same
+   evening: the free leg could not turn out at the hip (rig-math.js, freeTurnFace), and the
+   flight was the waltz jump's, upright, where the coach's is the forward camel's.
    Verified against a coach: NO. */
 {
   const C = MOVES.camelSpin, side = f => f && { ...f, n: -f.n };
@@ -3906,6 +3907,78 @@ export const withEntry = (entry, core, name, note, extra = {}, keep = 'core') =>
   MOVES.crossStrokes = m;
 }
 /* END CROSS STROKES */
+/* THE FLYING CAMEL — 18/12/2026, from a coach's video Martyn transcribed and screenshotted
+   (the guidance only). The preparation on the forward outside edge is the forward camel
+   itself: knee bent, body forward, the free leg held back and turned out, the hips back.
+   Then the kick and the jump, the body staying forward ("too upright ... flying like an
+   Axel or waltz jump" is the first mistake she names), the left leg coming up behind,
+   turned out, and staying at that height through the landing on the right back outside
+   edge, into the back camel. No dropping the body or the leg on landing (her second).
+   Speed: the whole entrance runs at the back camel's entrance speed, the lurch the first
+   attempts had (moves.js, THE BACK CAMEL). Positions are written in the body's own frame
+   (forward, to the side, height) and turned into the track's by the hips' yaw, so the
+   half turn in the air carries them round. Verified against a coach: NO. */
+{
+  const C = MOVES.backCamelSpin, c0 = C.keys[0];
+  const V = 110 * Math.PI / C.path[0].span;
+  const segs = [
+    { kind: 'arc', foot: 'L', edge: 'O', dir: 'F', sweep: 50, radius: 300 },
+    { kind: 'line', len: 190 },
+    { kind: 'arc', foot: 'R', edge: 'O', dir: 'B', sweep: 30, radius: 220 },
+  ].map(g => ({ ...g, span: (g.kind === 'line' ? g.len : g.radius * g.sweep * Math.PI / 180) / V }));
+  const D = segs.reduce((a, g) => a + g.span, 0);
+  const b0 = segs[0].span / D, b1 = (segs[0].span + segs[1].span) / D;
+  /* body frame to track frame: fwd along the hips' facing, side to the skater's right */
+  const B = (h, fwd, side, z, extra = {}) => { const A = anterior(h), R = lateral(h);
+    return { ...P(+(A[0] * fwd + R[0] * side).toFixed(1), +(A[1] * fwd + R[1] * side).toFixed(1), z), ...extra }; };
+  const SH = (h, z) => B(h, 30, 0, z + 42);
+  const Lside = Math.sign(c0.L.n * lateral(180)[1]) * Math.abs(c0.L.n);   // the camel's free foot's side, in the body frame
+  const base = { arm: [62, 4, 12] };
+  const keys = [
+    { ...base, t: 0, ph: 'Forward outside edge in a forward camel: the knee bent, the body forward, the right leg held back',
+      hipZ: 92, hipYaw: 0, shYaw: 0, sh: SH(0, 92), L: P(8, 12, 0, -0.5), R: B(0, -70, 14, 98, { point: 24, turnout: 50 }),
+      skate: 'L', edge: 'O', dir: 'F' },
+    { ...base, t: +(0.6 * b0).toFixed(5), ph: 'The knee bending deeper, the hips held back',
+      hipZ: 90, hipYaw: 0, shYaw: 0, sh: SH(0, 90), L: P(9, 12, 0, -0.5), R: B(0, -66, 14, 90, { point: 24, turnout: 50 }),
+      skate: 'L', edge: 'O', dir: 'F' },
+    { ...base, t: +(0.78 * b0).toFixed(5), ph: 'The kick beginning: the right leg sweeping down, long and turned out',
+      hipZ: 89, hipYaw: 3, shYaw: 3, sh: SH(3, 89), L: P(8, 11, 0, -0.5), R: B(3, -61, 15, 89 - 51, { point: 0, turnout: 55 }),
+      skate: 'L', edge: 'O', dir: 'F' },
+    { ...base, t: +(0.92 * b0).toFixed(5), ph: 'The kick: the right leg swinging through, the body still forward',
+      hipZ: 93, hipYaw: 8, shYaw: 8, sh: SH(8, 93), L: P(9, 10, 0, 1.5), R: B(8, -16, 16, 22, { point: 0, turnout: 45 }),
+      skate: 'L', edge: 'O', dir: 'F' },
+    /* The flight, sampled every sixth of it: a key every 26 degrees of rotation, so nothing
+       written in the body's frame is cut short by a straight blend across the turn. */
+    ...[0, 1, 2, 3, 4, 5].map(i => { const u = i / 6, h = 24 + 156 * u, e = u * u * (3 - 2 * u);
+      const z = 100 + 48 * u * (1 - u) - 4 * u;
+      return { ...base, t: +(b0 + u * (b1 - b0)).toFixed(5),
+        ph: i === 0 ? 'Off the ice, the left leg beginning to rise behind' : 'Turning in the air, the left leg up behind and turned out, the body level',
+        hipZ: +z.toFixed(1), hipYaw: +h.toFixed(1), shYaw: +h.toFixed(1), sh: SH(h, z),
+        /* the left leg swept on an arc about the hip at a steady length, from under the body
+           to the camel's height behind; the right hanging long under the body for the landing */
+        L: (() => { const ang = (12 + 92 * e) * Math.PI / 180, r = 82 - 6 * e;
+          return B(h, -r * Math.sin(ang), -10 + (Lside + 10) * e, +(z - r * Math.cos(ang)).toFixed(1),
+            { point: +(24 * Math.max(0, (e - 0.5) / 0.5)).toFixed(1), turnout: +(36 + 24 * e).toFixed(1) }); })(),
+        R: B(h, 6, 14, +(z - 80).toFixed(1), { turnout: +(40 * (1 - e)).toFixed(1) }),
+        skate: null, edge: null, dir: 'F' }; }),
+    { ...copyKey(c0), t: +b1.toFixed(5), ph: 'Landing on the right back outside edge, the left leg still up',
+      hipZ: 96, sh: SH(180, 96), L: { ...c0.L, z: c0.L.z - 6, turnout: 40 } },
+    { ...copyKey(c0), t: 1 },
+  ];
+  const entry = { name: 'Flying camel entrance', path: segs, radius: 300, duration: +D.toFixed(4), keys };
+  MOVES.flyingCamelSpin = withEntry(entry, C, 'Flying camel spin',
+    'forward outside edge in a forward camel, the kick and the jump, landing on the right back outside edge in the back camel',
+    {}, 'core');
+  /* No straightening up on landing: the back camel's own opening positions are upright, which
+     on its own page is the entrance, and here would be the jerk the coach warns about. Until
+     the camel position itself, the body stays forward at the camel's lean. */
+  {
+    const F = MOVES.flyingCamelSpin, land = F.entrance.at, camelK = F.keys.find(k => k.t > land && /^Camel/.test(k.ph));
+    for (const k of F.keys) if (k.t >= land - 1e-9 && k.t < camelK.t) k.sh = { ...camelK.sh, z: k.hipZ + (camelK.sh.z - camelK.hipZ) };
+  }
+  MOVES.flyingCamelSpin.turnout = { out: 60, why: 'the flying camel holds the free leg up and turned out through the kick and the flight, as the coach asks' };
+}
+/* END FLYING CAMEL */
 /* POWER PULLS — 18/12/2026. US Figure Skating's skater checklist for the move: three power
    pulls BI-BO-BI, a change of edge, then a quick back outside rocker and a quick forward
    outside rocker, the set repeated down the diagonal. Built from pieces already drawn: the
@@ -4073,6 +4146,8 @@ export const ENTRIES = {
   /* The Euler is skated between two jumps, so its back outside edge is the landing edge of
      the jump before it (18/12/2026). */
   euler:    { join: 0, list: [{ id: 'edge',  name: 'Back outside edge, the landing of the jump before' }] },
+  /* The flying camel's take-off edge is skated as a forward camel (a coach's video, 18/12/2026). */
+  flyingCamelSpin: { join: 0, list: [{ id: 'camel', name: 'Forward outside edge in a forward camel' }] },
 };
 /* Variants: built, named and added to MOVES. */
 for (const [id, E] of Object.entries(ENTRIES)) {

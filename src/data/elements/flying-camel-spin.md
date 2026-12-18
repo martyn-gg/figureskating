@@ -2,6 +2,7 @@
 name: Flying camel spin
 kind: spin
 summary: "A flying spin that lands in a camel, the free leg back and above the hip within two revolutions of landing."
+rig: flyingCamelSpin
 aliases: ["flying camel"]
 prerequisites: [flying-spin, camel-spin]
 sourceUrl: https://www.isu.org/figure-skating-rules
