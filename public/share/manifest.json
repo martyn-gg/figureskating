@@ -105,7 +105,7 @@
  "elements/flip-euler-salchow": "a3586d83b849",
  "elements/flip-loop": "e123d4061572",
  "elements/flip-toe-loop": "34fac459cc2e",
- "elements/flying-camel-spin": "41305f98acdc",
+ "elements/flying-camel-spin": "71d13b914db1",
  "elements/flying-spin": "077f0dd5d98e",
  "elements/forward-stroking": "272942ebce69",
  "elements/fourteenstep": "29f254af27bf",
@@ -575,5 +575,6 @@
  "grades/skate-canada-star-pairs": "6a48e119e7f7",
  "grades/skate-canada-star-synchro": "23cbd7cdbdb0",
  "elements/baby-blues": "8ec71a8ca30d",
- "elements/outside-ina-bauer": "05e483d54667"
+ "elements/outside-ina-bauer": "05e483d54667",
+ "elements/layback-ina-bauer": "022e7c4c58b8"
 }
