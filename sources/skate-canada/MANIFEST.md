@@ -64,3 +64,32 @@ Skate Canada web page meets that.
 - Still behind the member login (checked 18/12/2026, "You must login to view this content"):
   CanSkate Element Descriptions and Requirements (updated 06/08/2024), the STAR assessment
   sheets, the resource guides.
+
+### What each section of the STAR rules page feeds (18/12/2026)
+
+The local copy (`star-competition-program-requirements.html` and `.txt`, last updated
+20/11/2026 on Skate Canada's side) is kept here, untracked, for reference. Its sections:
+
+| Section | Grade page | Notes |
+|---|---|---|
+| Freeskate, STAR 1 to Gold Program | `grades/skate-canada-star/` | Every element linked. No page: creative expression routine, backward inside S step, artistic spin; triples not drawn |
+| Pairs: Introductory, Open | `grades/skate-canada-star-pairs/` | Pivot figure linked to the death spiral page |
+| Ice dance: pattern dances STAR 2/3 to Diamond, solo pattern, partnered and solo free dance, open solo rhythm dance | `grades/skate-canada-star-dance/` | Solo free dance not laid out. No page: Baby Blues, solo short edge element |
+| Artistic: STAR 5, 7, 9, Gold | `grades/skate-canada-star-artistic/` | No page: artistic spin |
+| Elements: individual and team, STAR 2 to Gold and Open | `grades/skate-canada-star-elements/` | Open category not laid out |
+| Synchro: STAR 3, 4, 6, 8, Gold, Open | `grades/skate-canada-star-synchro/` | Assessment detail is in the *Synchronized Skating Assess to Standard* guide, a product page |
+| Showcase 1 to 4, Creative Improv 1 to 4 | not used | Performance events with no required elements; prerequisites and lengths only |
+
+The page's own glossary ("Terms used") defines the elements in Skate Canada's words, and is
+the place to check a Canadian term before writing it.
+
+### Other official Skate Canada pages, checked 18/12/2026
+
+- info.skatecanada.ca, CanSkate guide (guides/329): public, but every resource links to a
+  program.skatecanada.ca product page that needs a login: CanSkate Element Descriptions and
+  Requirements (updated 06/08/2024), the lesson plan and circuits guide, the delivery
+  standards.
+- program.skatecanada.ca: STAR assessment sheets (skills updated 16/04/2026, dance 05/02/2026,
+  freeskate 19/08/2026), resource guides and exercise patterns. All "You must login".
+- noticeboard.skatecanada.ca, 10/09/2025: all STARSkate skaters first complete CanSkate to
+  stage 6.
