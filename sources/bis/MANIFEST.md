@@ -314,3 +314,31 @@ asks for one, so no page should ever cite them.
 - **The 2026-27 Singles Event Structure**, to settle the championship table above.
 - The **short-programme** criteria blocks for National 6, 7 and 8 are in the current
   document and have not been read.
+
+## 18/12/2026 — what is held now, and what reads it
+
+The sections above were written before synchro and ice dance were in scope. Both are now
+covered as watcher's guides, so "Out of scope" no longer applies to the synchro criteria.
+
+- `Singles Generic Criteria 2026-2027 Jun 26.pdf` — the National tests, `tests/bis-national-N`,
+  held to it by `tools/national.mjs`; also `watching/singles/`.
+- `Synchro Criteria 2026-2027 updated 10-12-2026.pdf` — `watching/synchro/`. Replaces
+  `Synchro Criteria 2026-2027v1.pdf` (12/05/2026): advanced novice became 9 to 16 skaters and
+  the BIS Cup categories moved into the British Championships.
+- `Ice Dance Manual May 2026.pdf` — the Gold Star list on the Golden Waltz page.
+- `BIS Solo Ice Dance Criteria 2627 Update 19 Nov.pdf` — the current solo dance criteria.
+  Supersedes `… Update Nov26.pdf` (14/11) and `BIS Solo Ice Dance National Criteria 2627.pdf`
+  (August). Nothing on the site reads solo dance yet.
+- `Adult Dance Criteria 26-27 V2.pdf` — adult couples and solo dance. Not read yet.
+- `Skate UK - Dispensation - FUNDAMENTALS 1-8.pdf` — **every exercise of Skate UK Fundamentals
+  1 to 8**, with three adapted versions of each. Public, so the bottom of the British ladder
+  can be laid out after all (see the Skills page's note that Fundamentals was a paid booklet).
+- `SP Performance Pathway 2026-27 1.10.26.pdf`, `Ice Dance Performance Pathway 2026-27.pdf`,
+  `Solo Ice Dance Squad Information 2026-27.pdf`, `Assistant Coach Criteria July 2025.pdf` —
+  squads and coaching. Out of scope.
+
+Duplicates removed 18/12/2026 after a byte-for-byte check.
+
+Still wanted: the couples (ice dance) criteria for 2026/27 (not yet published; we hold
+`Couples Generic Criteria 2525`), anything on pairs tests, and anything current on English
+Style.

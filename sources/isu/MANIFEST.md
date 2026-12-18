@@ -23,9 +23,7 @@ Rules and ISU Communications".
 | `IDTC-2026-27-Q-A-Clarification-…pdf` | Ice Dance Q&A | Not yet read |
 | `SP-New-RTD-guidelines-…pdf`, `SP-Thinking-words…pdf`, `SPComponentCharts…pdf`, `Componentschart…pdf`, `SPWhoisresponsibleforDeductions…pdf` | Components and deductions material | **Probably out of scope.** `docs/gaps-competition.md` rules levels and features out: this is a field guide to what an element *is*, and a level is a judging outcome |
 
-Two files are duplicates with a `(1)` suffix — the Singles handbook and the 2026-27
-referees handbook. Harmless; `device_bash` cannot delete, so they stay until someone
-removes them by hand.
+The duplicates with a `(1)` suffix were removed on 18/12/2026 after a byte-for-byte check.
 
 ## What is quoted from these, and what is not
 
@@ -42,3 +40,17 @@ source. Nothing else is reproduced: element pages carry shape and purpose in our
   requirements — this is the second ladder `docs/gaps-competition.md` said the guide did
   not know existed. **Read it before writing any spin page.**
 - Whatever BIS publishes on well-balanced programme requirements per category.
+
+## 18/12/2026 — added since, and what reads them
+
+| File | What it is | Read by |
+|---|---|---|
+| `2786-SinglesPairs-SOV-Update-260602-…pdf` (and `_with_notes`) | Singles & pairs scale of values 2026/27 | `watching/singles/`, `watching/pairs/` |
+| `ISU_2788-SP-Levels-and-GOE-…pdf` | Singles & pairs levels and GOE 2026/27 | the same |
+| `2770-SP-Novice-Guidelines-…pdf` | Novice singles & pairs 2026/27 | the variety bonus on the National 4 to 6 pages |
+| `2779`, `2784`, `2776`, `2787`, `2792` | Synchro: programme content, Synchro9, scale of values, difficulty groups, GOE | the Synchro tab and `watching/synchro/` |
+| `2026-SYS-Sports-Rules-…pdf` | ISU Sports Rules, Synchronized Skating 2026 | Not yet read; the element definitions were taken from the US rulebook's rule 9130, which follows them |
+| `SyS-Tech-Handbook-2026-2027-May-27-…pdf` | Synchro technical panel handbook | Not yet read |
+| `ISU_2795`, `ISU_2797`, `ISU_2798`, `ISU_2803` | Ice dance: requirements, levels, marking guides, scale of values | the ice dance pages and `watching/ice-dance/` |
+| `ISU_2794-ID-Novice-Guidelines-…pdf` | Ice dance novice 2026/27, updated 09/11/2026 | Not yet read |
+| `2804-Readmission-Neutral-Athletes-…pdf` | Not ice dance: an ISU Council decision. The ice dance handbook calls the scale of values 2804 by mistake; it is 2803 | Nothing |
