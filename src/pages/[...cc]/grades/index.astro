@@ -16,7 +16,7 @@ const grades = (await getCollection('grades')).sort((a, b) => a.data.order - b.d
    back to the full list for a skater who has moved or trains abroad. That link is a
    choice of country, so it carries data-cc like the front page's (tools/countries.mjs). */
 const here = countryOf(cc);
-const COUNTRIES = here ? [here.grades] : ['UK', 'USA', 'New Zealand', 'Australia'];
+const COUNTRIES = here ? [here.grades] : ['UK', 'Canada', 'USA', 'New Zealand', 'Australia'];
 const rootUrl = p => curl(undefined, p);
 const pages = g => g.data.levels.flatMap(l => l.items.filter(i => i.page)).length;
 const linked = g => new Set(g.data.levels.flatMap(l => l.items.flatMap(i => i.elements.map(r => r.id)))).size;
@@ -46,11 +46,11 @@ const linked = g => new Set(g.data.levels.flatMap(l => l.items.flatMap(i => i.el
       These are {here.bodies}'s programmes. Other countries' grades are on the
       {' '}<a href={rootUrl('grades/')} data-cc="all">copy for every country</a>.
     </p>
-  ) : (<>
-    <h2>Canada</h2>
+  ) : (
     <p>
-      Skate Canada's CanSkate and STAR programmes publish their skill requirements through
-      course enrolment and a shop, not on a public page, so the guide does not lay them out.
+      For Canada the guide follows Skate Canada's public competition requirements for STAR
+      freeskate. CanSkate, and the standards STAR elements are assessed to, are published
+      behind Skate Canada's member login, so they are not laid out here.
     </p>
-  </>)}
+  )}
 </Base>

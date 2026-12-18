@@ -348,7 +348,7 @@ const grades = defineCollection({
   schema: z.object({
     name: z.string(),
     body: z.string(),
-    country: z.enum(['UK', 'USA', 'New Zealand', 'Australia']),
+    country: z.enum(['UK', 'Canada', 'USA', 'New Zealand', 'Australia']),
     order: z.number().int(),
     summary: z.string(),
     source: z.string(),
