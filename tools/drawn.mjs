@@ -72,11 +72,9 @@ const cannotDraw = {
   'flying-spin':                 'a jump into a spin: the rig has flight and spins, and nothing joining a take-off to a centred landing',
   'flying-camel-spin':           'a jump into a spin: the rig has flight and spins, and nothing joining a take-off to a centred landing',
   'choreographic-spin':          'any position by the skater\'s choice: there is no one pose to draw',
-  'half-lutz':                   'not yet drawn: the half flip from a back outside edge, counter-rotated',
-  'cross-strokes':               'not yet drawn: a push from under a leg crossed above the knee, stroke after stroke',
-  'power-pulls':                 'not yet drawn: one backward blade changing edge, with quick rockers between',
-  'swing-roll':                  'a dance step held for beats: not yet drawn, the free leg\'s swing is the whole of it',
-  'progressive':                 'not yet drawn: a step passing the skating foot, the dance version of the crossover',
+  /* Re-swept 18/12/2026: still undrawn, each for something the rig does not have yet. */
+  'cross-strokes':               'a forward crossover with the push from under it: the rig draws crossovers backwards only so far',
+  'power-pulls':                 'the change of edge pulls are drawn on their own page; the rockers between them need a rocker the body rig does not have',
   'crossed-step-in-front':       'not yet drawn: the crossed step behind\'s family crossed in front, as derived pages',
   'falling-and-getting-up':      'the body on the ice: the rig has hips over blades and no pose sitting or kneeling',
 };

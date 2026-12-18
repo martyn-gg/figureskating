@@ -1,6 +1,7 @@
 ---
 name: Progressive
 kind: step
+rig: progressive
 summary: "A step in which the new foot passes the skating foot and goes down ahead of it, leaving the old foot trailing."
 aliases: ["run", "progressive run", "Pr"]
 prerequisites: [lfo-chasse, forward-stroking]

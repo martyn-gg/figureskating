@@ -1,6 +1,7 @@
 ---
 name: Half Lutz
 kind: basic
+rig: halfLutz
 summary: "The half flip from a back outside edge, the take-off of the Lutz, landing on the other toe and stepping forwards."
 prerequisites: [half-flip]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf

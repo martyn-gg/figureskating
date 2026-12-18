@@ -1,6 +1,7 @@
 ---
 name: Euler
 kind: jump
+rig: euler
 summary: RBO takeoff, off the edge, 1 rotation to LBI, on the other foot.
 aliases: [1Eu, half loop]
 prerequisites: [loop]

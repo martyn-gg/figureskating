@@ -1,6 +1,7 @@
 ---
 name: Swing roll
 kind: step
+rig: swingRoll
 summary: "A roll held for several beats while the free leg swings past the skating foot and back, on a new lobe."
 aliases: ["SwR"]
 prerequisites: [one-foot-glide, lfo]

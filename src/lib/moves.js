@@ -1285,10 +1285,14 @@ export const MOVES = {
      so this is the pose mid-scrape and not the stopping of it. */
   /* SITTING BACK AGAINST THE STOP since Session 34 (Martyn's stop target, balance.mjs): the
      feet 15 cm ahead of the hip rather than 8, so the mass is 5 cm behind them. */
+/* SLOWING TO A STOP — 18/12/2026. The rig travels at one rate along each path segment, so a
+     stop is drawn as three: most of the ground in the first half of the clock, a little in the
+     next quarter, and a few centimetres in the last, where the move's own key says it is held.
+     The tango stop was the first to do this; the others now match it. */
   snowplough: {
     name:'Snowplough stop',
     note:'both blades skidding · toes turned in, inside edges, scraping straight',
-    path:[{kind:'line', len:150}],
+    path:[{kind:'line', len:110, span:0.45}, {kind:'line', len:36, span:0.3}, {kind:'line', len:4, span:0.25}],
     radius:200, duration:2.6,
     keys:[
       {t:0.00, ph:'Both blades turned in and pressed', hipZ:92, hipYaw:0, shYaw:0,
@@ -1319,7 +1323,7 @@ export const MOVES = {
   ploughBack: {
     name:'Backward snowplough stop',
     note:'both blades skidding, travelling backwards · toes turned out, inside edges',
-    path:[{kind:'line', len:140}],
+    path:[{kind:'line', len:102, span:0.45}, {kind:'line', len:34, span:0.3}, {kind:'line', len:4, span:0.25}],
     radius:200, duration:2.6,
     keys:[
       {t:0.00, ph:'Both blades pressed out and flat', hipZ:93, hipYaw:180, shYaw:180,
@@ -1362,7 +1366,8 @@ export const MOVES = {
   tStop: {
     name:'T-stop',
     note:'forward outside edge · the trailing blade across it, on its outside edge, sliding',
-    path:[{kind:'arc', foot:'R', edge:'O', dir:'F', sweep:40}],
+    path:[{kind:'arc', foot:'R', edge:'O', dir:'F', sweep:30, span:0.45}, {kind:'arc', foot:'R', edge:'O', dir:'F', sweep:9, span:0.3},
+          {kind:'arc', foot:'R', edge:'O', dir:'F', sweep:1, span:0.25}],
     radius:400, duration:3.0,
     keys:[
       {t:0.00, ph:'The trailing blade set down across the glide', hipZ:88, hipYaw:35, shYaw:40,
@@ -2888,7 +2893,8 @@ const doubleOf = (m, name, note) => {
   const at = t => (t <= a ? t : t < b ? a + AIR * (t - a) : t + (AIR - 1) * f) / grow;
   const path = m.path.map((g, i) => (i === li ? { ...g, span: AIR * g.span, len: AIR * g.len } : { ...g }));
   /* An entrance's end is a time on the ice before the flight, so it moves with the clock. */
-  return { ...m, name, note, path, duration: m.duration * grow,
+  /* errorOf names a single's own error pair; a double drawn from it has none of its own. */
+  return { ...m, name, note, path, duration: m.duration * grow, errorOf: undefined,
     ...(m.entrance ? { entrance: { ...m.entrance, at: at(m.entrance.at) } } : {}),
     keys: m.keys.map((k, i) => {
     const o = { ...k, t: at(k.t) };
@@ -3249,6 +3255,149 @@ const comboOf = (A, B, name, note) => {
   Lz.errorOf = [{ move: 'lutzWrongEdge', label: 'Wrong edge', call: 'e' }];
   F.errorOf = [{ move: 'flipWrongEdge', label: 'Wrong edge', call: 'e' }];
 }
+/* MISSING ROTATION — 18/12/2026. ISU Technical Panel Handbook, Singles 2026/27, its
+   clarifications on jumps: a jump missing a quarter of a revolution is "q"; missing more
+   than a quarter but less than a half is under-rotated, "<"; missing half a revolution or
+   more is downgraded, "<<". Drawn as the same jump with that much less turned in the air:
+   the blade touches down short by it, skidding, and turns the rest of the way on the ice
+   before it runs true on the landing edge. The amounts are a quarter, three eighths and
+   five ninths, one inside each band: exactly half would land the blade running forwards,
+   which is an edge and not a skid (tools/turnout.mjs). Verified against a coach: NO. */
+function shortOf(m, short, name, note) {
+  const K = m.keys;
+  const air0 = K.findIndex(k => !k.skate);
+  const take = K[air0 - 1], land = K.findIndex((k, i) => i > air0 && k.skate);
+  const span = K[land].hipYaw - take.hipYaw;
+  const keep = (span - short) / span;
+  /* How much of the shortfall is still to turn at each key from touchdown on. The third
+     key leaves a sixth of it, never less than SKID_MIN_YAW, so every skidding key is a
+     real skid; the fourth runs true. */
+  const left = [1, 0.5, 1 / 6, 0];
+  return {
+    ...m, name, note, errorOf: undefined,
+    keys: K.map((k, i) => {
+      const c = copyKey(k);
+      if (i >= air0 && i < land) {
+        c.hipYaw = take.hipYaw + (k.hipYaw - take.hipYaw) * keep;
+        c.shYaw = take.shYaw + (k.shYaw - take.shYaw) * keep;
+      } else if (i >= land && i - land < left.length && left[i - land] > 0) {
+        const f = left[i - land], off = Math.max(short * f, 16);
+        c.hipYaw = k.hipYaw - off; c.shYaw = k.shYaw - off;
+        /* A skidding ankle has less to give than a running one: the deepest landing knee is
+           eased so the shin stays inside the boot (tools/shin.mjs). */
+        c.hipZ = Math.max(k.hipZ, 92);
+        const foot = c[k.skate];
+        c[k.skate] = SKID(foot.t, foot.n, 0, -off, k.edge);
+        if (i === land) c.ph = 'Touching down short, the blade skidding';
+        else c.ph = 'The rotation finishing on the ice';
+      }
+      return c;
+    }),
+  };
+}
+
+{
+  const T = MOVES.toeLoop;
+  MOVES.toeLoopQuarter = shortOf(T, 90, 'Toe loop, a quarter short', 'Touches down a quarter of a turn short · called "q"');
+  MOVES.toeLoopUnder = shortOf(T, 135, 'Toe loop, under-rotated', 'Touches down three eighths of a turn short · called "<"');
+  MOVES.toeLoopDown = shortOf(T, 200, 'Toe loop, downgraded', 'Touches down more than half a turn short · called "<<", and marked as the jump with one turn less');
+  T.errorOf = [{ move: 'toeLoopQuarter', label: 'A quarter short', call: 'q' },
+               { move: 'toeLoopUnder', label: 'Under-rotated', call: '<' },
+               { move: 'toeLoopDown', label: 'Downgraded', call: '<<' }];
+}
+/* THE EULER AND THE HALF LUTZ — 18/12/2026, the re-sweep of pages that drew nothing
+   (tools/drawn.mjs called both "not yet drawn"; neither lacked anything in the rig).
+
+   The Euler: the loop's take-off and flight, landing on the OTHER foot's back inside edge
+   (skating.js JUMPS). RBO and LBI curve the same way round, so the lean carries over from
+   the loop unchanged and only the feet swap, from the key where the landing leg reaches
+   for the ice. Verified against a coach: NO. */
+{
+  const L = MOVES.loop, K = L.keys;
+  const reach = K.findIndex(k => /landing leg reaching/.test(k.ph));
+  const swap = k => { const c = copyKey(k); [c.L, c.R] = [c.R, c.L];
+    if (c.skate) { c.skate = 'L'; c.edge = 'I'; } return c; };
+  MOVES.euler = {
+    name:'Euler', note:'RBO takeoff, off the edge · one rotation · LBI landing, on the other foot',
+    path:[ ...L.path.slice(0, 2).map(g => ({ ...g })),
+           ...L.path.slice(2).map(g => ({ ...g, foot:'L', edge:'I' })) ],
+    radius: L.radius, duration: L.duration, speed: L.speed,
+    keys: K.map((k, i) => i >= reach ? { ...swap(k), ph: k.ph.replace('back outside', 'back inside') } : copyKey(k)),
+  };
+}
+/* The half Lutz: the half flip from a back OUTSIDE edge, the Lutz's take-off. The flip and
+   the Lutz differ by the entry edge and by where the pick goes in: the flip's behind its
+   own hip, the Lutz's across behind the skating foot (the Lutz's own notes). So the entry
+   edge, the lean that goes with it and the free foot's line change, and the flight and
+   the landing on the other toe are the half flip's. Verified against a coach: NO. */
+{
+  const H = MOVES.halfFlip, K = H.keys;
+  const air = K.findIndex(k => !k.skate);
+  MOVES.halfLutz = {
+    ...H, name:'Half Lutz', errorOf: undefined,
+    note:'LBO, off the right toe pick across behind · half a turn · landing on the left toe, stepping forwards',
+    path: H.path.map((g, i) => i === 0 ? { ...g, edge:'O' } : { ...g }),
+    keys: K.map((k, i) => {
+      const c = copyKey(k);
+      if (i < air) {
+        c.edge = 'O';
+        c.L = { ...c.L, n: -c.L.n };
+        /* The Lutz's own keys hold the free foot 7 cm inside the skating foot's line and the
+           pick 3 cm inside it; the same offsets here. */
+        c.R = { ...c.R, n: c.L.n + (c.R.onIce === 'pick' ? 3 : 7) };
+        /* The pick turned the other way across, as the Lutz's is against the flip's. */
+        if (c.R.onIce === 'pick' && typeof c.R.yaw === 'number') c.R.yaw = -c.R.yaw;
+        /* Where the pick was pinned, read back from tools/continuity.mjs. */
+        if (k.t === 0.36) c.R = { ...c.R, t: 19.3, n: -14.5 };
+        c.ph = c.ph.replace('back inside', 'back outside').replace('goes in behind', 'goes in across behind the skating foot');
+      }
+      return c;
+    }),
+  };
+}
+/* THE SWING ROLL AND THE PROGRESSIVE — 18/12/2026, the re-sweep. Both were "not yet drawn"
+   in tools/drawn.mjs with nothing missing from the rig. Forward, on a left outside lobe, the
+   sense the flip's LBI shares, so the skating foot sits at the same offset (+14).
+
+   The swing roll, as its page has it: going forwards the free leg is behind at the start
+   of the roll, swings forward past the skating foot, then comes back beside it for the next
+   step. Verified against a coach: NO. */
+MOVES.swingRoll = {
+  name:'Swing roll', note:'left forward outside edge held · the free leg behind, swinging forward past the skating foot, then back beside it',
+  path:[{kind:'arc', foot:'L', edge:'O', dir:'F', sweep:80}],
+  radius:500, duration:4.0,
+  keys:[
+    {t:0.00, ph:'The new edge taken, the free leg behind from the push', hipZ:93, hipYaw:0, shYaw:-4, arm:[46,6,20],
+     sh:P(-2,0,142), L:P(0,14,0,-0.5), R:P(-34,8,12,0,NEUTRAL), skate:'L', edge:'O', dir:'F'},
+    {t:0.30, ph:'Rising, the free leg swinging through beside the skating foot', hipZ:94, hipYaw:0, shYaw:0, arm:[46,6,20],
+     sh:P(0,0,146), L:P(0,14,0,-0.5), R:P(-2,9,8,0,NEUTRAL), skate:'L', edge:'O', dir:'F'},
+    {t:0.60, ph:'The free leg forward, the roll at its height', hipZ:96, hipYaw:0, shYaw:4, arm:[46,6,20],
+     sh:P(2,0,148), L:P(0,14,0,-0.5), R:P(30,9,20,0,NEUTRAL), skate:'L', edge:'O', dir:'F'},
+    {t:1.00, ph:'The free foot back beside the skating foot, ready to step', hipZ:91, hipYaw:0, shYaw:0, arm:[46,6,20],
+     sh:P(0,0,143), L:P(0,14,0,-0.5), R:P(2,10,6,0,NEUTRAL), skate:'L', edge:'O', dir:'F'},
+  ]};
+/* The progressive, forward: on the left outside edge, the right foot passes the skating
+   foot and goes down ahead of it on its inside edge, on the same lobe (lobe sense: LFO and
+   RFI turn the same way), and the left is left trailing, then lifts. The reference hands
+   over at the path's second segment, as the crossovers' does. Verified against a coach: NO. */
+MOVES.progressive = {
+  name:'Progressive', note:'LFO, the right foot passing it and stepping down ahead on RFI, the same lobe · the left foot left trailing',
+  path:[{kind:'arc', foot:'L', edge:'O', dir:'F', sweep:40, span:0.5}, {kind:'arc', foot:'R', edge:'I', dir:'F', sweep:40, span:0.5}],
+  radius:500, duration:3.0,
+  keys:[
+    {t:0.00, ph:'On the left outside edge, the right foot beside it', hipZ:91, hipYaw:0, shYaw:0, arm:[46,6,20],
+     sh:P(0,0,143), L:P(0,14,0,-0.5), R:P(-4,8,6,0,NEUTRAL), skate:'L', edge:'O', dir:'F'},
+    {t:0.30, ph:'The right foot passing the left, lifted a little', hipZ:93, hipYaw:0, shYaw:0, arm:[46,6,20],
+     sh:P(0,0,145), L:P(0,14,0,-0.5), R:P(10,10,8,0,NEUTRAL), skate:'L', edge:'O', dir:'F'},
+    {t:0.45, ph:'The right blade down ahead of the left, on its inside edge', hipZ:94, hipYaw:0, shYaw:0, arm:[46,6,20],
+     sh:P(0,0,146), L:P(-2,14,0,-0.5), R:ON(14,12,0,-0.5), skate:'L', edge:'O', dir:'F'},
+    {t:0.50, ph:'The weight onto the right inside edge', hipZ:94, hipYaw:0, shYaw:0, arm:[46,6,20],
+     sh:P(0,0,146), L:ON(-4,14,0,-0.5), R:P(4,12,0,-0.5), skate:'R', edge:'I', dir:'F'},
+    {t:0.70, ph:'The left foot trailing, then lifting', hipZ:91, hipYaw:0, shYaw:0, arm:[46,6,20],
+     sh:P(0,0,143), L:P(-24,12,8,0,NEUTRAL), R:P(2,12,0,-0.5), skate:'R', edge:'I', dir:'F'},
+    {t:1.00, ph:'Gliding on the right inside edge, the left foot behind', hipZ:92, hipYaw:0, shYaw:0, arm:[46,6,20],
+     sh:P(0,0,144), L:P(-28,11,12,0,NEUTRAL), R:P(0,12,0,-0.5), skate:'R', edge:'I', dir:'F'},
+  ]};
 /* THE HOCKEY STOP — 18/12/2026, re-swept at Martyn's request. Ruled out on 19/09/2026
    (tools/drawn.mjs) when the knee faced wherever the hip yaw pointed; since Session 31 it
    follows its own foot, and the two-foot turn showed both blades can skid at ninety
@@ -3262,7 +3411,7 @@ const comboOf = (A, B, name, note) => {
 MOVES.hockeyStop = {
   name:'Hockey stop',
   note:'both blades skidding across the travel, parallel · hips turned with them, shoulders facing the travel',
-  path:[{kind:'line', len:150}],
+  path:[{kind:'line', len:110, span:0.45}, {kind:'line', len:36, span:0.3}, {kind:'line', len:4, span:0.25}],
   radius:200, duration:2.6,
   keys:[
     {t:0.00, ph:'The feet swinging across together', hipZ:94, hipYaw:30, shYaw:10, arm:[46,6,20],
@@ -3594,6 +3743,9 @@ export const ENTRIES = {
   loop:     { join: 0, list: [{ id: 'edge',  name: 'Back outside edge' },
                               { id: 'three', name: FI_THREE, from: ['toeLoop', 2] },
                               { id: 'crossovers', name: BACK_X, from: ['rboCrossover', MOVES.rboCrossover.path.length], secs: 7 }] },
+  /* The Euler is skated between two jumps, so its back outside edge is the landing edge of
+     the jump before it (18/12/2026). */
+  euler:    { join: 0, list: [{ id: 'edge',  name: 'Back outside edge, the landing of the jump before' }] },
 };
 /* Variants: built, named and added to MOVES. */
 for (const [id, E] of Object.entries(ENTRIES)) {

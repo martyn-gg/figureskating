@@ -12,12 +12,23 @@ const errs = m?.errorOf ?? [];
 const rate0 = rateIndex(m);
 const [, rateText, rateWords] = RATES[rate0];
 ---
-{errs.map(e => (
+{errs.length > 0 && (() => { const e = errs[0]; return (
 <figure class="bf ef" data-good={move} data-bad={e.move} data-dur={m.duration}>
-  <h2>Correct, and the {e.label.toLowerCase()}</h2>
+  {/* One error: named in the heading. Several (the rotation calls): one figure, and buttons
+      that swap the faulty skater while the clock runs on. */}
+  <h2>{errs.length === 1 ? `Correct, and the ${e.label.toLowerCase()}` : 'Correct, and short of rotation'}</h2>
+  {errs.length > 1 && (
+    <div class="bf-entries" role="group" aria-label="Which fault">
+      <span>Fault</span>
+      {errs.map((x, i) => (
+        <button type="button" data-err={x.move} data-label={x.label} data-call={x.call}
+                data-note={MOVES[x.move].note} aria-pressed={i === 0 ? 'true' : 'false'}>{x.label}</button>
+      ))}
+    </div>
+  )}
   <div class="ef-cols">
     <div><p class="ef-tag">{m.name}</p><div class="bf-views" data-host="good"></div></div>
-    <div><p class="ef-tag ef-bad">{e.label} <span>called “{e.call}”</span></p><div class="bf-views" data-host="bad"></div></div>
+    <div><p class="ef-tag ef-bad"><b data-label>{e.label}</b> <span>called “<i data-call>{e.call}</i>”</span></p><div class="bf-views" data-host="bad"></div></div>
   </div>
   <div class="bf-ctl">
     <button type="button" data-play aria-label="Play or pause">❚❚</button>
@@ -26,10 +37,10 @@ const [, rateText, rateWords] = RATES[rate0];
     <input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub both together" />
   </div>
   <p class="bf-phase" data-phase></p>
-  <figcaption>{MOVES[e.move].note}. Both skaters run on one clock: pause or scrub and they stay
-    at the same moment of the jump.</figcaption>
+  <figcaption><span data-note>{MOVES[e.move].note}</span>. Both skaters run on one clock: pause or
+    scrub and they stay at the same moment of the jump.</figcaption>
 </figure>
-))}
+); })()}
 
 <style>
   .ef-cols{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
@@ -39,6 +50,8 @@ const [, rateText, rateWords] = RATES[rate0];
   .ef-cols :global(.bf-h span){display:none}
   .ef-tag{margin:0 0 .9rem;font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.8rem;font-weight:600}
   .ef-tag span{font-weight:400;color:var(--ink-soft)}
+  .ef-tag b{font-weight:600}
+  .ef-tag i{font-style:normal}
   .ef-bad{color:var(--accent)}
 </style>
 
@@ -49,9 +62,18 @@ const [, rateText, rateWords] = RATES[rate0];
     const phase = fig.querySelector('[data-phase]');
     /* The phase line is the faulty jump's: where it differs from the correct one's, that
        difference is the point of the figure. */
-    const rigs = ['good', 'bad'].map(k => mount(fig.querySelector(`[data-host=${k}]`), {
-      move: fig.dataset[k], views: ['top', 'rear'], show: { body: body() }, autoplay: false,
-      onFrame: k === 'bad' ? (i, pose) => { if (phase.textContent !== pose.ph) phase.textContent = pose.ph; } : undefined }));
+    const start = (k, id) => mount(fig.querySelector(`[data-host=${k}]`), {
+      move: id, views: ['top', 'rear'], show: { body: body() }, autoplay: false,
+      onFrame: k === 'bad' ? (i, pose) => { if (phase.textContent !== pose.ph) phase.textContent = pose.ph; } : undefined });
+    const rigs = [start('good', fig.dataset.good), start('bad', fig.dataset.bad)];
+    for (const b of fig.querySelectorAll('[data-err]')) b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      rigs[1].destroy(); rigs[1] = start('bad', b.dataset.err); seek(u);
+      for (const o of fig.querySelectorAll('[data-err]')) o.setAttribute('aria-pressed', String(o === b));
+      fig.querySelector('[data-label]').textContent = b.dataset.label;
+      fig.querySelector('[data-call]').textContent = b.dataset.call;
+      fig.querySelector('[data-note]').textContent = b.dataset.note;
+    });
     const play = fig.querySelector('[data-play]'), scrub = fig.querySelector('[data-scrub]');
     const spd = fig.querySelector('[data-speed]');
     let rate = Number(spd.dataset.rate), speed = RATES[rate][0], playing = true, u = 0, last = 0;

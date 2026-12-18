@@ -79,6 +79,9 @@ const unpublished = {
                    + 'not alone, and no element page mounts a pair yet.',
   /* The wrong-edge takeoffs, 18/12/2026: drawn beside the correct jump by ErrorFrame,
      which reads `errorOf` off the page's own rig, so no page names them directly. */
+  toeLoopQuarter: 'the toe loop a quarter short, an error ("q"); ErrorFrame on the toe loop page draws it.',
+  toeLoopUnder:   'the toe loop under-rotated, an error ("<"); ErrorFrame on the toe loop page draws it.',
+  toeLoopDown:    'the toe loop downgraded, an error ("<<"); ErrorFrame on the toe loop page draws it.',
   lutzWrongEdge: 'the Lutz taken off LBI, an error ("e"), not an element; ErrorFrame on the '
                + 'Lutz page draws it beside the correct jump.',
   flipWrongEdge: 'the flip taken off LBO, an error ("e"), not an element; ErrorFrame on the '
