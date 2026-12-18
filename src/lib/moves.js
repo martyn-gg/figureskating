@@ -3274,6 +3274,55 @@ MOVES.hockeyStop = {
     {t:1.00, ph:'Stopped, the knees taking the last of it', hipZ:92, hipYaw:85, shYaw:30, arm:[46,6,20],
      sh:P(-10,0,140), L:SKID(-14,0,0,90,'O'), R:SKID(14,0,0,90,'I'), skate:'L', edge:'O', dir:'F'},
   ]};
+/* THE TANGO STOP AND THE BACKWARD OUTSIDE EDGE STOP — 18/12/2026. Neither is in any
+   programme's published syllabus; Martyn: "stops that skaters use in programs and
+   competitions", so they are drawn from how skaters do them, as he described them, and
+   checked against coaches' public material (a front T-stop: the stopping foot in front
+   of the skating foot). Verified against a coach: NO.
+
+   Tango stop: gliding forward on one foot, the free foot set down in front of the
+   skating blade, turned sideways with its toe pointing outwards, skidding on its OUTSIDE
+   edge; the weight moves onto it, and the old skating foot finishes behind on its toe
+   pick. */
+MOVES.tangoStop = {
+  name:'Tango stop',
+  note:'gliding forward · the free blade set down in front, toe outwards, skidding on its outside edge · finishing on the back toe pick',
+  /* The rig travels at one rate along its path, so a stop is drawn by giving the last
+     quarter of the clock a path half a centimetre long: the skater all but stands still
+     before the back pick goes in, and a pinned pick then stays inside the leg's reach. */
+  path:[{kind:'arc', foot:'R', edge:'O', dir:'F', sweep:30, span:0.75},
+        {kind:'line', len:0.5, span:0.25}],
+  radius:400, duration:3.0,
+  keys:[
+    {t:0.00, ph:'Gliding forward, the free foot brought through in front', hipZ:92, hipYaw:0, shYaw:0, arm:[46,6,20],
+     sh:P(0,0,146), R:P(0,-8,0,-0.5), L:P(16,4,8,0,NEUTRAL), skate:'R', edge:'O', dir:'F'},
+    {t:0.25, ph:'The front blade set down across the travel, toe outwards', hipZ:93, hipYaw:40, shYaw:10, arm:[46,6,20],
+     sh:P(-2,0,143), R:P(0,-8,0,-0.5), L:SKID(18,4,0,90,'O'), skate:'R', edge:'O', dir:'F'},
+    {t:0.50, ph:'The weight moving onto the front blade, its outside edge scraping', hipZ:94, hipYaw:50, shYaw:15, arm:[46,6,20],
+     sh:P(-6,0,141), L:SKID(12,3,0,90,'O'), R:P(-14,-8,14,0,NEUTRAL), skate:'L', edge:'O', dir:'F'},
+    {t:0.80, ph:'Stopped on the front foot, the back toe pick set down behind', hipZ:94, hipYaw:55, shYaw:20, arm:[46,6,20],
+     sh:P(-6,0,142), L:SKID(10,3,0,90,'O'), R:{...PIN(-36,-10,0,48), yaw:35}, skate:'L', edge:'O', dir:'F'},
+    {t:1.00, ph:'Held: the finishing position', hipZ:94, hipYaw:55, shYaw:20, arm:[46,6,20],
+     sh:P(-6,0,142), L:SKID(10,3,0,90,'O'), R:{...PIN(-36,-10,0,48), yaw:35}, skate:'L', edge:'O', dir:'F'},
+  ]};
+/* Backward outside edge stop: travelling backwards on one foot, the heel swings out so the
+   blade turns across the travel and skids on its outside edge; the free foot stays off the
+   ice. Like the hockey stop it starts already turned past SKID_MIN_YAW. */
+MOVES.backOutsideStop = {
+  name:'Backward outside edge stop',
+  note:'travelling backwards on one foot · the heel swinging out, the blade skidding across on its outside edge',
+  path:[{kind:'line', len:140}],
+  radius:200, duration:2.6,
+  keys:[
+    {t:0.00, ph:'Backwards on one foot, the heel starting to swing out', hipZ:94, hipYaw:195, shYaw:182, arm:[46,6,20],
+     sh:P(-12,0,146), R:SKID(0,0,0,25,'O'), L:P(8,10,12,0,NEUTRAL), skate:'R', edge:'O', dir:'B'},
+    {t:0.30, ph:'The blade across the travel, the outside edge biting', hipZ:93, hipYaw:235, shYaw:190, arm:[46,6,20],
+     sh:P(-14,0,143), R:SKID(0,0,0,85,'O'), L:P(8,10,12,0,NEUTRAL), skate:'R', edge:'O', dir:'B'},
+    {t:0.70, ph:'Scraping: the weight held against the stop', hipZ:93, hipYaw:235, shYaw:190, arm:[46,6,20],
+     sh:P(-15,0,142), R:SKID(0,0,0,90,'O'), L:P(8,10,12,0,NEUTRAL), skate:'R', edge:'O', dir:'B'},
+    {t:1.00, ph:'Stopped on one foot', hipZ:93, hipYaw:235, shYaw:190, arm:[46,6,20],
+     sh:P(-13,0,143), R:SKID(0,0,0,90,'O'), L:P(8,10,12,0,NEUTRAL), skate:'R', edge:'O', dir:'B'},
+  ]};
 MOVES.doubleToeLoop = doubleOf(MOVES.toeLoop, 'Double toe loop',
   'RBO takeoff, off the left toe pick · two rotations · RBO landing');
 MOVES.doubleFlip = doubleOf(MOVES.flip, 'Double flip',

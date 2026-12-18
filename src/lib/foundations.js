@@ -69,8 +69,15 @@ export const FOUNDATIONS = {
     { to: /^bunny-hop$/, why: 'The bunny hop springs off a glide on one foot and returns to it, so the glide has to hold first.' },
     { to: /^t-stop$/, why: 'The T-stop starts from a one-foot glide, the other foot set down behind it.' },
   ],
+  't-stop': [
+    { to: /^tango-stop$/, why: 'The tango stop is the T-stop turned round: the stopping blade goes down in front, on its outside edge.' },
+  ],
+  'backward-snowplough-stop': [
+    { to: /^back-outside-edge-stop$/, why: 'Both stop you travelling backwards by skidding; the backward outside edge stop does it on one blade, across the travel.' },
+  ],
   'backward-one-foot-glide': [
     { to: /^power-pulls$/, why: 'Power pulls are skated travelling backwards on one foot throughout.' },
+    { to: /^back-outside-edge-stop$/, why: 'The backward outside edge stop begins as this glide and turns the blade across the travel.' },
     { to: /^[lr]b[oi]$/, why: 'New Zealand moves the backward glide onto a curve and round a circle, which is the backward edges. On them, Ice Skating Australia keeps the free leg ahead, above the line.' },
     { to: /^(upright-spin|change-of-foot-spin)$/, why: 'Ice Skating Australia\'s two-foot spin exits on a back outside edge, and its first one-foot spin carries the free foot at the side of the knee, as this glide does.' },
   ],
