@@ -134,7 +134,7 @@
  "elements/in/transitions": "55316444cff0",
  "elements/in/twizzles": "4989fb855463",
  "elements/in/two-foot": "b2a450e62df2",
- "elements/ina-bauer": "b2872cfe2ad4",
+ "elements/ina-bauer": "161d64e3a8e5",
  "elements": "cfef9ca93dba",
  "elements/kilian": "e2bbbae0c397",
  "elements/kilian-hold": "4d23b0b59f7c",
@@ -426,7 +426,7 @@
  "elements/slip-step": "598c2a9ce712",
  "elements/snowplough-stop": "b2c0ba2d8716",
  "elements/spiral": "311d7285e7ca",
- "elements/spread-eagle": "3f51872c48a8",
+ "elements/spread-eagle": "37192df738e9",
  "elements/starlight-waltz": "67c6d5dde2e5",
  "elements/step-sequence": "5c8b817bf542",
  "elements/swing-dance": "78f5f6b793cf",
@@ -574,5 +574,6 @@
  "grades/skate-canada-star-elements": "c5b1e7e69650",
  "grades/skate-canada-star-pairs": "6a48e119e7f7",
  "grades/skate-canada-star-synchro": "23cbd7cdbdb0",
- "elements/baby-blues": "8ec71a8ca30d"
+ "elements/baby-blues": "8ec71a8ca30d",
+ "elements/outside-ina-bauer": "05e483d54667"
 }
