@@ -18,6 +18,12 @@ this?* is *your website*. Two independent copies of Basic 1–6 were read on 19/
 agree level by level; both, and the Skate UK and CanSkate cross-checks, are recorded in
 `sources/usfs/MANIFEST.md`.
 
+**Skate UK, Fundamentals 1–8, added 18/12/2026.** BIS's public dispensation document
+(`sources/bis/Skate UK - Dispensation - FUNDAMENTALS 1-8.pdf`) names every exercise of
+every level, so the British learn-to-skate ladder now has its own grade page,
+`grades/skate-uk/`, mapped onto the same basics. The booklet is still paid; the page names
+the exercises and links elements, nothing more.
+
 **All three curricula teach the same movements in nearly the same order** — push, swizzle,
 glide, stop, two-foot turn, slalom. That is the argument for the basics being elements at
 all rather than one programme's syllabus.
