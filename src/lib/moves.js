@@ -4219,13 +4219,11 @@ const ENTRY_FPS = 120;
    circle is tightening, is reached across the whole wide arc. The spins as they stood, which
    entries.mjs checks the join against, are kept in CORES. */
 export const CORES = {};
-/* THE CAMEL WAITS. Out of the Salchow's three its free leg has to go from low behind to
-   above the hip, and every route tried (dropping its first key, keeping it a little later,
-   one, two and three keys between, the leg kept at full reach, the foot pointed and not)
-   passed through a bent knee with the shin level and the boot pointing at the ice
-   (freefoot.mjs, 83 to 89° against 60). A camel entered from a three swings the leg up
-   from the hip, straight, and this rig's knee bends whenever the foot is short of full
-   reach. entries.mjs declares it. */
+/* THE CAMEL WAITED until 18/12/2026. Out of the Salchow's three its free leg has to go from
+   low behind to above the hip, and every route tried passed through a bent knee with the
+   shin level and the boot pointing at the ice (freefoot.mjs, 83 to 89° against 60). What was
+   missing was the hip: a free leg could not turn out (rig-math.js, freeTurnFace). Turned out
+   and swept on an arc about the hip, it rises cleanly (riseCamelLeg). */
 {
   /* THE ENTRY EDGE IS HALF A CIRCLE, TIGHTENING — 18/10/2026, after the coach check of
      10/10. The Salchow's 60° of forward outside edge was about a fifth of what coaches
@@ -4257,6 +4255,30 @@ export const CORES = {};
     ENTRIES[id] = { join: entry.path.length, list: [{ id: 'three', name: FO_THREE, from: ['spinEntry', entry.path.length] }] };
   }
 }
+/* THE BACK SPIN'S ENTRANCE — 18/12/2026, checked against coaches' public material (the
+   guidance only): a right forward inside three turn, the blade rocking over from the forward
+   inside edge onto the back outside edge the spin is on. The forward spins' half circle of
+   tightening entry edge, on RFI, then the three (MOVES.rfiThree, its entry edge and turn). */
+{
+  const three = sliceMove(MOVES.rfiThree, 0, 2), k0 = three.keys[0];
+  const s1 = 240 * 70 * Math.PI / 180 / 190, s2 = 170 * 50 * Math.PI / 180 / 145;
+  const wide = {
+    name: 'The back spin entry edge, tightening',
+    path: [{ kind: 'arc', foot: 'R', edge: 'I', dir: 'F', sweep: 70, span: s1, radius: 240 },
+           { kind: 'arc', foot: 'R', edge: 'I', dir: 'F', sweep: 50, span: s2, radius: 170 }],
+    radius: 240, duration: s1 + s2,
+    keys: [{ ...copyKey(k0), t: 0, ph: 'Onto the right forward inside edge, the circle wide' },
+           { ...copyKey(k0), t: +(s1 / (s1 + s2)).toFixed(5), ph: 'The inside edge tightening towards the three' },
+           { ...copyKey(k0), t: 1 }] };
+  const entry = withEntry(wide, three, 'Right forward inside edge and three turn', '');
+  delete entry.entrance;
+  ENTRANCES.backSpinEntry = entry;
+  const m = CORES.backSpin = MOVES.backSpin;
+  MOVES.backSpin = withEntry(entry, m, m.name, `right forward inside three turn · ${m.note}`, {}, 'entry');
+  MOVES.backSpin.frames = Math.max(MOVES.backSpin.frames, Math.round(ENTRY_FPS * MOVES.backSpin.duration));
+  ENTRIES.backSpin = { join: entry.path.length, list: [{ id: 'three', name: 'Right forward inside three turn', from: ['backSpinEntry', entry.path.length] }] };
+}
+/* END BACK SPIN ENTRANCE */
 const STEP_FORWARD_DRAWN = true;
 /* A STEP FORWARD FROM BACKWARD CROSSOVERS — 04/10/2026, Session 35, agreed with Martyn: the
    forward spins entered from back crossovers. After the last crossover the skater steps
