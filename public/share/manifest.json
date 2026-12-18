@@ -568,5 +568,10 @@
  "grades/skate-canada-star": "1e689cc839e8",
  "grades/skate-uk": "7abdb7e4135e",
  "elements/back-outside-edge-stop": "848677dd0a11",
- "elements/tango-stop": "1a047942f40c"
+ "elements/tango-stop": "1a047942f40c",
+ "grades/skate-canada-star-artistic": "7ba0f9844934",
+ "grades/skate-canada-star-dance": "ab2577c6078a",
+ "grades/skate-canada-star-elements": "c5b1e7e69650",
+ "grades/skate-canada-star-pairs": "6a48e119e7f7",
+ "grades/skate-canada-star-synchro": "23cbd7cdbdb0"
 }
