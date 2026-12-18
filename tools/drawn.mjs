@@ -62,7 +62,6 @@ const cannotDraw = {
   /* Both feet turned out about ninety degrees each, against the weight-bearing hip's
      forty plus the bent knee's eighteen that turnout.mjs allows. Whether a trained
      skater's hips are outside that study is a coach's question, asked in Session 26. */
-  'layback-spin':                'the arch is in the back, and the rig has a hip and shoulders and no spine between them',
   /* Pattern dances show their steps as a table. The rink pattern is a drawing of where
      each lobe goes, and the diagrams that hold it are US Figure Skating's to draw. */
   /* THE PAGES SESSION 32 ADDED FROM docs/gaps-grades.md, each with what the rig lacks.

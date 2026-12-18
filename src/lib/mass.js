@@ -55,9 +55,12 @@ export function legOf(pose, which) {
 /* Every segment's own centre and mass (normalised), so a caller can sum any subset. */
 export function segmentsOf(pose) {
   const out = [], put = (name, [m], p) => out.push({ name, m: m / TOTAL, ...p });
-  const hip = { t: 0, n: 0, z: pose.hipZ }, sh = pose.sh;
-  const up = [sh.t - hip.t, sh.n - hip.n, sh.z - hip.z], ul = Math.hypot(...up) || 1;
-  put('trunk', SEGMENTS.trunk, lerp(hip, sh, SEGMENTS.trunk[1]));
+  const hip = { t: 0, n: 0, z: pose.hipZ }, sh = pose.sh, sp = pose.spine ?? lerp(hip, sh, 0.5);
+  const up = [sh.t - sp.t, sh.n - sp.n, sh.z - sp.z], ul = Math.hypot(...up) || 1;
+  /* Along the spine as bent: hip to its middle, then on to the shoulders. Straight, this is
+     lerp(hip, sh, f) exactly, so an unbent pose weighs what it always did. */
+  const f = SEGMENTS.trunk[1];
+  put('trunk', SEGMENTS.trunk, f <= 0.5 ? lerp(hip, sp, f / 0.5) : lerp(sp, sh, (f - 0.5) / 0.5));
   put('head', SEGMENTS.head, { t: sh.t + up[0] / ul * HEAD_UP, n: sh.n + up[1] / ul * HEAD_UP, z: sh.z + up[2] / ul * HEAD_UP });
   for (const [side, w] of [[-1, 'L'], [1, 'R']]) {
     const j = shoulderJoint(pose, side), hand = pose[w + 'H'];

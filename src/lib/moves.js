@@ -379,6 +379,7 @@ const mirrorText = s => s && s.replace(/\b(anti-?clockwise|clockwise|left|right|
 const mirrorMove = (m, name, note) => ({ ...m, name, note,
   path: m.path.map(g => g.foot ? { ...g, foot: swapLR(g.foot) } : { ...g }),
   keys: m.keys.map(k => ({ ...k, hipYaw: -k.hipYaw, shYaw: -k.shYaw, sh: mirrorFoot(k.sh),
+    ...(k.spine ? { spine: mirrorFoot(k.spine) } : {}),
     L: mirrorFoot(k.R), R: mirrorFoot(k.L),
     ...(k.LH ? { RH: mirrorFoot(k.LH) } : {}), ...(k.RH ? { LH: mirrorFoot(k.RH) } : {}),
     armL: k.armR, armR: k.armL,
@@ -3056,7 +3057,7 @@ const cutPath = (m, t) => {
 };
 const copyKey = k => {
   const o = { ...k };
-  for (const f of ['sh', 'L', 'R', 'LH', 'RH']) if (o[f]) o[f] = { ...o[f] };
+  for (const f of ['sh', 'spine', 'L', 'R', 'LH', 'RH']) if (o[f]) o[f] = { ...o[f] };
   if (o.arm) o.arm = [...o.arm];
   return o;
 };
@@ -3581,6 +3582,47 @@ MOVES.progressive = {
       ph: k.ph.replace('Back inside edge', 'Back outside edge') })),
   };
 }
+/* THE LAYBACK SPIN — 18/12/2026, from Martyn's screenshots of a coach's video (the guidance
+   only). The upright spin's entrance, centring and wind-up; in between, held for its
+   centred arcs (three revolutions), the layback: the skating leg straight, the free leg
+   bent with the knee turned out and the foot raised behind at about the height of the
+   skating knee, the back arched from its middle so the shoulders and head drop behind, the
+   arms up over the head. The hips come forward over the blade as the shoulders go back
+   (balance.mjs). The ISU counts it an upright position. Verified against a coach: NO. */
+{
+  const U = MOVES.uprightSpin, k0 = U.keys;
+  const at = t => k0.find(k => Math.abs(k.t - t) < 0.002);
+  const centred = at(0.3353), held = at(0.7759);
+  /* hipYaw 180 here: the skater faces -t, so behind is +t. */
+  const lay = (t, ph, frac) => {
+    const k = copyKey(centred), z = k.hipZ;
+    const spine = P(4 * frac, 0, z + 26);
+    return { ...k, t, ph, arm: [26 + 20 * (1 - frac), -8 * frac, 20 - 52 * frac],
+      spine, sh: P(26 * frac, 0, z + 52 - (13) * frac),
+      L: { ...k.L, t: k.L.t - (-6) * frac },
+      R: { ...P(k.R.t + (26 - k.R.t) * frac, k.R.n + (-42 - k.R.n) * frac, k.R.z + (46 - k.R.z) * frac, 0, 10), turnout: 60 * frac } };
+  };
+  const keys = [
+    ...k0.filter(k => k.t <= 0.3354).map(copyKey),
+    lay(0.45, 'Arching back from the middle of the spine, the free leg rising behind', 0.6),
+    lay(0.55, 'Layback - the head and shoulders behind, the arms over the head', 1),
+    lay(0.7759, 'Held - laid back, spinning', 1),
+    ...k0.filter(k => k.t >= 0.9199).map(copyKey),
+  ];
+  /* No faster while laid back: the body is opened out, so the second centred arc holds the
+     first's rate (gather.mjs), and every key is re-timed onto the new arc boundaries. */
+  const bnd = path => { let c = 0; const tot = path.reduce((x, g) => x + g.span, 0); return [0, ...path.map(g => (c += g.span) / tot)]; };
+  const path = U.path.map((g, i) => i === 3 ? { ...g, rate: 1.8, span: g.sweep / 360 / 1.8 } : g);
+  const ob = bnd(U.path), nb = bnd(path);
+  const re = t => { const i = Math.min(ob.length - 2, ob.findIndex((b, j) => t <= ob[j + 1] + 1e-9));
+    return +(nb[i] + (t - ob[i]) / (ob[i + 1] - ob[i]) * (nb[i + 1] - nb[i])).toFixed(5); };
+  for (const k of keys) k.t = re(k.t);
+  MOVES.laybackSpin = { ...U, name: 'Layback spin', path, duration: +path.reduce((x, g) => x + g.span, 0).toFixed(2),
+    turnout: { out: 70, why: 'in a layback the free leg is turned out at the hip, the knee to the side, as a trained skater holds it' },
+    note: 'back inside edge: entered, centred, laid back with the free leg raised behind, wound up and stepped out',
+    keys };
+}
+/* END LAYBACK */
 /* THE HOCKEY STOP — 18/12/2026, re-swept at Martyn's request. Ruled out on 19/09/2026
    (tools/drawn.mjs) when the knee faced wherever the hip yaw pointed; since Session 31 it
    follows its own foot, and the two-foot turn showed both blades can skid at ninety
@@ -4090,7 +4132,7 @@ export const CORES = {};
   const entry = withEntry(wide, three, 'Forward outside edge and three turn', '');
   delete entry.entrance;
   ENTRANCES.spinEntry = entry;
-  for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin']) {
+  for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin', 'laybackSpin']) {
     const m = CORES[id] = MOVES[id];
     MOVES[id] = withEntry(entry, m, m.name, `forward outside edge and three turn · ${m.note}`, {}, 'entry');
     MOVES[id].frames = Math.max(MOVES[id].frames, Math.round(ENTRY_FPS * MOVES[id].duration));
@@ -4191,7 +4233,7 @@ const STEP_ANGLE = -72;
   ENTRANCES.rboCrossoverThree = run;
   /* Registered since 06/10/2026 (Session 36): drawn in Session 35 with the blades opposed,
      which turnout.mjs refused, and now on the turning step. */
-  if (STEP_FORWARD_DRAWN) for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin']) {
+  if (STEP_FORWARD_DRAWN) for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin', 'laybackSpin']) {
     const m = CORES[id];
     MOVES[`${id}@crossovers`] = withEntry(sliceMove(run, 0, run.path.length), m,
       `${m.name}, from backward crossovers`, `${BACK_X} and a step forward, forward outside three turn · ${m.note}`, {}, 'entry');

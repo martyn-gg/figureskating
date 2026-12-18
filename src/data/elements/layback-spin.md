@@ -2,6 +2,7 @@
 name: Layback spin
 kind: spin
 summary: "An upright spin with the head and shoulders leaning backwards and the back arched; the free leg can be anywhere."
+rig: laybackSpin
 aliases: ["layback"]
 sourceUrl: https://www.isu.org/figure-skating-rules
 verified: { checked: false }

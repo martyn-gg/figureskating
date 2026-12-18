@@ -409,9 +409,18 @@ export function twoBone(root, tip, L1, L2, faceRest){
 
    Verified against a coach: NO. The rule is anatomy ("knees over toes" is the coaching
    line), the limits are the existing HIP_OUT and HIP_IN read off a study. */
+/* A FREE LEG MAY TURN OUT — 18/12/2026. A free foot's knee and boot took their direction
+   from the front of the hips, so a leg could not rotate at the hip unless a blade on the ice
+   turned it. A leg extended behind then had its toe pointing at the ice (freefoot.mjs), where
+   a skater's turned-out leg has the knee out to the side and the boot near level: the
+   layback's free leg, and the flying camel's ("the left leg up, turned out", a coach).
+   `turnout` on a free foot, in degrees, + away from the midline, turns both the way the
+   blade branch below turns a gliding knee. Nought means what it always did. */
+export const freeTurnFace = (pose, which) =>
+  anterior(pose.hipYaw + (which === 'L' ? 1 : -1) * (pose[which]?.turnout || 0));
 export const kneeFace = (pose, which) => {
   const on = onIceOf(pose, which);
-  if (on !== 'blade' && on !== 'skid') return anterior(pose.hipYaw);
+  if (on !== 'blade' && on !== 'skid') return freeTurnFace(pose, which);
   let turn = (dirOf(pose, which) === 'F' ? 0 : 180) + (pose[which].yaw || 0) - pose.hipYaw;
   while (turn > 180) turn -= 360;
   while (turn <= -180) turn += 360;
@@ -719,7 +728,7 @@ export function bootDir(pose, which, knee, foot){
   }
   const s = [foot.t-knee.t, foot.n-knee.n, foot.z-knee.z];
   const sl = Math.hypot(...s) || 1, u = s.map(c => c/sl);
-  let a = transport([0,0,-1], u, anterior(pose.hipYaw));
+  let a = transport([0,0,-1], u, freeTurnFace(pose, which));
   const d = a[0]*u[0] + a[1]*u[1] + a[2]*u[2];
   a = [a[0]-d*u[0], a[1]-d*u[1], a[2]-d*u[2]];
   const al = Math.hypot(...a) || 1;
@@ -1300,6 +1309,13 @@ export function buildPath(move){
 /* ═══ pose interpolation ═════════════════════════════════════ */
 const lp = (a,b,u)=>a+(b-a)*u;
 
+/* THE SPINE — 18/12/2026, for the layback (Martyn's screenshots of a coach's video). The
+   body was a hip and a pair of shoulders with a straight line between them, so an arch had
+   nowhere to happen. A pose may now name `spine`, the middle of the back, hip-relative like
+   `sh`; a pose that does not is drawn exactly as before, with the spine halfway up the
+   straight line. The torso bends there and the head follows the upper back. */
+export const spineOf = k => k.spine ?? { t: k.sh.t / 2, n: k.sh.n / 2, z: (k.hipZ + k.sh.z) / 2, pitch: 0, point: 0, roll: 0 };
+
 /* The per-foot fields are CARRIED from the keyframe being left, not interpolated
    — onIce, edge and dir are states, not quantities, exactly as pose-level skate,
    edge and dir already are. Dropping them here is the failure this file is most
@@ -1329,6 +1345,9 @@ const lpP = (a,b,u)=>({t:lp(a.t,b.t,u),n:lp(a.n,b.n,u),z:lp(a.z,b.z,u),pitch:lp(
                           invisible to every checker that reads keyframes, and visible only
                           in what the renderer draws. */
                        roll:lp(a.roll ?? 0, b.roll ?? 0, u),
+                       /* `turnout` on a FREE foot, 18/12/2026 (the layback, the flying camel):
+                          a quantity, and in this line the day it was added, for yaw's reason. */
+                       turnout:lp(a.turnout ?? 0, b.turnout ?? 0, u),
                        /* `edge` on a foot is a STATE and carries, like onIce and dir. Only
                           a skid has one — every other foot's edge is derived from the
                           reference blade — and a skid without it draws on the wrong edge,
@@ -1428,7 +1447,7 @@ function poseFree(move, t){
   };
   const pose = {
     hipZ: lp(a.hipZ,b.hipZ,u), hipYaw: lp(a.hipYaw,b.hipYaw,u), shYaw: lp(a.shYaw,b.shYaw,u),
-    sh: lpP(a.sh,b.sh,u), L: foot('L'), R: foot('R'),
+    sh: lpP(a.sh,b.sh,u), spine: lpP(spineOf(a),spineOf(b),u), L: foot('L'), R: foot('R'),
     LH: lpP(a.LH,b.LH,u), RH: lpP(a.RH,b.RH,u),
     skate: a.skate, edge: a.edge, dir: a.dir, ph: a.ph,
   };

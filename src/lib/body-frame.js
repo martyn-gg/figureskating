@@ -1105,7 +1105,7 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
     /* Same argument one level up: the torso spans hip to shoulder, so ordering it
        as a single piece gets one end wrong the moment an arm passes it. An arm can
        be behind the chest and in front of the hips; one segment cannot say that. */
-    const waist = {t: pose.sh.t/2, n: pose.sh.n/2, z: (pose.hipZ + pose.sh.z)/2};
+    const waist = pose.spine ?? {t: pose.sh.t/2, n: pose.sh.n/2, z: (pose.hipZ + pose.sh.z)/2};
     const waistPt = {x:ax(waist), y:H(waist.z)};
     const hipD = near({t:0,n:0}), shD = near(pose.sh), waistD = near(waist);
     if (BODY) {
@@ -1123,10 +1123,14 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
       /* level: fraction up from hip to shoulder, width and depth in cm */
       const LV = [[-0.08, 30, 20], [0.5, 25, 17], [0.86, 36, 21], [1.0, 30, 18]];
       const at = ([f, w, d]) => {
-        const c = {t: pose.sh.t * f, n: pose.sh.n * f, z: pose.hipZ + (pose.sh.z - pose.hipZ) * f};
+        /* along the spine as bent (hip, waist, shoulders), each half its own line */
+        const lo = f <= 0.5, a = lo ? {t: 0, n: 0, z: pose.hipZ} : waist, b = lo ? waist : pose.sh;
+        const g2 = lo ? f / 0.5 : (f - 0.5) / 0.5;
+        const c = {t: a.t + (b.t - a.t) * g2, n: a.n + (b.n - a.n) * g2, z: a.z + (b.z - a.z) * g2};
         const cp = P2(c), e = extent(yawAt(f), w, d);
         /* perpendicular to the spine as drawn, so a leaning torso stays a torso */
-        const dx = shPt.x - hipPt.x, dy = shPt.y - hipPt.y, L = Math.hypot(dx, dy) || 1;
+        const pa = lo ? hipPt : waistPt, pb = lo ? waistPt : shPt;
+        const dx = pb.x - pa.x, dy = pb.y - pa.y, L = Math.hypot(dx, dy) || 1;
         return { l: {x: cp.x - dy / L * -e, y: cp.y + dx / L * -e}, r: {x: cp.x + dy / L * -e, y: cp.y - dx / L * -e} };
       };
       const ring = lv => { const pts = lv.map(at); const f = v => v.toFixed(2);
@@ -1141,7 +1145,7 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
       /* THE HEAD, on a short neck up the line of the spine, with the back of it shaded
          so it says which way the skater faces. The head turns with the shoulders: the
          rig has no head of its own yet. */
-      const up = unit([pose.sh.t, pose.sh.n, pose.sh.z - pose.hipZ]);
+      const up = unit([pose.sh.t - waist.t, pose.sh.n - waist.n, pose.sh.z - waist.z]);   // the upper back's line
       const neckTop = {t: pose.sh.t + up[0]*9, n: pose.sh.n + up[1]*9, z: pose.sh.z + up[2]*9};
       const headC = {t: pose.sh.t + up[0]*22, n: pose.sh.n + up[1]*22, z: pose.sh.z + up[2]*22};
       items.push({part:'head', depth: shD + 0.01, paint: () => {

@@ -173,6 +173,33 @@ for (const [key, m] of Object.entries(MOVES))
       }
     }
 
+/* A FREE LEG'S TURNOUT — 18/12/2026. A free foot may name `turnout` (rig-math.js,
+   freeTurnFace), which turns its knee and boot out at the hip. Nothing rests on the leg, so
+   the bent-knee twist above does not apply; it is held to HIP_OUT, or to the move's declared
+   trained turnout below, and a declaration it needs counts as used. Toe-in is not offered.
+
+     --break=freeto  every free turnout doubled ......................... the layback's frames
+*/
+let freeFeet = 0;
+for (const [key, m] of Object.entries(MOVES))
+  for (const k of m.keys)
+    for (const w of ['L', 'R']) {
+      const q = k[w];
+      if (!q || onIceOf(k, w) || !q.turnout) continue;
+      freeFeet++;
+      const to = BREAK === 'freeto' ? q.turnout * 2 : q.turnout;
+      const decl = BREAK === 'decl' ? null : m.turnout;
+      if (to < 0) { bad++; console.log(`  FREEIN  ${key.padEnd(13)} ${w} t=${k.t.toFixed(2)}  a free foot turned in ${-to}° — turnout is outward only`); continue; }
+      if (decl && to > HIP_OUT) used.set(key, Math.max(used.get(key) || 0, to));
+      const lim = decl ? Math.max(HIP_OUT, decl.out) : HIP_OUT;
+      if (to > lim + 1e-9) {
+        bad++;
+        console.log(`  FREEOUT ${key.padEnd(13)} ${w} t=${k.t.toFixed(2)}  a free leg turned out ${to.toFixed(0)}°, and the hip gives ${lim}°` +
+          (decl ? '' : ' without a declared trained turnout'));
+      }
+    }
+console.log(`${freeFeet} free feet turned out at the hip\n`);
+
 /* A TRAINED SKATER'S TURNOUT, DECLARED PER MOVE — 18/12/2026.
 
    HIP_OUT is an ordinary adult skater's hip, and it is right for nearly everything in the
