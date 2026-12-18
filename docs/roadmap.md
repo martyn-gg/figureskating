@@ -98,11 +98,31 @@ changes, so still undrawn. The flying camel: the join from a straight flight int
 curve lurches, unsolved. Spread eagle and Ina Bauer: coaches put it at about 90° a foot,
 helped by knees and ankles; a declared exception is the likely route, not yet built.
 
-Still undrawn, each for something the rig lacks (`tools/drawn.mjs` says which): the spread
-eagle and Ina Bauer (turnout past the rig's limit, a coach's question), the layback (no
-spine), the flying spins (no join from a take-off to a centred landing), the choreographic
-spin (no one pose), falling (no body on the ice), cross strokes and power pulls (both now
-waiting on a source for their edges, not on the rig), and the crossed step in front.
+The evening of 18/12/2026, from Martyn's screenshots of coaches' videos and his
+descriptions:
+
+- Spread eagle (inside), Ina Bauer (the narrow inside one, weight on the front leg), outside
+  Ina Bauer (LFO and RBI biting towards each other on a straight line) and the layback Ina
+  Bauer. Each declares a trained skater's turnout (`turnout` on the move, turnout.mjs: must
+  give a reason, at most 100°, and be used). The Ina Bauers' hips and shoulders are turned a
+  little towards the travel, which steers them (Martyn).
+- Crossed step in front: drawn as the forward crossover. The dances land it on all four
+  edges, so it is placement, not a family of its own.
+- Cross strokes: each foot crosses in front onto its outside edge; the one behind pushes on
+  its outside edge only until it is under the hip, then comes round from the back (Martyn).
+- Two rig capabilities: a pose may name `spine`, the middle of the back, so the torso can
+  arch (the layback); a free foot may name `turnout`, which turns its knee and boot out at
+  the hip. The second was the real cause of every steep free boot behind the body.
+- Layback spin, the flying camel (the take-off edge a forward camel, the left leg up and
+  turned out through the flight; the lurch had been speed) and, with them, the camel spin's
+  entrances and the flying spin page.
+
+Still undrawn (`tools/drawn.mjs` says why): falling and getting up (no pose on the ice yet;
+Martyn has supplied a coach's video: fall to the side onto the hip, never backwards, then
+one knee and a hand, one foot down, push up from the knee), the choreographic spin and the
+choreographic and step sequences (no one pose), and the lifts, twists and throws (parked
+until readers ask). The back spin and two-foot spin still wait for entrances. A smoother
+arch (a second bend in the spine) if the single bend reads as angular.
 
 ## Also on the list, unordered
 

@@ -50,7 +50,6 @@ for (const f of await readdir('src/data/elements')) {
 const waiting = {
   backSpin:    'a standing pivot wound up, or a step and a three turn onto RBO',
   twoFootSpin: 'a standstill wind-up: the spin starts gliding and has nowhere to wind from',
-  camelSpin:   'the free leg rising straight from low behind to above the hip: this rig bends the knee on the way (moves.js)',
 };
 if (BREAK === 'stale') waiting.salchow = 'broken on purpose';
 

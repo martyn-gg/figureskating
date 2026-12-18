@@ -1098,9 +1098,9 @@ export const MOVES = {
     ],
     keys:[
       {arm:[68,10,16], t:0.0000, ph:'Back inside edge, travelling, the free leg already up', hipZ:96, hipYaw:180, shYaw:170,
-       sh:P(-14,0,146), L:P(0,16,0,1.6), R:P(72,-14,114,0,24), skate:'L', edge:'I', dir:'B'},
+       sh:P(-14,0,146), L:P(0,16,0,1.6), R:{...P(72,-14,114,0,24), turnout:35}, skate:'L', edge:'I', dir:'B'},
       {arm:[64,11,14], t:0.1814, ph:'The circle tightening', hipZ:96, hipYaw:180, shYaw:172,
-       sh:P(-18,0,144), L:P(0,15,0,1.9), R:P(78,-16,117,0,24), skate:'L', edge:'I', dir:'B'},
+       sh:P(-18,0,144), L:P(0,15,0,1.9), R:{...P(78,-16,117,0,24), turnout:35}, skate:'L', edge:'I', dir:'B'},
       {arm:[60,12,12], t:0.3290, ph:'Centred - the hip stops travelling', hipZ:95, hipYaw:180, shYaw:174,
        sh:P(-22,0,142), L:P(0,12,0,2.2), R:P(86,-18,121,0,22), skate:'L', edge:'I', dir:'B'},
       /* The free leg is complete here and does not move again - only the torso
@@ -4025,6 +4025,25 @@ const MOHAWK_PIVOT = 180 - 2 * (HIP_OUT + KNEE_TWIST_OUT) + 4;
 /* ENTRANCES THAT ARE NOT MOVES OF THEIR OWN: a run written only to be joined to an element,
    with no page and no place on /rig. `from: [name, j]` reads MOVES first, then here. */
 export const ENTRANCES = {};
+/* THE CAMEL'S FREE LEG RISING FROM THE ENTRANCE — 18/12/2026. Out of the three turn the free
+   foot is low behind the skating foot and the camel wants it above the hip, out to its own
+   side. Blended straight, the leg folds and the boot points at the ice (freefoot.mjs); this
+   was why the camel's entrance waited. Two keys on an arc about the hip at a steady length,
+   turned out, the toe flexed until the leg is up: the flying camel's answer to the same rise. */
+const riseCamelLeg = M => {
+  const a = M.entrance.at, next = M.keys.find(k => k.t > a + 1e-6), prev = [...M.keys].reverse().find(k => k.t <= a + 1e-6);
+  if (!next || !prev) return M;
+  const w = 'R', p = prev[w], q = next[w];
+  const adds = [1 / 4, 2 / 4, 3 / 4].map(u => {
+    const ang = (20 + 84 * u) * Math.PI / 180, r = 82 - 4 * u, z = prev.hipZ + (next.hipZ - prev.hipZ) * u;
+    return { ...copyKey(next), t: +(prev.t + (next.t - prev.t) * u).toFixed(5), ph: 'The free leg rising behind, long and turned out',
+      hipZ: z, sh: { ...next.sh }, L: { ...next.L },
+      [w]: { ...P(+(r * Math.sin(ang)).toFixed(1), +(p.n + (q.n - p.n) * u).toFixed(1), +(z - r * Math.cos(ang)).toFixed(1), 0, 0), turnout: 50 } };
+  });
+  M.keys = [...M.keys.filter(k => k.t <= prev.t + 1e-9), ...adds, ...M.keys.filter(k => k.t >= next.t - 1e-9)];
+  M.turnout = { out: 50, why: 'the camel\u2019s free leg rises turned out at the hip, the open hip coaches teach for it' };
+  return M;
+};
 
 /* A FORWARD INSIDE MOHAWK INTO THE SALCHOW AND THE FLIP — 06/10/2026, Session 36, on the
    turning step (rig-math.js), Martyn's decision of 05/10 that a step between opposed blades
@@ -4227,9 +4246,10 @@ export const CORES = {};
   const entry = withEntry(wide, three, 'Forward outside edge and three turn', '');
   delete entry.entrance;
   ENTRANCES.spinEntry = entry;
-  for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin', 'laybackSpin']) {
+  for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin', 'laybackSpin', 'camelSpin']) {
     const m = CORES[id] = MOVES[id];
     MOVES[id] = withEntry(entry, m, m.name, `forward outside edge and three turn · ${m.note}`, {}, 'entry');
+    if (id === 'camelSpin') riseCamelLeg(MOVES[id]);
     MOVES[id].frames = Math.max(MOVES[id].frames, Math.round(ENTRY_FPS * MOVES[id].duration));
     /* The skating-side arm in front on the entry edge, as on the crossover entrance below. */
     for (const k of MOVES[id].keys)
@@ -4328,10 +4348,11 @@ const STEP_ANGLE = -72;
   ENTRANCES.rboCrossoverThree = run;
   /* Registered since 06/10/2026 (Session 36): drawn in Session 35 with the blades opposed,
      which turnout.mjs refused, and now on the turning step. */
-  if (STEP_FORWARD_DRAWN) for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin', 'laybackSpin']) {
+  if (STEP_FORWARD_DRAWN) for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin', 'laybackSpin', 'camelSpin']) {
     const m = CORES[id];
     MOVES[`${id}@crossovers`] = withEntry(sliceMove(run, 0, run.path.length), m,
       `${m.name}, from backward crossovers`, `${BACK_X} and a step forward, forward outside three turn · ${m.note}`, {}, 'entry');
+    if (id === 'camelSpin') riseCamelLeg(MOVES[`${id}@crossovers`]);
     MOVES[`${id}@crossovers`].frames = Math.max(MOVES[`${id}@crossovers`].frames, Math.round(ENTRY_FPS * MOVES[`${id}@crossovers`].duration));
     /* THE ARMS ON THE ENTRY EDGE — 18/10/2026, coach check of 10/10: the skating-side arm
        in front and the other out to the side, "left arm forward for counterclockwise
