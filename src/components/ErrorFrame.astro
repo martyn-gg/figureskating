@@ -34,7 +34,10 @@ const [, rateText, rateWords] = RATES[rate0];
 <style>
   .ef-cols{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
   .ef-cols :global(.bf-pair){grid-template-columns:1fr}
-  .ef-tag{margin:0 0 .35rem;font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.8rem;font-weight:600}
+  /* Two narrow columns: the view subtitles wrap differently on each side and the
+     pictures stop lining up, so here a view is named by its title alone. */
+  .ef-cols :global(.bf-h span){display:none}
+  .ef-tag{margin:0 0 .9rem;font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.8rem;font-weight:600}
   .ef-tag span{font-weight:400;color:var(--ink-soft)}
   .ef-bad{color:var(--accent)}
 </style>
