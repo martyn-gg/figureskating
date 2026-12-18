@@ -1,6 +1,7 @@
 ---
 name: Power pulls
 kind: basic
+rig: powerPulls
 summary: "Repeated changes of edge on one backward foot down the rink's diagonal, broken by quick rockers."
 prerequisites: [power-change-of-edge-pulls, backward-one-foot-glide]
 sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf

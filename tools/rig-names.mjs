@@ -79,6 +79,7 @@ const unpublished = {
                    + 'not alone, and no element page mounts a pair yet.',
   /* The wrong-edge takeoffs, 18/12/2026: drawn beside the correct jump by ErrorFrame,
      which reads `errorOf` off the page's own rig, so no page names them directly. */
+  backCamelSpin:  'the back camel, built 18/12/2026 as the flying camel\'s landing; no page is a back camel spin on its own, and the flying camel is not drawn yet.',
   toeLoopQuarter: 'the toe loop a quarter short, an error ("q"); ErrorFrame on the toe loop page draws it.',
   toeLoopUnder:   'the toe loop under-rotated, an error ("<"); ErrorFrame on the toe loop page draws it.',
   toeLoopDown:    'the toe loop downgraded, an error ("<<"); ErrorFrame on the toe loop page draws it.',

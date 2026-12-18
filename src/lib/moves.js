@@ -2535,25 +2535,27 @@ MOVES.backwardWiggles = {
    edge the blade is out from under the hip on the outside of the lobe, 7 cm here.
 
    Verified against a coach: NO. */
-const pullsMove = () => {
+/* `lobes` full lobes between the two half lobes (4 on the page: six lobes in all). Power
+   pulls (18/12/2026) take 2: BI, BO, BI and the change onto BO, ending on a key. */
+const pullsMove = (lobes = 4) => {
   const path = [{kind:'arc', foot:'L', edge:'I', dir:'F', sweep:30, span:1}];
-  for (let i = 0; i < 4; i++) path.push({kind:'arc', foot:'L', edge: i % 2 ? 'I' : 'O', dir:'F', sweep:60, span:2});
-  path.push({kind:'arc', foot:'L', edge:'O', dir:'F', sweep:30, span:1});
-  const units = 10, side = { I: -7, O: 7 };
+  for (let i = 0; i < lobes; i++) path.push({kind:'arc', foot:'L', edge: i % 2 ? 'I' : 'O', dir:'F', sweep:60, span:2});
+  path.push({kind:'arc', foot:'L', edge: lobes % 2 ? 'I' : 'O', dir:'F', sweep:30, span:1});
+  const units = 2 * lobes + 2, side = { I: -7, O: 7 };
   const free = P(-6, 9, 20, 0, NEUTRAL);
   const key = (u, edge, n, hipZ, ph) => ({ t: +(u / units).toFixed(5), ph, hipZ, hipYaw: 0, shYaw: edge === 'O' ? 6 : edge === 'I' ? -6 : 0,
     arm: [62, 8, 16], sh: P(2, 0, hipZ + 53), L: P(4.5, n, 0, -0.5), R: free, skate: 'L', edge, dir: 'F' });
   const keys = [key(0, 'I', side.I, 90, 'Pressing into the inside edge, the knee bent')];
   let edge = 'I';
   keys.push(key(0.5, 'I', side.I, 89, 'The inside edge at its deepest'));
-  for (let b = 1; b <= 9; b += 2) {
+  for (let b = 1; b <= units - 1; b += 2) {
     const next = edge === 'I' ? 'O' : 'I';
     keys.push(key(b - 0.3, null, 0, 94, 'Rising through the change, the blade flat under the hip'));
     keys.push(key(b + 0.4, next, side[next], 92, next === 'O' ? 'Driving onto the outside edge' : 'Driving onto the inside edge'));
-    if (b < 9) keys.push(key(b + 1, next, side[next], 89, 'Knee bent into the curve, the pull'));
+    if (b < units - 1) keys.push(key(b + 1, next, side[next], 89, 'Knee bent into the curve, the pull'));
     edge = next;
   }
-  keys.push(key(10, edge, side[edge], 91, 'Running out on the edge'));
+  keys.push(key(units, edge, side[edge], 91, 'Running out on the edge'));
   return { path, radius: 260, keys };
 };
 MOVES.powerCoePulls = {
@@ -3465,6 +3467,26 @@ MOVES.progressive = {
     {t:1.00, ph:'Gliding on the right inside edge, the left foot behind', hipZ:92, hipYaw:0, shYaw:0, arm:[46,6,20],
      sh:P(0,0,144), L:P(-28,11,12,0,NEUTRAL), R:P(0,12,0,-0.5), skate:'R', edge:'I', dir:'F'},
   ]};
+/* THE BACK CAMEL AND THE FLYING CAMEL — 18/12/2026, checked against coaches' public
+   material (the guidance only): a flying camel takes off from a forward outside edge, with
+   no three turn first and the free leg behind on the entry edge, and lands in a back camel.
+
+   The back camel is the camel spin carried onto the right back outside edge. LBI and RBO
+   turn the same way round, so the camel's path and every position on it serve unchanged;
+   the skating foot becomes the right and the free foot the left, kept on its own side of
+   the body (n mirrored). The flying camel itself is not drawn yet: joining the straight
+   flight to the spin's first curve made the body lurch (continuity.mjs), see drawn.mjs.
+   Verified against a coach: NO. */
+{
+  const C = MOVES.camelSpin, side = f => f && { ...f, n: -f.n };
+  MOVES.backCamelSpin = {
+    ...C, name: 'Back camel spin',
+    note: 'right back outside edge: the free leg back at hip height, the arms gathering in',
+    path: C.path.map(g => ({ ...g, foot: 'R', edge: 'O' })),
+    keys: C.keys.map(k => ({ ...copyKey(k), R: k.L, L: side(k.R), skate: 'R', edge: 'O',
+      ph: k.ph.replace('Back inside edge', 'Back outside edge') })),
+  };
+}
 /* THE HOCKEY STOP — 18/12/2026, re-swept at Martyn's request. Ruled out on 19/09/2026
    (tools/drawn.mjs) when the knee faced wherever the hip yaw pointed; since Session 31 it
    follows its own foot, and the two-foot turn showed both blades can skid at ninety
@@ -3667,6 +3689,28 @@ export const withEntry = (entry, core, name, note, extra = {}, keep = 'core') =>
            entrance: { at: entry.duration / D, arrives: { skate: e.skate, edge: e.edge, dir: e.dir, hipYaw: e.hipYaw - turn },
                        ...extra } };
 };
+
+/* POWER PULLS — 18/12/2026. US Figure Skating's skater checklist for the move: three power
+   pulls BI-BO-BI, a change of edge, then a quick back outside rocker and a quick forward
+   outside rocker, the set repeated down the diagonal. Built from pieces already drawn: the
+   forward change of edge pulls faced the other way (as the forward crossovers were made
+   from the backward ones: every position turned half a turn in the track, the feet kept),
+   cut after the change of edge onto LBO, then lboRocker (LBO to LFO) and lfoRocker (LFO
+   back to LBO), joined by withEntry. One set is drawn. Verified against a coach: NO. */
+{
+  const turn = f => f && typeof f === 'object' && 't' in f ? { ...f, t: -f.t, n: -f.n } : f;
+  const F = { ...MOVES.powerCoePulls, duration: 3.6, ...pullsMove(2) };
+  const back = { ...F, name: 'Backward power change of edge pulls',
+    path: F.path.map(g => ({ ...g, dir: 'B' })),
+    keys: F.keys.map(k => ({ ...k, dir: 'B', hipYaw: k.hipYaw + 180, shYaw: k.shYaw + 180,
+      sh: turn(k.sh), L: turn(k.L), R: turn(k.R) })) };
+  /* "Quick" rockers: the rocker pages' own shapes on a shorter clock. */
+  const quick = m => ({ ...m, duration: 2.0 });
+  const one = withEntry(sliceMove(back, 0), quick(MOVES.lboRocker), 'Power pulls', '');
+  MOVES.powerPulls = withEntry(one, quick(MOVES.lfoRocker), 'Power pulls',
+    'LBI, LBO, LBI pulls, a change of edge to LBO · a back outside rocker to LFO · a forward outside rocker back to LBO');
+  delete MOVES.powerPulls.entrance;
+}
 
 /* The entrances drawn so far. `join` is where the element starts in the authored move;
    `from: [move, join]` takes another move's entrance. Commonest first, from coaches' public

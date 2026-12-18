@@ -89,6 +89,15 @@ rocker and counter on the body rig, which gives all sixteen rocker and counter p
 animation. lean.mjs excuses only the turn segment of a turn that reverses its lobe, where the
 lean has to cross over.
 
+Checked against coaches' public material the same afternoon (Martyn: "check these online
+with coaches"): power pulls drawn from US Figure Skating's checklist sequence (BI-BO-BI pulls,
+a change of edge, a quick BO rocker and a quick FO rocker); the back camel built, which the
+flying camel lands in. Cross strokes: coaches settle the edges (outside to outside, the
+crossed foot touching down on its inside edge) but not which way the legs cross as the lobe
+changes, so still undrawn. The flying camel: the join from a straight flight into the spin's
+curve lurches, unsolved. Spread eagle and Ina Bauer: coaches put it at about 90° a foot,
+helped by knees and ankles; a declared exception is the likely route, not yet built.
+
 Still undrawn, each for something the rig lacks (`tools/drawn.mjs` says which): the spread
 eagle and Ina Bauer (turnout past the rig's limit, a coach's question), the layback (no
 spine), the flying spins (no join from a take-off to a centred landing), the choreographic

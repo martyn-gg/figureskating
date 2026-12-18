@@ -69,12 +69,11 @@ const cannotDraw = {
      each lobe goes, and the diagrams that hold it are US Figure Skating's to draw. */
   /* THE PAGES SESSION 32 ADDED FROM docs/gaps-grades.md, each with what the rig lacks.
      None of them has a rig that fits, which was the brief's condition for drawing one. */
+  'flying-camel-spin':           'the back camel it lands in is drawn (backCamelSpin, 18/12/2026); joining the straight flight to the spin\'s first curve without the body lurching is not solved yet',
   'flying-spin':                 'a jump into a spin: the rig has flight and spins, and nothing joining a take-off to a centred landing',
-  'flying-camel-spin':           'a jump into a spin: the rig has flight and spins, and nothing joining a take-off to a centred landing',
   'choreographic-spin':          'any position by the skater\'s choice: there is no one pose to draw',
   /* Re-swept 18/12/2026: still undrawn, each for something the rig does not have yet. */
   'cross-strokes':               'the forward crossover is drawn (18/12/2026); which edge each crossed foot lands on as the strokes alternate down a straight line is not in the definition this guide holds',
-  'power-pulls':                 'the change of edge pulls and the rocker are drawn (18/12/2026); which edges the test\'s two quick rockers are on is not in the documents this guide holds',
   'crossed-step-in-front':       'not yet drawn: the crossed step behind\'s family crossed in front, as derived pages',
   'falling-and-getting-up':      'the body on the ice: the rig has hips over blades and no pose sitting or kneeling',
 };
