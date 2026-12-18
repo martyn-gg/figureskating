@@ -98,7 +98,7 @@
  "elements/euler": "4e405efb64f0",
  "elements/european-waltz": "67d86f945565",
  "elements/extended-edge": "c816e9f9bf80",
- "elements/falling-and-getting-up": "fa8f21cfe3fb",
+ "elements/falling-and-getting-up": "a4df7501c8a8",
  "elements/fiesta-tango": "6b940daf1d5e",
  "elements/flip": "651140d7fd5e",
  "elements/flip-euler-flip": "966b62d02f90",
@@ -456,7 +456,7 @@
  "elements/two-foot-change-of-edge": "eafaee8e2280",
  "elements/two-foot-glide": "20ca30853c9e",
  "elements/two-foot-hop": "b883988ac090",
- "elements/two-foot-spin": "7bc65587ede0",
+ "elements/two-foot-spin": "fbc7cb176df8",
  "elements/two-foot-turn": "745d8ec6345e",
  "elements/upright-spin": "8de5959c690d",
  "elements/viennese-waltz": "cb28b8a97004",
@@ -576,5 +576,7 @@
  "grades/skate-canada-star-synchro": "23cbd7cdbdb0",
  "elements/baby-blues": "8ec71a8ca30d",
  "elements/outside-ina-bauer": "05e483d54667",
- "elements/layback-ina-bauer": "022e7c4c58b8"
+ "elements/layback-ina-bauer": "022e7c4c58b8",
+ "elements/biellmann-spin": "143766cfbbfc",
+ "elements/charlotte": "e748db2f22ad"
 }
