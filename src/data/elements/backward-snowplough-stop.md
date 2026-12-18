@@ -2,7 +2,7 @@
 name: Backward snowplough stop
 kind: basic
 summary: The snowplough's skidding stop, made travelling backwards.
-aliases: ["backward snowplow stop"]
+aliases: ["backward snowplow stop", "backward V-stop", "V-stop"]
 rig: ploughBack
 prerequisites: [snowplough-stop]
 sourceUrl: https://www.nzifsa.org.nz/kiwiskate/
