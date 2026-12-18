@@ -3,6 +3,7 @@ name: Ina Bauer
 kind: position
 summary: "Gliding on two feet on parallel tracings, the front foot travelling forwards with the weight on it and the back foot travelling backwards, extended behind."
 aliases: ["inside Ina Bauer"]
+rig: inaBauer
 sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
 verified: { checked: false }
 ---

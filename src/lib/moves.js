@@ -3478,13 +3478,7 @@ MOVES.progressive = {
    (turnout.mjs), so the move declares `turnout`: the one place the guide draws a trained
    skater's turnout rather than an ordinary adult's.
 
-   THE INA BAUER WAS TRIED HERE AND IS NOT DRAWN (tools/drawn.mjs has the reason). The
-   inside one is geometrically sound: LFI in front, RBI behind on a concentric curve, both
-   blades leaning into a circle on the side the skater faces, the feet level across the
-   curve so the circles share a centre. What fails is the legs: a straight back leg and a
-   bent front knee need the tracings about 55 cm apart, and there the back boot rolls 34°
-   and its shin leans 52° across, past boot.mjs and shin.mjs. Narrower, both legs are
-   straight or both are bent. Verified against a coach: NO. */
+   The Ina Bauer follows, with the same declaration. Verified against a coach: NO. */
 {
   const TURNOUT = { out: 92, why: 'a spread eagle turns each foot out about ninety degrees, which coaches describe as needing open hips trained for it' };
   const SE = (t, ph, z, lean, arch, arm) => ({ t, ph, hipZ: z, hipYaw: -90, shYaw: -78, arm,
@@ -3499,6 +3493,38 @@ MOVES.progressive = {
       SE(0.00, 'Both feet turned out on their inside edges, heels towards each other', 97, 10, 4, [70, 10, 16]),
       SE(0.50, 'The hips pressed forward into the circle, the shoulders held back', 96, 12, 8, [72, 10, 16]),
       SE(1.00, 'Holding the curve, the back skate still on its inside edge', 97, 11, 6, [70, 10, 16]),
+    ]};
+}
+/* THE INA BAUER — 18/12/2026, from Martyn's screenshots of a coach's video (the guidance
+   only), with all the weight pushed onto the front leg. The inside Ina Bauer: LFI in front with the knee bent, RBI behind on a
+   parallel curve further out, the back leg straight. Both blades lean the same way, into a
+   circle on the side the skater faces, so the two tracings share a centre; the feet are
+   level across the curve, because a foot further back puts its circle's centre elsewhere
+   and the tracings drift apart (twofoot.mjs).
+
+   THE NARROW ONE. The frames from behind and from in front show the back leg about twenty
+   degrees off vertical and the back boot fairly upright, the tracings a little over a foot
+   apart: 33 cm here, the back knee within 10° of straight and the front bent 43°. A deeper
+   Ina Bauer, the front knee further bent and the back leg reaching further, needs the
+   tracings about 55 cm apart, and there the back boot rolls 34°, past what boot.mjs allows. Turned out like the spread eagle, so it declares the same turnout.
+   Verified against a coach: NO. */
+{
+  const TURNOUT = { out: 92, why: 'an Ina Bauer turns each foot out about ninety degrees, which coaches describe as needing open hips trained for it' };
+  const RAD = 450, GAP = 33, LEAN = 2, Z = 95;
+  const IB = (t, ph, dz, arch, arm) => ({ t, ph, hipZ: Z + dz, hipYaw: -90, shYaw: -80, arm,
+    sh: P(0, -arch, Z + dz + 52), L: ON(2, -LEAN, 0, -0.5), R: ON(2, -GAP, 0, -0.5, 'B'),
+    skate: 'L', edge: 'I', dir: 'F' });
+  MOVES.inaBauer = {
+    name: 'Ina Bauer',
+    note: 'inside Ina Bauer: LFI in front on a bent knee with the weight on it, RBI behind on a parallel curve, the back leg straight',
+    path: [{ kind: 'arc', foot: 'L', edge: 'I', dir: 'F', sweep: 60, span: 1 }],
+    radius: RAD, duration: 3.2, turnout: TURNOUT,
+    tracks: [{ foot: 'R', from: 0, to: 1, radius: RAD + GAP - LEAN,
+               path: [{ kind: 'arc', foot: 'R', edge: 'I', dir: 'B', sweep: 60, span: 1 }] }],
+    keys: [
+      IB(0.00, 'The weight on the front foot, its knee bent over the left skate; the right foot behind on its own tracing', 0, 4, [70, 10, 16]),
+      IB(0.50, 'The back leg straight and turned out, the blade on its inside edge', 0, 7, [72, 10, 16]),
+      IB(1.00, 'Holding the curve, the weight over the front foot', 0, 5, [70, 10, 16]),
     ]};
 }
 /* THE BACK CAMEL AND THE FLYING CAMEL — 18/12/2026, checked against coaches' public
