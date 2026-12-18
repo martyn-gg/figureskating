@@ -3510,9 +3510,11 @@ MOVES.progressive = {
    tracings about 55 cm apart, and there the back boot rolls 34°, past what boot.mjs allows. Turned out like the spread eagle, so it declares the same turnout.
    Verified against a coach: NO. */
 {
-  const TURNOUT = { out: 92, why: 'an Ina Bauer turns each foot out about ninety degrees, which coaches describe as needing open hips trained for it' };
-  const RAD = 450, GAP = 33, LEAN = 2, Z = 95;
-  const IB = (t, ph, dz, arch, arm) => ({ t, ph, hipZ: Z + dz, hipYaw: -90, shYaw: -80, arm,
+  const TURNOUT = { out: 96, why: 'an Ina Bauer turns each foot out about ninety degrees, the back one a little more with the hips turned towards the travel, which needs open hips trained for it' };
+  const RAD = 450, GAP = 33, LEAN = 2, Z = 95, HIPS = -84, SHOULDERS = -70;
+  /* The hips and shoulders turned a little towards the travel, the shoulders further: they
+     drive the direction (Martyn, 18/12/2026). */
+  const IB = (t, ph, dz, arch, arm) => ({ t, ph, hipZ: Z + dz, hipYaw: HIPS, shYaw: SHOULDERS, arm,
     sh: P(0, -arch, Z + dz + 52), L: ON(2, -LEAN, 0, -0.5), R: ON(2, -GAP, 0, -0.5, 'B'),
     skate: 'L', edge: 'I', dir: 'F' });
   MOVES.inaBauer = {
@@ -3528,6 +3530,24 @@ MOVES.progressive = {
       IB(1.00, 'Holding the curve, the weight over the front foot', 0, 5, [70, 10, 16]),
     ]};
 }
+/* THE LAYBACK INA BAUER — 18/12/2026, Martyn: the Ina Bauer "can also be enhanced with the
+   layback position for more advanced performances". The inside Ina Bauer's feet and track,
+   with the back arched from its middle so the shoulders and head drop behind (the skater
+   faces into the circle, so behind is -n) and the arms raised. Verified against a coach: NO. */
+{
+  const B = MOVES.inaBauer;
+  const lay = (k, f) => { const z = k.hipZ;
+    return { ...copyKey(k), spine: P(0, -4 * f, z + 26), sh: P(0, -24 * f, z + 52 - 12 * f),
+      arm: [40 - 14 * f, -6 * f, 16 - 46 * f] }; };
+  MOVES.laybackInaBauer = { ...B, name: 'Layback Ina Bauer',
+    note: 'the inside Ina Bauer with the back arched and the head and shoulders laid back',
+    keys: [
+      { ...lay(B.keys[0], 0.3), ph: 'Into the Ina Bauer, the back beginning to arch' },
+      { ...lay(B.keys[1], 1), ph: 'Laid back: the head and shoulders behind, the arms raised' },
+      { ...lay(B.keys[2], 1), ph: 'Holding the curve, laid back over the front foot' },
+    ] };
+}
+/* END LAYBACK INA BAUER */
 /* THE OUTSIDE INA BAUER — 18/12/2026, from Martyn's description of a coach's video (the
    guidance only): the front leg turns the hips slightly and the front boot shifts onto its
    outside edge, so the skater travels a straight line. The two blades bite towards each
