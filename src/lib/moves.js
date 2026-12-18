@@ -15,7 +15,7 @@
    touching, which is most of what distinguishes one edge from another. A foot that
    really is on the picks says so with PICK() below, not with a pitch nobody flagged. */
 
-import { anterior, lateral, ANKLE_POINT, buildPath, pinRuns, pinnedAt, reframe, HIP_OUT, KNEE_TWIST_OUT, poseAt, shoulderJoint, UPPER, FORE } from './rig-math.js';
+import { anterior, lateral, ANKLE_POINT, buildPath, pinRuns, pinnedAt, reframe, HIP_OUT, KNEE_TWIST_OUT, poseAt, shoulderJoint, UPPER, FORE, trackRuns, trackedAt } from './rig-math.js';
 
 /* `point` is how hard the free foot is pointed, in degrees from the right angle
    you stand at, and it is clamped to the boot's allowance in bootDir. It is
@@ -3784,6 +3784,66 @@ export const withEntry = (entry, core, name, note, extra = {}, keep = 'core') =>
                        ...extra } };
 };
 
+/* FORWARD CROSS STROKES — 18/12/2026, from Martyn's description of a coach's video and
+   coaches' public material (the guidance only). Each stroke starts with the legs crossed: the
+   new foot has just taken the weight on its OUTSIDE edge, crossed in front of the old one, and
+   the lobe reverses. The old foot, now behind, pushes on its own outside edge (it runs on
+   along its old lobe while the hip leaves it: a track), releases, comes round from the back,
+   sweeps low in front of the skating boot and takes the weight on its outside edge in turn.
+   So the curves alternate down the ice, and every blade that pushes or glides is on an
+   outside edge, the hip between the two at each handover (lean.mjs, the swizzle's case).
+   Four strokes, LFO first. Verified against a coach: NO. */
+{
+  const N = 4, CYC = 1.3, END = 0.8, HZ = 92, R = 400, SPEED = 190, PUSH_U = 0.34;
+  const total = N * CYC + END, T = u => +(u / total).toFixed(5);
+  const deg = sec => SPEED * sec / R * 180 / Math.PI;
+  const base = { hipZ: HZ, hipYaw: 0, sh: P(4, 0, HZ + 52), arm: [58, 10, 20], dir: 'F', edge: 'O' };
+  const side = (o, s) => o && typeof o === 'object' && 'n' in o ? { ...o, n: s * o.n } : o;
+  const path = [], keys = [], tracks = [];
+  for (let k = 0; k < N; k++) {
+    const S = k % 2 ? 'R' : 'L', F = S === 'L' ? 'R' : 'L', sg = S === 'L' ? 1 : -1;
+    const c = k * CYC, at = u => T(c + u * CYC);
+    const key = (u, ph, sf, ff, extra = {}) => ({ ...base, ...extra, skate: S, t: at(u), ph,
+      shYaw: -6 * sg, [S]: side(sf, sg), [F]: side(ff, sg) });
+    path.push({ kind: 'arc', foot: S, edge: 'O', dir: 'F', sweep: deg(CYC), span: CYC });
+    const pushed = k > 0;
+    if (pushed) tracks.push({ foot: F, from: at(0), to: at(PUSH_U),
+      path: [{ kind: 'arc', foot: F, edge: 'O', dir: 'F', sweep: deg(PUSH_U * CYC), span: 1 }] });
+    const sideName = S === 'L' ? 'left' : 'right', freeName = F === 'L' ? 'left' : 'right';
+    keys.push(key(0, pushed ? `The weight onto the ${sideName} outside edge, crossed in front; the ${freeName} foot behind`
+                            : `Gliding on the ${sideName} forward outside edge, the ${freeName} foot behind`,
+      ON(0, 10, 0, -0.5), pushed ? ON(2, -13, 0, -0.5) : P(-16, -14, 8, 0, NEUTRAL)));
+    keys.push(key(0.15, pushed ? `The ${freeName} foot pushing on its outside edge` : `The ${freeName} foot coming round`,
+      P(0, 10, 0, -0.5), pushed ? ON(-6, -12, 0, -0.5) : P(-22, -6, 10, 0, NEUTRAL)));
+    if (pushed) keys.push(key(PUSH_U, `The end of the push`, P(1, 10, 0, -0.5), ON(-14, -16, 0, -0.5)));
+    keys.push({ ...key(0.47, `The ${freeName} foot released`, P(1, 10, 0, -0.5), P(-6, -2, 6, 0, NEUTRAL)), _rel: F });
+    keys.push(key(0.6, `Coming round from the back`, P(1, 10, 0, -0.5), P(-34, 6, 14, 0, NEUTRAL)));
+    keys.push(key(0.72, `Round to the far side of the ${sideName} foot`, P(1, 9, 0, -0.5), P(-8, 28, 10, 0, NEUTRAL)));
+    keys.push(key(0.83, `Sweeping in front of the ${sideName} boot`, P(2, 9, 0, -0.5), P(22, 12, 6, 0, NEUTRAL)));
+    keys.push(key(0.93, `Sliding across, low, to cross in front`, P(2, 8, 0, -0.5), P(8, -9, 5, 0, NEUTRAL)));
+  }
+  const Sx = N % 2 ? 'R' : 'L', Fx = Sx === 'L' ? 'R' : 'L', sx = Sx === 'L' ? 1 : -1;
+  path.push({ kind: 'arc', foot: Sx, edge: 'O', dir: 'F', sweep: deg(END), span: END });
+  const fin = (t, ph, ff) => ({ ...base, skate: Sx, t, ph, shYaw: -6 * sx, [Sx]: side(ON(0, 10, 0, -0.5), sx), [Fx]: side(ff, sx) });
+  keys.push(fin(T(N * CYC), 'The weight onto the last outside edge, crossed in front', ON(2, -13, 0, -0.5)));
+  keys.push(fin(T(N * CYC + 0.25), 'The other foot lifting from behind', P(-10, -10, 8, 0, NEUTRAL)));
+  keys.push(fin(1, 'Gliding out, the free foot behind', P(-24, -12, 10, 0, NEUTRAL)));
+  const m = { name: 'Forward cross strokes',
+    note: 'LFO, RFO, LFO, RFO: each foot crossed in front onto its outside edge, the one behind pushing from its outside edge and coming round',
+    path, radius: R, duration: total, keys, tracks };
+  /* Inside a track the foot is where its track has it: the keys are written from it. */
+  const probe = { ...m, keys: m.keys.map(x => ({ ...x, LH: x.sh, RH: x.sh })) };   // hands are added later; the track needs only the feet
+  for (const run of trackRuns(probe))
+    for (const k of m.keys) if (k.t > run.from + 1e-9 && k.t <= run.to + 1e-9) {
+      const q = trackedAt(run, k.t);
+      k[run.foot] = { ...k[run.foot], t: +q.t.toFixed(2), n: +q.n.toFixed(2), yaw: +q.yaw.toFixed(2) };
+    }
+  /* The released foot lifts from wherever its push ended. */
+  m.keys.forEach((k, i) => { if (!k._rel) return; const w = k._rel, e = m.keys[i - 1][w];
+    k[w] = { ...k[w], t: +(e.t - 6).toFixed(2), n: e.n, z: 7 }; delete k._rel; });
+  MOVES.crossStrokes = m;
+}
+/* END CROSS STROKES */
 /* POWER PULLS — 18/12/2026. US Figure Skating's skater checklist for the move: three power
    pulls BI-BO-BI, a change of edge, then a quick back outside rocker and a quick forward
    outside rocker, the set repeated down the diagonal. Built from pieces already drawn: the

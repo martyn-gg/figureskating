@@ -3,6 +3,7 @@ name: Cross strokes
 kind: basic
 summary: "A push from the outside edge of the foot about to leave the ice, the legs crossed above the knee."
 aliases: ["cross stroke", "free skate cross strokes"]
+rig: crossStrokes
 prerequisites: [lfo-crossroll, forward-stroking, backward-stroking]
 sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
 verified: { checked: false }
@@ -19,3 +20,6 @@ Canasta Tango work. U.S. Figure Skating defines them separately and does not say
 relate, so this guide keeps both pages.
 
 U.S. Figure Skating also asks for them at Adult Silver and adaptive Gold.
+
+Each push is short: an outside edge pushes only until the foot is under the hip. Then the
+foot comes round from the back to cross in front.

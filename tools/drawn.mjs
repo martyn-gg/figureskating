@@ -71,7 +71,6 @@ const cannotDraw = {
   'flying-spin':                 'a jump into a spin: the rig has flight and spins, and nothing joining a take-off to a centred landing',
   'choreographic-spin':          'any position by the skater\'s choice: there is no one pose to draw',
   /* Re-swept 18/12/2026: still undrawn, each for something the rig does not have yet. */
-  'cross-strokes':               'the forward crossover is drawn (18/12/2026); which edge each crossed foot lands on as the strokes alternate down a straight line is not in the definition this guide holds',
   'falling-and-getting-up':      'the body on the ice: the rig has hips over blades and no pose sitting or kneeling',
 };
 
