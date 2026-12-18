@@ -3467,6 +3467,40 @@ MOVES.progressive = {
     {t:1.00, ph:'Gliding on the right inside edge, the left foot behind', hipZ:92, hipYaw:0, shYaw:0, arm:[46,6,20],
      sh:P(0,0,144), L:P(-28,11,12,0,NEUTRAL), R:P(0,12,0,-0.5), skate:'R', edge:'I', dir:'F'},
   ]};
+/* THE SPREAD EAGLE — 18/12/2026, checked against coaches' public material (the guidance
+   only). The inside spread eagle the tests ask for: LFI and RBI on one curve, heels towards
+   each other, the pelvis square across the travel and facing into the circle; the hips
+   pressed forward and the shoulders held back, both knees straight. The back skate is
+   still on its inside edge, with the ankle not dropped. One circle, so the right blade's
+   edge is derived (secondFoot) and needs no track.
+
+   Each foot is turned out about ninety degrees, past what the rig allows a hip
+   (turnout.mjs), so the move declares `turnout`: the one place the guide draws a trained
+   skater's turnout rather than an ordinary adult's.
+
+   THE INA BAUER WAS TRIED HERE AND IS NOT DRAWN (tools/drawn.mjs has the reason). The
+   inside one is geometrically sound: LFI in front, RBI behind on a concentric curve, both
+   blades leaning into a circle on the side the skater faces, the feet level across the
+   curve so the circles share a centre. What fails is the legs: a straight back leg and a
+   bent front knee need the tracings about 55 cm apart, and there the back boot rolls 34°
+   and its shin leans 52° across, past boot.mjs and shin.mjs. Narrower, both legs are
+   straight or both are bent. Verified against a coach: NO. */
+{
+  const TURNOUT = { out: 92, why: 'a spread eagle turns each foot out about ninety degrees, which coaches describe as needing open hips trained for it' };
+  const SE = (t, ph, z, lean, arch, arm) => ({ t, ph, hipZ: z, hipYaw: -90, shYaw: -78, arm,
+    sh: P(0, -arch, z + 52), L: ON(24, -lean, 0, -0.5), R: ON(-24, -lean, 0, -0.5, 'B'),
+    skate: 'L', edge: 'I', dir: 'F' });
+  MOVES.spreadEagle = {
+    name: 'Spread eagle',
+    note: 'inside spread eagle: LFI and RBI on one curve, heels towards each other, the hips pressed into the circle',
+    path: [{ kind: 'arc', foot: 'L', edge: 'I', dir: 'F', sweep: 70, span: 1 }],
+    radius: 500, duration: 3.2, turnout: TURNOUT,
+    keys: [
+      SE(0.00, 'Both feet turned out on their inside edges, heels towards each other', 97, 10, 4, [70, 10, 16]),
+      SE(0.50, 'The hips pressed forward into the circle, the shoulders held back', 96, 12, 8, [72, 10, 16]),
+      SE(1.00, 'Holding the curve, the back skate still on its inside edge', 97, 11, 6, [70, 10, 16]),
+    ]};
+}
 /* THE BACK CAMEL AND THE FLYING CAMEL — 18/12/2026, checked against coaches' public
    material (the guidance only): a flying camel takes off from a forward outside edge, with
    no three turn first and the free leg behind on the entry edge, and lands in a back camel.

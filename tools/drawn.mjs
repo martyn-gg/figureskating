@@ -62,8 +62,7 @@ const cannotDraw = {
   /* Both feet turned out about ninety degrees each, against the weight-bearing hip's
      forty plus the bent knee's eighteen that turnout.mjs allows. Whether a trained
      skater's hips are outside that study is a coach's question, asked in Session 26. */
-  'spread-eagle':                'each foot turned out about 90°, past the rig\'s turnout limit of 58°: a coach\'s question',
-  'ina-bauer':                   'the back foot turned out against the travel, past the rig\'s turnout limit: a coach\'s question',
+  'ina-bauer':                   'tried 18/12/2026 (moves.js, THE SPREAD EAGLE): a straight back leg and a bent front knee need the tracings about 55 cm apart, where the back boot rolls 34° and its shin leans past what a boot holds; narrower, both legs are straight or both bent',
   'layback-spin':                'the arch is in the back, and the rig has a hip and shoulders and no spine between them',
   /* Pattern dances show their steps as a table. The rink pattern is a drawing of where
      each lobe goes, and the diagrams that hold it are US Figure Skating's to draw. */

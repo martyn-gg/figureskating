@@ -74,6 +74,7 @@ const BREAK = (/--break=(\w+)/.exec(process.argv.join(' ')) || [])[1];
 const wrap = a => { while (a > 180) a -= 360; while (a <= -180) a += 360; return a; };
 
 let bad = 0, feet = 0, turned = 0, worst = { out: 0 }, worstIn = { in: 0 };
+const used = new Map();
 console.log(`blade heading against the pelvis — a weight-bearing hip gives ${HIP_OUT}° out and ${HIP_IN}° in,\n` +
   `and a bent knee up to ${KNEE_TWIST_OUT}° more\n`);
 
@@ -158,7 +159,10 @@ for (const [key, m] of Object.entries(MOVES))
       const d = Math.hypot(an.t, an.n, an.z - k.hipZ);
       const allow = turnoutAllowed(d), flex = kneeFlex(d);
 
-      if (out > allow.out + 1e-9) {
+      /* A DECLARED TURNOUT — 18/12/2026, the spread eagle. See the section after this loop. */
+      const decl = BREAK === 'decl' ? null : m.turnout;
+      if (decl && out > allow.out) used.set(key, Math.max(used.get(key) || 0, out));
+      if (out > (decl ? Math.max(allow.out, decl.out) : allow.out) + 1e-9) {
         bad++;
         console.log(`  OUT     ${key.padEnd(13)} ${w} t=${k.t.toFixed(2)}  ${out.toFixed(0)}° of turnout, and a leg ` +
           `bent ${flex.toFixed(0)}° gives ${allow.out.toFixed(0)}° —\n          bend the knee for more of it, or turn the pelvis`);
@@ -168,6 +172,39 @@ for (const [key, m] of Object.entries(MOVES))
           `bent ${flex.toFixed(0)}° gives only ${allow.in.toFixed(0)}° —\n          turn the pelvis and widen the stance rather than twisting the foot off it`);
       }
     }
+
+/* A TRAINED SKATER'S TURNOUT, DECLARED PER MOVE — 18/12/2026.
+
+   HIP_OUT is an ordinary adult skater's hip, and it is right for nearly everything in the
+   guide. The spread eagle is the exception that proves it: each foot turned out about
+   ninety degrees, which coaches describe as needing open hips trained for it, and which no
+   bent knee can reach from forty. Raising HIP_OUT for it would hand ninety degrees to every
+   push and stop in the file, which is the fault the mohawk prototype made in October.
+
+   So a move may declare `turnout: { out, why }`, and only that move gets the larger figure,
+   OUTWARD only (toe-in is never excused). And it is held from both sides, as every exemption
+   here is: the declaration must say why, must stay at or under TRAINED_OUT, and must be
+   USED, a frame of the move past the ordinary allowance. A declaration nothing needs is a
+   licence waiting for a pose to misuse it.
+
+     --break=decl   the declarations ignored ...................... 6 (all spreadEagle)
+
+       node tools/turnout.mjs --break=decl
+*/
+const TRAINED_OUT = 95;
+for (const [key, m] of Object.entries(MOVES)) {
+  const d = m.turnout;
+  if (!d) continue;
+  if (!d.why || typeof d.out !== 'number' || d.out > TRAINED_OUT) {
+    bad++;
+    console.log(`  DECL    ${key.padEnd(13)} declares turnout ${d.out}° — it needs a reason and at most ${TRAINED_OUT}°`);
+  }
+  if (BREAK !== 'decl' && !used.has(key)) {
+    bad++;
+    console.log(`  UNUSED  ${key.padEnd(13)} declares a trained skater's turnout and no frame needs it — take it off`);
+  }
+}
+if (used.size) console.log(`declared: ${[...used].map(([k, o]) => `${k} ${o.toFixed(0)}°`).join(', ')}\n`);
 
 /* THE CUSP OF A ONE-FOOT TURN — 03/10/2026, Session 26.
 

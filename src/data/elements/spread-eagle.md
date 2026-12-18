@@ -3,6 +3,7 @@ name: Spread eagle
 kind: position
 summary: "Gliding on two feet turned out in opposite directions, one blade travelling forwards and the other backwards along the same curve."
 aliases: ["spread-eagle", "inside spread eagle", "outside spread eagle"]
+rig: spreadEagle
 sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
 verified: { checked: false }
 ---
