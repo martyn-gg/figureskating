@@ -66,7 +66,7 @@ export const LEARN = {
   /* In British Ice Skating's pattern dance order, National 1 to Gold Star, then the
      U.S. Figure Skating dances British Ice Skating does not test. */
   dance: [
-    'rhythm-blues', 'dutch-waltz', 'canasta-tango', 'fiesta-tango', 'hickory-hoedown',
+    'rhythm-blues', 'dutch-waltz', 'canasta-tango', 'baby-blues', 'fiesta-tango', 'hickory-hoedown',
     'willow-waltz', 'swing-dance', 'foxtrot', 'fourteenstep', 'rocker-foxtrot',
     'european-waltz', 'blues', 'silver-samba', 'american-waltz', 'tango', 'kilian',
     'quickstep', 'argentine-tango', 'starlight-waltz', 'paso-doble', 'rhumba',

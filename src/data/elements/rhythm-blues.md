@@ -40,4 +40,5 @@ and the two inside swing rolls at 9 and 10 each start on the third beat of the b
 progressives at 11 to 13 carry the speed into the cross steps behind that finish the pattern.
 
 British Ice Skating sets it at National 1 for pattern dance, with the Novice Foxtrot. New
-Zealand's KiwiSkate assesses it on the second dance badge.
+Zealand sets it at Pre-Elementary in its 2026/27 pattern dance competitions, with the Tango
+Canasta.

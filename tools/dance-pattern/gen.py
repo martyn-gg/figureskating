@@ -183,7 +183,7 @@ def usfs(slug, page, label, dashed=None, follow_page=None):
     return rec
 
 SC = 'sources/skate-canada/Pattern-Dance-Competition-Technical-Requirements-2025.pdf'
-SC_PAGE = {'canasta': 3, 'fiesta': 6, 'dutch': 2}
+SC_PAGE = {'canasta': 3, 'fiesta': 6, 'dutch': 2, 'baby': 4}
 
 def sc_image(img):
     """The diagram is a raster image inside Skate Canada's PDF; take it out whole."""
@@ -309,6 +309,33 @@ def resample(P, n=30):
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
     t = np.linspace(0, d[-1], n); return np.stack([np.interp(t, d, P[:, 0]), np.interp(t, d, P[:, 1])], 1)
 
+
+def baby_blues():
+    """Three things the general reader gets wrong on this diagram, each handled by name.
+    The "1 RFO" and "2" beside the start touch nothing and chain first, so anything
+    shorter than two metres is a glyph, not a step. Steps 10 and 11 are printed as one
+    unbroken stroke, so it is split where its curve turns. And step 14 runs down the
+    far side of the start-repeat line, so it is read with the line swung wider and
+    taken as the stroke that starts where step 13 ends."""
+    L = lambda P: float(np.linalg.norm(np.diff(P, axis=0), axis=1).sum())
+    S, _, _, _ = digitise_labelled(sc_image('baby'), [630, 973], [355, 388])
+    S = [P for P in S if L(P) > 2.0]
+    assert len(S) == 12, ('baby-blues', len(S))
+    a, b, deg = kink(S[9]); print(f'  baby-blues: steps 10 and 11 split at a {deg:.0f} degree turn')
+    pieces = S[:9] + [a, b] + S[10:]
+    _, _, wide, _ = digitise_labelled(sc_image('baby'), [630, 973], [150, 300])
+    end = pieces[-1][-1]
+    cand = [P for P in wide if L(P) > 2.0 and not any(np.allclose(P.mean(0), Q.mean(0), atol=0.2) for Q in pieces)]
+    best14 = min(cand, key=lambda P: min(np.linalg.norm(P[0] - end), np.linalg.norm(P[-1] - end)))
+    if np.linalg.norm(best14[-1] - end) < np.linalg.norm(best14[0] - end): best14 = best14[::-1]
+    pieces.append(best14)
+    labels = ['RFO', 'LFI', 'RFI', 'LFO', 'RFI', 'LFI', 'RFOI', 'LFO', 'RFI', 'LFI', 'RFO', 'LFO', 'RFI', 'LFO']
+    steps = [{'n': str(k+1), 'label': labels[k], 'd': linepath(P), 'at': anchor(P)} for k, P in enumerate(pieces)]
+    gaps = [float(np.linalg.norm(pieces[i][-1] - pieces[i+1][0])) for i in range(len(pieces)-1)]
+    return {'source': 'Skate Canada, Pattern Dance Competition Technical Requirements (12/06/2025), page 4',
+            'measured': 'raster', 'circuit': 'half', 'steps': steps,
+            'check': {'maxGap': f2(max(gaps)), 'gaps': [f2(g) for g in gaps]}}
+
 def cross_check(rec, page, img, sp, rp, splits):
     """Trace the same dance off Skate Canada's diagram and hold it against U.S. Figure
     Skating's, step by step. The two bodies draw the pattern at different sizes, so
@@ -383,6 +410,11 @@ for slug, page, label, dashed in DANCES:
     out[slug] = rec
 if not only or 'cha-cha' in only:
     out['cha-cha'] = cha_cha(342, 'page Dance-14')
+# THE BABY BLUES — 18/12/2026. Skate Canada's own preliminary dance, not in U.S. Figure
+# Skating's rulebook, so it is the one dance measured from Skate Canada's diagram alone:
+# its strokes, its labels and its beats are all printed on that one page (baby_blues).
+if not only or 'baby-blues' in only:
+    out['baby-blues'] = baby_blues()
 for rec in out.values():
     half = rec['circuit'] == 'half'
     place_labels([(rec['steps'], half)] + ([(rec['follow']['steps'], half)] if 'follow' in rec else []))
