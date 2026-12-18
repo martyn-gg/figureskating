@@ -43,9 +43,9 @@ export const LEARN = {
     'backward-two-foot-turn', 'backward-stroking', 't-stop', 'bunny-hop', 'hockey-stop', 'pivot', 'drag',
     'half-flip', 'half-lutz', 'tap-toe-jump', 'cross-strokes', 'power-change-of-edge-pulls', 'power-pulls',
     'tango-stop', 'back-outside-edge-stop'],
-  spin: ['two-foot-spin', 'upright-spin', 'back-spin', 'sit-spin', 'camel-spin', 'layback-spin', 'change-of-foot-spin', 'combination-spin',
+  spin: ['two-foot-spin', 'upright-spin', 'back-spin', 'sit-spin', 'camel-spin', 'layback-spin', 'biellmann-spin', 'change-of-foot-spin', 'combination-spin',
     'flying-spin', 'flying-camel-spin', 'choreographic-spin'],
-  position: ['extended-edge', 'teapot', 'spiral', 'spread-eagle', 'ina-bauer', 'outside-ina-bauer', 'layback-ina-bauer'],
+  position: ['extended-edge', 'teapot', 'spiral', 'charlotte', 'spread-eagle', 'ina-bauer', 'outside-ina-bauer', 'layback-ina-bauer'],
   step: ['slip-step', 'progressive', 'swing-roll', 'crossed-step-in-front'],
   sequence: ['step-sequence', 'choreographic-sequence'],
   /* The holds in the order U.S. Figure Skating's rule 8107 builds them: the Kilian

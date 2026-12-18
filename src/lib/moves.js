@@ -3644,6 +3644,125 @@ MOVES.progressive = {
     keys };
 }
 /* END LAYBACK */
+/* THE BIELLMANN SPIN — 18/12/2026. The ISU's singles and pairs handbooks take the Biellmann
+   position after a layback (a level feature once the layback's revolutions are done) and
+   count it as an upright spin, category UB; U.S. Figure Skating's rulebook says what it is:
+   the free foot pulled by one or both hands from behind to above the head, towards the top of
+   the head and close to the axis. So the layback spin, held for a revolution less, then:
+   - THE CATCH AND THE PULL, one revolution claiming no position: the right hand reaches back
+     for the free blade as the leg rises behind, both hands take it, and the torso comes up out
+     of the layback, leaning a little forward with the back still arched, while the blade is
+     drawn up behind the head.
+   - THE BIELLMANN, two revolutions: the free leg straight up behind the body, the blade above
+     the top of the head and over the axis, both hands holding it.
+   - The layback's wind-up and exit, after the leg is let go.
+   THE HANDS ON THE BLADE ARE NEW FOR THE RIG: authored hands (PH) put where the free blade
+   is, and arms.mjs reads them for reach like any other. Nothing ties a hand to a foot; the
+   keys put them in the same place, and BLADE_GRIP is how far from the blade's marker the
+   hands close round it. Verified against a coach: NO. */
+{
+  const bnd = m => { let c = 0; const tot = m.path.reduce((x, g) => x + g.span, 0); return [0, ...m.path.map(g => (c += g.span) / tot)]; };
+  const B = MOVES.laybackSpin, ob = bnd(B);
+  const seg = (b, t) => { const i = Math.min(b.length - 2, b.findIndex((x, j) => t <= b[j + 1] + 1e-9)); return [i, (t - b[i]) / (b[i + 1] - b[i])]; };
+  /* Layback arcs 0..3 kept (3 shortened to one revolution); then the catch, the Biellmann,
+     and the layback's wind-up and exit. Rates rise as the body closes towards the axis. */
+  const path = [
+    ...B.path.slice(0, 3).map(g => ({ ...g })),
+    { ...B.path[3], sweep: 360, span: 360 / 360 / 1.8 },
+    { kind: 'arc', foot: 'L', edge: 'I', dir: 'B', sweep: 360, radius: B.path[3].radius ?? 12, rate: 1.9, span: 1 / 1.9 },
+    { kind: 'arc', foot: 'L', edge: 'I', dir: 'B', sweep: 720, radius: B.path[3].radius ?? 12, rate: 2.4, span: 2 / 2.4, position: 'upright' },
+    /* Letting go (no position), then two revolutions upright and opened out: the body opens,
+       so it turns slower (gather.mjs), and the wind-up after it has something to gather
+       from. A Biellmann is more compact than any wind-up, so the wind-up cannot follow it
+       directly and still be one. */
+    { kind: 'arc', foot: 'L', edge: 'I', dir: 'B', sweep: 270, radius: B.path[3].radius ?? 12, rate: 2.1, span: 0.75 / 2.1 },
+    { kind: 'arc', foot: 'L', edge: 'I', dir: 'B', sweep: 720, radius: B.path[3].radius ?? 12, rate: 1.9, span: 2 / 1.9, position: 'upright' },
+    { ...B.path[4] },
+    { ...B.path[5] },
+  ];
+  const nb = bnd({ path });
+  const OLD = [0, 1, 2, 3, 8, 9];                                   // old segment -> new
+  const keys = B.keys.map(k => { const [i, f] = seg(ob, k.t), j = OLD[i];
+    return { ...copyKey(k), t: +(nb[j] + f * (nb[j + 1] - nb[j])).toFixed(5) }; });
+  const held = keys.find(k => /^Held - laid back/.test(k.ph));
+  const iHeld = keys.indexOf(held);
+  const T = (i, f) => +(nb[i] + f * (nb[i + 1] - nb[i])).toFixed(5);
+  const BLADE_GRIP = 4;
+  const z0 = held.hipZ;
+  /* hipYaw 180: the skater faces -t, behind is +t; the right side is -n. */
+  const up = (t, ph, o) => ({ ...copyKey(held), t, ph, ...o });
+  const hands = (f, dn = 0) => ({ LH: PH(f.t - 2, f.n + BLADE_GRIP + dn, f.z - 2), RH: PH(f.t + 2, f.n - BLADE_GRIP, f.z - 2) });
+  /* THE KNEE STAYS BENT AND TURNED OUT. A leg straight up behind the body has its knee
+     anywhere round the line from hip to foot, and the rig swung it from the side to the
+     back in two frames, turning the boot over with it. Kept short of full reach and turned
+     out, the knee points to the side all the way up, the way a Biellmann is held, and the
+     foot stays behind the axis (+t) so the shin never passes through vertical. */
+  const reach = { ...P(46, -22, 108, 0, 30), turnout: 90 };
+  const pull = { ...P(54, -8, 134, 0, 24), turnout: 100 };
+  const top = { ...P(18, 4, 174, 0, 20), turnout: 100 };
+  const extra = [
+    up(T(4, 0.35), 'Reaching back: the free leg rising behind, the right hand taking the blade', {
+      spine: P(4, 0, z0 + 26), sh: P(14, 0, z0 + 46), R: reach,
+      LH: PH(-6, 26, 178), RH: PH(reach.t, reach.n - BLADE_GRIP, reach.z + 2) }),
+    up(T(4, 0.7), 'Both hands on the blade, drawing it up behind the head as the torso comes up', {
+      spine: P(2, 0, z0 + 26), sh: P(6, 0, z0 + 48), R: pull, ...hands(pull) }),
+    up(T(5, 0), 'The Biellmann: the free foot above the head, close to the axis', {
+      spine: P(-1, 0, z0 + 25), sh: P(-16, 0, z0 + 47), R: top, ...hands(top) }),
+    up(T(5, 1), 'Held: spinning in the Biellmann', {
+      spine: P(-1, 0, z0 + 25), sh: P(-16, 0, z0 + 47), R: top, ...hands(top) }),
+    up(T(6, 0.5), 'Letting go: the free leg coming down behind, the arms opening', {
+      spine: P(0, 0, z0 + 26), sh: P(-2, 0, z0 + 50), R: { ...P(26, -32, 80, 0, 20), turnout: 50 }, arm: [50, 6, 18] }),
+    up(T(7, 0), 'Upright, opened out, the free leg turned out behind', {
+      spine: undefined, sh: P(0, 0, z0 + 50), R: { ...P(14, -28, 40, 0, 0), turnout: 30 }, arm: [54, 8, 18] }),
+    up(T(7, 1), 'Held upright, opened out, before the wind-up', {
+      spine: undefined, sh: P(0, 0, z0 + 50), R: { ...P(14, -28, 40, 0, 0), turnout: 30 }, arm: [54, 8, 18] }),
+  ].map(k => { if (!k.LH) { delete k.LH; delete k.RH; } if (!k.spine) delete k.spine; return k; });
+  keys.splice(iHeld + 1, 0, ...extra);
+  const duration = +path.reduce((x, g) => x + g.span, 0).toFixed(2);
+  MOVES.biellmannSpin = { ...B, name: 'Biellmann spin', path, keys, duration,
+    frames: Math.round((B.frames ?? 320) / B.duration * duration),
+    turnout: { out: 100, why: 'a Biellmann is held with the hip fully open, the knee of the raised leg pointing out to the side and a little behind' },
+    note: 'back inside edge: entered, laid back, the free blade caught and pulled above the head, wound up and stepped out' };
+}
+/* END BIELLMANN */
+/* THE CHARLOTTE — 18/12/2026. A spiral folded forward. The ISU's synchronized difficulty
+   groups list it among the moves a choreographic series may use; U.S. Figure Skating's
+   rulebook gives the geometry: a glide forward or backward on an edge or a flat, the body
+   bent forward at least 135 degrees from upright so the head and chest are close to the
+   supporting leg, both legs straight, the free leg extended behind and held at least 135
+   degrees from it, supported or not.
+
+   Drawn on the spiral's left forward outside edge, from the spiral: the spiral's entry and
+   its held line, then the fold, the torso going down towards the skating leg while the
+   free leg rises behind on its arc about the hip, straight, to about 157 degrees from the
+   skating leg. The torso folds to about 145 degrees from upright, rounded through the
+   middle of the back (`spine`). Supported: both hands take the skating leg at the shin,
+   which is the commonest form; an unsupported one has the arms free.
+
+   The free foot rises behind the hip (-t, forward is +t) and never through vertical, for
+   the same reason as the Biellmann's: a shin pointing straight up gives the boot no side to
+   fall to. Verified against a coach: NO. */
+{
+  const S = MOVES.spiral, sk = S.keys, held = sk[sk.length - 1];
+  const fold = { hipZ: 95, hipYaw: -6, shYaw: -10, spine: P(14, 0, 80), sh: P(29, 0, 55),
+    L: P(0, 14, 0), skate: 'L', edge: 'O', dir: 'F' };
+  const hands = { LH: PH(4, 20, 34), RH: PH(4, 8, 34) };
+  MOVES.charlotte = {
+    name: 'Charlotte',
+    note: 'held position · the body folded forward to the skating leg, the free leg straight up behind',
+    path: [{ kind: 'arc', foot: 'L', edge: 'O', dir: 'F', sweep: 190 }],
+    radius: 170, duration: 6.4,
+    keys: [
+      { ...copyKey(sk[0]), t: 0 },
+      { ...copyKey(held), t: 0.24, ph: 'The spiral: the free leg above the hip' },
+      { ...fold, t: 0.46, ph: 'Folding forward, the free leg rising behind', spine: P(18, 0, 92), sh: P(40, 0, 88),
+        R: P(-78, -3, 150, 0, 25), arm: [40, 30, 20] },
+      { ...fold, t: 0.64, ph: 'The Charlotte: the chest to the skating leg, the free leg straight up behind',
+        R: P(-42, -4, 187, 0, 20), ...hands },
+      { ...fold, t: 1, ph: 'Held, the hands on the skating leg', R: P(-42, -4, 187, 0, 20), ...hands },
+    ] };
+}
+/* END CHARLOTTE */
 /* THE HOCKEY STOP — 18/12/2026, re-swept at Martyn's request. Ruled out on 19/09/2026
    (tools/drawn.mjs) when the knee faced wherever the hip yaw pointed; since Session 31 it
    follows its own foot, and the two-foot turn showed both blades can skid at ninety
@@ -4244,7 +4363,7 @@ export const CORES = {};
   const entry = withEntry(wide, three, 'Forward outside edge and three turn', '');
   delete entry.entrance;
   ENTRANCES.spinEntry = entry;
-  for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin', 'laybackSpin', 'camelSpin']) {
+  for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin', 'laybackSpin', 'biellmannSpin', 'camelSpin']) {
     const m = CORES[id] = MOVES[id];
     MOVES[id] = withEntry(entry, m, m.name, `forward outside edge and three turn · ${m.note}`, {}, 'entry');
     if (id === 'camelSpin') riseCamelLeg(MOVES[id]);
@@ -4432,7 +4551,7 @@ const STEP_ANGLE = -72;
   ENTRANCES.rboCrossoverThree = run;
   /* Registered since 06/10/2026 (Session 36): drawn in Session 35 with the blades opposed,
      which turnout.mjs refused, and now on the turning step. */
-  if (STEP_FORWARD_DRAWN) for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin', 'laybackSpin', 'camelSpin']) {
+  if (STEP_FORWARD_DRAWN) for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin', 'laybackSpin', 'biellmannSpin', 'camelSpin']) {
     const m = CORES[id];
     MOVES[`${id}@crossovers`] = withEntry(sliceMove(run, 0, run.path.length), m,
       `${m.name}, from backward crossovers`, `${BACK_X} and a step forward, forward outside three turn · ${m.note}`, {}, 'entry');

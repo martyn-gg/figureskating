@@ -121,13 +121,15 @@ Later that evening: the back spin's entrance (a right forward inside three turn,
 
 ## Next session, in Martyn's order (18/12/2026)
 
-1. The two-foot spin's entrance, from backward crossovers (Ice Skating Australia). Tried: the
-   crossovers' speed can be matched, but where the left foot has just crossed in front the
-   spin opens with the feet the other way round. Write the spin's opening from the crossover.
-2. Named elements, in the order the sources support: the Biellmann spin (ISU singles and pairs
-   handbooks, U.S. Figure Skating rulebook) then the Charlotte spiral (ISU synchro difficulty
-   groups). The Besti squat is in no governing body's document; leave it unless Martyn says.
-   The 'Tano and Rippon are arm variations, likely a variant on the Lutz page.
+1. *Done 18/12/2026, on the branch:* the two-foot spin's entrance from backward crossovers.
+   The crossover's own under-push follows the last cross, and the right foot comes round to
+   the inside and stays down, which is the spin's arrangement (moves.js).
+2. *Done 18/12/2026, on the branch:* the Biellmann spin (a layback, the catch and the pull,
+   two revolutions held, opened out, wound up) and the Charlotte (the spiral folded, both
+   hands on the skating leg). Authored hands now hold a blade; spin.mjs takes the Biellmann
+   as the handbook's own exception to the camel, by its definition. The Besti squat is in no
+   governing body's document; leave it unless Martyn says. The 'Tano and Rippon are arm
+   variations, likely a variant on the Lutz page.
 3. Falling and getting up: two new contacts, a seat on the ice and a knee on the ice (the way
    SIDE was added for the lunge). Martyn's coach's video: fall to the side onto the hip, never
    backwards; one knee and a hand on the ice, one foot flat, push up from the knee.

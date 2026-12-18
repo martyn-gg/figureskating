@@ -135,15 +135,28 @@ const behind = (p, w) => {
   return -(p[w].t * A[0] + p[w].n * A[1]) > 0;
 };
 
+/* THE BIELLMANN IS THE HANDBOOK'S OWN EXCEPTION — 18/12/2026. The camel's definition goes
+   on: "however Layback, Biellmann and similar variations are still considered as upright
+   spins". A layback's free knee is below the hip and never met the camel test; a
+   Biellmann's is far above it. So the exception is written as the definition the pairs
+   handbook and U.S. Figure Skating's rulebook give, not as a name on a list: the free foot
+   higher than the head (HEAD above the shoulder marker, which carries no head), close to
+   the axis (AXIS_CM from the hip, which a centred spin keeps on it), and pulled there by a
+   hand (one within HAND_CM of the foot). A free leg up behind with no hand on it is a
+   camel the rig has drawn badly, and still fails. --break=letgo takes the hands away. */
+const HEAD = 25, AXIS_CM = 25, HAND_CM = 15;
+const near = (a, b) => a && Math.hypot(a.t - b.t, a.n - b.n, a.z - b.z) < HAND_CM;
+const biellmann = p => { const f = p[freeOf(p)];
+  return BREAK !== 'letgo' && f.z > p.sh.z + HEAD && Math.hypot(f.t, f.n) < AXIS_CM && (near(p.LH, f) || near(p.RH, f)); };
 const ISU = {
   camel:   p => behind(p, freeOf(p)) && kneeOf(p, freeOf(p)).z > p.hipZ,
   sit:     p => kneeOf(p, p.skate).z >= p.hipZ,
-  upright: p => kneeOf(p, p.skate).z < p.hipZ && !ISU.camel(p),
+  upright: p => kneeOf(p, p.skate).z < p.hipZ && (!ISU.camel(p) || biellmann(p)),
 };
 const SAYS = {
   camel:   'free leg backwards with the knee higher than the hip level',
   sit:     'the upper part of the skating leg at least parallel to the ice',
-  upright: 'skating leg extended or slightly bent, and not a camel',
+  upright: 'skating leg extended or slightly bent, and not a camel (or a Biellmann: the free foot pulled by a hand above the head, close to the axis)',
 };
 
 /* The segments a move's clock is divided into, each with the fraction of the
