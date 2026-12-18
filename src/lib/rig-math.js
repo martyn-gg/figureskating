@@ -1464,6 +1464,10 @@ function poseFree(move, t){
        away from it falsifies it. */
     ...(a.seat && (u <= 0 || b.seat) ? { seat: true } : {}),
   };
+  /* A HAND ON THE ICE, by the same rule (18/12/2026): held across a span only where both
+     keys put it there. */
+  for (const h of ['LH', 'RH'])
+    if (pose[h] && a[h] && a[h].ice && (u <= 0 || (b[h] && b[h].ice))) pose[h] = { ...pose[h], ice: true };
   /* INSIDE A ONE-FOOT TURN the reference blade's yaw, its offset from the circle and
      its edge and direction all come from cuspAt, so they cannot disagree with the
      tracing buildPath draws from the same call. The edge and direction change AT THE
@@ -1692,8 +1696,17 @@ export const kneeOf = (pose, which) => {
   return twoBone(hip, an, THIGH, SHIN, kneeFace(pose, which));
 };
 
-/** What holds a pose up when no blade does: 'seat', the knees on the ice, or nothing. */
+/* AND A HAND ON THE ICE — 18/12/2026, the same evening. A skater rolling from sitting onto
+   the knees, or kneeling with a hand down, leans on the hands, and until a hand could be on
+   the ice the roll had nothing under it for a few frames. Declared on the authored hand,
+   `ice: true` (moves.js, HAND), at the ice: the hand's marker within ON_ICE of it, and fixed
+   on the ice while it is down. tools/twofoot.mjs holds both, and holds the other side too: a
+   low body with nothing at all on the ice is a fault (UNHELD). */
+export const handsDown = pose => ['L', 'R'].filter(w => pose[w + 'H'] && pose[w + 'H'].ice);
+
+/** What holds a pose up when no blade does: the seat, knees, hands, or nothing. */
 export const groundedBy = pose => [
   ...(pose.seat ? ['seat'] : []),
   ...['L', 'R'].filter(w => onIceOf(pose, w) === 'knee').map(w => `${w} knee`),
+  ...handsDown(pose).map(w => `${w} hand`),
 ];

@@ -134,8 +134,9 @@ Later that evening: the back spin's entrance (a right forward inside three turn,
    *a body on the ice*): `seat: true` on a pose and `onIce: 'knee'` on a foot, both grounding a
    pose with no reference blade. twofoot.mjs holds the hip to sitting height and the knee to
    the ice; freefoot.mjs excuses a boot going to or from a kneel; underice.mjs declares the
-   kneeling toe. Still missing: a hand on the ice as a contact (the roll onto the knees has
-   none for a few frames, where the hands are really down).
+   kneeling toe. A hand on the ice (`ice: true` on an authored hand) followed the same
+   evening, so the roll onto the knees is held by the hands; twofoot.mjs keeps a planted
+   hand still and fails a low body with nothing on the ice (UNHELD).
 
 English Style waits: it is no longer practised (Martyn, 18/12/2026). Still undrawn by design:
 the choreographic spin and sequences (no one pose) and the lifts, twists and throws (parked

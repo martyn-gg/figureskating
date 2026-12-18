@@ -1193,6 +1193,10 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
         const j = shoulderJoint(pose, side), hand = pose[which+'H'];
         const eb = twoBone(j, hand, UPPER, FORE, elbowFace(pose, side));
         const jp={x:ax(j),y:H(j.z)}, ep={x:ax(eb),y:H(eb.z)}, hp={x:ax(hand),y:H(hand.z)};
+        /* A hand on the ice is a contact (rig-math.js, *a body on the ice*), ringed where it
+           touches like a blade or a knee. */
+        if (hand.ice) g.appendChild(el('circle',{cx:hp.x,cy:H(0),r:3.2,fill:'none',stroke:'var(--ink)',
+          'stroke-width':1.3,opacity:.85,'data-contact':'hand'}));
 
         /* Projected bend: how far the elbow sits off the shoulder-to-hand line, in
            the panel's own units. This is the quantity model.md's rule is about —

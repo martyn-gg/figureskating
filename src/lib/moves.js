@@ -3781,13 +3781,16 @@ MOVES.progressive = {
    - the right foot up flat between the hands; the right hand onto the right knee
    - pushing up from it, the right blade the reference again, the left knee leaving the ice
    - standing on two feet.
-   The roll has no contact in it for the span between sitting and kneeling, where the hands
-   are really on the ice: the rig has no contact for a hand, and the span is short.
+   THE HANDS GO DOWN BEFORE THE SEAT COMES UP and stay where they went until the left hand
+   leaves for the push: a hand on the ice (rig-math.js) is what holds the roll, between the
+   seat and the knees. They are written at one place, hip-relative, because the hip barely
+   travels once the skater is down, and twofoot.mjs holds them still on the ice.
    Verified against a coach: guidance from one video, not the pose. */
 {
   const HZ = 96, chest = (t, n, z) => ({ LH: PH(t, n - 9, z), RH: PH(t, n + 9, z) });
   const base = { hipYaw: 0, shYaw: 0, dir: 'F', edge: null };
   const KN = (t, n, z) => ({ ...P(t, n, z, 0, 0), onIce: 'knee' });
+  const DOWN = { LH: { ...PH(46, -16, 2), ice: true }, RH: { ...PH(46, 16, 2), ice: true } };
   MOVES.fallingAndGettingUp = {
     name: 'Falling and getting up',
     note: 'a dip, sitting down to the left, onto hands and knees, one foot up, pushing up from the knee, standing',
@@ -3810,18 +3813,20 @@ MOVES.progressive = {
         L: ON(24, 0, 0, -0.5), R: ON(24, 14, 0, -0.5), skate: null, seat: true, ...chest(6, -6, 52) },
       { ...base, t: 0.42, ph: 'Sitting, the knees up and the arms in', hipZ: 12, shYaw: -8, sh: P(-6, -6, 60),
         L: ON(24, 0, 0, -0.5), R: ON(24, 14, 0, -0.5), skate: null, seat: true, ...chest(6, -6, 52) },
-      { ...base, t: 0.47, ph: 'Rolling forwards over the feet, the hands reaching for the ice', hipZ: 34, sh: P(34, 0, 58),
-        L: { ...P(22, -10, 22, 0, 0), turnout: 40 }, R: { ...P(22, 10, 22, 0, 0), turnout: 40 }, skate: null, LH: PH(52, -16, 14), RH: PH(52, 16, 14) },
+      { ...base, t: 0.44, ph: 'Leaning forward, both hands down on the ice beyond the feet', hipZ: 12, shYaw: -4, sh: P(24, -2, 50),
+        L: ON(24, 0, 0, -0.5), R: ON(24, 14, 0, -0.5), skate: null, seat: true, ...DOWN },
+      { ...base, t: 0.47, ph: 'Rolling forwards over the feet onto the hands', hipZ: 34, sh: P(34, 0, 58),
+        L: { ...P(22, -10, 22, 0, 0), turnout: 40 }, R: { ...P(22, 10, 22, 0, 0), turnout: 40 }, skate: null, ...DOWN },
       { ...base, t: 0.58, ph: 'On hands and knees', hipZ: 48, sh: P(46, 0, 52),
-        L: KN(-54, -9, 20), R: KN(-54, 9, 20), skate: null, LH: PH(50, -16, 2), RH: PH(50, 16, 2) },
+        L: KN(-54, -9, 20), R: KN(-54, 9, 20), skate: null, ...DOWN },
       /* The knee leaves the ice before the blade takes it: two different contacts are not
          one, and a contact carried across a span stays where the span leaves it. */
       { ...base, t: 0.62, ph: 'The right knee lifting, the foot coming forward', hipZ: 50, sh: P(46, 0, 54),
-        L: KN(-54, -9, 20), R: { ...P(30, 9, 12, 0, 0), turnout: 40 }, skate: null, LH: PH(50, -16, 2), RH: PH(50, 16, 2) },
+        L: KN(-54, -9, 20), R: { ...P(30, 9, 12, 0, 0), turnout: 40 }, skate: null, ...DOWN },
       { ...base, t: 0.66, ph: 'The right foot up, flat on the ice between the hands', hipZ: 50, sh: P(44, 0, 56),
-        L: KN(-54, -9, 20), R: ON(34, 8, 0, -0.5), skate: null, LH: PH(50, -16, 2), RH: PH(50, 16, 2) },
+        L: KN(-54, -9, 20), R: ON(34, 8, 0, -0.5), skate: null, ...DOWN },
       { ...base, t: 0.74, ph: 'The left knee and left hand on the ice, the right hand on the right knee', hipZ: 50, sh: P(38, 0, 66),
-        L: KN(-54, -9, 20), R: ON(34, 8, 0, -0.5), skate: null, LH: PH(50, -16, 2), RH: PH(42, 8, 54) },
+        L: KN(-54, -9, 20), R: ON(34, 8, 0, -0.5), skate: null, LH: DOWN.LH, RH: PH(42, 8, 54) },
       { ...base, t: 0.79, ph: 'Pressing down on the right knee, the left hand leaving the ice', hipZ: 50, sh: P(32, 0, 78),
         L: KN(-54, -9, 20), R: ON(34, 8, 0, -0.5), skate: 'R', LH: PH(44, -20, 30), RH: PH(40, 8, 54) },
       { ...base, t: 0.815, ph: 'Rising on the right foot, the left foot swinging through', hipZ: 67, sh: P(25, 0, 104),

@@ -84,7 +84,7 @@ import { ROOT } from './_rig.mjs';
 import { MOVES } from '../src/lib/moves.js';
 import { lobeSense, secondFoot, label } from '../src/lib/skating.js';
 import { onIceOf, edgeOf, dirOf, edgesDown, runnersDown, contactsDown, buildPath, poseAt, CLEAR,
-         trackRuns, trackedAt, TRACK_AGREE, kneeOf, groundedBy, SEAT_Z, KNEE_ON_ICE } from '../src/lib/rig-math.js';
+         trackRuns, trackedAt, TRACK_AGREE, kneeOf, groundedBy, handsDown, SEAT_Z, KNEE_ON_ICE } from '../src/lib/rig-math.js';
 
 const BREAK = (/--break=(\w+)/.exec(process.argv.join(' ')) || [])[1];
 /* CLEAR MOVED TO rig-math.js ON 20/09/2026 and is imported. It became load-bearing in
@@ -231,11 +231,45 @@ const brkPose = pose => {
   return pose;
 };
 
-let frames = 0, twoFootFrames = 0, handoverFrames = 0, trackedFrames = 0;
+let frames = 0, twoFootFrames = 0, handoverFrames = 0, trackedFrames = 0, handFrames = 0, lowFrames = 0;
+/* A BODY ON THE ICE, PER FRAME — 18/12/2026 (rig-math.js, *a body on the ice*).
+   HAND_SLIDE: how far a hand on the ice may move across the ice while it is down, in cm.
+   A hand is planted, so it may not slide; the allowance is the interpolation's, not a
+   licence. UNHELD_Z: below this hip height a pose with nothing on the ice is not in the air
+   but lying on nothing. The lowest hip any jump has in flight is 102 cm, at a take-off.
+   Broken on purpose: --break=letgo takes every hand off the ice (the roll goes UNHELD),
+   --break=slide moves every hand on the ice 1 cm a frame. */
+const HAND_SLIDE = 2, UNHELD_Z = 70, handRuns = {};
 for (const [id, m] of Object.entries(MOVES)) {
   const path = buildPath(m);
   for (let i = 0; i < path.length; i++) {
     const pose = brkPose(poseAt(m, i / (path.length - 1)));
+    if (BREAK === 'letgo') for (const h of ['LH', 'RH']) if (pose[h]) pose[h] = { ...pose[h], ice: false };
+    /* Hands on the ice: at the ice, and still on it while they are down. */
+    {
+      const P = path[i], T = [Math.cos(P.th), Math.sin(P.th)], N = [-Math.sin(P.th), Math.cos(P.th)];
+      const hx = P.x - T[0] * (P.ot || 0) - N[0] * (P.on || 0), hy = P.y - T[1] * (P.ot || 0) - N[1] * (P.on || 0);
+      const run = handRuns[id] ??= {};
+      for (const w of ['L', 'R']) {
+        const h = pose[w + 'H'];
+        if (!(h && h.ice)) { delete run[w]; continue; }
+        handFrames++;
+        const sl = BREAK === 'slide' ? i : 0;
+        const x = hx + T[0] * (h.t + sl) + N[0] * h.n, y = hy + T[1] * (h.t + sl) + N[1] * h.n;
+        if (Math.abs(h.z) > ON_ICE) fail(`${id} f=${(i / (path.length - 1)).toFixed(3)}: the ${w} hand is claimed on the ice at z=${h.z.toFixed(2)}`);
+        if (!run[w]) run[w] = { x, y };
+        else if (Math.hypot(x - run[w].x, y - run[w].y) > HAND_SLIDE) {
+          fail(`${id} f=${(i / (path.length - 1)).toFixed(3)}: the ${w} hand slides ${Math.hypot(x - run[w].x, y - run[w].y).toFixed(1)} cm across the ice while it is down`);
+          run[w] = { x, y };
+        }
+      }
+      /* UNHELD: low, with no blade, pick, boot, seat, knee or hand on the ice. */
+      if (!pose.skate && pose.hipZ < UNHELD_Z) {
+        lowFrames++;
+        if (!contactsDown(pose).length && !groundedBy(pose).length)
+          fail(`${id} f=${(i / (path.length - 1)).toFixed(3)}: the hip is ${pose.hipZ.toFixed(0)} cm up and nothing is on the ice — not a jump, a body lying on nothing`);
+      }
+    }
     frames++;
     const at = `${id} f=${(i / (path.length - 1)).toFixed(3)}`;
 

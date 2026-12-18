@@ -156,8 +156,8 @@ const handover = {
    the seat do the same for a few frames as they tip onto their toes. */
 const KNEEL = 'the toe of a kneeling boot on the ice as the knee goes down or comes up';
 handover.fallingAndGettingUp = [
-  { foot: 'L', from: 0.430, to: 0.437, cm: 0.6, why: 'the left blade tipping onto its toe as it leaves the ice from the seat' },
-  { foot: 'R', from: 0.428, to: 0.437, cm: 0.4, why: 'the right blade tipping onto its toe as it leaves the ice from the seat' },
+  { foot: 'L', from: 0.446, to: 0.450, cm: 0.6, why: 'the left blade tipping onto its toe as it leaves the ice from the seat' },
+  { foot: 'R', from: 0.445, to: 0.450, cm: 0.4, why: 'the right blade tipping onto its toe as it leaves the ice from the seat' },
   { foot: 'L', from: 0.543, to: 0.580, cm: 0.2, why: KNEEL },
   { foot: 'R', from: 0.543, to: 0.607, cm: 2.2, why: KNEEL },
   { foot: 'R', from: 0.641, to: 0.648, cm: 0.6, why: 'the right blade coming down flat between the hands, the frame before it lands' },
