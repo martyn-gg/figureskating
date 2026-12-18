@@ -47,9 +47,9 @@ for (const f of await readdir('src/data/elements')) {
   if ((kind === 'jump' || kind === 'spin') && rig) pages.push({ f, kind, rig });
 }
 /* move → what its entrance waits on. Remove a line when the entrance is drawn. */
-const waiting = {
-  twoFootSpin: 'backward crossovers (Ice Skating Australia), tried 18/12/2026: where the left foot has just crossed in front, the spin opens with the feet the other way round, so the join slides both blades across each other; the spin needs an opening written from the crossover',
-};
+/* The two-foot spin waited for its crossovers from 18/12/2026 until the next session wrote
+   the spin's opening from the crossover (moves.js, THE TWO-FOOT SPIN FROM BACKWARD CROSSOVERS). */
+const waiting = {};
 if (BREAK === 'stale') waiting.salchow = 'broken on purpose';
 
 console.log('1. every entrance named exists');

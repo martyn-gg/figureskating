@@ -4279,6 +4279,68 @@ export const CORES = {};
   ENTRIES.backSpin = { join: entry.path.length, list: [{ id: 'three', name: 'Right forward inside three turn', from: ['backSpinEntry', entry.path.length] }] };
 }
 /* END BACK SPIN ENTRANCE */
+/* THE TWO-FOOT SPIN FROM BACKWARD CROSSOVERS — 18/12/2026 (Ice Skating Australia). Tried
+   first by joining the crossovers to the spin where they stood: at the instant the left foot
+   takes the weight crossed in front, the left blade is INSIDE the right, and the spin opens
+   with the right inside the left, so the join slid both blades across each other.
+
+   So the spin's opening is written from the crossover instead. The crossovers run to the
+   last left foot crossing in front (the weight onto LBI, the right outside it); then the
+   crossover's own under-push follows, and the right foot comes round behind to the inside,
+   exactly as it would for another crossover. There it is put down and KEPT down: that is
+   the two-foot spin's arrangement, the right inside, the left outside, the left the blade the
+   tracing is built from. The glide on both feet tightens the circle into the spin's own
+   first arc, and the hip settles between the feet as it does.
+
+   SPEED. The crossovers run at 2.6 m/s and the spin's own opening arc at about 4.8, so the
+   three arcs between climb: the under-push at 2.9, the glide on two feet at 3.2 and the pull
+   into the spin at 4.2 (continuity.mjs holds the steps under its lurch bound). Whether 4.8
+   m/s is right for a beginner's spin is a question about the spin, not this entrance.
+   Verified against a coach: NO. */
+{
+  const X = MOVES.rboCrossover, nX = X.path.length - 2;            // up to the last LBI segment
+  const head = sliceMove(X, 0, nX), lbi = secsPath(X)[nX];
+  const PUSHS = lbi.span, GLIDE = 0.55, PULL = 0.45;
+  const deg = (v, s, r) => v * s / r * 180 / Math.PI;
+  const D = head.duration + PUSHS + GLIDE + PULL, at = s => +(s / D).toFixed(5);
+  const s0 = head.duration, s1 = s0 + PUSHS, s2 = s1 + GLIDE;
+  const base = { hipZ: 94, hipYaw: -180, shYaw: -188, sh: P(-6, 0, 145), arm: [58, 10, 20], dir: 'B', skate: 'L', edge: 'I' };
+  const entry = {
+    name: 'Backward crossovers, then both feet down for the spin',
+    path: [...head.path,
+      { kind: 'arc', foot: 'L', edge: 'I', dir: 'B', sweep: deg(290, PUSHS, 380), span: PUSHS, radius: 380 },
+      { kind: 'arc', foot: 'L', edge: 'I', dir: 'B', sweep: deg(320, GLIDE, 260), span: GLIDE, radius: 260 },
+      { kind: 'arc', foot: 'L', edge: 'I', dir: 'B', sweep: deg(420, PULL, 170), span: PULL, radius: 170 }],
+    radius: X.radius, duration: D,
+    borrows: { move: 'rboCrossover', upto: boundsOf(X)[nX], to: s0 / D },
+    keys: [
+      ...head.keys.map(k => ({ ...copyKey(k), t: +(k.t * s0 / D).toFixed(5) })),
+      /* The crossover's own keys, at the same fractions of its left back inside segment. */
+      { ...base, t: at(s0 + 0.22 * PUSHS), ph: 'The under-push: the right blade pressing out under the body',
+        L: P(-7, 5, 0, -0.5), R: PUSH(5, 28, 0, -8) },
+      { ...base, t: at(s0 + 0.36 * PUSHS), ph: 'The right foot lifting from the under-push',
+        L: P(-6, 6, 0, -0.5), R: P(9, 24, 9, 0, NEUTRAL) },
+      { ...base, t: at(s0 + 0.5 * PUSHS), ph: 'The right foot coming round behind to the inside',
+        L: P(-5, 9, 0, -0.5), R: P(10, 4, 11, 0, NEUTRAL) },
+      { ...base, t: at(s0 + 0.64 * PUSHS), ph: 'The right blade down inside the left',
+        L: P(-4, 14, 0, -0.5), R: ON(4, 2, 0, -0.5) },
+      { ...base, t: at(s1), edge: null, ph: 'Kept down: the right blade stays on the ice beside the left, both flat',
+        L: P(-3, 14, 0, -0.5), R: ON(3, 0, 0, -0.5) },
+      { ...base, t: at(s2), hipZ: 95, shYaw: -192, edge: null, arm: [64, 10, 18], sh: P(3, 0, 146),
+        ph: 'Gliding backwards on two feet, the hip moving between them',
+        L: P(-2, 15, 0, 0.6), R: ON(2, -3, 0, 0.5) },
+      { ...base, t: 1, hipZ: 95, shYaw: -194, edge: null, arm: [70, 10, 16], sh: P(0, 0, 146),
+        ph: 'Gliding backwards on two feet, the circle curving in',
+        L: P(0, 16, 0, 1.6), R: ON(0, -8, 0, 0.5) },
+    ] };
+  ENTRANCES.twoFootSpinEntry = entry;
+  const m = CORES.twoFootSpin = MOVES.twoFootSpin;
+  MOVES.twoFootSpin = withEntry(entry, m, m.name, `${BACK_X}, both feet down · ${m.note}`, {}, 'entry');
+  MOVES.twoFootSpin.borrows = { ...entry.borrows, to: entry.borrows.to * entry.duration / MOVES.twoFootSpin.duration };
+  MOVES.twoFootSpin.frames = Math.max(MOVES.twoFootSpin.frames, Math.round(ENTRY_FPS * MOVES.twoFootSpin.duration));
+  ENTRIES.twoFootSpin = { join: entry.path.length, list: [{ id: 'crossovers', name: BACK_X, from: ['twoFootSpinEntry', entry.path.length] }] };
+}
+/* END TWO-FOOT SPIN ENTRANCE */
 const STEP_FORWARD_DRAWN = true;
 /* A STEP FORWARD FROM BACKWARD CROSSOVERS — 04/10/2026, Session 35, agreed with Martyn: the
    forward spins entered from back crossovers. After the last crossover the skater steps
