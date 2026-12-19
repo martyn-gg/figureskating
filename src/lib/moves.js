@@ -15,7 +15,7 @@
    touching, which is most of what distinguishes one edge from another. A foot that
    really is on the picks says so with PICK() below, not with a pitch nobody flagged. */
 
-import { anterior, lateral, ANKLE_POINT, buildPath, pinRuns, pinnedAt, reframe, HIP_OUT, KNEE_TWIST_OUT, poseAt, shoulderJoint, UPPER, FORE, trackRuns, trackedAt } from './rig-math.js';
+import { anterior, lateral, ANKLE_POINT, buildPath, pinRuns, pinnedAt, reframe, HIP_OUT, KNEE_TWIST_OUT, poseAt, shoulderJoint, UPPER, FORE, trackRuns, trackedAt, onIceOf } from './rig-math.js';
 import { lobeSense } from './skating.js';
 
 /* `point` is how hard the free foot is pointed, in degrees from the right angle
@@ -4985,6 +4985,67 @@ const STEP_ANGLE = -72;
   MOVES.lboMohawk = m;
 }
 /* END BO MOHAWK PAGES */
+/* THE CHOCTAWS AND THE BACK INSIDE MOHAWKS — 19/12/2026. A choctaw is a mohawk that changes
+   edge, so the lobe reverses at the step (BIS; ice dance definitions). The open forms put the
+   free foot where the open mohawk does, at the instep, and the step is the same step: what
+   changes is the edge each foot is on, and with it which side of the hip the blade sits. So
+   each is retargeted from the mohawk on the same entry: every key's feet moved across so the
+   weighted blade is mirrored about the hip wherever its edge changes, the turning-step and
+   release feet relabelled to their foot's new edge. Forward ones from the forward inside
+   mohawk, backward ones from the back outside mohawk (the step forward). The back inside
+   mohawk is the step forward with both edges inside. Verified against a coach: NO. */
+{
+  const flipE = e => (e === 'O' ? 'I' : 'O');
+  const retarget = (M, eIn, eOut, name, note) => {
+    const S0 = M.path[0].foot, want = f => (f === S0 ? eIn : eOut);
+    const path = M.path.map(g => g.foot ? { ...g, edge: want(g.foot) } : g);
+    const keys = M.keys.map(k => {
+      const o = copyKey(k);
+      if (k.skate && k.edge && k.edge !== want(k.skate)) {
+        /* At the step itself, both blades down, the new one goes under the hip rather than
+           all the way across: mirrored, the shin tipped past what the boot allows (shin.mjs). */
+        const both = ['L', 'R'].every(f => onIceOf(k, f));
+        const s = (both ? -1 : -2) * (k[k.skate]?.n ?? 0);
+        for (const f of ['L', 'R']) if (o[f]) o[f] = { ...o[f], n: +(o[f].n + s).toFixed(1) };
+        o.edge = want(k.skate);
+      }
+      for (const f of ['L', 'R']) if (o[f] && o[f].edge) o[f] = { ...o[f], edge: want(f) };
+      return o;
+    });
+    /* The step forward opens on the crossover's last two-foot key, the old blade still down
+       beside the new one on the crossover's edge. Onto another entry edge that second blade
+       would be on the wrong side of the hip, so the run opens on the next key instead, the
+       old foot already lifting. */
+    if (eIn !== M.keys[0].edge && ['L', 'R'].every(f => onIceOf(keys[0], f)))
+      keys[0] = { ...copyKey(keys[1]), t: 0 }, keys.splice(1, 1);
+    const out = { ...M, name, note, path, keys };
+    delete out.entrance;
+    return out;
+  };
+  const W = { L: 'Left', R: 'Right' };
+  /* Forward: from lfiMohawk (LFI to RBI) and rfiMohawk; backward: from rboMohawk (RBO to LFO)
+     and lboMohawk. */
+  const src = { lf: MOVES.lfiMohawk, rf: MOVES.rfiMohawk, lb: MOVES.lboMohawk, rb: MOVES.rboMohawk };
+  for (const fd of ['lf', 'rf', 'lb', 'rb']) {
+    const M = src[fd], f = fd[0].toUpperCase(), back = fd[1] === 'b';
+    const dw = back ? 'backward' : 'forward';
+    for (const e of ['O', 'I']) {
+      const ew = e === 'O' ? 'outside' : 'inside';
+      const id = `${fd}${e.toLowerCase()}Choctaw`;
+      MOVES[id] = retarget(M, e, flipE(e), `${W[f]} ${dw} ${ew} choctaw`,
+        `Choctaw · ${f}${back ? 'B' : 'F'}${e} to the other foot ${back ? 'F' : 'B'}${flipE(e)}, the lobe reversing`);
+    }
+    if (back) MOVES[`${fd}iMohawk`] = retarget(M, 'I', 'I', `${W[f]} backward inside mohawk`,
+      `Back inside mohawk · ${f}BI to the other foot FI, on one lobe`);
+  }
+  /* The back inside choctaws and mohawks are left out for now. Onto an inside entry edge the
+     step forward's last key before the step reads its blade on the wrong side of the lobe
+     (lean.mjs, t=0.34): the step key is written in the stepped line's frame, so moving feet
+     straight across there is not the mirror it is elsewhere. Needs the step re-authored for
+     an inside entry rather than retargeted. */
+  for (const f of ['l', 'r']) { delete MOVES[`${f}biChoctaw`]; delete MOVES[`${f}biMohawk`]; }
+}
+/* END CHOCTAWS */
 /* KORI ADE'S LUTZ ENTRANCE — 06/10/2026, Session 36, as Martyn chose on 05/10: back
    crossovers, a step forward, a right forward mohawk, then diagonally into the corner on the
    long back outside edge (icoachskating, the traditional Lutz entry). Built unattended; the

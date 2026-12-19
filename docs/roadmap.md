@@ -145,16 +145,31 @@ the outside ones are derived from it, not coach-checked), the eight changes of e
 steps onto the other foot: chassés, slip chassés, steps wide, cross rolls, crossed steps
 behind and the two push backs (`stepOf` in moves.js, built from the edges' own keys).
 
-Left for Martyn, each needing a technique decision or a rig change:
+Later the same day, without Martyn (he asked for the rig changes to be made unattended):
 
-- **Backward mohawks and all eight choctaws.** No verified pose to derive them from.
-- **The Lutz entrance's mohawk** still uses the October angled step; the outside mohawk page
-  now has the free heel at the instep and the new blade lined up with the circle.
-- **Twizzles** (cuspAt fixes psi at 180), **the Euler combinations** (comboOf assumes a
-  right-foot landing), **the loops** (spin.mjs would take a loop for a spin).
-- **Forward power threes**: tried by joining threeTurn and the spin entrance's step forward;
-  two laps of one circle read as a spin to spin.mjs and the joins jump. Needs the same
-  treatment the backward drill got (one lap, a stroke onto the other circle).
+- **Loops** (8). spin.mjs counts a full turn as a spin only on a circle of 40 cm or less;
+  `--break=wideloop` and the new UNSPUN check hold it from both sides.
+- **Back outside mohawks** (2): the coach-checked step forward from the spin entrances.
+- **Euler combinations** (26). comboOf joins off a left landing and takes a combination as
+  its first part; jumps.mjs and gen-derived.mjs name the rigs.
+- **Single and double twizzles** (16). cuspAt turns a twizzle its whole count, into the lobe
+  (coaches' examples: LFO and LBI anticlockwise, LFI and RFO clockwise), and draws the curl:
+  the blade runs forwards along itself at A(1.5 + cos psi) + B sin psi, A and B solved so the
+  curl closes on the path, integrated in the path's turning frame (turnout.mjs ICE, 0.29°).
+- **Choctaws** (6 of 8), retargeted from the forward inside mohawk and the step forward.
+
+Still left:
+
+- **The 1½ and 2½ twizzles** (16). The last half turn ends with the blade facing back and
+  travelling the other way along itself, the skid skating.js describes; a curl cannot do it.
+- **Back inside mohawks (2) and back inside choctaws (2).** Retargeting the step forward onto
+  an inside entry puts the blade on the wrong side of the lobe at the step (lean.mjs, t=0.34);
+  the step needs authoring for that entry.
+- **The Lutz entrance's mohawk** still uses the October angled step.
+- **Forward power threes**: two laps read as a spin no longer (spin.mjs now needs a tight
+  circle), so worth a second try.
+- **Turn combinations**: most are now buildable from drawn turns; none joined yet.
+- None of today's moves is coach-checked.
 
 English Style waits: it is no longer practised (Martyn, 18/12/2026). Still undrawn by design:
 the choreographic spin and sequences (no one pose) and the lifts, twists and throws (parked

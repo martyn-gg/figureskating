@@ -2,6 +2,7 @@
 name: Right forward outside choctaw
 kind: turn
 summary: "RFO to LBI: a step onto the other foot, changing edge and reversing onto a new one. No cusp."
+rig: rfoChoctaw
 entry: { foot: R, edge: O, dir: F }
 turn: choctaw
 aliases: ["S step", "open S step", "closed S step"]
