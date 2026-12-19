@@ -4,7 +4,13 @@ kind: icedance
 summary: "The couple spins together in a hold, on the spot about one axis, each on one foot, with or without a change of foot."
 aliases: ["ice dance spin", "couple spin"]
 sourceUrl: https://www.isu.org/isu-communications/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Competition_elements_in_ice_dance
+    note: "together in any hold, on the spot about a common axis, on one foot, a change of foot allowed: agrees (one source)"
 synchro: danceSpin
 ---
 

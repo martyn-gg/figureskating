@@ -4,7 +4,13 @@ kind: icedance
 summary: "Two elements of the couple's own design in the free dance, chosen from seven kinds, and the creative dance element of the senior rhythm dance."
 aliases: ["choreographic character step sequence", "choreographic sliding movement", "ice dance creative dance element", "CDE"]
 sourceUrl: https://www.isu.org/isu-communications/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Competition_elements_in_ice_dance
+    note: "the seven choreographic elements, the choreographic lift three to ten seconds: agrees (one source)"
 ---
 
 The free dance has two different choreographic elements, chosen from seven: an assisted jump

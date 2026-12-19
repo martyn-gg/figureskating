@@ -5,7 +5,13 @@ summary: "The follow circles the lead's anchored toe pick on one edge at arm's l
 aliases: []
 pair: deathSpiralFI, deathSpiralBO, deathSpiralBI, deathSpiralFO
 sourceUrl: https://www.isu.org/en/figure-skating-rules/figure-skating-rule/handbooks-single-and-pair-skating
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Pair_skating
+    note: "the follow low on one edge round the lead, held by the hand, head near the ice; four kinds by edge: agrees (one source; the lead's pivot detail not covered there)"
 ---
 
 The lead pivots: one toe pick anchored in the ice, both knees bent, the other blade circling it

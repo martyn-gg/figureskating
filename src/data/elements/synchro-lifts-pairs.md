@@ -4,7 +4,13 @@ kind: synchro
 summary: "The group lift, the pair element and the two creative elements, where the team breaks into groups or pairs and the choreography is the team's own."
 aliases: ["group lift", "pair element", "creative element", "creative dance element", "synchro lift"]
 sourceUrl: https://www.isu.org/isu-communications/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Synchronized_skating
+    note: "group lifts with every skater, each lifted skater held by two or more; the pairs element: agrees (one source)"
 synchro: groupLift, pairElement
 ---
 

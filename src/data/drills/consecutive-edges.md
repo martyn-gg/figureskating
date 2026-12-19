@@ -17,7 +17,13 @@ trace:
 rig: consecutiveEdges
 variants: Further on, the free leg passes forward over the tracing in the second half of the lobe and the arms and shoulders change with it. The drawing keeps the simpler form, the free leg behind throughout.
 sources: 5
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.fscrrnm.org/wp-content/uploads/2021/08/MITF-Standard-21-22.pdf
+    note: "half circles alternating feet along an axis, forward outside, forward inside, back outside, back inside: agrees (one source)"
 ---
 
 Each lobe is close to half a circle, starting and finishing on the long axis. You push from

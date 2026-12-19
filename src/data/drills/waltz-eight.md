@@ -22,7 +22,13 @@ trace:
 rig: waltzEight
 variants: The step forward off the back outside edge is taught as a plain step by some coaches and as a mohawk by others.
 sources: 3
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.fscrrnm.org/wp-content/uploads/2021/08/MITF-Standard-21-22.pdf
+    note: "a figure eight of waltz threes on each foot: agrees (one source)"
 ---
 
 Round one circle of a figure eight, in three-beat counts: a forward outside three, a step

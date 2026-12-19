@@ -5,7 +5,14 @@ rig: powerPulls
 summary: "Repeated changes of edge on one backward foot down the rink's diagonal, broken by quick rockers."
 prerequisites: [power-change-of-edge-pulls, backward-one-foot-glide]
 sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.fscrrnm.org/wp-content/uploads/2021/08/MITF-Standard-21-22.pdf
+      - https://en.wikipedia.org/wiki/Edge_pull
+    note: "back pulls on one foot followed by quick rockers, the test's three pulls and two twizzy rockers: agrees"
 ---
 
 On one foot, travelling backwards, you change edge again and again, each change a pull that

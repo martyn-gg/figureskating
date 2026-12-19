@@ -4,7 +4,13 @@ kind: icedance
 summary: "Each partner skates a run of difficult turns on one foot, starting the first turn together, and each is given their own level."
 aliases: ["one foot turns", "OFT", "one-foot turn sequence"]
 sourceUrl: https://www.isu.org/isu-communications/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Competition_elements_in_ice_dance
+    note: "specified turns on one foot by each partner at the same time: agrees (one source)"
 ---
 
 Each partner skates a series of difficult turns without changing foot: brackets, rockers,

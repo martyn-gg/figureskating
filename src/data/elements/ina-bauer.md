@@ -5,7 +5,15 @@ summary: "Gliding on two feet on parallel tracings, the front foot travelling fo
 aliases: ["inside Ina Bauer"]
 rig: inaBauer
 sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Ina_Bauer_(element)
+      - https://icoachskating.com/?p=7169
+      - https://icoachskating.com/figure-skating-tips-spread-eagles-and-ina-bauers-page-lipe/
+    note: "two parallel tracings, one blade forward and one back, the front leg bent and the back leg straight: agrees"
 ---
 
 Both feet are on the ice, one travelling forwards and the other backwards, on two tracings

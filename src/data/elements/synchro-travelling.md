@@ -4,7 +4,13 @@ kind: synchro
 summary: "A circle or wheel that keeps turning while it crosses the rink, which has to cover at least half the ice."
 aliases: ["traveling element", "travelling circle", "travelling wheel", "synchro travelling"]
 sourceUrl: https://www.isu.org/isu-communications/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Synchronized_skating
+    note: "a circle or wheel rotating while it travels: agrees (one source)"
 synchro: travellingCircle, travellingWheel
 ---
 

@@ -4,7 +4,13 @@ kind: synchro
 summary: "The linear elements: the team in rows and columns, or in lines, moving across the ice as one shape while it changes places, holds or configuration."
 aliases: ["block element", "line element", "linear element", "synchro block", "synchro line"]
 sourceUrl: https://www.isu.org/isu-communications/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Synchronized_skating
+    note: "blocks of three or more lines and lines, linear elements travelling: agrees (one source)"
 synchro: block, line
 ---
 

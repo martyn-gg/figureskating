@@ -4,7 +4,14 @@ kind: icedance
 summary: "One partner lifts the other for a few seconds while gliding: a short lift of one type, or a combination lift of two, judged on the lifted partner's poses and the lifting partner's control."
 aliases: ["ice dance lift", "short lift", "combination lift", "rotational lift", "curve lift"]
 sourceUrl: https://www.isu.org/isu-communications/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Competition_elements_in_ice_dance
+      - https://www.goldenskate.com/?p=89294
+    note: "held at least three seconds, the short lift up to eight in 2026/27; stationary, straight line, curve and rotational: agrees"
 ---
 
 A dance lift holds the lifted partner off the ice for at least three seconds, and a short lift

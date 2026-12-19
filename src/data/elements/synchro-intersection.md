@@ -4,7 +4,13 @@ kind: synchro
 summary: "The team splits, usually into two lines, and skates through itself, every skater passing through a gap in the other part, each turning as they cross."
 aliases: ["synchro intersection", "whip intersection", "angled intersection", "box intersection", "point of intersection"]
 sourceUrl: https://www.isu.org/isu-communications/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Synchronized_skating
+    note: "lines skating at each other and passing through, turns at the point of intersection: agrees (one source)"
 synchro: twoLineIntersection, veeIntersection, boxIntersection, angledIntersection, whipIntersection
 ---
 

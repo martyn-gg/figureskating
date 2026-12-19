@@ -16,7 +16,13 @@ trace:
   - {kind: arc, foot: L, edge: O, dir: B, sweep: 100}
 rig: backCrossoversToBackEdges
 sources: 3
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.fscrrnm.org/wp-content/uploads/2021/08/MITF-Standard-21-22.pdf
+    note: "back crossovers to back outside edges in alternating half circles down the rink: agrees (one source)"
 ---
 
 Two or three back crossovers, then a back outside edge held to finish the half circle, then

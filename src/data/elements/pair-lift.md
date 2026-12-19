@@ -4,7 +4,13 @@ kind: pair
 summary: "The lead lifts the follow above head height and turns at least once, and the lead's hold as the follow passes the top of the lead's head names the group."
 aliases: ["lift", "lasso lift", "press lift", "Axel lift"]
 sourceUrl: https://www.isu.org/en/figure-skating-rules/figure-skating-rule/handbooks-single-and-pair-skating
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Pair_skating
+    note: "five groups by the hold: armpit, waist, hip or upper leg, hand to hand press and lasso: agrees (one source)"
 ---
 
 Five groups, by the hold. Group 1 is an armpit hold, the follow's head up and below the lead's

@@ -4,7 +4,14 @@ kind: icedance
 summary: "Both partners twizzle at the same time, apart, in sets: sequential twizzles in the rhythm dance and synchronized twizzles in the free dance."
 aliases: ["synchronized twizzles", "sequential twizzles", "set of twizzles"]
 sourceUrl: https://www.isu.org/isu-communications/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Competition_elements_in_ice_dance
+      - https://nzifsa.org.nz/rules/2026%20-%20Solo%20Ice%20Dance%20RD%20v2.pdf
+    note: "simultaneous one-foot travelling turns; sequential with at most one step between in the rhythm dance: agrees. The free dance counts follow the 2026/27 communication, newer than Wikipedia's"
 synchro: synchronizedTwizzles
 ---
 

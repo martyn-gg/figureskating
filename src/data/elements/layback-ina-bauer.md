@@ -4,7 +4,14 @@ kind: position
 summary: "The Ina Bauer with the back arched and the head and shoulders laid back, for more advanced skaters."
 rig: laybackInaBauer
 prerequisites: [ina-bauer]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Ina_Bauer_(element)
+      - https://reference.org/facts/Ina_Bauer_(element)/ApNs5NAD
+    note: "the Ina Bauer with a deep backbend: agrees"
 ---
 
 The feet and tracings of the Ina Bauer, with the upper body laid back. The back arches from its

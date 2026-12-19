@@ -22,7 +22,13 @@ trace:
 rig: alternatingThrees
 variants: Some tests alternate forward outside and forward inside three turns in one pattern; others set them as separate exercises. The inside version is the same run from forward inside edges.
 sources: 6
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.fscrrnm.org/wp-content/uploads/2021/08/MITF-Standard-21-22.pdf
+    note: "alternating forward outside threes across the rink (the test then does inside threes): agrees (one source)"
 ---
 
 Each lobe holds one three turn, and the turn sits at its top, half way round. You come out of

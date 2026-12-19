@@ -29,7 +29,13 @@ trace:
 rig: crossoverEightBack
 variants: 'Tests differ on the change at the centre: a swing roll, an open mohawk or a plain step onto the new circle.'
 sources: 7
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.fscrrnm.org/wp-content/uploads/2021/08/MITF-Standard-21-22.pdf
+    note: "forward crossovers in a figure eight, the transition at the centre, then backwards: agrees; the test turns backwards with a swing roll, change of edge and open mohawk, which the drill leaves open (one source)"
 ---
 
 Two circles side by side, about the size of a hockey circle each. You crossover round the

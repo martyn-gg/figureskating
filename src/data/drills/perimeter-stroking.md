@@ -18,7 +18,13 @@ trace:
   - {kind: arc, foot: R, edge: I, dir: F, sweep: 90}
 notDrawn: a whole lap is longer than the body frame plays; the strokes and crossovers are drawn on their own pages.
 sources: 5
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.fscrrnm.org/wp-content/uploads/2021/08/MITF-Standard-21-22.pdf
+    note: "straight strokes down the sides, crossovers round the ends; the test does a forward lap each way, the drill's backward lap is the Pre-Juvenile version: agrees in parts (one source)"
 ---
 
 You stroke the length of the rink, crossover round the end, and keep going, using the whole

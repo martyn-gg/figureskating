@@ -4,7 +4,14 @@ kind: position
 summary: "The Ina Bauer with the front blade on its outside edge, travelling a straight line, the hips turned a little."
 rig: outsideInaBauer
 prerequisites: [ina-bauer]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Ina_Bauer_(element)
+      - https://icoachskating.com/?p=7169
+    note: "the front foot on an outside edge, the body leaning into the circle and back strongly: agrees"
 ---
 
 The same two feet as the Ina Bauer, one travelling forwards and the

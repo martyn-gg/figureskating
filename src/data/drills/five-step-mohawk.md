@@ -23,7 +23,14 @@ trace:
 rig: fiveStepMohawk
 variants: Sources differ on whether the cross is behind or in front, and on how many crossovers come before the step forward.
 sources: 3
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.fscrrnm.org/wp-content/uploads/2021/08/MITF-Standard-21-22.pdf
+      - https://www.bloomingtonmn.gov/sites/default/files/2025-05/basic_skills_curriculum_2020_0.pdf
+    note: "alternating forward inside mohawks in five-step sequences on consecutive half circles: agrees"
 ---
 
 On one half circle: strokes forward onto the inside edge, an open mohawk to go backwards,

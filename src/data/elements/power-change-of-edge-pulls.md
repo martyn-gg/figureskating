@@ -6,7 +6,14 @@ summary: "One foot changing edge after edge down the rink, forwards for one leng
 aliases: ["change of edge pulls"]
 prerequisites: [two-foot-change-of-edge, one-foot-glide]
 sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.fscrrnm.org/wp-content/uploads/2021/08/MITF-Standard-21-22.pdf
+      - https://en.wikipedia.org/wiki/Edge_pull
+    note: "forward inside-outside and outside-inside pulls down the length on one foot: agrees"
 ---
 
 You skate the length of the rink on one foot, changing from inside to outside and back again,

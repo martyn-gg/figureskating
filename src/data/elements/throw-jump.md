@@ -4,7 +4,13 @@ kind: pair
 summary: "A jump the lead launches and the follow lands alone on a back outside edge, which side-by-side jumps never involve."
 aliases: ["throw", "throw Salchow", "throw loop"]
 sourceUrl: https://www.isu.org/en/figure-skating-rules/figure-skating-rule/handbooks-single-and-pair-skating
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Pair_skating
+    note: "thrown, lands alone on a back outside edge, named after the singles jumps, a quarter short marked: agrees (one source)"
 ---
 
 The lead sends the follow into the air on the take-off and lets go; the follow turns and lands

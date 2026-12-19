@@ -4,7 +4,13 @@ kind: synchro
 summary: "A block or line turns about one point while every skater skates the same turns and steps, the outside of the shape travelling fastest."
 aliases: ["pivoting block", "pivoting line", "synchro pivoting"]
 sourceUrl: https://www.isu.org/isu-communications/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Synchronized_skating
+    note: "block or line turning about a point, connected, keeping its shape: agrees (one source)"
 synchro: pivotingBlock, pivotingLine
 ---
 

@@ -4,7 +4,13 @@ kind: synchro
 summary: "Singles skills done by the whole team at once: a set of twizzles, a spin, or free skating moves such as spirals and spread eagles, judged on unison."
 aliases: ["twizzle element", "synchronized spin", "synchro spin", "move element", "free skating moves"]
 sourceUrl: https://www.isu.org/isu-communications/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Synchronized_skating
+    note: "team twizzles, each turning the other way, and team spins in one position together: agrees (one source)"
 synchro: twizzleElement, syncSpin
 ---
 

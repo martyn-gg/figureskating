@@ -18,7 +18,14 @@ trace:
   - {kind: arc, foot: R, edge: I, dir: B, sweep: 85}
 rig: threesAtTheTop
 sources: 2
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/jump-development-exercises-pt-5-hop-arounds-chris-conte/
+      - https://icoachskating.com/?p=6564
+    note: "the hop around: the hop at the cusp of the three, rocking heel to toe, the free leg to the side: agrees (the drill was built from it)"
 ---
 
 The three turn done very slowly, exactly half way round each lobe, with the free foot drawn in

@@ -6,7 +6,13 @@ aliases: ["pair spin combination"]
 pair: pairCamelSpin
 prerequisites: [upright-spin, sit-spin, camel-spin]
 sourceUrl: https://www.isu.org/en/figure-skating-rules/figure-skating-rule/handbooks-single-and-pair-skating
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Pair_skating
+    note: "camel, sit and upright, three turns, the combination's two positions for two turns each by both: agrees (one source)"
 ---
 
 The partners hold each other and turn about one axis between them, each in a camel, sit or

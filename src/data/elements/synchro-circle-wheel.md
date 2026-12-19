@@ -4,7 +4,13 @@ kind: synchro
 summary: "The rotating elements: a circle turns about its centre, a wheel's spokes turn about a hub, and the outside skaters cover the most ice."
 aliases: ["circle element", "wheel element", "rotating element", "synchro circle", "synchro wheel"]
 sourceUrl: https://www.isu.org/isu-communications/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Synchronized_skating
+    note: "rotating about a common centre, the wheel's spokes straight: agrees (one source)"
 synchro: circle, twoCircles, wheel
 ---
 

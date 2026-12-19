@@ -41,7 +41,13 @@ trace:
   - {kind: arc, foot: R, edge: O, dir: B, sweep: 20}
 rig: backwardPowerThrees
 sources: 3
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.fscrrnm.org/wp-content/uploads/2021/08/MITF-Standard-21-22.pdf
+    note: "three to five per circle in a figure eight: agrees (one source)"
 ---
 
 This is the forward drill run backwards. A back outside three brings you forwards, a mohawk

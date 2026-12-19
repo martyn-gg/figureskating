@@ -4,7 +4,14 @@ kind: icedance
 summary: "The couple skates a pattern of difficult turns across the rink, close together or in hold, and the pattern itself is part of the requirement."
 aliases: ["dance step sequence", "style B step sequence", "circular step sequence", "midline step sequence"]
 sourceUrl: https://www.isu.org/isu-communications/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Competition_elements_in_ice_dance
+      - https://www.goldenskate.com/?p=89294
+    note: "midline, diagonal, circular, serpentine; one step sequence in hold in the 2026/27 rhythm dance: agrees"
 synchro: stepCircular, stepMidline, stepDiagonal, stepSerpentine
 ---
 

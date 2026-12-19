@@ -21,7 +21,13 @@ trace:
 rig: forwardPowerThrees
 variants: 'Coaches differ after the three: some take a full back crossover, others shift onto the inside edge of the other foot with a short push underneath.'
 sources: 5
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.fscrrnm.org/wp-content/uploads/2021/08/MITF-Standard-21-22.pdf
+    note: "forward outside three to a balance, then a back crossover, repeated: agrees (one source)"
 ---
 
 Round one circle: a forward outside three, a back crossover underneath, a step forward onto
