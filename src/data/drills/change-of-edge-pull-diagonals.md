@@ -13,7 +13,7 @@ trace:
   - {kind: arc, foot: L, edge: O, dir: F, sweep: 80}
   - {kind: arc, foot: L, edge: I, dir: F, sweep: 80}
   - {kind: arc, foot: L, edge: O, dir: F, sweep: 40}
-notDrawn: the pulls are drawn on their own page; the diagonals between corners are not.
+rig: coePullDiagonals
 sources: 3
 verified: {checked: false}
 ---
@@ -29,3 +29,7 @@ the other.
 
 It is the edge control behind step sequences, where the edge changes on one foot without a
 turn.
+
+The drawing skates the left foot's two runs one after the other and turns backwards with a
+forward outside three turn. On the rink the end of the ice comes between the diagonals, and
+how you turn there is up to you or your coach.

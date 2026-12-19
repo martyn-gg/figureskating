@@ -658,7 +658,15 @@ function viewTop(svg, move, path, frames, SHOW, OPTS = {}){
     };
 
     // Overhead, depth is height: the raised foot is the nearer one, so it draws last.
+    /* THE BODY FROM ABOVE — 19/12/2026, Martyn: the overhead view was still the stick figure
+       when the side and rear had the body. With SHOW.body every part is an item at its
+       height, painted lowest first, because from above the nearer thing is the higher one:
+       boots, the legs as tapered capsules from the hip joints, the torso as the outline of
+       the hips' and shoulders' cross-sections, the arms, and the head with its back shaded so
+       it says which way the skater faces. Sizes are the profile views' own, in cm, at BS. */
+    const BODY = !!SHOW.body, items = [];
     for(const which of ['L','R'].slice().sort((a,b)=>(pose[a].z||0)-(pose[b].z||0))){
+      items.push({ z: pose[which].z || 0, paint: () => {
       /* "Is this foot on the ice", not "is this the skating foot". They were the
          same question until a pose could hold two blades; asking the old one here
          would draw the second blade of an Ina Bauer in free weight, in the free
@@ -666,7 +674,7 @@ function viewTop(svg, move, path, frames, SHOW, OPTS = {}){
          can also be on its pick, the answer is the contact itself rather than a
          boolean: three values, and the glyph reads them apart. */
       const contact = onIceOf(pose, which), down = contact != null;
-      if(!SHOW.free && !down) continue;
+      if(!SHOW.free && !down) return;
       const q=pose[which], pos=pinDrawn[idx]?.[which] ?? rel(q);
       const kn0 = twoBone({t:0,n:0,z:pose.hipZ}, q, THIGH, SHIN, kneeFace(pose, which));
       const bd0 = bootDir(pose, which, kn0, q);
@@ -686,10 +694,78 @@ function viewTop(svg, move, path, frames, SHOW, OPTS = {}){
          of what the position is, so the top view is where it has to show. */
       g.appendChild(bootTop(edgeOf(pose, which), contact, which));
       body.appendChild(g);
+      }});
     }
+
+    if (BODY) {
+      const W = cm => cm * BS;                                 // a size in cm, in tracing units
+      const hull = pts => { const P = pts.slice().sort((a, b) => a.x - b.x || a.y - b.y);
+        const cr = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+        const lo = [], up = [];
+        for (const p2 of P) { while (lo.length > 1 && cr(lo[lo.length-2], lo[lo.length-1], p2) <= 0) lo.pop(); lo.push(p2); }
+        for (const p2 of P.slice().reverse()) { while (up.length > 1 && cr(up[up.length-2], up[up.length-1], p2) <= 0) up.pop(); up.push(p2); }
+        return lo.slice(0, -1).concat(up.slice(0, -1)); };
+      const ring = (c, r) => Array.from({length: 16}, (_, i) => { const a = i / 16 * 2 * Math.PI;
+        return { x: c.x + Math.cos(a) * r, y: c.y + Math.sin(a) * r }; });
+      const shape = (pts, fill, lw, attrs = {}) => body.appendChild(el('path', {
+        d: `M ${hull(pts).map(q => `${q.x.toFixed(2)} ${q.y.toFixed(2)}`).join(' L ')} Z`,
+        fill, stroke: LIMB, 'stroke-width': lw / s, 'stroke-linejoin': 'round', 'data-body': '', ...attrs }));
+      const caps = (a, b, da, db, fill, lw, attrs) => shape([...ring(rel(a), W(da) / 2), ...ring(rel(b), W(db) / 2)], fill, lw, attrs);
+      /* an ellipse across the body, w wide and d deep, turned to the yaw at its level */
+      const oval = (c, yaw, w, d) => { const a = p.th - yaw * D2R, F = {x: Math.cos(a), y: Math.sin(a)}, L = {x: -F.y, y: F.x}, o = rel(c);
+        return Array.from({length: 20}, (_, i) => { const u = i / 20 * 2 * Math.PI;
+          return { x: o.x + L.x * Math.cos(u) * W(w) / 2 + F.x * Math.sin(u) * W(d) / 2,
+                   y: o.y + L.y * Math.cos(u) * W(w) / 2 + F.y * Math.sin(u) * W(d) / 2 }; }); };
+      const hipC = {t: 0, n: 0, z: pose.hipZ};
+      /* legs: the same two-pass solve the profile views make, ending at the ankle */
+      for (const which of ['L', 'R']) {
+        const contact = onIceOf(pose, which); if (!SHOW.free && contact == null) continue;
+        const q = pose[which];
+        const kn0 = twoBone(hipC, q, THIGH, SHIN, kneeFace(pose, which));
+        const bd = bootDir(pose, which, kn0, q);
+        const ank = ankleOf(pose, which, bd, [kn0.t - q.t, kn0.n - q.n, kn0.z - q.z]);
+        const kn = twoBone(hipC, ank, THIGH, SHIN, kneeFace(pose, which));
+        const Rl = lateral(pose.hipYaw), side = which === 'L' ? -1 : 1;
+        const hj = {t: Rl[0] * 9 * side, n: Rl[1] * 9 * side, z: pose.hipZ};
+        const lw = contact != null ? 2.3 : 1.4;
+        items.push({ z: (hj.z + kn.z) / 2, paint: () => caps(hj, kn, 15, 10.5, 'var(--body)', lw, {'data-leg': 'thigh', 'data-foot': which}) });
+        items.push({ z: (kn.z + ank.z) / 2, paint: () => caps(kn, ank, 10.5, 6.5, 'var(--body)', lw, {'data-leg': 'shin', 'data-foot': which}) });
+      }
+      /* the torso, from the hips' cross-section to the shoulders' */
+      items.push({ z: (pose.hipZ + pose.sh.z) / 2, paint: () =>
+        shape([...oval(hipC, pose.hipYaw, 30, 20), ...oval(pose.sh, pose.shYaw, 36, 21)], 'var(--body)', 1.6, {'data-torso': ''}) });
+      if (SHOW.arm) for (const [side, which] of [[-1, 'L'], [1, 'R']]) {
+        const j = shoulderJoint(pose, side), hand = pose[which + 'H'];
+        const eb = twoBone(j, hand, UPPER, FORE, elbowFace(pose, side));
+        items.push({ z: (j.z + eb.z) / 2, paint: () => caps(j, eb, 9, 7, 'var(--body)', 1.4, {'data-arm': 'upper'}) });
+        items.push({ z: (eb.z + hand.z) / 2, paint: () => caps(eb, hand, 7, 5.5, 'var(--body)', 1.4, {'data-arm': 'fore'}) });
+      }
+      /* the head, up the line of the upper back from the shoulders */
+      const waist = pose.spine ?? {t: pose.sh.t / 2, n: pose.sh.n / 2, z: (pose.hipZ + pose.sh.z) / 2};
+      const Q = {t: 2*waist.t - pose.sh.t/2, n: 2*waist.n - pose.sh.n/2, z: 2*waist.z - (pose.hipZ + pose.sh.z)/2};
+      const up = unit([pose.sh.t - Q.t, pose.sh.n - Q.n, pose.sh.z - Q.z]);
+      const headC = {t: pose.sh.t + up[0]*22, n: pose.sh.n + up[1]*22, z: pose.sh.z + up[2]*22};
+      items.push({ z: headC.z, paint: () => {
+        const c = rel(headC), r = W(21) / 2, a = p.th - pose.shYaw * D2R;
+        const Lx = -Math.sin(a), Ly = Math.cos(a), f = v => v.toFixed(2);
+        body.appendChild(el('circle', {cx: c.x, cy: c.y, r, fill: 'var(--body-shade)', 'data-head': ''}));
+        /* the front half pale: from one side, round through the face, to the other */
+        const p1 = `${f(c.x + Lx*r)} ${f(c.y + Ly*r)}`, p2 = `${f(c.x - Lx*r)} ${f(c.y - Ly*r)}`;
+        const fx = c.x + Math.cos(a) * r, fy = c.y + Math.sin(a) * r;
+        /* which way round reaches the face: the sign of the turn from p1 through the face */
+        const sweep = ((fx - (c.x + Lx*r)) * (c.y - Ly*r - fy) - (fy - (c.y + Ly*r)) * (c.x - Lx*r - fx)) > 0 ? 1 : 0;
+        body.appendChild(el('path', {d: `M ${p1} A ${f(r)} ${f(r)} 0 0 ${sweep} ${p2} Z`, fill: 'var(--body)', 'data-face': ''}));
+        body.appendChild(el('circle', {cx: c.x, cy: c.y, r, fill: 'none', stroke: LIMB, 'stroke-width': 1.6 / s}));
+      }});
+    }
+    /* The hip and shoulder bars sit on the body at their own heights, so the head is drawn
+       over the shoulder line as it is seen from above. */
+    if (BODY && SHOW.hip) items.push({ z: pose.hipZ + 0.5, paint: () => bar(hip, pose.hipYaw, 17, 'var(--hip)') });
+    if (BODY && SHOW.sh) items.push({ z: pose.sh.z + 0.5, paint: () => bar(rel(pose.sh), pose.shYaw, 21, 'var(--shoulder)') });
+    for (const it of items.sort((a, b) => a.z - b.z)) it.paint();
     /* Arms belong here more than anywhere: seen from above, "out to the sides"
        is unambiguous, where a side view foreshortens them to nothing. */
-    if(SHOW.arm){
+    if(SHOW.arm && !BODY){
       for(const [side, which] of [[-1,'L'],[1,'R']]){
         const j = shoulderJoint(pose, side), hand = pose[which+'H'];
         const eb = twoBone(j, hand, UPPER, FORE, elbowFace(pose, side));
@@ -702,8 +778,8 @@ function viewTop(svg, move, path, frames, SHOW, OPTS = {}){
         body.appendChild(el('circle',{cx:c.x,cy:c.y,r:2.8/s,fill:LIMB}));
       }
     }
-    if(SHOW.hip) bar(hip, pose.hipYaw, 17, 'var(--hip)');
-    if(SHOW.sh)  bar(rel(pose.sh), pose.shYaw, 21, 'var(--shoulder)');
+    if(SHOW.hip && !BODY) bar(hip, pose.hipYaw, 17, 'var(--hip)');
+    if(SHOW.sh && !BODY)  bar(rel(pose.sh), pose.shYaw, 21, 'var(--shoulder)');
   };
 }
 
@@ -1348,10 +1424,18 @@ export function mount(host, {
     return { p, idx: i, dist: p.d, pose: poseAt(m, t), cam: profilePoseAt(m, t) }; });
 
   /* Tallest thing the renderer will draw, across the whole move. */
+  /* THE HEAD COUNTS — 19/12/2026. The body draws a head whose crown is about 33 cm up the
+     line of the back from the shoulders, and this measured the shoulders: so the crown went
+     off the top of the rear card of a left forward inside three turn (Martyn), and of every
+     other move whose shoulders came near the top. The crown is now measured as drawn. */
+  const crown = p => { const w = p.spine ?? {t: p.sh.t/2, n: p.sh.n/2, z: (p.hipZ + p.sh.z)/2};
+    const Q = {t: 2*w.t - p.sh.t/2, n: 2*w.n - p.sh.n/2, z: 2*w.z - (p.hipZ + p.sh.z)/2};
+    const u = unit([p.sh.t - Q.t, p.sh.n - Q.n, p.sh.z - Q.z]);
+    return p.sh.z + u[2] * 22 + 10.5; };
   const maxZ = frames.reduce((hi, f) => {
     const p = f.pose;
-    return Math.max(hi, p.sh.z, p.hipZ, p.L.z, p.R.z, p.LH.z, p.RH.z);
-  }, 0) + 12;
+    return Math.max(hi, p.sh.z + 12, p.hipZ + 12, p.L.z + 12, p.R.z + 12, p.LH.z + 12, p.RH.z + 12, crown(p) + 4);
+  }, 0);
 
   /* A fact about the MOVE's data, read once. Testing the interpolated pose inside
      a painter instead makes the letters appear mid-glide on any move that reaches

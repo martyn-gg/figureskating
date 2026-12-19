@@ -119,7 +119,9 @@ const rigBad = await page.evaluate(async ([n, tol, origin]) => {
   for (const move of Object.keys(MOVES)) {
     for (const view of MOVES[move].views ?? ['top', 'side', 'rear']) {
       host.textContent = '';
-      const rig = mount(host, { move, views: [view] });
+      /* The body, which is the default on the site and is drawn bigger than the stick
+         figure: a head, and limbs with width (19/12/2026). */
+      const rig = mount(host, { move, views: [view], show: { body: true } });
       rig.playing = false;
       for (let i = 0; i < n; i++) {
         rig.seek(Math.round((rig.frames - 1) * (i / (n - 1))));

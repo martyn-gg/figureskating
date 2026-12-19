@@ -5767,6 +5767,21 @@ const hopAroundOf = (T, name) => {
   m.note = 'LFI and LFO pulls · crossover onto RFI · RFI and RFO pulls';
   MOVES.powerPullLengths = m;
 }
+/* CHANGE-OF-EDGE PULLS ON THE DIAGONALS — 19/12/2026 (src/data/drills/change-of-edge-pull-
+   diagonals.md). Forward change-of-edge pulls on the left foot (powerCoePulls), a forward
+   outside three turn to go backwards (threeTurn), and the back pulls (powerPulls, segments 0
+   to 3: LBI, LBO, LBI, LBO). On the rink the two runs are on the two diagonals with the end of
+   the rink between them; the drawing joins them with the three turn, which is this guide's
+   choice of how to turn backwards there and not part of any source. Verified against a coach: NO. */
+{
+  const secs = M => ({ ...M, path: secsPath(M) });
+  const parts = [secs(MOVES.powerCoePulls), secs(MOVES.threeTurn), sliceMove(MOVES.powerPulls, 0, 4)];
+  const m = parts.slice(0, -1).reduceRight((core, entry) => withEntry(entry, core, '', ''), parts[parts.length - 1]);
+  delete m.entrance;
+  m.name = 'Change-of-edge pulls on the diagonals';
+  m.note = 'LFI and LFO pulls · LFO three to LBI · LBI and LBO pulls';
+  MOVES.coePullDiagonals = m;
+}
 /* Where a move's entrance ends and its exit begins, as fractions of its clock. */
 export const phasesOf = (id) => {
   const m = MOVES[id]; if (!m) return null;

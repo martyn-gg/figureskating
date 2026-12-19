@@ -195,9 +195,13 @@ Then, at Martyn's go-ahead after checking coaches' material:
 Still left, none of it drawing work that needs a rig change:
 
 - **Undrawn by design**: edge warm-up (its parts do not join without a made-up transition),
-  Russian stroking (no fixed chart), perimeter stroking (a lap is too long to play). Two wait on
-  a move the rig has only forwards: change-of-edge pull diagonals (back pulls) and cross-stroke
-  circles (the inside and back forms). Power pull lengths drawn 19/12/2026.
+  Russian stroking (no fixed chart), perimeter stroking (a lap is too long to play). Cross-stroke
+  circles waits on backward and inside cross strokes: no public description of either was found
+  on 19/12/2026 (the tests found skate forward and backward cross strokes down a length, not
+  round a circle). Power pull lengths and the change-of-edge pull diagonals drawn 19/12/2026.
+- *Done 19/12/2026:* the body in the overhead view, and the crown of the head measured into the
+  profile views' height (it was cut off the rear view of the inside three turns and 2,690 other
+  frames). framing.mjs now measures the body, not the stick figure.
 - **Coach review** of the 19/12 moves; the derived ones first (outside mohawks, choctaws, the
   steps onto the other foot, twizzles, the hop around).
 - *Done 19/12/2026, evening:* the 'Tano and Rippon as an Arms row on the Lutz and double Lutz
