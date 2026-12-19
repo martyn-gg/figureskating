@@ -1,5 +1,5 @@
 ---
-import { MOVES, ARMS, entrancesOf, phasesOf } from '../lib/moves.js';
+import { MOVES, VARIANTS, entrancesOf, phasesOf } from '../lib/moves.js';
 import { RATES, rateIndex } from '../lib/body-frame.js';
 const { move, views = 'top,side,rear', controls = true } = Astro.props;
 const m = MOVES[move];
@@ -8,9 +8,10 @@ const m = MOVES[move];
    move of its own, so switching remounts the rig. The strip under the controls marks where
    the entrance ends and the exit begins, read off the move. */
 const options = controls ? entrancesOf(move) : [];
-/* ARMS — 19/12/2026. A jump with arm variations ('Tano, Rippon) offers them as a second row;
-   the move shown is the entrance's id with `~<arms>` after it, so the two rows combine. */
-const arms = controls ? (ARMS[move] ?? []) : [];
+/* VARIANTS — 19/12/2026. A move with variations (the Lutz's arms, the cross strokes' direction)
+   offers them as a second row, labelled by the variation; the move shown is the entrance's id
+   with `~<variation>` after it, so the two rows combine. */
+const V = controls ? VARIANTS[move] : undefined, arms = V ? V.list : [];
 const strip = id => { const p = phasesOf(id);
   return p && (p.entry > 0 || p.exit < 1) ? [p.entry, p.exit - p.entry, 1 - p.exit].map(x => (100 * x).toFixed(2)) : null; };
 const middle = m && m.path.some(g => g.kind === 'line') ? 'Jump' : 'Spin';
@@ -33,8 +34,8 @@ const [, rateText, rateWords] = RATES[rate0];
   )}
   {options.length === 1 && <p class="bf-entries"><span>Entrance</span> {options[0].name}</p>}
   {arms.length > 1 && (
-    <div class="bf-entries" role="group" aria-label="Arms">
-      <span>Arms</span>
+    <div class="bf-entries" role="group" aria-label={V.label}>
+      <span>{V.label}</span>
       {arms.map((a, i) => (
         <button type="button" data-arms={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>{a.name}</button>
       ))}

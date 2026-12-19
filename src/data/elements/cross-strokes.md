@@ -9,17 +9,18 @@ sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
 verified: { checked: false }
 ---
 
-You start each stroke with the feet crossed and take the power from the outside edge of the
-foot that is becoming the free foot. U.S. Figure Skating's definition adds that the legs cross
-above the knees, and its Bronze skating skills test asks for forward cross strokes down one
-length of the rink and backward ones down the other.
+Each stroke starts with the feet crossed, the power from the outside edge of the foot becoming
+the free foot. U.S. Figure Skating adds that the legs cross above the knees; its Bronze test asks
+for forward cross strokes down one length and backward down the other.
 
-Above the knee is the distinction that matters. In a crossed step, in front or behind, the legs
-cross below it. Ice Skating Australia writes cross rolls and cross strokes as one item in its
-Canasta Tango work. U.S. Figure Skating defines them separately and does not say how they
-relate, so this guide keeps both pages.
+Above the knee is the distinction that matters: in a crossed step the legs cross below it. Ice
+Skating Australia writes cross rolls and cross strokes as one item; U.S. Figure Skating defines
+them separately, so this guide keeps both pages. It also asks for them at Adult Silver and
+adaptive Gold.
 
-U.S. Figure Skating also asks for them at Adult Silver and adaptive Gold.
+Each push is short, only until the foot is under the hip. Then the foot comes round from the
+back to cross in front.
 
-Each push is short: an outside edge pushes only until the foot is under the hip. Then the
-foot comes round from the back to cross in front.
+Backwards, the new foot steps behind and lands on the middle of the blade, pushing as the feet
+cross. The free leg comes straight back under the body. The drawing's second row switches
+direction.

@@ -333,7 +333,7 @@ for (const id of Object.keys(MOVES)) {
     const at = MOVES[id]?.entrance?.at ?? 0, on = x => at + x * (1 - at);
     /* And an entrance borrowed from another move (loop@crossovers, Session 35) brings that
        move's declarations with it, onto [0, at] of this clock: the same lift, drawn again. */
-    /* An arm variation (`<id>~tano`, moves.js ARMS) has its jump's feet, so its jump's declarations. */
+    /* An arm variation (`<id>~tano`, moves.js VARIANTS) has its jump's feet, so its jump's declarations. */
     const id0 = id.replace(/~\w+$/, '');
     const [base, vid] = id0.split('@'), from = vid && ENTRIES[base]?.list.find(v => v.id === vid)?.from;
     const fromEnd = from ? boundsOf(MOVES[from[0]] ?? ENTRANCES[from[0]])[from[1]] : 1, inE = x => x / fromEnd * at;

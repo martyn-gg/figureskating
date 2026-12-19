@@ -386,6 +386,10 @@ const mirrorMove = (m, name, note) => ({ ...m, name, note,
     armL: k.armR, armR: k.armL,
     skate: swapLR(k.skate), ...(k.ph ? { ph: mirrorText(k.ph) } : {}) })) });
 
+/* A second row of buttons under the entrances (BodyFrame.astro): `{ label, list }`, the first
+   item the move itself (id ''), each other `<move>~<id>`. The arms on the Lutz were the first;
+   the cross strokes' direction the second (19/12/2026). */
+export const VARIANTS = {};
 export const MOVES = {
   waltz: {
     name:'Waltz jump',
@@ -4349,43 +4353,70 @@ export const withEntry = (entry, core, name, note, extra = {}, keep = 'core') =>
    So the curves alternate down the ice, and every blade that pushes or glides is on an
    outside edge, the hip between the two at each handover (lean.mjs, the swizzle's case).
    Four strokes, LFO first. Verified against a coach: NO. */
-{
-  const N = 4, CYC = 1.3, END = 0.8, HZ = 92, R = 400, SPEED = 190, PUSH_U = 0.34;
-  const total = N * CYC + END, T = u => +(u / total).toFixed(5);
+/* BACKWARD CROSS STROKES — 19/12/2026, Martyn: "check online coaches as they are slightly
+   different". From coaches' public material (guidance only): each backward stroke is on an
+   outside edge and pushes WHILE the feet cross, not a step and then a cross; the new foot
+   steps behind the skating foot (behind the body, so ahead along the line of travel) and
+   lands on the rocker, not the toe pick; the free leg does NOT come round as it does
+   forwards, it returns straight under the body; the shoulders stay still, the hips twisting
+   under them, with a slight lean back. So the backward strokes are this generator with
+   DIR 'B': the travel frame is the same (a crossed foot lands ahead along the line, the old
+   foot pushes behind along it), the lean side flips with the direction, and the free leg's
+   path round the back is replaced by a straight return. The drill's form adds a one-foot
+   circle after three strokes (CIRCLE, a radius in cm), which a coach's public drill does
+   in both directions. Verified against a coach: NO. */
+const crossStrokesOf = (DIR = 'F', N = 4, CIRCLE = 0) => {
+  const CYC = 1.3, END = 0.8, HZ = 92, R = 400, SPEED = 190, PUSH_U = 0.34;
+  const CIRC_S = CIRCLE ? 2 * Math.PI * CIRCLE / SPEED : 0;
+  const total = N * CYC + END + CIRC_S, T = u => +(u / total).toFixed(5);
+  const B = DIR === 'B', flip = B ? -1 : 1;
   const deg = sec => SPEED * sec / R * 180 / Math.PI;
-  const base = { hipZ: HZ, hipYaw: 0, sh: P(4, 0, HZ + 52), arm: [58, 10, 20], dir: 'F', edge: 'O' };
+  const base = { hipZ: B ? HZ + 1.5 : HZ, hipYaw: B ? 180 : 0, sh: P(4, 0, HZ + 52), arm: [58, 10, 20], dir: DIR, edge: 'O' };
   const side = (o, s) => o && typeof o === 'object' && 'n' in o ? { ...o, n: s * o.n } : o;
   const path = [], keys = [], tracks = [];
   for (let k = 0; k < N; k++) {
-    const S = k % 2 ? 'R' : 'L', F = S === 'L' ? 'R' : 'L', sg = S === 'L' ? 1 : -1;
+    const S = k % 2 ? 'R' : 'L', F = S === 'L' ? 'R' : 'L', sg = (S === 'L' ? 1 : -1) * flip;
     const c = k * CYC, at = u => T(c + u * CYC);
     const key = (u, ph, sf, ff, extra = {}) => ({ ...base, ...extra, skate: S, t: at(u), ph,
-      shYaw: -6 * sg, [S]: side(sf, sg), [F]: side(ff, sg) });
-    path.push({ kind: 'arc', foot: S, edge: 'O', dir: 'F', sweep: deg(CYC), span: CYC });
+      shYaw: (B ? 180 : 0) - 6 * sg, [S]: side(sf, sg), [F]: side(ff, sg) });
+    path.push({ kind: 'arc', foot: S, edge: 'O', dir: DIR, sweep: deg(CYC), span: CYC });
     const pushed = k > 0;
     if (pushed) tracks.push({ foot: F, from: at(0), to: at(PUSH_U),
-      path: [{ kind: 'arc', foot: F, edge: 'O', dir: 'F', sweep: deg(PUSH_U * CYC), span: 1 }] });
+      path: [{ kind: 'arc', foot: F, edge: 'O', dir: DIR, sweep: deg(PUSH_U * CYC), span: 1 }] });
     const sideName = S === 'L' ? 'left' : 'right', freeName = F === 'L' ? 'left' : 'right';
-    keys.push(key(0, pushed ? `The weight onto the ${sideName} outside edge, crossed in front; the ${freeName} foot behind`
-                            : `Gliding on the ${sideName} forward outside edge, the ${freeName} foot behind`,
+    keys.push(key(0, pushed ? B ? `The weight onto the ${sideName} back outside edge, crossed behind; the ${freeName} foot in front` : `The weight onto the ${sideName} outside edge, crossed in front; the ${freeName} foot behind`
+                            : B ? `Gliding on the ${sideName} back outside edge, the ${freeName} foot in front` : `Gliding on the ${sideName} forward outside edge, the ${freeName} foot behind`,
       ON(0, 10, 0, -0.5), pushed ? ON(2, -13, 0, -0.5) : P(-16, -14, 8, 0, NEUTRAL)));
     keys.push(key(0.15, pushed ? `The ${freeName} foot pushing on its outside edge` : `The ${freeName} foot coming round`,
       P(0, 10, 0, -0.5), pushed ? ON(-6, -12, 0, -0.5) : P(-22, -6, 10, 0, NEUTRAL)));
     if (pushed) keys.push(key(PUSH_U, `The end of the push`, P(1, 10, 0, -0.5), ON(-14, -16, 0, -0.5)));
     keys.push({ ...key(0.47, `The ${freeName} foot released`, P(1, 10, 0, -0.5), P(-6, -2, 6, 0, NEUTRAL)), _rel: F });
-    keys.push(key(0.6, `Coming round from the back`, P(1, 10, 0, -0.5), P(-34, 6, 14, 0, NEUTRAL)));
-    keys.push(key(0.72, `Round to the far side of the ${sideName} foot`, P(1, 9, 0, -0.5), P(-8, 28, 10, 0, NEUTRAL)));
-    keys.push(key(0.83, `Sweeping in front of the ${sideName} boot`, P(2, 9, 0, -0.5), P(22, 12, 6, 0, NEUTRAL)));
-    keys.push(key(0.93, `Sliding across, low, to cross in front`, P(2, 8, 0, -0.5), P(8, -9, 5, 0, NEUTRAL)));
+    if (!B) {
+      keys.push(key(0.6, `Coming round from the back`, P(1, 10, 0, -0.5), P(-34, 6, 14, 0, NEUTRAL)));
+      keys.push(key(0.72, `Round to the far side of the ${sideName} foot`, P(1, 9, 0, -0.5), P(-8, 28, 10, 0, NEUTRAL)));
+      keys.push(key(0.83, `Sweeping in front of the ${sideName} boot`, P(2, 9, 0, -0.5), P(22, 12, 6, 0, NEUTRAL)));
+      keys.push(key(0.93, `Sliding across, low, to cross in front`, P(2, 8, 0, -0.5), P(8, -9, 5, 0, NEUTRAL)));
+    } else {
+      keys.push(key(0.6, `Drawn back under the body, not round`, P(1, 10, 0, -0.5), P(-8, -10, 9, 0, NEUTRAL)));
+      keys.push(key(0.72, `Under the hip, the knee bending`, P(1, 9, 0, -0.5), P(0, -9, 8, 0, NEUTRAL)));
+      keys.push(key(0.83, `Reaching behind the ${sideName} boot`, P(2, 9, 0, -0.5), P(6, -9, 6, 0, NEUTRAL)));
+      keys.push(key(0.93, `Crossing behind, low, onto the rocker`, P(2, 8, 0, -0.5), P(8, -9, 5, 0, NEUTRAL)));
+    }
   }
-  const Sx = N % 2 ? 'R' : 'L', Fx = Sx === 'L' ? 'R' : 'L', sx = Sx === 'L' ? 1 : -1;
-  path.push({ kind: 'arc', foot: Sx, edge: 'O', dir: 'F', sweep: deg(END), span: END });
-  const fin = (t, ph, ff) => ({ ...base, skate: Sx, t, ph, shYaw: -6 * sx, [Sx]: side(ON(0, 10, 0, -0.5), sx), [Fx]: side(ff, sx) });
-  keys.push(fin(T(N * CYC), 'The weight onto the last outside edge, crossed in front', ON(2, -13, 0, -0.5)));
-  keys.push(fin(T(N * CYC + 0.25), 'The other foot lifting from behind', P(-10, -10, 8, 0, NEUTRAL)));
-  keys.push(fin(1, 'Gliding out, the free foot behind', P(-24, -12, 10, 0, NEUTRAL)));
-  const m = { name: 'Forward cross strokes',
-    note: 'LFO, RFO, LFO, RFO: each foot crossed in front onto its outside edge, the one behind pushing from its outside edge and coming round',
+  const Sx = N % 2 ? 'R' : 'L', Fx = Sx === 'L' ? 'R' : 'L', sx = (Sx === 'L' ? 1 : -1) * flip;
+  path.push({ kind: 'arc', foot: Sx, edge: 'O', dir: DIR, sweep: deg(END), span: END });
+  if (CIRCLE) path.push({ kind: 'arc', foot: Sx, edge: 'O', dir: DIR, sweep: 360, radius: CIRCLE, span: CIRC_S });
+  const fin = (t, ph, ff) => ({ ...base, skate: Sx, t, ph, shYaw: (B ? 180 : 0) - 6 * sx, [Sx]: side(ON(0, 10, 0, -0.5), sx), [Fx]: side(ff, sx) });
+  keys.push(fin(T(N * CYC), B ? 'The weight onto the last back outside edge, crossed behind' : 'The weight onto the last outside edge, crossed in front', ON(2, -13, 0, -0.5)));
+  keys.push(fin(T(N * CYC + 0.25), B ? 'The other foot lifting in front' : 'The other foot lifting from behind', P(-10, -10, 8, 0, NEUTRAL)));
+  if (CIRCLE) {
+    keys.push(fin(T(N * CYC + END), 'Held round a full circle on the one foot', P(-24, -12, 10, 0, NEUTRAL)));
+    keys.push(fin(T(N * CYC + END + CIRC_S / 2), 'Halfway round, the shoulders still', P(-24, -12, 10, 0, NEUTRAL)));
+  }
+  keys.push(fin(1, CIRCLE ? 'Round the circle, ready for the next three' : B ? 'Gliding out, the free foot in front' : 'Gliding out, the free foot behind', P(-24, -12, 10, 0, NEUTRAL)));
+  const m = { name: B ? 'Backward cross strokes' : 'Forward cross strokes',
+    note: B ? 'LBO, RBO, LBO, RBO: each foot crossed behind onto its back outside edge, the one in front pushing from its outside edge as they cross and drawn straight back'
+            : 'LFO, RFO, LFO, RFO: each foot crossed in front onto its outside edge, the one behind pushing from its outside edge and coming round',
     path, radius: R, duration: total, keys, tracks };
   /* Inside a track the foot is where its track has it: the keys are written from it. */
   const probe = { ...m, keys: m.keys.map(x => ({ ...x, LH: x.sh, RH: x.sh })) };   // hands are added later; the track needs only the feet
@@ -4397,8 +4428,16 @@ export const withEntry = (entry, core, name, note, extra = {}, keep = 'core') =>
   /* The released foot lifts from wherever its push ended. */
   m.keys.forEach((k, i) => { if (!k._rel) return; const w = k._rel, e = m.keys[i - 1][w];
     k[w] = { ...k[w], t: +(e.t - 6).toFixed(2), n: e.n, z: 7 }; delete k._rel; });
-  MOVES.crossStrokes = m;
-}
+  return m;
+};
+MOVES.crossStrokes = crossStrokesOf('F');
+MOVES['crossStrokes~back'] = crossStrokesOf('B');
+VARIANTS.crossStrokes = { label: 'Direction', list: [{ id: '', name: 'Forward' }, { id: 'back', name: 'Backward' }] };
+/* CROSS STROKES ON A CIRCLE, the drill (src/data/drills/cross-stroke-circles.md): three cross
+   strokes and a one-foot circle, forwards and backwards (the outside forms only). */
+MOVES.crossStrokeCircles = { ...crossStrokesOf('F', 3, 250), name: 'Cross strokes and a circle' };
+MOVES['crossStrokeCircles~back'] = { ...crossStrokesOf('B', 3, 250), name: 'Backward cross strokes and a circle' };
+VARIANTS.crossStrokeCircles = { label: 'Direction', list: [{ id: '', name: 'Forward' }, { id: 'back', name: 'Backward' }] };
 /* END CROSS STROKES */
 /* THE FLYING CAMEL — 18/12/2026, from a coach's video Martyn transcribed and screenshotted
    (the guidance only). The preparation on the forward outside edge is the forward camel
@@ -5177,10 +5216,9 @@ const STEP_ANGLE = -72;
    page". A 'Tano holds one arm over the head through the air, a Rippon both. Only the arms
    change, so each is the jump's own keys with the arms raised from the takeoff to the
    touchdown: `<id>~tano`, `<id>~rippon`, and with an entrance `<id>@<entrance>~tano`. The
-   page offers them as a second row of buttons under the entrances (ARMS, BodyFrame.astro).
+   page offers them as a second row of buttons under the entrances (VARIANTS, BodyFrame.astro).
    The 'Tano's raised arm is the left, for a skater who turns anticlockwise. Verified against
    a coach: NO. */
-export const ARMS = {};
 {
   const UP_L = [12, 4, -52], UP_R = UP_L;          // the hand above the head, the arm softly bent
   const raise = (M, which, name, note) => {
@@ -5200,7 +5238,7 @@ export const ARMS = {};
   };
   const LABEL = { tano: "'Tano, one arm over the head", rippon: 'Rippon, both arms over the head' };
   for (const id of ['lutz', 'doubleLutz']) {
-    ARMS[id] = [{ id: '', name: 'Arms in' }, { id: 'tano', name: "'Tano" }, { id: 'rippon', name: 'Rippon' }];
+    VARIANTS[id] = { label: 'Arms', list: [{ id: '', name: 'Arms in' }, { id: 'tano', name: "'Tano" }, { id: 'rippon', name: 'Rippon' }] };
     for (const e of entrancesOf(id)) for (const v of ['tano', 'rippon']) {
       const M = MOVES[e.move];
       MOVES[`${e.move}~${v}`] = raise(M, v, `${M.name}, ${LABEL[v].split(',')[0]}`,

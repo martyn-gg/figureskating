@@ -6,7 +6,7 @@ stage: stroking
 pattern: circle
 sequence: Forward outside cross strokes round the circle, then forward inside, back outside and back inside
 trains: [cross-strokes]
-notDrawn: the cross strokes are drawn on their own page; the circle of them is not.
+rig: crossStrokeCircles
 variants: One coach adds a full one-foot circle after every three strokes.
 sources: 5
 verified: {checked: false}
@@ -22,3 +22,6 @@ legs cross under them.
 
 The inside and back versions are much harder than the forward outside one, and they are the
 ones that build control for the turns and the jump entries that come off those edges.
+
+The drawing shows the outside forms, forwards and backwards, as three cross strokes and a
+full circle on the last foot. The inside forms are not drawn yet.

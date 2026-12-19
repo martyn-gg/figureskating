@@ -142,7 +142,7 @@ for (const { slug, rig } of claims) named.set(rig, [...(named.get(rig) ?? []), s
 for (const key of Object.keys(MOVES)) {
   /* An entrance variant, `<id>@<entrance>` (moves.js ENTRIES), is offered on the page that
      names its element, so the element's page names it. */
-  /* So is an arm variation, `<id>~<arms>` or `<id>@<entrance>~<arms>` (ARMS, 19/12/2026). */
+  /* So is an arm variation, `<id>~<arms>` or `<id>@<entrance>~<arms>` (VARIANTS, 19/12/2026). */
   const pages = named.get(key) ?? named.get(key.split(/[@~]/)[0]) ?? [];
   const excused = Object.prototype.hasOwnProperty.call(unpublished, key);
   if (pages.length && excused)
