@@ -3,6 +3,7 @@ name: Waltz jump + Euler + Salchow
 kind: combo
 summary: Waltz jump (LFO, off the edge) through an Euler into a Salchow (LBI, off the edge), 2.5 rotations in all.
 prerequisites: [waltz-jump, euler, salchow]
+rig: waltzEulerSalchow
 combo:
   first: waltz
   second: euler

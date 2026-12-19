@@ -4,6 +4,7 @@ kind: combo
 summary: Double loop (RBO, off the edge) through an Euler into a double flip (LBI, off the pick), 5 rotations in all.
 aliases: [2Lo+1Eu+2F]
 prerequisites: [double-loop, euler, double-flip]
+rig: doubleLoopEulerDoubleFlip
 combo:
   first: loop
   second: euler

@@ -4,6 +4,7 @@ kind: combo
 summary: Double Salchow (LBI, off the edge) through an Euler into a double Salchow (LBI, off the edge), 5 rotations in all.
 aliases: [2S+1Eu+2S]
 prerequisites: [double-salchow, euler, double-salchow]
+rig: doubleSalchowEulerDoubleSalchow
 combo:
   first: salchow
   second: euler

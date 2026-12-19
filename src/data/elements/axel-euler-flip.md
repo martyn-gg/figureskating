@@ -4,6 +4,7 @@ kind: combo
 summary: Axel (LFO, off the edge) through an Euler into a flip (LBI, off the pick), 3.5 rotations in all.
 aliases: [1A+1Eu+1F]
 prerequisites: [axel, euler, flip]
+rig: axelEulerFlip
 combo:
   first: axel
   second: euler

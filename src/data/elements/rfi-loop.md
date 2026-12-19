@@ -2,6 +2,7 @@
 name: Right forward inside loop
 kind: transition
 summary: "RFI to RFI: a small circle traced on the same edge, still travelling forwards, and the lobe continues."
+rig: rfiLoop
 entry: { foot: R, edge: I, dir: F }
 turn: loop
 prerequisites: [rfi]

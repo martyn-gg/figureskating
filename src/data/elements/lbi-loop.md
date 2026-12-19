@@ -2,6 +2,7 @@
 name: Left backward inside loop
 kind: transition
 summary: "LBI to LBI: a small circle traced on the same edge, still travelling backwards, and the lobe continues."
+rig: lbiLoop
 entry: { foot: L, edge: I, dir: B }
 turn: loop
 prerequisites: [lbi]

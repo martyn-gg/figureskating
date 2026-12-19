@@ -4,6 +4,7 @@ kind: combo
 summary: Loop (RBO, off the edge) through an Euler into a flip (LBI, off the pick), 3 rotations in all.
 aliases: [1Lo+1Eu+1F]
 prerequisites: [loop, euler, flip]
+rig: loopEulerFlip
 combo:
   first: loop
   second: euler

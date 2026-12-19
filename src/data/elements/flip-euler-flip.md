@@ -4,6 +4,7 @@ kind: combo
 summary: Flip (LBI, off the pick) through an Euler into a flip (LBI, off the pick), 3 rotations in all.
 aliases: [1F+1Eu+1F]
 prerequisites: [flip, euler, flip]
+rig: flipEulerFlip
 combo:
   first: flip
   second: euler

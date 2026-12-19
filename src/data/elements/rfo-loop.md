@@ -2,6 +2,7 @@
 name: Right forward outside loop
 kind: transition
 summary: "RFO to RFO: a small circle traced on the same edge, still travelling forwards, and the lobe continues."
+rig: rfoLoop
 entry: { foot: R, edge: O, dir: F }
 turn: loop
 prerequisites: [rfo]

@@ -125,8 +125,15 @@ const rigOfJump = j => (j.count === 2 ? `double${cap(j.key)}` : j.key);
 for (const p of combos) {
   const c0 = p.combo || {};
   let c; try { c = comboAt(c0.first, c0.second, c0.count ?? 1, c0.third ?? null); } catch { continue; }
-  /* No three-jump combination is drawn: the Euler has no rig. */
-  if (c.third) { checks++; if (p.rig) fail(`${p.id}: drawn, but the Euler has no rig`); continue; }
+  /* A three-jump combination goes through an Euler, and its rig is named for the first jump,
+     the Euler and the last (19/12/2026). */
+  if (c.third) {
+    checks++;
+    const want = `${rigOfJump(c.first)}Euler${cap(rigOfJump(c.third))}`;
+    if (Boolean(MOVES[want]) !== Boolean(p.rig) || (p.rig && p.rig !== want))
+      fail(`${p.id}: rig is ${p.rig ?? 'none'}, moves.js ${MOVES[want] ? `has ${want}` : `has no ${want}`}`);
+    continue;
+  }
   const A = MOVES[rigOfJump(c.first)], B = MOVES[rigOfJump(c.second)];
   const name = `${rigOfJump(c.first)}${cap(rigOfJump(c.second))}`;
   checks++;

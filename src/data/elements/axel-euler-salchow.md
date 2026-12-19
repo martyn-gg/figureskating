@@ -4,6 +4,7 @@ kind: combo
 summary: Axel (LFO, off the edge) through an Euler into a Salchow (LBI, off the edge), 3.5 rotations in all.
 aliases: [1A+1Eu+1S]
 prerequisites: [axel, euler, salchow]
+rig: axelEulerSalchow
 combo:
   first: axel
   second: euler

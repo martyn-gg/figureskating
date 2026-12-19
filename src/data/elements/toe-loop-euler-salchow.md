@@ -4,6 +4,7 @@ kind: combo
 summary: Toe loop (RBO, off the pick) through an Euler into a Salchow (LBI, off the edge), 3 rotations in all.
 aliases: [1T+1Eu+1S]
 prerequisites: [toe-loop, euler, salchow]
+rig: toeLoopEulerSalchow
 combo:
   first: toeLoop
   second: euler

@@ -4,6 +4,7 @@ kind: combo
 summary: Double flip (LBI, off the pick) through an Euler into a double flip (LBI, off the pick), 5 rotations in all.
 aliases: [2F+1Eu+2F]
 prerequisites: [double-flip, euler, double-flip]
+rig: doubleFlipEulerDoubleFlip
 combo:
   first: flip
   second: euler

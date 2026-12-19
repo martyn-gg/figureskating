@@ -112,10 +112,19 @@ function mutated(m) {
    members are judged as a pair by tools/hold.mjs, which fails if a pair names a move that
    is not in MOVES, so the exemption cannot outlive the pair it names. */
 const PAIRED = new Set(Object.values(PAIRS).flatMap(p => [p.lead, p.follow]));
+/* AND TURNING ABOUT A POINT UNDER THE SKATER (19/12/2026). A spin's revolutions are on a
+   circle no wider than the blade's own offset from the axis; every spin here turns on 12
+   cm. A loop (the transition, "a small circle traced on the same edge") also goes a full
+   turn on one curve, but round a point on the ice a body's length across, and so does a
+   drill's lap of a circle. So a full turn counts only where it is skated on a circle of
+   SPIN_R or less. --break=wideloop draws every spin at the loop's radius: all must vanish. */
+const SPIN_R = 40;
+const radiusOf = (m, s) => BREAK === 'wideloop' ? 60 : (s.radius ?? m.radius);
 const isSpin = m => !PAIRED.has(Object.keys(MOVES).find(k => MOVES[k] === m))
   && m.path.every(s => s.kind === 'arc')
   && new Set(m.path.map(s => lobeSense(s.foot, s.edge, s.dir))).size === 1
-  && m.path.reduce((a, s) => a + s.sweep, 0) >= 360;
+  && m.path.reduce((a, s) => a + s.sweep, 0) >= 360
+  && m.path.filter(s => radiusOf(m, s) <= SPIN_R).reduce((a, s) => a + s.sweep, 0) >= 360;
 
 const kneeOf = (pose, which) => {
   const q = pose[which], hip = { t: 0, n: 0, z: pose.hipZ };
@@ -286,6 +295,13 @@ for (const [id, m] of Object.entries(MOVES)) {
     `  ·  in the held position the hip sweeps ${orbit({ t: 0, n: 0 }).toFixed(0)} cm each revolution, ` +
     `the shoulders ${orbit(pose.sh).toFixed(0)}, the free foot ${orbit(pose[free]).toFixed(0)}`);
 }
+
+/* A move that names a spin position must still be taken for a spin: the radius test above
+   must not let a real spin slip out of every check this file makes. */
+for (const [id, m] of Object.entries(MOVES))
+  if (m.path.some(s => s.position) && m.path.every(s => s.kind === 'arc') && !isSpin(m) && !PAIRED.has(id)) {
+    bad++; console.log(`  UNSPUN   ${id}  names a spin position but is not turned about a point under the skater`);
+  }
 
 console.log(`\n${spins} spins, ${frames} held frames measured`);
 console.log(bad

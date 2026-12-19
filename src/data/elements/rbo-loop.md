@@ -2,6 +2,7 @@
 name: Right backward outside loop
 kind: transition
 summary: "RBO to RBO: a small circle traced on the same edge, still travelling backwards, and the lobe continues."
+rig: rboLoop
 entry: { foot: R, edge: O, dir: B }
 turn: loop
 prerequisites: [rbo]

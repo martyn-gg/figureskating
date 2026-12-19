@@ -4,6 +4,7 @@ kind: combo
 summary: Toe loop (RBO, off the pick) through an Euler into a flip (LBI, off the pick), 3 rotations in all.
 aliases: [1T+1Eu+1F]
 prerequisites: [toe-loop, euler, flip]
+rig: toeLoopEulerFlip
 combo:
   first: toeLoop
   second: euler

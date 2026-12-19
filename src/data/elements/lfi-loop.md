@@ -2,6 +2,7 @@
 name: Left forward inside loop
 kind: transition
 summary: "LFI to LFI: a small circle traced on the same edge, still travelling forwards, and the lobe continues."
+rig: lfiLoop
 entry: { foot: L, edge: I, dir: F }
 turn: loop
 prerequisites: [lfi]

@@ -1508,6 +1508,8 @@ them, and the Euler counts only here, between two jumps, as a single.`;
           `(${label(t.takeoff)}, ${how(t)}), ${c.rotations} rotations in all.`,
         ...(c.code ? [`aliases: [${c.code}]`] : []),
         `prerequisites: [${slugOf(a)}, euler, ${slugOf(t)}]`,
+        /* Drawn since 19/12/2026, when comboOf learnt to join off a left landing. */
+        ...(MOVES[`${rigOf(a)}Euler${cap(rigOf(t))}`] ? [`rig: ${rigOf(a)}Euler${cap(rigOf(t))}`] : []),
         `combo:`,
         `  first: ${a.key}`,
         `  second: euler`,

@@ -4,6 +4,7 @@ kind: combo
 summary: Double loop (RBO, off the edge) through an Euler into a double Salchow (LBI, off the edge), 5 rotations in all.
 aliases: [2Lo+1Eu+2S]
 prerequisites: [double-loop, euler, double-salchow]
+rig: doubleLoopEulerDoubleSalchow
 combo:
   first: loop
   second: euler

@@ -3069,18 +3069,23 @@ const comboOf = (A, B, name, note) => {
     for (let i = from; i < to; i++) if (keys[i].hipZ < keys[best].hipZ) best = i;
     return best;
   };
-  const down = A.keys.findIndex((k, i) => i > 0 && k.skate !== null && A.keys[i - 1].skate === null);
+  /* The LAST landing: A may itself be a combination (an Euler's three-jump runs). */
+  const down = A.keys.findLastIndex((k, i) => i > 0 && k.skate !== null && A.keys[i - 1].skate === null);
   const land = deepest(A.keys, down, A.keys.length);
   const air = B.keys.findIndex(k => k.skate === null);
   const bend = deepest(B.keys, 0, air);
   const a = A.keys[land], b = B.keys[bend];
   if (a.skate !== b.skate || a.edge !== b.edge || a.dir !== b.dir)
     throw new Error(`comboOf: ${A.name} lands ${a.skate}${a.dir}${a.edge}, ${B.name} bends on ${b.skate}${b.dir}${b.edge}`);
-  if (a.skate !== 'R') throw new Error('comboOf: the link keys assume a right-foot landing');
+  /* EITHER FOOT — 19/12/2026. Every jump here lands RBO except the Euler, which lands LBI
+     and is followed by a Salchow or a flip off that edge. The link was written for a right
+     landing; S is the landing foot and F the free one. Off a left landing the free leg eases
+     from where the landing left it to where the next bend wants it, as into a toe loop. */
+  const S = a.skate, F = S === 'R' ? 'L' : 'R';
   const turn = 360 * Math.round((a.hipYaw - b.hipYaw) / 360);
 
   const tA = a.t * A.duration, tB = b.t * B.duration;
-  const LINK = b.L.t > 0 ? LINK_ONE : LINK_THROUGH;
+  const LINK = b[F].t > 0 || S === 'L' ? LINK_ONE : LINK_THROUGH;
   /* Where the rush ends: the first pinned key after the bend, or the start of the
      flight, whichever is sooner. */
   const flightAt = (() => { let x = 0; for (const g of secsPath(B)) { if (g.kind === 'line') return x; x += g.span; } return B.duration; })();
@@ -3110,8 +3115,8 @@ const comboOf = (A, B, name, note) => {
     o.hipYaw = lerp(a.hipYaw, b.hipYaw + turn, f);
     o.shYaw = lerp(a.shYaw, b.shYaw + turn, f);
     o.sh = { ...a.sh, t: lerp(a.sh.t, b.sh.t, f), n: lerp(a.sh.n, b.sh.n, f), z: lerp(a.sh.z, b.sh.z, f) };
-    o.R = { ...a.R, t: lerp(a.R.t, b.R.t, f), n: lerp(a.R.n, b.R.n, f), z: lerp(a.R.z, b.R.z, f) };
-    o.L = { ...a.L, ...L };
+    o[S] = { ...a[S], t: lerp(a[S].t, b[S].t, f), n: lerp(a[S].n, b[S].n, f), z: lerp(a[S].z, b[S].z, f) };
+    o[F] = { ...a[F], ...L };
     if (a.arm && b.arm) o.arm = a.arm.map((v, i) => lerp(v, b.arm[i], f));
     delete o.LH; delete o.RH;
     return o;
@@ -3124,7 +3129,10 @@ const comboOf = (A, B, name, note) => {
        comes through: it eases from where the landing left it to where the bend wants it,
        held clear of the ice. Every combination drawn before today goes into a loop and
        takes the first branch unchanged. */
-    ...(b.L.t > 0 ? [
+    ...(S === 'L' ? [
+      mid(1 / 3, 'The landing edge running, the free leg easing round', freeBehind(a[F], b[F], 1 / 3)),
+      mid(2 / 3, 'The free leg coming into the next take-off', freeBehind(a[F], b[F], 2 / 3)),
+    ] : b.L.t > 0 ? [
       mid(1 / 3, 'The landing edge running, the free leg held behind', freeBehind(a.L, b.L, 1 / 3)),
       mid(2 / 3, 'The free leg reaching back for the pick', freeBehind(a.L, b.L, 2 / 3)),
     ] : [
@@ -3140,7 +3148,10 @@ const comboOf = (A, B, name, note) => {
   ];
   /* A key that sat on a segment boundary in its own jump sits on it exactly here,
      spinMove's and turnMove's rule: the boundary is the only statement of where it is. */
-  const frames = Math.round(Math.max(320 / A.duration, 320 / B.duration) * duration);
+  /* At the faster of the two parts' own frame rates: a part that is itself a combination
+     (the Euler runs) carries its rate in .frames, where 320 a whole clock would halve it. */
+  const rate_ = m => (m.combo ? m.frames : 320) / m.duration;
+  const frames = Math.round(Math.max(rate_(A), rate_(B)) * duration);
   const total = path.reduce((x, g) => x + g.span, 0);
   let c = 0;
   const bounds = [0, ...path.map(g => (c += g.span) / total)];
@@ -3911,6 +3922,35 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
     rbiCoe: coeOf(MOVES.rbiEdge, MOVES.rboEdge, 'Right backward inside change of edge') });
 }
 /* END CHANGES OF EDGE */
+/* THE LOOPS — 19/12/2026. One foot, one edge, a small circle traced and the edge carried on
+   out of it: the lobe continues. A body's length across (LOOP_R), so it is not a spin
+   (spin.mjs turns a full turn into a spin only on a circle the skater turns on). The free
+   foot is drawn in close behind while the blade goes round, and extended again after. */
+{
+  const LOOP_R = 55;
+  const loopOf = (E, name, note) => {
+    const g = E.path[0], k0 = E.keys[0], kin = E.keys[1];
+    return { name, note, radius: E.radius, duration: 6.2,
+      path: [{ ...g, sweep: 70, span: 1.7, radius: E.radius },
+             { ...g, sweep: 360, span: 2.8, radius: LOOP_R },
+             { ...g, sweep: 70, span: 1.7, radius: E.radius }],
+      keys: [{ ...copyKey(k0), t: 0 },
+        { ...copyKey(kin), t: 0.25, ph: 'Into the loop: the free foot drawn in close behind, the edge tightening' },
+        { ...copyKey(kin), t: 0.5, ph: 'Round the loop on the same edge, the shoulders leading' },
+        { ...copyKey(kin), t: 0.72, ph: 'Out of the loop onto the edge it left' },
+        { ...copyKey(k0), t: 1, ph: 'On the same edge, the lobe carried on, the free foot extended' }] };
+  };
+  Object.assign(MOVES, {
+    lfoLoop: loopOf(MOVES.lfoEdge, 'Left forward outside loop', 'Loop · LFO, a small circle on the same edge'),
+    lfiLoop: loopOf(MOVES.lfiEdge, 'Left forward inside loop', 'Loop · LFI, a small circle on the same edge'),
+    lboLoop: loopOf(MOVES.lboEdge, 'Left backward outside loop', 'Loop · LBO, a small circle on the same edge'),
+    lbiLoop: loopOf(MOVES.lbiEdge, 'Left backward inside loop', 'Loop · LBI, a small circle on the same edge'),
+    rfoLoop: loopOf(MOVES.rfoEdge, 'Right forward outside loop', 'Loop · RFO, a small circle on the same edge'),
+    rfiLoop: loopOf(MOVES.rfiEdge, 'Right forward inside loop', 'Loop · RFI, a small circle on the same edge'),
+    rboLoop: loopOf(MOVES.rboEdge, 'Right backward outside loop', 'Loop · RBO, a small circle on the same edge'),
+    rbiLoop: loopOf(MOVES.rbiEdge, 'Right backward inside loop', 'Loop · RBI, a small circle on the same edge') });
+}
+/* END LOOPS */
 /* THE CHASSÉ AND THE STEP WIDE — 19/12/2026. A step onto the other foot with nothing
    crossing, on the pattern of the Lutz entrance's change of circle (the new blade down
    beside the old, the weight crossing on one key with both blades flat under the hip, the
@@ -4139,6 +4179,27 @@ Object.assign(MOVES, {
     'LBO takeoff off the right pick · two rotations · RBO landing, held · double toe loop: off the pick, two rotations · RBO landing'),
 });
 
+/* THE EULER COMBINATIONS — 19/12/2026. A jump, an Euler (the loop's take-off, landing on the
+   other foot's back inside edge), and a Salchow or a flip off that edge: two joins, the
+   second off a left landing, which comboOf now takes. With doubles the Euler stays single,
+   as the ISU has it. Ids and names follow the pages. */
+{
+  const FIRST = { waltz: ['waltz', 'Waltz jump'], salchow: ['salchow', 'Salchow'], toeLoop: ['toeLoop', 'Toe loop'],
+    loop: ['loop', 'Loop'], flip: ['flip', 'Flip'], lutz: ['lutz', 'Lutz'], axel: ['axel', 'Axel'] };
+  const DOUBLE = ['axel', 'flip', 'loop', 'lutz', 'salchow', 'toeLoop'];
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  const lower = s => s === 'Salchow' || s === 'Axel' || s === 'Lutz' ? s : s.toLowerCase();
+  const add = (aId, aName, bId, bName) => {
+    const A = MOVES[aId], B = MOVES[bId], id = `${aId}Euler${cap(bId)}`;
+    const AE = comboOf(A, MOVES.euler, `${aName} + Euler`, '');
+    MOVES[id] = comboOf(AE, B, `${aName} + Euler + ${lower(bName)}`,
+      `${A.note} · Euler: one rotation · LBI landing · ${lower(bName)}: ${B.note}`);
+  };
+  for (const [k, [id, nm]] of Object.entries(FIRST)) for (const [b, bn] of [['salchow', 'Salchow'], ['flip', 'Flip']]) add(id, nm, b, bn);
+  for (const k of DOUBLE) for (const [b, bn] of [['doubleSalchow', 'Double Salchow'], ['doubleFlip', 'Double flip']])
+    add(`double${cap(k)}`, MOVES[`double${cap(k)}`].name, b, bn);
+}
+/* END EULER COMBINATIONS */
 /* ENTRANCES — 04/10/2026, Session 34, docs/model.md "Entrances and exits", agreed with
    Martyn the same day. An entrance is the run of path and keys before an element's
    take-off (a jump) or its centring (a spin), and an element may have more than one.
@@ -4843,6 +4904,26 @@ const STEP_ANGLE = -72;
     ENTRIES[id].list.push({ id: 'crossovers', name: BACK_X, from: ['rboCrossoverThree', run.path.length] });
   }
 }
+/* THE BACK OUTSIDE MOHAWKS — 19/12/2026. The back outside mohawk is the step forward
+   coaches teach on its own (toe of the free foot to the heel of the skating foot, facing out
+   of the circle, the free knee opening, then the step), and it is already drawn and coach
+   checked: the spins' crossover entrance holds RBO and steps forward onto LFO. Here it is that
+   hold and step, with the new forward outside edge carried on for a second. */
+{
+  const S = ENTRANCES.rboCrossoverLfo, nS = S.path.length, H = sliceMove(S, nS - 3, nS);
+  /* Joined with withEntry, as every run built on this step is: the step's turned line is
+     carried across a join, and the slice standing alone reads its stepped key in the
+     wrong frame (lean.mjs, turnout.mjs both fail the bare slice). */
+  /* The glide after it is the spin entry's own first edge, which the spins join the same
+     step to. */
+  const glide = sliceMove(ENTRANCES.spinEntry, 0, 1);
+  MOVES.rboMohawk = withEntry(H, glide, 'Right backward outside mohawk', 'Back outside mohawk, the step forward · RBO to LFO');
+  delete MOVES.rboMohawk.entrance;
+  const m = mirrorMove(MOVES.rboMohawk, 'Left backward outside mohawk', 'Back outside mohawk, the step forward · LBO to RFO');
+  m.path = m.path.map(s => s.step ? { ...s, step: -s.step } : s);
+  MOVES.lboMohawk = m;
+}
+/* END BO MOHAWK PAGES */
 /* KORI ADE'S LUTZ ENTRANCE — 06/10/2026, Session 36, as Martyn chose on 05/10: back
    crossovers, a step forward, a right forward mohawk, then diagonally into the corner on the
    long back outside edge (icoachskating, the traditional Lutz entry). Built unattended; the

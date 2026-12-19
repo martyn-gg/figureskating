@@ -2,6 +2,7 @@
 name: Right backward inside loop
 kind: transition
 summary: "RBI to RBI: a small circle traced on the same edge, still travelling backwards, and the lobe continues."
+rig: rbiLoop
 entry: { foot: R, edge: I, dir: B }
 turn: loop
 prerequisites: [rbi]

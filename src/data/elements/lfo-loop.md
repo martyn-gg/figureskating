@@ -2,6 +2,7 @@
 name: Left forward outside loop
 kind: transition
 summary: "LFO to LFO: a small circle traced on the same edge, still travelling forwards, and the lobe continues."
+rig: lfoLoop
 entry: { foot: L, edge: O, dir: F }
 turn: loop
 prerequisites: [lfo]

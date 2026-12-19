@@ -2,6 +2,7 @@
 name: Left backward outside loop
 kind: transition
 summary: "LBO to LBO: a small circle traced on the same edge, still travelling backwards, and the lobe continues."
+rig: lboLoop
 entry: { foot: L, edge: O, dir: B }
 turn: loop
 prerequisites: [lbo]

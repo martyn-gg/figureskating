@@ -4,6 +4,7 @@ kind: combo
 summary: Double Axel (LFO, off the edge) through an Euler into a double flip (LBI, off the pick), 5.5 rotations in all.
 aliases: [2A+1Eu+2F]
 prerequisites: [double-axel, euler, double-flip]
+rig: doubleAxelEulerDoubleFlip
 combo:
   first: axel
   second: euler
