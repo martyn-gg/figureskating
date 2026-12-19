@@ -158,18 +158,30 @@ Later the same day, without Martyn (he asked for the rig changes to be made unat
   curl closes on the path, integrated in the path's turning frame (turnout.mjs ICE, 0.29°).
 - **Choctaws** (6 of 8), retargeted from the forward inside mohawk and the step forward.
 
+Then, the same afternoon:
+
+- **Turn combinations** (58): each cluster's turns joined end to start with withEntry (the
+  turns' paths converted to seconds first, which was the first attempt's bug).
+- **1½ and 2½ twizzles** (16): the whole turns as a twizzle and the last half as a three,
+  leaning into and out of its cusp.
+- **Forward power threes**: the three and the spin entrance's crossover and step forward,
+  twice round.
+
 Still left:
 
-- **The 1½ and 2½ twizzles** (16). The last half turn ends with the blade facing back and
-  travelling the other way along itself, the skid skating.js describes; a curl cannot do it.
 - **Back inside mohawks (2) and back inside choctaws (2).** Retargeting the step forward onto
   an inside entry puts the blade on the wrong side of the lobe at the step (lean.mjs, t=0.34);
   the step needs authoring for that entry.
+- **Six cluster kinds held back** (moves.js, TURN COMBINATIONS): counter-mohawk,
+  rocker-counter-double twizzle, three-coe-double twizzle, choctaw-three-rocker, double
+  three-mohawk and counter-2½ twizzle. Joined, each reads one frame off at a join (lean.mjs
+  by about a millimetre, or turnout.mjs ALONG by a few degrees) where the turns alone pass.
+  Plus the clusters that need a back inside mohawk or choctaw.
 - **The Lutz entrance's mohawk** still uses the October angled step.
-- **Forward power threes**: two laps read as a spin no longer (spin.mjs now needs a tight
-  circle), so worth a second try.
-- **Turn combinations**: most are now buildable from drawn turns; none joined yet.
-- None of today's moves is coach-checked.
+- **Drills:** the five-step mohawk and three turns at the top need steps not yet drawn (a
+  cross behind onto a back inside edge; a back inside choctaw); jump into back spin and jump
+  repeat patterns need a jump joined to a spin or a step.
+- None of 19/12's moves is coach-checked.
 
 English Style waits: it is no longer practised (Martyn, 18/12/2026). Still undrawn by design:
 the choreographic spin and sequences (no one pose) and the lifts, twists and throws (parked
