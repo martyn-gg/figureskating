@@ -5552,7 +5552,8 @@ const THREE_STEP = 72;
 {
   const T = { three: 'Three', bracket: 'Bracket', rocker: 'Rocker', counter: 'Counter', mohawk: 'Mohawk',
     choctaw: 'Choctaw', twizzle: 'Twizzle', twizzle2: 'DoubleTwizzle', twizzle15: 'OneAndAHalfTwizzle',
-    twizzle25: 'TwoAndAHalfTwizzle', coe: 'Coe' };
+    twizzle25: 'TwoAndAHalfTwizzle', coe: 'Coe', crossroll: 'Crossroll', crossbehind: 'Crossbehind',
+    chasse: 'Chasse', slipchasse: 'Slipchasse', stepwide: 'Stepwide', pushback: 'Pushback', loop: 'Loop' };
   const idOf = (st, turn) => {
     const id = `${st.foot}${st.dir}${st.edge}`.toLowerCase() + T[turn];
     return id === 'lfoThree' ? 'threeTurn' : id;
@@ -5591,6 +5592,36 @@ const THREE_STEP = 72;
   m.name = 'Forward power three turns';
   m.note = 'LFO three LBI · back crossover to RBO · step forward to LFO · three · crossover · step forward';
   MOVES.forwardPowerThrees = m;
+}
+/* THE FIVE-STEP MOHAWK — 19/12/2026 (src/data/drills/five-step-mohawk.md). Learn to Skate
+   USA's chart: a forward inside mohawk, step down and cross behind, one backward crossover,
+   and step to a forward inside edge. Here from the mohawk on: rfiMohawk to LBI; the back
+   crossover's own LBI-to-RBO-to-LBI (rboCrossover, segments 3 to 5), which is the step down
+   and the cross; and the back inside mohawk forward onto RFI. All on one circle's sense.
+   The forward strokes before it are left off. Verified against a coach: NO. */
+{
+  const secs = M => ({ ...M, path: secsPath(M) });
+  const X = sliceMove(MOVES.rboCrossover, 3, 5);
+  const parts = [secs(MOVES.rfiMohawk), X, secs(MOVES.lbiMohawk)];
+  const m = parts.slice(0, -1).reduceRight((core, entry) => withEntry(entry, core, '', ''), parts[2]);
+  delete m.entrance;
+  m.name = 'Five-step mohawk';
+  m.note = 'RFI mohawk to LBI · step down to RBO · cross behind to LBI · step forward to RFI';
+  MOVES.fiveStepMohawk = m;
+}
+/* THREE TURNS AT THE TOP OF THE LOBE — 19/12/2026 (src/data/drills/three-turns-at-the-top.md).
+   LFO three to LBI, the step forward onto the other foot's forward outside edge on a new
+   lobe (the back inside choctaw), and the RFO three. The slow, unhopped version: the hopped
+   one needs a hop on one foot with a half turn, which the rig does not draw. Verified
+   against a coach: NO. */
+{
+  const secs = M => ({ ...M, path: secsPath(M) });
+  const parts = [secs(MOVES.threeTurn), secs(MOVES.lbiChoctaw), secs(MOVES.rfoThree)];
+  const m = parts.slice(0, -1).reduceRight((core, entry) => withEntry(entry, core, '', ''), parts[2]);
+  delete m.entrance;
+  m.name = 'Three turns at the top of the lobe';
+  m.note = 'LFO three LBI · step forward to RFO · RFO three RBI';
+  MOVES.threesAtTheTop = m;
 }
 /* Where a move's entrance ends and its exit begins, as fractions of its clock. */
 export const phasesOf = (id) => {

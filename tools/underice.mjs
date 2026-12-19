@@ -182,6 +182,13 @@ handover.backwardPowerThrees = [
     { foot: 'L', from: 0.316, to: 0.320, cm: 0, why: UNDER_PUSH },
     { foot: 'R', from: 0.917, to: 0.921, cm: 0, why: UNDER_PUSH },
 ];
+/* 19/12/2026, the five-step mohawk: the cross behind is rboCrossover's own under-push and lift
+   (R, as in the crossover), and the back inside mohawk's departing foot leaves the ice the way
+   the step forward's does (L). */
+handover.fiveStepMohawk = [
+    { foot: 'R', from: 0.363, to: 0.367, cm: 0, why: UNDER_PUSH },
+    { foot: 'L', from: 0.447, to: 0.452, cm: 0.2, why: UNDER_PUSH },
+];
 /* `entered`: the depth the same frame reaches in the loop's crossover entrance, which plays its
    4.4 s over 7 at the loop's 59 frames a second (Session 35). */
 handover.rboCrossover = [

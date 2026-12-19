@@ -20,7 +20,7 @@ trace:
   - {kind: arc, foot: L, edge: O, dir: B, sweep: 40}
   - {kind: arc, foot: R, edge: I, dir: B, sweep: 40}
   - {kind: arc, foot: L, edge: I, dir: F, sweep: 30}
-notDrawn: the change of foot onto a new lobe, which the body frame is gaining next.
+rig: fiveStepMohawk
 variants: Sources differ on whether the cross is behind or in front, and on how many crossovers come before the step forward.
 sources: 3
 verified: {checked: false}

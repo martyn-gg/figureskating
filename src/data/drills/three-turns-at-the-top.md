@@ -16,7 +16,7 @@ trace:
   - {kind: arc, foot: R, edge: O, dir: F, sweep: 85, newLobe: true}
   - {kind: arc, foot: R, edge: O, dir: F, sweep: 10, turn: three}
   - {kind: arc, foot: R, edge: I, dir: B, sweep: 85}
-notDrawn: the step between lobes is coming; the hopped version needs a hop on one foot with a half turn, which the body frame cannot draw.
+rig: threesAtTheTop
 sources: 2
 verified: {checked: false}
 ---

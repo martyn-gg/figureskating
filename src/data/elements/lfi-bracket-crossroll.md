@@ -2,6 +2,7 @@
 name: Left forward inside bracket-cross roll
 kind: combination
 summary: "LFI → LBO → RBO: 2 elements on two feet."
+rig: lfiBracketCrossroll
 entry: { foot: L, edge: I, dir: F }
 turns: [bracket, crossroll]
 prerequisites: [lfi-bracket, lbo-crossroll]

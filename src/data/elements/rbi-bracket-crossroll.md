@@ -2,6 +2,7 @@
 name: Right backward inside bracket-cross roll
 kind: combination
 summary: "RBI → RFO → LFO: 2 elements on two feet."
+rig: rbiBracketCrossroll
 entry: { foot: R, edge: I, dir: B }
 turns: [bracket, crossroll]
 prerequisites: [rbi-bracket, rfo-crossroll]
