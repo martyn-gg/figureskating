@@ -2,6 +2,7 @@
 name: Left backward inside change of edge
 kind: transition
 summary: "LBI to LBO: the blade rolls across without turning, still travelling backwards, and the lobe reverses."
+rig: lbiCoe
 entry: { foot: L, edge: I, dir: B }
 turn: coe
 prerequisites: [lbi, two-foot-change-of-edge, backward-slalom]

@@ -3883,6 +3883,87 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
   });
 }
 /* END EDGES */
+/* THE CHANGES OF EDGE — 19/12/2026. One foot, no turn: a quarter circle on the first edge,
+   the blade rolling flat under the hip, a quarter circle on the other edge with the lobe
+   reversed. Built from the two edges' own keys, so the lean on each side is the edge's. */
+{
+  const coeOf = (A, B, name) => {
+    const a = A.path[0], b = B.path[0], S = a.foot, k0 = A.keys[0];
+    const flat = { ...copyKey(k0), t: 0.5, edge: null, hipYaw: (k0.hipYaw + B.keys[0].hipYaw) / 2,
+      ph: 'The blade rolling across, flat for an instant with the hip straight over it',
+      [S]: { ...k0[S], n: 0 } };
+    return { name, note: `${name} · the lobe reverses without a turn`, radius: A.radius, duration: 4.4,
+      path: [{ ...a, sweep: 90, span: 2.2 }, { ...b, sweep: 90, span: 2.2 }],
+      keys: [{ ...copyKey(k0), t: 0 }, { ...copyKey(A.keys[1]), t: 0.3 }, flat,
+             /* Flat for an instant only: the next key is already on the new edge. */
+             { ...copyKey(flat), t: 0.52, edge: B.keys[0].edge, ph: 'Onto the new edge',
+               [S]: { ...flat[S], n: +(B.keys[0][S].n * 0.2).toFixed(1) } },
+             { ...copyKey(B.keys[1]), t: 0.7 }, { ...copyKey(B.keys[2]), t: 1, ph: 'On the new edge, the curve reversed' }] };
+  };
+  Object.assign(MOVES, {
+    lfoCoe: coeOf(MOVES.lfoEdge, MOVES.lfiEdge, 'Left forward outside change of edge'),
+    lfiCoe: coeOf(MOVES.lfiEdge, MOVES.lfoEdge, 'Left forward inside change of edge'),
+    lboCoe: coeOf(MOVES.lboEdge, MOVES.lbiEdge, 'Left backward outside change of edge'),
+    lbiCoe: coeOf(MOVES.lbiEdge, MOVES.lboEdge, 'Left backward inside change of edge'),
+    rfoCoe: coeOf(MOVES.rfoEdge, MOVES.rfiEdge, 'Right forward outside change of edge'),
+    rfiCoe: coeOf(MOVES.rfiEdge, MOVES.rfoEdge, 'Right forward inside change of edge'),
+    rboCoe: coeOf(MOVES.rboEdge, MOVES.rbiEdge, 'Right backward outside change of edge'),
+    rbiCoe: coeOf(MOVES.rbiEdge, MOVES.rboEdge, 'Right backward inside change of edge') });
+}
+/* END CHANGES OF EDGE */
+/* THE CHASSÉ AND THE STEP WIDE — 19/12/2026. A step onto the other foot with nothing
+   crossing, on the pattern of the Lutz entrance's change of circle (the new blade down
+   beside the old, the weight crossing on one key with both blades flat under the hip, the
+   old foot lifting). In a chassé the free foot comes down close beside and the old foot
+   lifts straight up beside it, the lobe continuing; in a step wide it goes down out to the
+   side and the lobe reverses. The edges either side are the edges' own keys. */
+{
+  const stepOf = (A, B, name, note, gap, lift) => {
+    const k0 = A.keys[0], S = A.path[0].foot, N = S === 'L' ? 'R' : 'L';
+    /* Which side of the skating foot the free foot is on, so nothing crosses. */
+    const side = Math.sign(k0[N].n - k0[S].n) || 1, bk = B.keys[0], dir = A.path[0].dir;
+    const fwd = dir === 'F' ? 1 : -1, wide = gap > 15;
+    /* B's hips written in its own turn of the circle (184 and -176 are one direction):
+       brought round to A's so the step does not spin the body through 360. */
+    const wrap = 360 * Math.round((k0.hipYaw - bk.hipYaw) / 360);
+    const un = k => ({ ...k, hipYaw: k.hipYaw + wrap, shYaw: k.shYaw + wrap });
+    const midYaw = (k0.hipYaw + bk.hipYaw + wrap) / 2, nN = +(bk[N].n * 0.4).toFixed(1);
+    /* In a chassé the weight crosses on one key with both blades flat under the hip. In a
+       step wide the feet are too far apart for that: the new blade goes down on its own
+       edge at the instant the lobe changes, and the old one leaves straight after. The
+       lobe changes on the key where the weight arrives. */
+    const T = wide ? 0.5 : 0.476;
+    const down = wide
+      ? un({ ...copyKey(bk), t: 0.5, ph: 'The new blade down wide on its own edge, the weight going straight across',
+          [N]: ON(0, +(nN * 0.5).toFixed(1), 0, -0.5), [S]: ON(0, +(nN * 0.5 - side * gap).toFixed(1), 0, -0.5) })
+      : { ...copyKey(k0), t: 0.476, edge: null, skate: N, hipYaw: midYaw,
+          ph: 'The new blade down beside the old, the weight crossing, both blades flat under the hip',
+          [S]: ON(0, 0, 0, -0.5), [N]: ON(0, side * gap, 0, -0.5) };
+    return { name, note, radius: A.radius, duration: 4.2,
+      path: [{ ...A.path[0], sweep: 180 * T, span: 4.2 * T }, { ...B.path[0], sweep: 180 * (1 - T), span: 4.2 * (1 - T) }],
+      keys: [{ ...copyKey(k0), t: 0 },
+        { ...copyKey(A.keys[1]), t: 0.3 },
+        { ...copyKey(k0), t: 0.44, ph: 'The free foot drawn in beside the skating foot, just off the ice',
+          [S]: { ...k0[S], n: +(k0[S].n * 0.5).toFixed(1) }, [N]: P(0, +(k0[S].n * 0.5 + side * gap).toFixed(1), 9, 0, 0) },
+        down,
+        un({ ...copyKey(bk), t: 0.54, ph: lift,
+          [N]: { ...bk[N], n: nN }, [S]: P(-fwd * 4, +(nN - side * (gap / 2 + 6)).toFixed(1), 6, 0, 0) }),
+        un({ ...copyKey(B.keys[1]), t: 0.76 }),
+        un({ ...copyKey(B.keys[2]), t: 1, ph: 'Gliding on the new edge, the free foot extended' })] };
+  };
+  const CH = 'The old foot lifting straight up beside the new one', SW = 'The old foot lifting off the ice, the weight across';
+  Object.assign(MOVES, {
+    lfoChasse: stepOf(MOVES.lfoEdge, MOVES.rfiEdge, 'Left forward outside chassé', 'Chassé · LFO to RFI, the lobe continuing', 8, CH),
+    lboChasse: stepOf(MOVES.lboEdge, MOVES.rbiEdge, 'Left backward outside chassé', 'Chassé · LBO to RBI, the lobe continuing', 8, CH),
+    lfiStepwide: stepOf(MOVES.lfiEdge, MOVES.rfiEdge, 'Left forward inside step wide', 'Step wide · LFI to RFI, the lobe reversing', 24, SW),
+    lbiStepwide: stepOf(MOVES.lbiEdge, MOVES.rbiEdge, 'Left backward inside step wide', 'Step wide · LBI to RBI, the lobe reversing', 24, SW) });
+  Object.assign(MOVES, {
+    rfoChasse: mirrorMove(MOVES.lfoChasse, 'Right forward outside chassé', 'Chassé · RFO to LFI, the lobe continuing'),
+    rboChasse: mirrorMove(MOVES.lboChasse, 'Right backward outside chassé', 'Chassé · RBO to LBI, the lobe continuing'),
+    rfiStepwide: mirrorMove(MOVES.lfiStepwide, 'Right forward inside step wide', 'Step wide · RFI to LFI, the lobe reversing'),
+    rbiStepwide: mirrorMove(MOVES.lbiStepwide, 'Right backward inside step wide', 'Step wide · RBI to LBI, the lobe reversing') });
+}
+/* END CHASSÉ AND STEP WIDE */
 /* THE HOCKEY STOP — 18/12/2026, re-swept at Martyn's request. Ruled out on 19/09/2026
    (tools/drawn.mjs) when the knee faced wherever the hip yaw pointed; since Session 31 it
    follows its own foot, and the two-foot turn showed both blades can skid at ninety

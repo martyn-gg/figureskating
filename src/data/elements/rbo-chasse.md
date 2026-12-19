@@ -2,6 +2,7 @@
 name: Right backward outside chassé
 kind: transition
 summary: "RBO to LBI: the free foot comes down beside the skating foot, nothing crossing, still travelling backwards on the same lobe."
+rig: rboChasse
 entry: { foot: R, edge: O, dir: B }
 turn: chasse
 aliases: [open chassé, simple chassé]

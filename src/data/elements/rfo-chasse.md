@@ -2,6 +2,7 @@
 name: Right forward outside chassé
 kind: transition
 summary: "RFO to LFI: the free foot comes down beside the skating foot, nothing crossing, still travelling forwards on the same lobe."
+rig: rfoChasse
 entry: { foot: R, edge: O, dir: F }
 turn: chasse
 aliases: [open chassé, simple chassé]

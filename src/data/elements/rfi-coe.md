@@ -2,6 +2,7 @@
 name: Right forward inside change of edge
 kind: transition
 summary: "RFI to RFO: the blade rolls across without turning, still travelling forwards, and the lobe reverses."
+rig: rfiCoe
 entry: { foot: R, edge: I, dir: F }
 turn: coe
 prerequisites: [rfi, two-foot-change-of-edge]

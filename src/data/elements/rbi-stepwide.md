@@ -2,6 +2,7 @@
 name: Right backward inside step wide
 kind: transition
 summary: "RBI to LBI: a step onto the other foot placed wide, nothing crossing, still travelling backwards, and the lobe reverses."
+rig: rbiStepwide
 entry: { foot: R, edge: I, dir: B }
 turn: stepwide
 prerequisites: [rbi, backward-stroking]

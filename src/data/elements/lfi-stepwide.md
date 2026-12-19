@@ -2,6 +2,7 @@
 name: Left forward inside step wide
 kind: transition
 summary: "LFI to RFI: a step onto the other foot placed wide, nothing crossing, still travelling forwards, and the lobe reverses."
+rig: lfiStepwide
 entry: { foot: L, edge: I, dir: F }
 turn: stepwide
 prerequisites: [lfi, forward-stroking]

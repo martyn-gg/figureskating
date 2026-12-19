@@ -2,6 +2,7 @@
 name: Left forward outside change of edge
 kind: transition
 summary: "LFO to LFI: the blade rolls across without turning, still travelling forwards, and the lobe reverses."
+rig: lfoCoe
 entry: { foot: L, edge: O, dir: F }
 turn: coe
 prerequisites: [lfo, two-foot-change-of-edge]

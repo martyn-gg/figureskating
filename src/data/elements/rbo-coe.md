@@ -2,6 +2,7 @@
 name: Right backward outside change of edge
 kind: transition
 summary: "RBO to RBI: the blade rolls across without turning, still travelling backwards, and the lobe reverses."
+rig: rboCoe
 entry: { foot: R, edge: O, dir: B }
 turn: coe
 prerequisites: [rbo, two-foot-change-of-edge, backward-slalom]
