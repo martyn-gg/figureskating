@@ -31,7 +31,8 @@ const { mount } = await import('../src/lib/body-frame.js');
 
 let checks = 0;
 for (const key of Object.keys(MOVES)) {
-  for (const views of [['top', 'side', 'rear'], ['top'], ['side'], ['rear']]) {
+  /* A move that names its views is mounted in those only (moves.js, viewsOf). */
+  for (const views of [['top', 'side', 'rear'], ['top'], ['side'], ['rear']].map(v => v.filter(x => (MOVES[key].views ?? v).includes(x))).filter(v => v.length)) {
     const host = node('div');
     const rig = mount(host, { move: key, views, autoplay: false });
     for (let i = 0; i <= 40; i++) { rig.seek(Math.round((rig.frames - 1) * i / 40)); checks++; }

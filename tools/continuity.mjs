@@ -137,7 +137,7 @@ for (const [key, m] of Object.entries(MOVES)) {
   const path = buildPath(BREAK ? brkMove(m) : m);
 
   /* ── the three views, read off the markup the renderer actually produced ── */
-  for (const view of ['top', 'side', 'rear']) {
+  for (const view of MOVES[key].views ?? ['top', 'side', 'rear']) {
     const { rig, byView } = rigFor(key, [view]);
     const svg = byView[view];
     const prev = {};

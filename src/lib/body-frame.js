@@ -7,6 +7,7 @@ import {
   D2R, anterior, lateral, THIGH, SHIN, UPPER, FORE,
   ankleOf, twoBone, kneeFace, shoulderJoint, elbowFace, bootDir, buildPath, poseAt, profilePoseAt,
   contactAlongOf, PICK_ALONG, bladeZone, onIceOf, edgeOf, BLADE_FRONT, BLADE_BACK, reframe,
+  groundedBy,
 } from './rig-math.js';
 
 /* ═══ drawing helpers ════════════════════════════════════════ */
@@ -1325,6 +1326,8 @@ export function mount(host, {
   const SHOWN = { hip: true, sh: true, free: true, arm: true, ...show };
   const m = MOVES[move];
   if (!m) throw new Error(`unknown move: ${move}`);
+  /* A move that names its views is drawn in those only (moves.js, viewsOf). */
+  if (m.views) views = views.filter(v => m.views.includes(v));
 
   const path = buildPath(m);
   /* `cam` is the pose as the side and rear views see it: the same pose, turned into a
@@ -1392,7 +1395,14 @@ export function mount(host, {
     const f = frames[Math.round(i)];
     for (const paint of painters) paint(f);
     const sk = f.pose.skate;
-    const zone = sk ? bladeZone(f.pose[sk].pitch || 0) : 'in the air';
+    /* A body on the ice is not in the air (rig-math.js, *a body on the ice*): the readout
+       says what it is on, as "on the ice, sitting", "on the knees", "on the hands". */
+    const down = sk ? [] : groundedBy(f.pose);
+    const knees = down.filter(d => d.endsWith('knee')).length;
+    const zone = sk ? bladeZone(f.pose[sk].pitch || 0)
+      : f.pose.seat ? 'ice, sitting'
+      : knees ? (knees === 2 ? 'knees' : down.some(d => d.endsWith('hand')) ? 'knee and hand' : 'knee')
+      : down.length ? 'hands' : 'in the air';
     onFrame?.(i, f.pose, Math.round(f.pose.shYaw - f.pose.hipYaw), zone);
   };
   const tick = now => {

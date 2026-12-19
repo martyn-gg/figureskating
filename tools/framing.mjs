@@ -117,7 +117,7 @@ const rigBad = await page.evaluate(async ([n, tol, origin]) => {
   const host = document.getElementById('host');
   const bad = [];
   for (const move of Object.keys(MOVES)) {
-    for (const view of ['top', 'side', 'rear']) {
+    for (const view of MOVES[move].views ?? ['top', 'side', 'rear']) {
       host.textContent = '';
       const rig = mount(host, { move, views: [view] });
       rig.playing = false;

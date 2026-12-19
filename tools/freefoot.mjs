@@ -54,7 +54,7 @@
 */
 import { MOVES } from '../src/lib/moves.js';
 import { THIGH, SHIN, D2R, ANKLE_MAX, anterior, twoBone, kneeFace, bootDir, ankleOf, buildPath, poseAt,
-         onIceOf, contactsDown } from '../src/lib/rig-math.js';
+         onIceOf, contactsDown, groundedBy } from '../src/lib/rig-math.js';
 
 const BREAK = (/--break=(\w+)/.exec(process.argv.join(' ')) || [])[1];
 const LIMIT = 60;
@@ -107,6 +107,12 @@ for (const [key, m] of Object.entries(MOVES)) {
          Only that span: the key either side is where the claim is made, and twofoot.mjs
          holds the knee to the ice there. --break=kneel measures these too. */
       if (pose[w] && pose[w].arrival && pose[w].arrival.contact === 'knee' && BREAK !== 'kneel') { flush(); kneeling++; continue; }
+      /* AND A FOOT ON A BODY THAT IS DOWN ON THE ICE (19/12/2026): no reference blade, held
+         up by the seat, a knee or the hands. A skater rolling from sitting onto the knees is
+         not holding a free leg, and the boots fold under as the knees come down; this limit
+         is about a free leg held in the air, so it is not asked of them. --break=kneel
+         measures these too. */
+      if (!pose.skate && groundedBy(pose).length && BREAK !== 'kneel') { flush(); kneeling++; continue; }
       glyphs++;
       const q = pose[w];
       const kn = twoBone({ t: 0, n: 0, z: pose.hipZ }, q, THIGH, SHIN, kneeFace(pose, w));

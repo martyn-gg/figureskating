@@ -20,6 +20,7 @@ import { resolve, join } from 'node:path';
 import { ROOT } from './_rig.mjs';
 import { SCHEMES } from '../src/lib/tokens.js';
 import { rigFor, standalone } from './_dom.mjs';
+import { viewsOf } from '../src/lib/moves.js';
 
 const [moveId = 'waltz', atRaw = '0', outRaw = '.'] = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const si = process.argv.indexOf('--scheme');
@@ -30,7 +31,7 @@ if (!Number.isFinite(at) || at < 0 || at > 1) { console.error('t must be a fract
 if (!SCHEMES[scheme]) { console.error(`unknown scheme: ${scheme}`); process.exit(2); }
 
 mkdirSync(out, { recursive: true });
-const views = ['top', 'side', 'rear'];
+const views = viewsOf(moveId);
 /* --body draws the inked body instead of the stick figure (17/12/2026). */
 const body = process.argv.includes('--body');
 const { rig, svgs } = rigFor(moveId, views, { body });

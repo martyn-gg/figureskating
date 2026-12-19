@@ -12,6 +12,7 @@
    that reordered anything would be lying about the thing most often checked here.
 */
 import { SCHEMES } from '../src/lib/tokens.js';
+import { MOVES } from '../src/lib/moves.js';
 
 const svgs = [];
 
@@ -51,6 +52,9 @@ export function pairFor(pair, views = ['top', 'side', 'rear'], show = {}) {
 /* Mount a move once and hand back the view SVGs plus the rig handle. Seeking
    repaints into the same nodes, so a whole-move sweep costs one mount. */
 export function rigFor(move, views = ['top', 'side', 'rear'], show = {}) {
+  /* A move that names its views is mounted in those only (moves.js, viewsOf), so byView
+     names the ones that were drawn. */
+  views = views.filter(v => (MOVES[move]?.views ?? views).includes(v));
   svgs.length = 0;
   const rig = mount(node('div'), { move, views, autoplay: false, show });
   const byView = Object.fromEntries(views.map((v, i) => [v, svgs[i]]));

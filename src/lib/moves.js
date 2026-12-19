@@ -3815,8 +3815,15 @@ MOVES.progressive = {
         L: ON(24, 0, 0, -0.5), R: ON(24, 14, 0, -0.5), skate: null, seat: true, ...chest(6, -6, 52) },
       { ...base, t: 0.44, ph: 'Leaning forward, both hands down on the ice beyond the feet', hipZ: 12, shYaw: -4, sh: P(24, -2, 50),
         L: ON(24, 0, 0, -0.5), R: ON(24, 14, 0, -0.5), skate: null, seat: true, ...DOWN },
-      { ...base, t: 0.47, ph: 'Rolling forwards over the feet onto the hands', hipZ: 34, sh: P(34, 0, 58),
-        L: { ...P(22, -10, 22, 0, 0), turnout: 40 }, R: { ...P(22, 10, 22, 0, 0), turnout: 40 }, skate: null, ...DOWN },
+      /* THE ROLL (19/12/2026): the knees come down under the hips as the feet fold back behind
+         them, held up by the hands. The key here had the legs folded up in front with the knees
+         above the shoulders, which drew as a tangle in the back view. */
+      { ...base, t: 0.455, ph: 'Leaning onto the hands, the feet lifting off the ice', hipZ: 18, sh: P(32, 0, 46),
+        L: P(30, -4, 12, 0, 0), R: P(30, 10, 12, 0, 0), skate: null, ...DOWN },
+      { ...base, t: 0.47, ph: 'Rolling forwards onto the hands, the feet coming back under', hipZ: 30, sh: P(38, 0, 46),
+        L: P(-10, -8, 26, 0, 0), R: P(-10, 8, 26, 0, 0), skate: null, ...DOWN },
+      { ...base, t: 0.50, ph: 'Rolling forwards onto the hands, the knees coming down under the hips', hipZ: 46, sh: P(44, 0, 52),
+        L: P(-50, -9, 26, 0, 0), R: P(-50, 9, 26, 0, 0), skate: null, ...DOWN },
       { ...base, t: 0.58, ph: 'On hands and knees', hipZ: 48, sh: P(46, 0, 52),
         L: KN(-54, -9, 20), R: KN(-54, 9, 20), skate: null, ...DOWN },
       /* The knee leaves the ice before the blade takes it: two different contacts are not
@@ -3839,6 +3846,11 @@ MOVES.progressive = {
         L: ON(0, -7, 0, -0.5), R: P(0, 7, 0, -0.5), skate: 'R' },
     ] };
 }
+/* NO TOP VIEW (19/12/2026, Martyn): a skater sitting, rolling and kneeling is not
+   travelling, and seen from above a boot stood on its toe has no heading to draw. A move
+   may name the views it is drawn in (`views`); the page and every checker that walks the
+   views read it through viewsOf. */
+MOVES.fallingAndGettingUp.views = ['side', 'rear'];
 /* END FALLING */
 /* THE HOCKEY STOP — 18/12/2026, re-swept at Martyn's request. Ruled out on 19/09/2026
    (tools/drawn.mjs) when the knee faced wherever the hip yaw pointed; since Session 31 it
@@ -4220,6 +4232,8 @@ const MOHAWK_ANGLE = -72;
 const MOHAWK_PIVOT = 180 - 2 * (HIP_OUT + KNEE_TWIST_OUT) + 4;
 /* ENTRANCES THAT ARE NOT MOVES OF THEIR OWN: a run written only to be joined to an element,
    with no page and no place on /rig. `from: [name, j]` reads MOVES first, then here. */
+/** The views a move is drawn in: all three unless it names fewer (`views`). */
+export const viewsOf = id => MOVES[id]?.views ?? ['top', 'side', 'rear'];
 export const ENTRANCES = {};
 /* THE CAMEL'S FREE LEG RISING FROM THE ENTRANCE — 18/12/2026. Out of the three turn the free
    foot is low behind the skating foot and the camel wants it above the hip, out to its own
