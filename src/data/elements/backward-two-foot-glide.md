@@ -9,7 +9,14 @@ trace:
   path:
     - { kind: line, len: 240 }
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.learntoskateusa.com/media/1087/curriculum_basicskills.pdf
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+    note: "Basic 2, a glide the length of the skater's height; Australia's metre: agrees"
 ---
 
 Both blades flat on the ice, parallel and about hip width apart, running backwards. Ice Skating Australia measures it at about a metre; New Zealand's KiwiSkate teaches it on a straight

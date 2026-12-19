@@ -5,7 +5,14 @@ summary: A run of turns and steps skated as one element across the ice, to the c
 aliases: ["StSq", "footwork sequence"]
 prerequisites: [lfo-three, lfi-mohawk, lfo-bracket, lfo-rocker, lfo-counter, lfo-loop, lfo-twizzle, lfi-choctaw]
 sourceUrl: https://www.iceskating.org.uk/test-information
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Step_sequence
+      - https://www.usfigureskating.org/sites/default/files/media-files/2023-24%20Step%20Sequences.pdf
+    note: "steps and turns in a pattern, levelled by the variety of difficult turns: agrees"
 ---
 
 A step sequence is a run of turns and steps skated as one element across the ice, to the

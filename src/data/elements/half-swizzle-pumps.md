@@ -7,7 +7,14 @@ aliases: ["circle thrusts", "pumping", "half swizzle pumps on a circle"]
 names: {"nz": "Pumping"}
 prerequisites: [swizzle]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.learntoskateusa.com/media/1087/curriculum_basicskills.pdf
+      - https://www.broadmoorworldarena.com/assets/doc/Basic-Skating-Techniques-871b010801.pdf
+    note: "forward half swizzle pumps on a circle, six to eight each way at Basic 3, the push a C drawn back to the gliding heel: agrees"
 ---
 
 On a circle, the foot on the inside glides and holds the curve while the outside foot makes half

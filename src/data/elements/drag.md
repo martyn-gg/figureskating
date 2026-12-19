@@ -6,7 +6,14 @@ aliases: ["forward drag", "toe drag", "lunge"]
 rig: drag
 prerequisites: [one-foot-glide]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://info.skatecanada.ca/index.php/en-ca/other-categories/defined-terms/111-drag.html
+      - https://icoachskating.com/?p=7995
+    note: "one leg bent, the other behind with the boot on the ice; the coach takes the lunge low until the back foot rides on the side of the boot: agrees"
 ---
 
 You glide forwards on one foot with the skating knee bent deep and the other leg extended

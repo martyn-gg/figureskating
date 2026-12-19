@@ -9,7 +9,14 @@ uses: [rbo-crossover]
 rig: uprightSpin@crossovers
 variants: Another entry practised the same way is a forward inside three into the back spin, on a straighter line.
 sources: 3
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.learntoskateusa.com/media/1266/free-skate-update-7-2-19.pdf
+      - https://www.piercecountywa.gov/7025/Levels-of-Instruction
+    note: "upright spin entered from back crossovers at Free Skate 1: agrees"
 ---
 
 Back crossovers round a circle build speed, then a step forward onto the forward outside edge

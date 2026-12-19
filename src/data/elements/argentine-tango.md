@@ -49,7 +49,8 @@ verified:
     on: 2026-12-19
     sources:
       - https://krigorstudio.com/timing-chart-for-skaters-choice
-    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
+      - https://ajaxsc.uplifterinc.com/sites/files/Argentine%20Tango.pdf
+    note: "tempo and pattern length agree with a coach's timing chart, and the step table agrees with Skate Canada's handbook step for step, in edges and beats"
 ---
 
 The Argentine Tango is a fast, travelling dance on strong edges, and US Figure Skating asks for real élan with no visible pushing. It opens in open hold with progressive and chassé sequences, then a cross behind with a change of edge on step 9 and a counter for the lead partner on step 10 bring the couple into closed hold.

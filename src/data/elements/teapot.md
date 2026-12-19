@@ -5,7 +5,14 @@ summary: A low glide on one foot with the free leg reaching forward, a balance e
 entry: { foot: L, edge: I, dir: F }
 rig: teapot
 prerequisites: [lfi, dip]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://bloomington.in.gov/recreation/programs/11673
+      - https://en.wikipedia.org/wiki/Glossary_of_figure_skating_terms
+    note: "shoot the duck, taught beside the lunge in a learn-to-skate level: agrees (names only)"
 ---
 
 You sink over the skating knee until you are close to the ice, the free leg reaching

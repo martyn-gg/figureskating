@@ -17,7 +17,14 @@ trace:
   - {kind: arc, foot: L, edge: O, dir: F, sweep: 90}
 rig: boToFo
 sources: 2
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.learntoskateusa.com/media/1266/free-skate-update-7-2-19.pdf
+      - https://www.scribd.com/document/176045628/Figure-Skating-Basic-Skills
+    note: "Free Skate 1: back crossovers to a back outside edge, then the back outside to forward outside transition on a circle: agrees"
 ---
 
 Back crossovers round a circle, the back outside edge held, then a step forward onto the

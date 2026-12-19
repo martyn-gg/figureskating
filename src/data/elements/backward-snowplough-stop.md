@@ -6,7 +6,14 @@ aliases: ["backward snowplow stop", "backward V-stop", "V-stop"]
 rig: ploughBack
 prerequisites: [snowplough-stop]
 sourceUrl: https://www.nzifsa.org.nz/kiwiskate/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.learntoskateusa.com/media/1087/curriculum_basicskills.pdf
+      - https://www.learntoskateusa.com/media/1085/curriculum_adult.pdf
+    note: "Basic 3 and Adult 3, each foot; the technique is left to a coach on the page, and neither source describes it: agrees on level only"
 ---
 
 The snowplough stop made travelling backwards: a skid that takes the speed off while you are

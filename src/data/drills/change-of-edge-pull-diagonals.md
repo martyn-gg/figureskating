@@ -15,7 +15,14 @@ trace:
   - {kind: arc, foot: L, edge: O, dir: F, sweep: 40}
 rig: coePullDiagonals
 sources: 3
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.fscrrnm.org/wp-content/uploads/2021/08/MITF-Standard-21-22.pdf
+      - https://en.wikipedia.org/wiki/Edge_pull
+    note: "change-of-edge pulls on one foot down a diagonal; the three turn is the guide's own choice, as the page says: agrees"
 ---
 
 Pulls that change edge on one foot, corner to corner across the rink: forwards along one

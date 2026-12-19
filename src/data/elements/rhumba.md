@@ -33,7 +33,8 @@ verified:
     on: 2026-12-19
     sources:
       - https://krigorstudio.com/timing-chart-for-skaters-choice
-    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
+      - https://ajaxsc.uplifterinc.com/sites/files/Rhumba.pdf
+    note: "tempo and pattern length agree with a coach's timing chart, and the step table agrees with Skate Canada's handbook step for step, in edges and beats"
 ---
 
 The Rhumba is lively yet soft, and US Figure Skating wants it skated with hidden power and control. Both partners skate the same steps in Kilian hold. Step 3 is a double change of edge, outside to inside and back to outside, with a lift of the free leg on the third beat.

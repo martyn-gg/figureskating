@@ -35,7 +35,8 @@ verified:
     on: 2026-12-19
     sources:
       - https://krigorstudio.com/timing-chart-for-skaters-choice
-    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
+      - https://ajaxsc.uplifterinc.com/sites/files/Quickstep.pdf
+    note: "tempo and pattern length agree with a coach's timing chart, and the step table agrees with Skate Canada's handbook step for step, in edges and beats"
 ---
 
 The Quickstep is skated in Kilian hold from start to finish, both partners on the same steps, and US Figure Skating stresses that the couple must stay hip to hip throughout. The skating should match its fast, bright music. The pattern runs nearly the length of the rink, so the rulebook asks for a start near the midline at one end to keep the edges true.

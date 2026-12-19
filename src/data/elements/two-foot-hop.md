@@ -7,7 +7,14 @@ aliases: ["two-foot jump", "two-foot hop in place", "two-foot jump on the spot",
 names: {"au": "Two-foot hop in place", "nz": "Two-foot jump on the spot"}
 prerequisites: []
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.learntoskateusa.com/media/1087/curriculum_basicskills.pdf
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+    note: "Basic 1 bonus skill, in place: agrees"
 ---
 
 From standing still you bend both knees, spring up off both feet, and come down on both in the

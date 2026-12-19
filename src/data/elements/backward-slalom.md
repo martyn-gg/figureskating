@@ -14,7 +14,14 @@ trace:
     - { kind: arc, foot: L, edge: I, dir: B, sweep: 55 }
 prerequisites: [slalom, backward-two-foot-glide]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+      - https://www.learntoskateusa.com/media/1087/curriculum_basicskills.pdf
+    note: "six or more curves, knees bent, both blades changing edge together; the forward slalom at Basic 3: agrees"
 ---
 
 Both blades on the ice and close together, skating short half-circle curves from side to side

@@ -4,7 +4,14 @@ kind: synchro
 summary: "The team skates as one block with nobody holding anyone, the spacing and unison held by eye, often with a step sequence."
 aliases: ["no hold block", "NHE", "no-hold element", "synchro step sequence"]
 sourceUrl: https://www.isu.org/isu-communications/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.nzifsa.org.nz/rules/2695-SYS-Difficulty-Groups-of-Elements-2025-26.pdf
+      - https://usfigureskating.org/sites/default/files/media-files/2025-2026%20SYS%20SP%20Elements.pdf
+    note: "one block with no hold, levelled by features, a step sequence as the additional feature: agrees"
 synchro: noHold
 ---
 

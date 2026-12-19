@@ -8,7 +8,14 @@ sequence: Swizzles · two-foot slalom · two-foot pulls, one foot on an outside 
 trains: [swizzle, slalom, two-foot-change-of-edge]
 notDrawn: each part is drawn on its own page; the warm-up has no fixed order to draw.
 sources: 3
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/?p=6845
+      - https://www.usfigureskating.org/sites/default/files/media-files/Basic%20Techniques.pdf
+    note: "slow basics as a warm-up for the knees and ankles: agrees"
 ---
 
 Slow, full swizzles, then two-foot slaloms, then pulls on both feet round a circle that switches

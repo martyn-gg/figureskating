@@ -10,7 +10,14 @@ trace:
     - { kind: line, len: 240 }
 prerequisites: [backward-two-foot-glide]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.learntoskateusa.com/media/1087/curriculum_basicskills.pdf
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+    note: "Basic 3 on either foot, both at Basic 4; Australia's description matches: agrees"
 ---
 
 One blade running backwards on a straight line, the free foot carried beside the skating leg at

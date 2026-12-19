@@ -5,7 +5,13 @@ summary: The T-stop turned round, the stopping blade set down in front on its ou
 aliases: ["front T-stop", "front T stop"]
 rig: tangoStop
 prerequisites: [t-stop]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/?p=4424
+    note: "the front T-stop or tango stop, harder than the T-stop it follows: agrees (one source)"
 ---
 
 Gliding forward on one foot, you set the free blade down in front of the skating one, turned

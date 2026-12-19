@@ -6,7 +6,14 @@ aliases: ["backward to forward two-foot turn"]
 rig: twoFootTurnBack
 prerequisites: [two-foot-turn]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.learntoskateusa.com/media/1087/curriculum_basicskills.pdf
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+    note: "Basic 6, moving backward to forward on a circle in both directions: agrees"
 ---
 
 Gliding backwards on both feet, you turn through a half turn and finish gliding forwards, both

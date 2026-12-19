@@ -14,7 +14,14 @@ trace:
     - { kind: arc, foot: L, edge: I, dir: F, sweep: 55 }
 prerequisites: [two-foot-change-of-edge]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.learntoskateusa.com/media/1087/curriculum_basicskills.pdf
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+    note: "forward slalom at Basic 3, outside-edge pressure, knees bending and rising at the change: agrees"
 ---
 
 Both feet stay on the ice, close together, and you skate short half-circle curves from side to

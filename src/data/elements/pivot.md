@@ -6,7 +6,15 @@ summary: One toe pick set in the ice as an anchor while the other foot scribes a
 aliases: ["forward pivot"]
 prerequisites: [one-foot-glide]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.learntoskateusa.com/media/1087/curriculum_basicskills.pdf
+      - https://www.learntoskateusa.com/media/1266/free-skate-update-7-2-19.pdf
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+    note: "forward pivots as a Basic 3 bonus skill, backward inside pivots before Free Skate 1: agrees"
 ---
 
 One toe pick goes into the ice and stays fixed while the other foot travels a circle round

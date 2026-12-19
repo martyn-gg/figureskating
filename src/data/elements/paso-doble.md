@@ -46,7 +46,8 @@ verified:
     on: 2026-12-19
     sources:
       - https://krigorstudio.com/timing-chart-for-skaters-choice
-    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
+      - https://ajaxsc.uplifterinc.com/sites/files/Paso%20Doble.pdf
+    note: "tempo and pattern length agree with a coach's timing chart, and the step table agrees with Skate Canada's handbook step for step, in edges and beats"
 ---
 
 The Paso Doble draws on bullring music, and US Figure Skating asks for strong body control and precise footwork. It opens in outside hold with a progressive and two chassés, then reaches its oddest moment: steps 8 and 9 are slip steps, skated on the flat with both blades on the ice while the free foot slides past to full extension, knees bent or straight.

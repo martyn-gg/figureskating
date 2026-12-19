@@ -6,7 +6,14 @@ summary: Both feet on the ice, turning on the spot. The first spin every learn-t
 aliases: ["two foot spin", "beginning two-foot spin"]
 prerequisites: [two-foot-turn]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.learntoskateusa.com/media/1087/curriculum_basicskills.pdf
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+    note: "beginning two-foot spin up to two revolutions at Basic 4, advanced four to six at Basic 5: agrees (the page's figures match Basic 5's minimum of four)"
 ---
 
 Both blades stay on the ice and turn together on the spot, the feet close, while the arms and

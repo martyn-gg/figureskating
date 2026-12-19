@@ -47,7 +47,8 @@ verified:
     on: 2026-12-19
     sources:
       - https://krigorstudio.com/timing-chart-for-skaters-choice
-    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
+      - https://ajaxsc.uplifterinc.com/sites/files/Swing%20Dance.pdf
+    note: "Skate Canada's handbook table agrees step for step and in beats, but marks steps 10 to 13 and 25 to 28 as progressives where the USFS table this page follows does not; left as USFS has it, flagged here"
 ---
 
 US Figure Skating describes the Swing Dance as teaching a relaxed change from forward to

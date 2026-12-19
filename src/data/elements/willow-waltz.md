@@ -39,7 +39,8 @@ verified:
     on: 2026-12-19
     sources:
       - https://krigorstudio.com/timing-chart-for-skaters-choice
-    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
+      - https://ajaxsc.uplifterinc.com/sites/files/Willow%20Waltz.pdf
+    note: "tempo and pattern length agree with a coach's timing chart, and the step table agrees with Skate Canada's handbook step for step, in edges and beats"
 ---
 
 The Willow Waltz packs a spread of turns and step sequences into one pattern, and US Figure Skating treats it as a test of clean waltz timing. Its progressives and chassés should be distinct, counted 2-1-3 across each sequence, with soft knees and a gliding feel.

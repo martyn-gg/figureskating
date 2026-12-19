@@ -10,7 +10,14 @@ uses: [forward-stroking]
 notDrawn: 'it has no fixed chart to draw: each coach builds their own.'
 variants: No two sources give the same sequence. It is a family of warm-ups rather than one pattern.
 sources: 3
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/?p=6340
+      - https://icoachskating.com/?p=6845
+    note: "a warm-up of pushes, steps and turns joined and built up lap by lap: agrees"
 ---
 
 A lap of the rink built from the pieces a skater already has: strokes, crossovers, three

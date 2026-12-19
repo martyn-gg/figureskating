@@ -5,7 +5,14 @@ summary: At least two different skating movements, such as spirals or spread eag
 aliases: ["ChSq", "choreo sequence"]
 prerequisites: [spiral]
 sourceUrl: https://www.iceskating.org.uk/test-information
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Choreographic_sequence
+      - https://www.usfigureskating.org/sites/default/files/media-files/TN%20306%20Choreographic%20and%20Partial%20Choreographic%20Sequence.pdf
+    note: "at least two different movements, confirmed or not by the panel, fixed base value: agrees"
 ---
 
 A choreographic sequence is the part of a programme built for the music: at least two

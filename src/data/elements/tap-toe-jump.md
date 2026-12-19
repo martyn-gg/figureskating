@@ -6,7 +6,14 @@ summary: "A half turn off the toe pick from a back edge, landing toe to toe and 
 aliases: ["tap-toe jump", "toe to toe jump"]
 prerequisites: [half-flip]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.skateisi.org/?p=518
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+    note: "listed in ISI Freestyle 2's jump sequence; Australia's description: agrees"
 ---
 
 Facing backwards, you take off from a back edge with the other foot's toe pick, turn half way

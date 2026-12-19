@@ -9,7 +9,14 @@ trains: [axel, back-spin]
 uses: [waltz-jump]
 rig: jumpIntoBackSpin
 sources: 3
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/?p=22769
+      - https://icoachskating.com/?p=15084
+    note: "jumping into or out of a back spin to train the crossed air and landing position: agrees"
 ---
 
 You take off forwards as for a waltz jump or a single Axel, and instead of landing and gliding

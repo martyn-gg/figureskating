@@ -36,7 +36,8 @@ verified:
     on: 2026-12-19
     sources:
       - https://krigorstudio.com/timing-chart-for-skaters-choice
-    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
+      - https://ajaxsc.uplifterinc.com/sites/files/Blues.pdf
+    note: "tempo and pattern length agree with a coach's timing chart, and the step table agrees with Skate Canada's handbook step for step, in edges and beats"
 ---
 
 The Blues asks for strong edges and deep knees from the opening cross rolls, forward for the lead partner and backward for the follow partner. On step 4 the lead partner skates a cross-rolled three-turn towards the side barrier while the follow partner crosses behind then in front, and the couple goes from outside to open hold.

@@ -6,7 +6,14 @@ aliases: ["backward skating"]
 rig: backStroke
 prerequisites: [backward-swizzle, backward-two-foot-glide]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.learntoskateusa.com/media/1087/curriculum_basicskills.pdf
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+    note: "Basic 6; inside-edge push without the toe pick, the free foot ahead over the tracing: agrees"
 ---
 
 Travelling backwards, you push with the inside edge of one blade, glide on the other, and change

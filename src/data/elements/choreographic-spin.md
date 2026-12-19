@@ -5,7 +5,13 @@ summary: "Three or more turns in any position, scored by the judges on how it fi
 aliases: ["choreo spin"]
 prerequisites: [upright-spin]
 sourceUrl: https://www.isu.org/figure-skating-rules
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Single_skating
+    note: "a required spin in the singles free skate from 2026/27: agrees (one source)"
 ---
 
 Any position, basic or not, on one blade or two, for at least three consecutive revolutions,

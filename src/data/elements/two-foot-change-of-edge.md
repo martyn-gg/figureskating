@@ -12,7 +12,14 @@ trace:
     - { kind: arc, foot: L, edge: I, dir: F, sweep: 75 }
 prerequisites: [two-foot-glide]
 sourceUrl: https://www.iceskating.org.uk/skills
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.learntoskateusa.com/media/1087/curriculum_basicskills.pdf
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+    note: "the slalom's change of edge on both feet at once: agrees"
 ---
 
 Feet down, about hip width apart, you roll both blades from one pair of edges

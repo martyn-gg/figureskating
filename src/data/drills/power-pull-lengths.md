@@ -22,7 +22,14 @@ trace:
   - {kind: arc, foot: R, edge: O, dir: F, sweep: 40}
 rig: powerPullLengths
 sources: 5
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.fscrrnm.org/wp-content/uploads/2021/08/MITF-Standard-21-22.pdf
+      - https://en.wikipedia.org/wiki/Edge_pull
+    note: "power pulls down the length on each foot: agrees"
 ---
 
 Three or four pulls on one foot, a crossover to change foot, then the same on the other, all

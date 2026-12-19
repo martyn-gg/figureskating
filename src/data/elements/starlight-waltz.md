@@ -53,7 +53,8 @@ verified:
     on: 2026-12-19
     sources:
       - https://krigorstudio.com/timing-chart-for-skaters-choice
-    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
+      - https://ajaxsc.uplifterinc.com/sites/files/Starlight%20Waltz.pdf
+    note: "tempo and pattern length agree with a coach's timing chart, and the step table agrees with Skate Canada's handbook step for step, in edges and beats"
 ---
 
 The Starlight Waltz shares its character and lilt with the Viennese Waltz. It opens in closed hold with three chassé sequences, each ending on a strong outside edge, then a six-beat change of edge and a six-beat swing roll. US Figure Skating then asks for a run of three-turns in closed hold, three for the lead partner and two for the follow, which must not be whipped.

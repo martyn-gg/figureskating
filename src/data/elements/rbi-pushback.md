@@ -7,7 +7,14 @@ entry: { foot: R, edge: I, dir: B }
 turn: pushback
 aliases: [transfer of weight back]
 prerequisites: [rbi, backward-stroking]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://iceskating.org.uk/_files/ugd/edc78b_48a0dd9b5c0e46c381f021c332215a22.pdf
+      - https://www.usfigureskating.org/sites/default/files/media-files/Basic%20Techniques.pdf
+    note: "a back stroke from the inside edge onto the other foot's back outside edge, as in Skills back crossover exercises: agrees"
 ---
 
 Backwards on an inside edge. The skating foot pushes against that edge and you arrive
