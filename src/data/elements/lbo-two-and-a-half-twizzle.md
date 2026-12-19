@@ -2,6 +2,7 @@
 name: Left backward outside 2½ twizzle
 kind: twizzle
 summary: "LBO to LFI: 2½ rotations on one foot, travelling, 2 curls and no cusp."
+rig: lboTwoAndAHalfTwizzle
 entry: { foot: L, edge: O, dir: B }
 turn: twizzle25
 prerequisites: [lbo, lbo-twizzle]

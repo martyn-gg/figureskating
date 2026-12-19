@@ -3968,8 +3968,14 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
     const half = rot % 1 !== 0;
     const xe = half ? (g.edge === 'O' ? 'I' : 'O') : g.edge, xd = half ? (g.dir === 'F' ? 'B' : 'F') : g.dir;
     const X = EDGE(S, xd, xe), kx = X.keys[0];
-    const TW = 0.5 * rot, IN = 1.6, OUT = 1.6, D = IN + TW + OUT;
-    const a = IN / D, b = (IN + TW) / D;
+    /* A HALF COUNT ENDS IN A THREE (19/12/2026). Its last half turn brings the blade round
+       to face back and travel the other way along itself, which a curl cannot do. It is the
+       half turn a three makes, into the lobe and changing edge, and it leaves on exactly the
+       edge a three leaves on (LFI 1½ to LBO, as LFI three to LBO). So the whole turns are a
+       twizzle and the half is a three turn straight after it, with its cusp. */
+    const whole = Math.floor(rot), HALF = half ? 0.3 : 0;
+    const TW = 0.5 * whole + HALF, IN = 1.6, OUT = 1.6, D = IN + TW + OUT;
+    const a = IN / D, b = (IN + TW) / D, bw = (IN + 0.5 * whole) / D;
     const h0 = k0.hipYaw, side = F === 'R' ? 1 : -1;
     /* The free foot at the skating ankle, a little in front, turning with the hips. */
     const close = (h, ph, t) => {
@@ -3978,12 +3984,19 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
         [S]: { ...k0[S], t: 0, n: 0 },
         [F]: P(+(A[0] * 4 + Lt[0] * side * 9).toFixed(1), +(A[1] * 4 + Lt[1] * side * 9).toFixed(1), 12, 0, 0) };
     };
-    const STEPS = Math.max(6, Math.ceil(rot * 6));
+    const STEPS = Math.max(6, Math.ceil(whole * 6)), wDeg = sense * 360 * whole;
     const inside = [];
     for (let i = 0; i <= STEPS; i++) {
       const u = i / STEPS;
-      inside.push(close(h0 + turnDeg * S3_(u), i === 0 ? 'The free foot drawn in to the skating ankle, the arms in'
-        : i === STEPS ? 'Out of the twizzle, the rotation checked' : 'Turning on one foot, travelling, the free foot held close', a + (b - a) * u));
+      inside.push(close(h0 + wDeg * S3_(u), i === 0 ? 'The free foot drawn in to the skating ankle, the arms in'
+        : i === STEPS && !half ? 'Out of the twizzle, the rotation checked' : 'Turning on one foot, travelling, the free foot held close', a + (bw - a) * u));
+    }
+    /* The three's window has no keys in it: the key at its end carries the exit. Either
+       side of it the skating foot leans as a three's does, on the entry edge into it and on
+       the exit edge out of it, so the cusp's offset does not take the blade across the hip. */
+    if (half) {
+      inside[inside.length - 1][S] = { ...k0[S] };
+      inside.push({ ...close(h0 + turnDeg, 'The last half turn, round onto the other edge, checked', b), [S]: { ...kx[S] } });
     }
     const end = inside[inside.length - 1];
     Object.assign(end, { edge: xe, dir: xd });
@@ -3994,16 +4007,17 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
       /* About a metre a second throughout; the twizzle covers 45 cm a rotation, so its
          curls are some 15 cm across. */
       path: [{ ...g, sweep: 30, span: IN, radius: E.radius },
-             { kind: 'arc', foot: g.foot, edge: g.edge, dir: g.dir, sweep: 9 * rot, span: TW, radius: E.radius, turn: key },
+             { kind: 'arc', foot: g.foot, edge: g.edge, dir: g.dir, sweep: 9 * whole, span: 0.5 * whole, radius: E.radius,
+               turn: whole === 2 ? 'twizzle2' : 'twizzle' },
+             ...(half ? [{ kind: 'arc', foot: g.foot, edge: g.edge, dir: g.dir, sweep: 8, span: HALF, radius: E.radius, turn: 'three' }] : []),
              { ...X.path[0], sweep: 30, span: OUT, radius: E.radius }],
       keys: [{ ...copyKey(k0), t: 0 }, { ...copyKey(E.keys[1]), t: a * 0.6 }, ...inside,
         out({ ...kx, t: b + (1 - b) * 0.35, ph: 'On the exit edge, the free foot extending' }), out({ ...kx, t: 1, ph: 'Gliding out on the exit edge' })] };
   };
   const halves_ = n => (n % 1 ? `${Math.floor(n)}\u00bd` : String(n));
-  /* Whole counts only for now. On a half count the last half turn brings the blade out facing
-     back, travelling the other way along itself, which a curl cannot do: that is the skid
-     skating.js gives the half rotation, and it needs drawing as one. */
-  const KEYS = { twizzle: [1, 'twizzle', 'twizzle'], twizzle2: [2, 'DoubleTwizzle', 'double twizzle'] };
+  /* Every count: a half count is drawn as its whole twizzle and a three (above). */
+  const KEYS = { twizzle: [1, 'twizzle', 'twizzle'], twizzle15: [1.5, 'OneAndAHalfTwizzle', '1½ twizzle'],
+    twizzle2: [2, 'DoubleTwizzle', 'double twizzle'], twizzle25: [2.5, 'TwoAndAHalfTwizzle', '2½ twizzle'] };
   const W = { L: 'Left', R: 'Right' }, DW = { F: 'forward', B: 'backward' }, EW = { O: 'outside', I: 'inside' };
   for (const f of ['L', 'R']) for (const d of ['F', 'B']) for (const e of ['O', 'I'])
     for (const [key, [rot, idPart, noun]] of Object.entries(KEYS)) {
@@ -5537,11 +5551,11 @@ const THREE_STEP = 72;
   const camel = k => k.replace(/-(\w)/g, (_, c) => c.toUpperCase());
   for (const f of ['L', 'R']) for (const d of ['F', 'B']) for (const e of ['O', 'I'])
     for (const [ck, cl] of Object.entries(CLUSTERS)) {
-      /* Held back: joined, these five read one frame off at a join (lean.mjs by a millimetre
+      /* Held back: joined, these six read one frame off at a join (lean.mjs by a millimetre
          at a three's rise, turnout.mjs ALONG by a few degrees at a counter or a twizzle),
          where the turns on their own pages pass. Each needs its join looked at. */
       if (['counter-mohawk', 'rocker-counter-double-twizzle', 'three-coe-double-twizzle',
-           'choctaw-three-rocker', 'double-three-mohawk'].includes(ck)) continue;
+           'choctaw-three-rocker', 'double-three-mohawk', 'counter-two-and-a-half-twizzle'].includes(ck)) continue;
       let st = { foot: f, edge: e, dir: d };
       const ids = [];
       for (const t of cl.turns) { ids.push(idOf(st, t)); st = exitState(st, t); }

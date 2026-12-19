@@ -2,6 +2,7 @@
 name: Left forward inside 2½ twizzle
 kind: twizzle
 summary: "LFI to LBO: 2½ rotations on one foot, travelling, 2 curls and no cusp."
+rig: lfiTwoAndAHalfTwizzle
 entry: { foot: L, edge: I, dir: F }
 turn: twizzle25
 prerequisites: [lfi, lfi-twizzle]

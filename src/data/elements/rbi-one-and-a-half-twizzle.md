@@ -2,6 +2,7 @@
 name: Right backward inside 1½ twizzle
 kind: twizzle
 summary: "RBI to RFO: 1½ rotations on one foot, travelling, one curl and no cusp."
+rig: rbiOneAndAHalfTwizzle
 entry: { foot: R, edge: I, dir: B }
 turn: twizzle15
 prerequisites: [rbi, rbi-twizzle]
