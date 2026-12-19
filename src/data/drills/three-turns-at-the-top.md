@@ -1,7 +1,7 @@
 ---
 name: Three turns at the top of the lobe
-aliases: [Slow three turns, Hopped three turn]
-summary: Slow three turns placed half way round each lobe, the feet together either side, then the same with a hop through the turn.
+aliases: [Slow three turns, Hop around]
+summary: Slow three turns placed half way round each lobe, the feet together either side, then the same with a hop at the cusp (the hop around).
 stage: turns
 pattern: axis
 sequence: LFO, feet together · three LBI · feet together · finish the lobe · step forward to the other foot

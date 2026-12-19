@@ -5609,18 +5609,44 @@ const THREE_STEP = 72;
   m.note = 'RFI mohawk to LBI · step down to RBO · cross behind to LBI · step forward to RFI';
   MOVES.fiveStepMohawk = m;
 }
+/* THE HOP AROUND — 19/12/2026. A jump-development exercise (Chris Conte, icoachskating): the
+   skater hops up at the cusp of the three turn, not after it, the hop started by rocking from
+   the heel to the toe there, and the free leg moves to the side of the skating leg. So the
+   three's own path with its cusp replaced by a short flight on the same line, taking off on
+   the forward outside edge and landing on the three's back inside edge, same foot, the half
+   turn done in the air. A few centimetres up, no toe pick. Verified against a coach: NO. */
+const hopAroundOf = (T, name) => {
+  const b = boundsOf(T), D2R_ = Math.PI / 180, g = T.path[1];
+  const up = T.keys.find(k => Math.abs(k.t - b[1]) < 1e-4), down = T.keys.find(k => Math.abs(k.t - b[2]) < 1e-4);
+  const F = up.skate === 'L' ? 'R' : 'L', S = up.skate;
+  const air = u => ({ ...copyKey(up), t: +(b[1] + (b[2] - b[1]) * u).toFixed(5), skate: null, edge: null,
+    ph: u < 0.5 ? 'Off the ice, the half turn in the air' : 'Coming down, the turn finished',
+    hipZ: up.hipZ + 9, hipYaw: up.hipYaw + (down.hipYaw - up.hipYaw) * u,
+    shYaw: up.shYaw + (down.shYaw - up.shYaw) * u,
+    [S]: { ...up[S], t: up[S].t + (down[S].t - up[S].t) * u, z: 9, pitch: 0 },
+    [F]: { ...up[F], t: up[F].t + (down[F].t - up[F].t) * u, z: 16 } });
+  return { ...T, name, note: `${name} · a hop at the cusp, the half turn in the air, landing on the same foot`,
+    path: [T.path[0], { kind: 'line', len: +((T.radius ?? 300) * g.sweep * D2R_).toFixed(1), span: g.span }, T.path[2]],
+    keys: [...T.keys.filter(k => k.t < b[1] - 1e-4),
+      { ...copyKey(up), ph: 'Rocking from the heel to the toe at the top of the lobe, the free leg to the side' },
+      air(1 / 3), air(2 / 3),
+      { ...copyKey(down), ph: 'Landed on the back inside edge, same foot, the knee absorbing' },
+      ...T.keys.filter(k => k.t > b[2] + 1e-4)] };
+};
 /* THREE TURNS AT THE TOP OF THE LOBE — 19/12/2026 (src/data/drills/three-turns-at-the-top.md).
    LFO three to LBI, the step forward onto the other foot's forward outside edge on a new
-   lobe (the back inside choctaw), and the RFO three. The slow, unhopped version: the hopped
-   one needs a hop on one foot with a half turn, which the rig does not draw. Verified
-   against a coach: NO. */
+   lobe (the back inside choctaw), and the RFO three; then the same with the hop around
+   (above) in place of each three. Verified against a coach: NO. */
 {
   const secs = M => ({ ...M, path: secsPath(M) });
-  const parts = [secs(MOVES.threeTurn), secs(MOVES.lbiChoctaw), secs(MOVES.rfoThree)];
-  const m = parts.slice(0, -1).reduceRight((core, entry) => withEntry(entry, core, '', ''), parts[2]);
+  /* Slow on each foot, then the same with the hop around on each foot (the drill's summary:
+     "then the same with a hop through the turn"). */
+  const hopL = hopAroundOf(MOVES.threeTurn, 'LFO hop around'), hopR = hopAroundOf(MOVES.rfoThree, 'RFO hop around');
+  const parts = [MOVES.threeTurn, MOVES.lbiChoctaw, MOVES.rfoThree, MOVES.rbiChoctaw, hopL, MOVES.lbiChoctaw, hopR].map(secs);
+  const m = parts.slice(0, -1).reduceRight((core, entry) => withEntry(entry, core, '', ''), parts[parts.length - 1]);
   delete m.entrance;
   m.name = 'Three turns at the top of the lobe';
-  m.note = 'LFO three LBI · step forward to RFO · RFO three RBI';
+  m.note = 'LFO three · step forward · RFO three · step forward · LFO hop around · step forward · RFO hop around';
   MOVES.threesAtTheTop = m;
 }
 /* JUMP INTO BACK SPIN — 19/12/2026 (src/data/drills/jump-into-back-spin.md). An Axel landed on

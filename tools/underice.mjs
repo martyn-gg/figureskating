@@ -185,6 +185,11 @@ handover.backwardPowerThrees = [
 /* 19/12/2026, the five-step mohawk: the cross behind is rboCrossover's own under-push and lift
    (R, as in the crossover), and the back inside mohawk's departing foot leaves the ice the way
    the step forward's does (L). */
+/* 19/12/2026, the hop around in three turns at the top: the frame the skating blade comes back
+   down from its hop, on the line it left. */
+handover.threesAtTheTop = [
+    { foot: 'L', from: 0.643, to: 0.647, cm: 0, why: 'the frame the hopping blade comes back down, on the line it left' },
+];
 handover.fiveStepMohawk = [
     { foot: 'R', from: 0.363, to: 0.367, cm: 0, why: UNDER_PUSH },
     { foot: 'L', from: 0.447, to: 0.452, cm: 0.2, why: UNDER_PUSH },
