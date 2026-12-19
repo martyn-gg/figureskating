@@ -10,7 +10,15 @@ jump:
   landing: { foot: R, edge: O, dir: B }
   assisted: true
   rotations: 1
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/?p=4390
+      - https://icoachskating.com/?p=4387
+      - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
+    note: "pick goes in as the feet draw together, not at full reach (rig changed); pick foot turned out (already so)"
 ---
 
 Backwards on a back outside edge, the free toe pick placed behind, and the vault carries

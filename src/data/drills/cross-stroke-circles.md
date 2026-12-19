@@ -9,7 +9,13 @@ trains: [cross-strokes]
 rig: crossStrokeCircles
 variants: One coach adds a full one-foot circle after every three strokes.
 sources: 5
-verified: {checked: false}
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/?p=4654
+    note: "three cross strokes and a circle; inside forms not found"
 ---
 
 A cross stroke pushes from the edge of the foot that has just crossed, rather than from the

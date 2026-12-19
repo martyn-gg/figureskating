@@ -9,7 +9,14 @@ jump:
   landing: { foot: R, edge: O, dir: B }
   assisted: true
   rotations: 1
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/?p=2365
+      - https://icoachskating.com/?p=2367
+    note: "pick goes in after the feet draw together (already so)"
 ---
 
 Back inside edge, the free toe pick in, vault and rotate. Mechanically the pick action is

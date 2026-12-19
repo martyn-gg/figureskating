@@ -9,10 +9,20 @@ const dir  = z.enum(['F', 'B']);
 
 /* Mechanics written by a non-expert stay flagged until someone qualified has
    checked them. Nothing renders as authoritative by accident. */
+/* SOFT CHECKS — 19/12/2026, Martyn. A page compared against coaches' published teaching
+   material, and corrected where it differed, carries `soft`: when, and the sources it was
+   compared against. It is invisible on the site for now (Unverified.astro ignores it) and
+   does not make a page `checked`, which only a coach can do. The sources are kept here so
+   every soft check can be traced; no coach's name or wording goes on a page. */
 const verified = z.object({
   checked: z.boolean().default(false),
   by: z.string().optional(),
   on: z.date().optional(),
+  soft: z.object({
+    on: z.coerce.date(),
+    sources: z.array(z.string().url()).min(1),
+    note: z.string().optional(),
+  }).optional(),
 }).default({ checked: false });
 
 const md = base => glob({ pattern: '**/[^_]*.md', base });

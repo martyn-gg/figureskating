@@ -3208,11 +3208,11 @@ const comboOf = (A, B, name, note) => {
       {arm:[58,10,20], t:0.50, ph:'Skating knee bends, the free leg reaching far back', hipZ:84, hipYaw:176, shYaw:168,
        sh:P(-6,0,132), R:P(-20,16,0,-1), L:P(54,9,16,0,NEUTRAL), skate:'R', edge:'O', dir:'B'},
       {arm:[56,11,19], t:0.535, ph:'Lowering the pick to the ice', hipZ:85, hipYaw:178, shYaw:184,
-       sh:P(-5,0,133), R:P(-17,15,0,-0.5), L:P(52,10,14,0,NEUTRAL), skate:'R', edge:'O', dir:'B'},
-      {arm:[54,12,19], t:0.555, ph:'The toe pick goes in, as far back as the leg reaches', hipZ:86, hipYaw:180, shYaw:196,
-       sh:P(-4,0,136), R:P(-14,15,0,0), L:{...PIN(52,10,0,48), yaw:35}, skate:'R', edge:'O', dir:'B'},
+       sh:P(-5,0,133), R:P(-17,15,0,-0.5), L:P(49,10,14,0,NEUTRAL), skate:'R', edge:'O', dir:'B'},
+      {arm:[54,12,19], t:0.555, ph:'The feet drawing together, the toe pick goes in', hipZ:86, hipYaw:180, shYaw:196,
+       sh:P(-4,0,136), R:P(-14,15,0,0), L:{...PIN(46,10,0,48), yaw:35}, skate:'R', edge:'O', dir:'B'},
       {arm:[40,20,8], t:0.585, ph:'Takeoff: vaulting off the pick', hipZ:98, hipYaw:198, shYaw:250,
-       sh:P(-2,0,152), R:P(-4,8,2,3), L:{...PIN(39.8,12.5,0,43), yaw:52}, skate:'R', edge:'O', dir:'B'},
+       sh:P(-2,0,152), R:P(-4,8,2,3), L:{...PIN(33.9,11.4,0,43), yaw:52}, skate:'R', edge:'O', dir:'B'},
       {arm:[30,16,10], t:0.604, ph:'Pick and blade leave the ice', hipZ:118, hipYaw:250, shYaw:290,
        sh:P(-2,0,170), R:P(-4,6,32,0,NEUTRAL), L:P(12,6,32,0,NEUTRAL), skate:null},
       ...S.keys.filter(k => k.t > 0.62).map(copyKey),
@@ -3262,6 +3262,11 @@ const comboOf = (A, B, name, note) => {
    pick goes in behind its own hip. The entry edge is the toe loop's mirrored onto the
    left foot, on a wider circle.
 
+   THE PICK GOES IN AS THE FEET DRAW TOGETHER — 19/12/2026, coaches' public material: the
+   reach is as far back as it goes, but the feet start to scissor together before the pick
+   enters, so the pick is not placed at full reach. 50 cm of reach, the pick in at 44 (the
+   toe loop the same, 54 and 46; the flip already drew in, 54 and 40).
+
    Verified against a coach: NO. */
 {
   const L = MOVES.loop;
@@ -3279,11 +3284,11 @@ const comboOf = (A, B, name, note) => {
       {arm:[58,10,20], t:0.32, ph:'Skating knee bends, the free leg reaching far back and across', hipZ:84, hipYaw:184, shYaw:192,
        sh:P(-6,0,132), L:P(-20,-16,0,-1), R:P(50,-12,16,0,NEUTRAL), skate:'L', edge:'O', dir:'B'},
       {arm:[56,11,19], t:0.385, ph:'Lowering the pick to the ice', hipZ:85, hipYaw:182, shYaw:186,
-       sh:P(-5,0,133), L:P(-17,-15,0,-0.5), R:P(50,-12,14,0,NEUTRAL), skate:'L', edge:'O', dir:'B'},
-      {arm:[54,12,19], t:0.425, ph:'The right toe pick goes in, as far back as the leg reaches', hipZ:86, hipYaw:180, shYaw:196,
-       sh:P(-4,0,136), L:P(-14,-15,0,0), R:{...PIN(50,-12,0,48), yaw:-36}, skate:'L', edge:'O', dir:'B'},
+       sh:P(-5,0,133), L:P(-17,-15,0,-0.5), R:P(47,-12,14,0,NEUTRAL), skate:'L', edge:'O', dir:'B'},
+      {arm:[54,12,19], t:0.425, ph:'The feet drawing together, the right toe pick goes in', hipZ:86, hipYaw:180, shYaw:196,
+       sh:P(-4,0,136), L:P(-14,-15,0,0), R:{...PIN(44,-12,0,48), yaw:-36}, skate:'L', edge:'O', dir:'B'},
       {arm:[40,20,8], t:0.465, ph:'Takeoff: vaulting off the pick against the curve', hipZ:98, hipYaw:198, shYaw:250,
-       sh:P(-2,0,152), L:P(-4,-8,2,3), R:{...PIN(37.2,-9.3,0,43), yaw:-13}, skate:'L', edge:'O', dir:'B'},
+       sh:P(-2,0,152), L:P(-4,-8,2,3), R:{...PIN(31.2,-9.3,0,43), yaw:-13}, skate:'L', edge:'O', dir:'B'},
       {arm:[30,16,10], t:0.49, ph:'Pick and blade leave the ice', hipZ:118, hipYaw:250, shYaw:290,
        sh:P(-2,0,170), L:P(-4,-6,32,0,NEUTRAL), R:P(12,-4,32,0,NEUTRAL), skate:null},
       ...L.keys.filter(k => k.t >= 0.5).map(copyKey),

@@ -1,0 +1,60 @@
+# Soft-check pass: the brief
+
+Started 19/12/2026, at Martyn's request. Run it in batches, overnight is fine. Each batch ends
+with the full check green, a build, `node tools/share.mjs`, a commit and a push.
+
+## What a soft check is
+
+A page compared against coaches' published teaching material (and governing bodies' own
+documents where they describe technique), and corrected where it differed. It is **not** a
+coach's check: `verified.checked` stays `false`. It is recorded in the page's frontmatter and
+shown nowhere on the site yet; the wording comes later.
+
+```yaml
+verified:
+  checked: false
+  soft:
+    on: 2026-12-20
+    sources:
+      - https://…            # every source actually read for this page, at least one
+    note: "what was compared, and what changed (rig or text), in a line"
+```
+
+`node tools/softcheck.mjs` lists the pages still to do, in order, and fails on a malformed tag.
+
+## The rules for each page
+
+1. **Read the page and its rig first.** Render frames (tools/frame-svg.mjs with `--body`) at the
+   moments the sources talk about: the takeoff, the turn, the push.
+2. **Find at least one coach's public material for the element**: a teaching video page,
+   a club's technique handout, a governing body's description. Forums count only as a pointer to
+   something better. Two sources where they exist.
+3. **Compare the mechanics**: edges, which foot, where the free leg goes, the timing, the
+   body's rotation, the faults coaches name. Write down what agrees and what does not.
+4. **Fix what differs**, in the rig or the text, and run the checkers on it. A fix that a
+   checker refuses is a question for Martyn, not a reason to loosen the checker.
+5. **No coach's name, wording or quotation goes on the site.** The sources live in the tag.
+6. **Tag only what was actually compared.** A page whose sources say nothing about the part
+   the page draws is not soft-checked; leave it and note it in the batch's report.
+7. **Disagreement between sources**: describe it on the page if it matters to a skater (the
+   way the Lutz page handles the flutz), and note both sources in the tag.
+
+## Order
+
+`tools/softcheck.mjs` sorts by it: the jumps and spins, then the turns, edges, steps,
+positions and basics, then the twizzles and transitions, the dance and pair pages, and the
+combinations last. A combination page's own facts (the rules for combinations, the order of
+its parts) need their own source; its parts are checked on their own pages.
+
+## Done before the pass (19/12/2026)
+
+- Toe loop and Lutz: the pick went in at full reach. Coaches teach the reach as far as it goes
+  and the feet scissoring together before the pick enters, so the pick now goes in 8 and 6 cm
+  closer. The flip already did this.
+- Backward cross strokes and the cross-stroke circle drill, from coaches' public material.
+- Spread eagle and snowplough stop: compared, no change.
+- The open coach questions: the pick foot is not pointed to the boot's limit (coaches teach
+  it turned out, not straight down), so `pitch` stays authored. The snowplough's inward shin
+  lean is the blades on their inside edges, as taught; shin.mjs measures against a level boot,
+  which is a model question left as it is. The T-stop's hip placement is still a coach's
+  question.

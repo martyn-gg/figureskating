@@ -6,7 +6,14 @@ aliases: ["snowplow stop", "snowplough", "half snowplough"]
 names: {"us": "Snowplow stop", "au": "Snowplow stop"}
 rig: snowplough
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://ice-blog.riedellskates.com/?p=9930
+      - https://www.broadmoorworldarena.com/assets/doc/Basic-Skating-Techniques-871b010801.pdf
+    note: "knees bent, toes in, heels out, on the inside edges"
 ---
 
 Travelling forwards, you press the heels of your skates outwards so that the blades skid, and the

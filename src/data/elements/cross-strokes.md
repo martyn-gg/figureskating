@@ -6,7 +6,16 @@ aliases: ["cross stroke", "free skate cross strokes"]
 rig: crossStrokes
 prerequisites: [lfo-crossroll, forward-stroking, backward-stroking]
 sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/?p=4654
+      - https://icoachskating.com/?p=5982
+      - https://icoachskating.com/?p=5913
+      - https://www.fscrrnm.org/wp-content/uploads/2021/08/MITF-Standard-21-22.pdf
+    note: "backward cross strokes built from these: stroke as they cross, step behind, rocker not pick, free leg not round"
 ---
 
 Each stroke starts with the feet crossed, the power from the outside edge of the foot becoming
