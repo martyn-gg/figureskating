@@ -2,6 +2,7 @@
 name: Right backward outside twizzle
 kind: twizzle
 summary: "RBO to RBO: 1 rotation on one foot, travelling, one curl and no cusp."
+rig: rboTwizzle
 entry: { foot: R, edge: O, dir: B }
 turn: twizzle
 prerequisites: [rbo]

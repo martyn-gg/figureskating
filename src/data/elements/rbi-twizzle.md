@@ -2,6 +2,7 @@
 name: Right backward inside twizzle
 kind: twizzle
 summary: "RBI to RBI: 1 rotation on one foot, travelling, one curl and no cusp."
+rig: rbiTwizzle
 entry: { foot: R, edge: I, dir: B }
 turn: twizzle
 prerequisites: [rbi]

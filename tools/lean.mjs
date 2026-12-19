@@ -105,7 +105,9 @@ for (const [id, move] of Object.entries(MOVES)) {
        Only that segment is excused, and only for a turn that keeps its edge (which is what
        reverses the lobe); every frame either side of it is still judged. */
     const cusp = cuspAt(move, i / (FRAMES - 1));
-    if (cusp && cusp.exit.edge === cusp.entry.edge && BREAK !== 'cusp') { reversing = (reversing || 0) + 1; continue; }
+    /* A twizzle's blade turns its whole count under the body, so through it the lean has no
+       side either (19/12/2026); the frames either side are judged. */
+    if (cusp && (cusp.exit.edge === cusp.entry.edge || cusp.twizzle) && BREAK !== 'cusp') { reversing = (reversing || 0) + 1; continue; }
     const flats = [];
     for (const w of edgesDown(pose)) {
       const q = { ...pose[w] };

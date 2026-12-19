@@ -2,6 +2,7 @@
 name: Right forward inside double twizzle
 kind: twizzle
 summary: "RFI to RFI: 2 rotations on one foot, travelling, 2 curls and no cusp."
+rig: rfiDoubleTwizzle
 entry: { foot: R, edge: I, dir: F }
 turn: twizzle2
 prerequisites: [rfi, rfi-twizzle]

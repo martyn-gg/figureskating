@@ -143,7 +143,12 @@ for (const [key, m] of Object.entries(MOVES))
         continue;
       }
 
-      const heading = (dirOf(k, w) === 'F' ? 0 : 180) + yaw;
+      /* A KEY INSIDE A TWIZZLE (19/12/2026). A three's window has no keys in it; a twizzle
+         is keyed through its turn, so the hips can follow the blade round, and the blade's
+         heading there is cuspAt's, read off the pose, not the key's nought. */
+      let kd = k;
+      if (w === k.skate && cuspAt(m, k.t)?.twizzle) { kd = poseAt(m, k.t); yaw = kd[w].yaw || 0; }
+      const heading = (dirOf(kd, w) === 'F' ? 0 : 180) + yaw;
       const turn = wrap(heading - k.hipYaw);
       const out = (w === 'L' ? 1 : -1) * turn;          // + = away from the midline
       if (out > worst.out) worst = { out, key, w, t: k.t };

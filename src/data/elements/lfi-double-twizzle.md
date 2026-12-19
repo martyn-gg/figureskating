@@ -2,6 +2,7 @@
 name: Left forward inside double twizzle
 kind: twizzle
 summary: "LFI to LFI: 2 rotations on one foot, travelling, 2 curls and no cusp."
+rig: lfiDoubleTwizzle
 entry: { foot: L, edge: I, dir: F }
 turn: twizzle2
 prerequisites: [lfi, lfi-twizzle]

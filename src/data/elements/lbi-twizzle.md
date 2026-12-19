@@ -2,6 +2,7 @@
 name: Left backward inside twizzle
 kind: twizzle
 summary: "LBI to LBI: 1 rotation on one foot, travelling, one curl and no cusp."
+rig: lbiTwizzle
 entry: { foot: L, edge: I, dir: B }
 turn: twizzle
 prerequisites: [lbi]

@@ -6,7 +6,7 @@
    z height above the ice, centimetres throughout. Yaw is degrees from the
    direction of travel, + anticlockwise seen from above. */
 
-import { lobeSense, secondFoot, TURNS } from './skating.js';
+import { lobeSense, secondFoot, TURNS, TWIZZLES } from './skating.js';
 
 export const D2R = Math.PI / 180;
 export const anterior = yawDeg => [Math.cos(yawDeg*D2R), -Math.sin(yawDeg*D2R), 0];
@@ -880,6 +880,44 @@ const cuspTable = (tab, u) => {
     blade's yaw off the circle (signed, + anticlockwise), and the contact's offset
     from the circle in cm. A turn is an `arc` segment carrying `turn:` and the ENTRY
     edge's foot, edge and direction; the arcs either side are ordinary edges. */
+/* THE CURL — 19/12/2026. Through a twizzle the blade runs forwards along itself the whole
+   time while it turns, so its tracing winds round in a small loop per rotation while the
+   skater carries on along the path (skating.js, TWIZZLES). Its speed along itself is
+   a(CURL_MIN + cos psi): never backwards, slowest as it faces back, and `a` is what brings it out
+   of the turn exactly under the hip again (the curl's offset from the path is nought at
+   both ends). Offsets in units of the turn's length on the path; tabled per total turn. */
+/* 1.5, not 1: at 1 the blade stops dead as it faces back, and a blade at rest has no line
+   for turnout.mjs (ALONG) to hold it to. */
+const CURL_MIN = 1.5;
+const CURLS = new Map();
+/* Integrated in the path's own frame, which turns under the curl as the path bends (K, the
+   angle the circle turns through over the twizzle): a = along, b = to the left, in units
+   of the turn's length. The blade's speed along itself is A(CURL_MIN + cos psi) + B sin psi,
+   A and B solved so the curl closes on the path at both ends. */
+const curlAt = (total, K, u) => {
+  const key = `${total}|${K.toFixed(6)}`;
+  let tab = CURLS.get(key);
+  if (!tab) {
+    const N = 4000, psi = x => total * S3(x) * D2R;
+    const run = (kf, push) => {
+      const T = [[0, 0]];
+      let a = 0, b = 0;
+      for (let i = 0; i < N; i++) {
+        const p = psi((i + 0.5) / N), k = kf(p);
+        const da = k * Math.cos(p) - push + K * b, db = k * Math.sin(p) - K * a;
+        a += da / N; b += db / N; T.push([a, b]);
+      }
+      return T;
+    };
+    const S0 = run(() => 0, 1), S1 = run(p => CURL_MIN + Math.cos(p), 0), S2 = run(p => Math.sin(p), 0);
+    const e0 = S0[N], e1 = S1[N], e2 = S2[N], det = e1[0] * e2[1] - e1[1] * e2[0];
+    const A = (-e0[0] * e2[1] + e0[1] * e2[0]) / det, B = (-e1[0] * e0[1] + e1[1] * e0[0]) / det;
+    CURLS.set(key, tab = S0.map((q, i) => [q[0] + A * S1[i][0] + B * S2[i][0], q[1] + A * S1[i][1] + B * S2[i][1]]));
+  }
+  const x = Math.min(Math.max(u, 0), 1) * (tab.length - 1), i = Math.min(Math.floor(x), tab.length - 2), f = x - i;
+  return [tab[i][0] + (tab[i + 1][0] - tab[i][0]) * f, tab[i][1] + (tab[i + 1][1] - tab[i][1]) * f];
+};
+
 export function cuspAt(move, t) {
   const spans = move.path.map(s => s.span ?? 1 / move.path.length);
   const sum = spans.reduce((a, b) => a + b, 0);
@@ -887,14 +925,26 @@ export function cuspAt(move, t) {
   for (let i = 0; i < move.path.length; i++) {
     const seg = move.path[i], t0 = c / sum, t1 = (c += spans[i]) / sum;
     if (!seg.turn || t < t0 || t > t1) continue;
-    const T = TURNS[seg.turn];
+    /* A TWIZZLE IS A TURN OF MORE THAN HALF A ROTATION — 19/12/2026. Everything here was a
+       half turn with a cusp: the blade turned 180 and the tracing came to a point. A twizzle
+       turns its whole count (TWIZZLES[...].rotations, 1 to 2.5), travels on through it with
+       no cusp, and keeps its direction of travel on a whole count. It turns the way its
+       edge curves: coaches' examples have LFO and LBI twizzles anticlockwise and LFI and
+       RFO clockwise, which is into the lobe every time. */
+    const T = TURNS[seg.turn] ?? TWIZZLES[seg.turn];
+    const twizzle = T.join === 'twizzle', rot = twizzle ? T.rotations : 0.5;
+    const flips = twizzle ? T.reversesDir : true;
     const entry = { foot: seg.foot, edge: seg.edge, dir: seg.dir };
     const exit = { foot: seg.foot, edge: T.edgeChanges ? (seg.edge === 'O' ? 'I' : 'O') : seg.edge,
-                   dir: seg.dir === 'F' ? 'B' : 'F' };
+                   dir: flips ? (seg.dir === 'F' ? 'B' : 'F') : seg.dir };
     const lobe = lobeSense(seg.foot, seg.edge, seg.dir);
-    const sense = T.rotatesInto ? lobe : -lobe;
+    const sense = T.rotatesInto || twizzle ? lobe : -lobe;
     const L = (seg.radius ?? move.radius) * seg.sweep * D2R;
     const u = (t - t0) / (t1 - t0);
+    if (twizzle) {
+      const total = sense * 360 * rot, [ca, cb] = curlAt(total, lobe * seg.sweep * D2R, u);
+      return { u, t0, t1, entry, exit, sense, L, twizzle: true, psi: total * S3(u), dt: L * ca, dn: -L * cb };
+    }
     const tab = cuspTables(sense, lobe * seg.sweep * D2R);
     return { u, t0, t1, entry, exit, sense, L,
              psi: sense * 180 * S3(u),
@@ -1477,7 +1527,16 @@ function poseFree(move, t){
      either side of the window carry the entry and the exit state, and nothing inside
      it is authored. */
   const cu = move.path && cuspFor(move, t, pose);
-  if (cu) {
+  if (cu && cu.twizzle) {
+    /* Round and round: whichever way the blade faces of the two along the circle, forward
+       or back, decides the direction, and the edge flips with it so the lobe carries on. */
+    const w = ((cu.psi % 360) + 540) % 360 - 180, back = Math.abs(w) > 90;
+    const flip = e => (e === 'O' ? 'I' : 'O');
+    const q = pose[pose.skate];
+    pose[pose.skate] = { ...q, t: q.t + cu.dt, n: q.n + cu.dn, yaw: back ? w - Math.sign(w) * 180 : w };
+    pose.dir = back ? (cu.entry.dir === 'F' ? 'B' : 'F') : cu.entry.dir;
+    pose.edge = back ? flip(cu.entry.edge) : cu.entry.edge;
+  } else if (cu) {
     const past = Math.abs(cu.psi) > 90, st = past ? cu.exit : cu.entry;
     const q = pose[pose.skate];
     pose[pose.skate] = { ...q, t: q.t + cu.dt, n: q.n + cu.dn,

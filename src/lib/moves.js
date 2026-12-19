@@ -16,6 +16,7 @@
    really is on the picks says so with PICK() below, not with a pitch nobody flagged. */
 
 import { anterior, lateral, ANKLE_POINT, buildPath, pinRuns, pinnedAt, reframe, HIP_OUT, KNEE_TWIST_OUT, poseAt, shoulderJoint, UPPER, FORE, trackRuns, trackedAt } from './rig-math.js';
+import { lobeSense } from './skating.js';
 
 /* `point` is how hard the free foot is pointed, in degrees from the right angle
    you stand at, and it is clamped to the boot's allowance in bootDir. It is
@@ -3951,6 +3952,66 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
     rbiLoop: loopOf(MOVES.rbiEdge, 'Right backward inside loop', 'Loop · RBI, a small circle on the same edge') });
 }
 /* END LOOPS */
+/* THE TWIZZLES — 19/12/2026. One foot, turned its whole count while travelling (cuspAt's
+   twizzle branch drives the blade). The body turns with the blade the way the edge curves,
+   the free foot held close at the skating ankle, the skating foot under the hip with no
+   lean through the turn, and out onto the exit edge: the same edge on a whole count, the
+   other edge backwards (or forwards) on a half. Hips and shoulders are keyed every sixth of
+   a turn on the blade's own easing, so they never fall behind it. Verified against a coach:
+   NO. */
+{
+  const S3_ = x => x * x * (3 - 2 * x);
+  const EDGE = (f, d, e) => MOVES[`${f.toLowerCase()}${d.toLowerCase()}${e.toLowerCase()}Edge`];
+  const twzOf = (E, key, rot, name) => {
+    const g = E.path[0], k0 = E.keys[0], S = g.foot, F = S === 'L' ? 'R' : 'L';
+    const sense = lobeSense(g.foot, g.edge, g.dir), turnDeg = sense * 360 * rot;
+    const half = rot % 1 !== 0;
+    const xe = half ? (g.edge === 'O' ? 'I' : 'O') : g.edge, xd = half ? (g.dir === 'F' ? 'B' : 'F') : g.dir;
+    const X = EDGE(S, xd, xe), kx = X.keys[0];
+    const TW = 0.5 * rot, IN = 1.6, OUT = 1.6, D = IN + TW + OUT;
+    const a = IN / D, b = (IN + TW) / D;
+    const h0 = k0.hipYaw, side = F === 'R' ? 1 : -1;
+    /* The free foot at the skating ankle, a little in front, turning with the hips. */
+    const close = (h, ph, t) => {
+      const A = anterior(h), Lt = lateral(h);
+      return { ...copyKey(k0), t, ph, hipYaw: h, shYaw: h, sh: P(0, 0, 146), hipZ: 95, edge: g.edge, dir: g.dir,
+        [S]: { ...k0[S], t: 0, n: 0 },
+        [F]: P(+(A[0] * 4 + Lt[0] * side * 9).toFixed(1), +(A[1] * 4 + Lt[1] * side * 9).toFixed(1), 12, 0, 0) };
+    };
+    const STEPS = Math.max(6, Math.ceil(rot * 6));
+    const inside = [];
+    for (let i = 0; i <= STEPS; i++) {
+      const u = i / STEPS;
+      inside.push(close(h0 + turnDeg * S3_(u), i === 0 ? 'The free foot drawn in to the skating ankle, the arms in'
+        : i === STEPS ? 'Out of the twizzle, the rotation checked' : 'Turning on one foot, travelling, the free foot held close', a + (b - a) * u));
+    }
+    const end = inside[inside.length - 1];
+    Object.assign(end, { edge: xe, dir: xd });
+    const wrap = 360 * Math.round((end.hipYaw - kx.hipYaw) / 360);
+    const out = k => ({ ...copyKey(k), hipYaw: k.hipYaw + wrap, shYaw: k.shYaw + wrap });
+    return { name, note: `${name} · ${halves_(rot)} rotation${rot === 1 ? '' : 's'}, travelling, no cusp`,
+      radius: E.radius, duration: D, frames: Math.round(120 * D),
+      /* About a metre a second throughout; the twizzle covers 45 cm a rotation, so its
+         curls are some 15 cm across. */
+      path: [{ ...g, sweep: 30, span: IN, radius: E.radius },
+             { kind: 'arc', foot: g.foot, edge: g.edge, dir: g.dir, sweep: 9 * rot, span: TW, radius: E.radius, turn: key },
+             { ...X.path[0], sweep: 30, span: OUT, radius: E.radius }],
+      keys: [{ ...copyKey(k0), t: 0 }, { ...copyKey(E.keys[1]), t: a * 0.6 }, ...inside,
+        out({ ...kx, t: b + (1 - b) * 0.35, ph: 'On the exit edge, the free foot extending' }), out({ ...kx, t: 1, ph: 'Gliding out on the exit edge' })] };
+  };
+  const halves_ = n => (n % 1 ? `${Math.floor(n)}\u00bd` : String(n));
+  /* Whole counts only for now. On a half count the last half turn brings the blade out facing
+     back, travelling the other way along itself, which a curl cannot do: that is the skid
+     skating.js gives the half rotation, and it needs drawing as one. */
+  const KEYS = { twizzle: [1, 'twizzle', 'twizzle'], twizzle2: [2, 'DoubleTwizzle', 'double twizzle'] };
+  const W = { L: 'Left', R: 'Right' }, DW = { F: 'forward', B: 'backward' }, EW = { O: 'outside', I: 'inside' };
+  for (const f of ['L', 'R']) for (const d of ['F', 'B']) for (const e of ['O', 'I'])
+    for (const [key, [rot, idPart, noun]] of Object.entries(KEYS)) {
+      const id = `${f.toLowerCase()}${d.toLowerCase()}${e.toLowerCase()}${idPart[0].toUpperCase()}${idPart.slice(1)}`;
+      MOVES[id] = twzOf(EDGE(f, d, e), key, rot, `${W[f]} ${DW[d]} ${EW[e]} ${noun}`);
+    }
+}
+/* END TWIZZLES */
 /* THE CHASSÉ AND THE STEP WIDE — 19/12/2026. A step onto the other foot with nothing
    crossing, on the pattern of the Lutz entrance's change of circle (the new blade down
    beside the old, the weight crossing on one key with both blades flat under the hip, the
