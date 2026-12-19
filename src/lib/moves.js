@@ -3918,7 +3918,7 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
    lifts straight up beside it, the lobe continuing; in a step wide it goes down out to the
    side and the lobe reverses. The edges either side are the edges' own keys. */
 {
-  const stepOf = (A, B, name, note, gap, lift, cross = 0) => {
+  const stepOf = (A, B, name, note, gap, lift, cross = 0, after = null) => {
     const k0 = A.keys[0], S = A.path[0].foot, N = S === 'L' ? 'R' : 'L';
     /* The side of the skating foot the other foot is on when the legs are not crossed:
        the right foot to the skater's right. n is to the right of the travel, so facing
@@ -3956,8 +3956,12 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
           [N]: cross ? P(cross * fwd * 14, +(k0[S].n * 0.5 - side * 3).toFixed(1), 9, 0, 0)
                      : P(0, +(k0[S].n * 0.5 + side * gap).toFixed(1), 9, 0, 0) },
         down,
-        un({ ...copyKey(bk), t: 0.54, ph: lift,
-          [N]: { ...bk[N], n: nN }, [S]: P(-fwd * 4, +(nN - far * side * (gap / 2 + 6)).toFixed(1), 6, 0, 0) }),
+        /* `after` replaces the old foot's leaving: [t, n out, z, onIce] keys of its own. */
+        ...(after ? after.map(([t, ft, dn, z, on]) => un({ ...copyKey(bk), t, ph: lift,
+            [N]: { ...bk[N], n: nN }, [S]: on === 'push' ? PUSH(ft, +(nN - side * dn).toFixed(1), 0, S === 'R' ? -25 : 25)
+              : on ? ON(ft, +(nN - side * dn).toFixed(1), 0, -0.5) : P(ft, +(nN - side * dn).toFixed(1), z, 0, 0) }))
+          : [un({ ...copyKey(bk), t: 0.54, ph: lift,
+          [N]: { ...bk[N], n: nN }, [S]: P(-fwd * 4, +(nN - far * side * (gap / 2 + 6)).toFixed(1), 6, 0, 0) })]),
         un({ ...copyKey(B.keys[1]), t: 0.76 }),
         un({ ...copyKey(B.keys[2]), t: 1, ph: 'Gliding on the new edge, the free foot extended' })] };
   };
@@ -3972,6 +3976,20 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
     rboChasse: mirrorMove(MOVES.lboChasse, 'Right backward outside chassé', 'Chassé · RBO to LBI, the lobe continuing'),
     rfiStepwide: mirrorMove(MOVES.lfiStepwide, 'Right forward inside step wide', 'Step wide · RFI to LFI, the lobe reversing'),
     rbiStepwide: mirrorMove(MOVES.lbiStepwide, 'Right backward inside step wide', 'Step wide · RBI to LBI, the lobe reversing') });
+  /* THE PUSH BACK: the chassé's change of foot, with the old foot pressed out in front as
+     it leaves, the way a back stroke pushes (backStroke: a back push goes out IN FRONT,
+     t negative). THE SLIP CHASSÉ: the old foot stays on the ice after the weight has gone
+     and slides away ahead of the skater along its own line, then lifts. */
+  Object.assign(MOVES, {
+    lbiPushback: stepOf(MOVES.lbiEdge, MOVES.rboEdge, 'Left backward inside push back', 'Push back · LBI to RBO, the lobe continuing', 8,
+      'The left foot pushing away in front as it leaves', 0, [[0.5, -2, 4, 0, true], [0.54, -10, 14, 0, 'push'], [0.6, -18, 22, 6]]),
+    lfoSlipchasse: stepOf(MOVES.lfoEdge, MOVES.rfiEdge, 'Left forward outside slip chassé', 'Slip chassé · LFO to RFI, the lobe continuing', 8,
+      'The left foot sliding away ahead along the ice', 0, [[0.56, 18, 2, 0, true], [0.62, 32, 2, 0, true], [0.68, 40, 6, 6]]),
+    lboSlipchasse: stepOf(MOVES.lboEdge, MOVES.rbiEdge, 'Left backward outside slip chassé', 'Slip chassé · LBO to RBI, the lobe continuing', 8,
+      'The left foot sliding away behind along the ice', 0, [[0.56, -18, 2, 0, true], [0.62, -32, 2, 0, true], [0.68, -40, 6, 6]]) });
+  MOVES.rbiPushback = mirrorMove(MOVES.lbiPushback, 'Right backward inside push back', 'Push back · RBI to LBO, the lobe continuing');
+  MOVES.rfoSlipchasse = mirrorMove(MOVES.lfoSlipchasse, 'Right forward outside slip chassé', 'Slip chassé · RFO to LFI, the lobe continuing');
+  MOVES.rboSlipchasse = mirrorMove(MOVES.lboSlipchasse, 'Right backward outside slip chassé', 'Slip chassé · RBO to LBI, the lobe continuing');
   const XR = 'Crossed, the old foot lifting from under the new one', XB = 'Crossed behind, the old foot lifting in front';
   Object.assign(MOVES, {
     lfoCrossroll: stepOf(MOVES.lfoEdge, MOVES.rfoEdge, 'Left forward outside cross roll', 'Cross roll · LFO to RFO, the lobe reversing', 12, XR, 1),

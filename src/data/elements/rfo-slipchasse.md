@@ -2,6 +2,7 @@
 name: Right forward outside slip chassé
 kind: transition
 summary: "RFO to LFI: a step in which the free foot slides away along the ice, still travelling forwards, and the lobe continues."
+rig: rfoSlipchasse
 entry: { foot: R, edge: O, dir: F }
 turn: slipchasse
 aliases: [slide chassé]

@@ -2,6 +2,7 @@
 name: Right backward inside push back
 kind: transition
 summary: "RBI to LBO: a push off the inside edge onto the other foot's outside edge, still travelling backwards, and the lobe continues."
+rig: rbiPushback
 entry: { foot: R, edge: I, dir: B }
 turn: pushback
 aliases: [transfer of weight back]

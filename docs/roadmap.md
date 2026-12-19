@@ -138,6 +138,24 @@ Later that evening: the back spin's entrance (a right forward inside three turn,
    evening, so the roll onto the knees is held by the hands; twofoot.mjs keeps a planted
    hand still and fails a low body with nothing on the ice (UNHELD).
 
+## Drawn 19/12/2026, live
+
+The eight edges, the four forward mohawks (the inside ones are the Salchow entrance's turn;
+the outside ones are derived from it, not coach-checked), the eight changes of edge, and the
+steps onto the other foot: chassés, slip chassés, steps wide, cross rolls, crossed steps
+behind and the two push backs (`stepOf` in moves.js, built from the edges' own keys).
+
+Left for Martyn, each needing a technique decision or a rig change:
+
+- **Backward mohawks and all eight choctaws.** No verified pose to derive them from.
+- **The Lutz entrance's mohawk** still uses the October angled step; the outside mohawk page
+  now has the free heel at the instep and the new blade lined up with the circle.
+- **Twizzles** (cuspAt fixes psi at 180), **the Euler combinations** (comboOf assumes a
+  right-foot landing), **the loops** (spin.mjs would take a loop for a spin).
+- **Forward power threes**: tried by joining threeTurn and the spin entrance's step forward;
+  two laps of one circle read as a spin to spin.mjs and the joins jump. Needs the same
+  treatment the backward drill got (one lap, a stroke onto the other circle).
+
 English Style waits: it is no longer practised (Martyn, 18/12/2026). Still undrawn by design:
 the choreographic spin and sequences (no one pose) and the lifts, twists and throws (parked
 until readers ask). A smoother arch (a second bend in the spine) if the single bend reads as
