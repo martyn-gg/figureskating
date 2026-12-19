@@ -19,14 +19,25 @@
        node tools/national.mjs
        node tools/national.mjs --break=score|entry
 */
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 
 const BREAK = (/--break=(\w+)/.exec(process.argv.join(' ')) || [])[1];
 const PDF = 'sources/bis/Singles Generic Criteria 2026-2027 Jun 26.pdf';
 const DIR = 'src/data/tests';
-const text = execFileSync('pdftotext', ['-layout', PDF, '-'], { encoding: 'utf8' });
+/* THE DOCUMENT IS NOT IN A CLEAN CLONE — 19/12/2026. sources/ is gitignored (governing-body
+   documents are read, never redistributed), so the deploy's own `npm run check` has neither
+   this PDF nor pdftotext. This file threw there from the day it was wired in, and every
+   deploy from 17/12/2026 22:00 to 19/12/2026 04:33 failed on it while every local run
+   passed. syllabus.mjs and twofoot.mjs already skip with a notice for the same reason;
+   this one now does too, and still fails on a document that is here and disagrees. */
+const read = () => { try { return execFileSync('pdftotext', ['-layout', PDF, '-'], { encoding: 'utf8' }); } catch { return null; } };
+const text = existsSync(PDF) ? read() : null;
+if (text === null) {
+  console.log(`National tests: ${PDF} or pdftotext not present — skipped, as syllabus.mjs does`);
+  process.exit(0);
+}
 const lines = text.split('\n');
 
 /* The document's Test Score lines in order: Beginner, National 1 to 5, then a short and
