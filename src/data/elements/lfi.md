@@ -2,6 +2,7 @@
 name: Left forward inside edge
 kind: edge
 summary: "LFI: the left foot travelling forwards on an inside edge, tracing a clockwise lobe."
+rig: lfiEdge
 entry: { foot: L, edge: I, dir: F }
 prerequisites: [forward-stroking, one-foot-glide]
 verified: { checked: false }

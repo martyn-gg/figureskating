@@ -3852,6 +3852,37 @@ MOVES.progressive = {
    views read it through viewsOf. */
 MOVES.fallingAndGettingUp.views = ['side', 'rear'];
 /* END FALLING */
+/* THE EIGHT EDGES — 19/12/2026. The most basic pages in the guide drew only their tracing.
+   Each is the held glide its three turn opens with (the same foot, edge, direction, lean and
+   carriage), on half a lobe: gliding with the free foot behind, drawing it in close over the
+   tracing, and extending it again. Nothing is new; the three turns' first keys have been
+   checked by every checker since they were written. The right-foot edges are mirrors.
+   Verified against a coach: NO. */
+{
+  const edgeOf = (T, name, note) => {
+    const k0 = T.keys[0], g = T.path[0];
+    const inClose = { ...copyKey(k0), ph: 'The free foot drawn in close behind, over the tracing',
+      [k0.skate === 'L' ? 'R' : 'L']: { ...k0[k0.skate === 'L' ? 'R' : 'L'],
+        t: k0[k0.skate === 'L' ? 'R' : 'L'].t / 2, z: 10 } };
+    return { name, note, radius: T.radius, duration: 4.4,
+      path: [{ kind: 'arc', foot: g.foot, edge: g.edge, dir: g.dir, sweep: 180 }],
+      keys: [{ ...copyKey(k0), t: 0 }, { ...inClose, t: 0.5 },
+             { ...copyKey(k0), t: 1, ph: k0.ph.replace('Gliding', 'Still gliding') + ', the free foot extended again' }] };
+  };
+  Object.assign(MOVES, {
+    lfoEdge: edgeOf(MOVES.threeTurn, 'Left forward outside edge', 'LFO held on half a lobe'),
+    lfiEdge: edgeOf(MOVES.lfiThree, 'Left forward inside edge', 'LFI held on half a lobe'),
+    lboEdge: edgeOf(MOVES.lboThree, 'Left backward outside edge', 'LBO held on half a lobe'),
+    lbiEdge: edgeOf(MOVES.lbiThree, 'Left backward inside edge', 'LBI held on half a lobe'),
+  });
+  Object.assign(MOVES, {
+    rfoEdge: mirrorMove(MOVES.lfoEdge, 'Right forward outside edge', 'RFO held on half a lobe'),
+    rfiEdge: mirrorMove(MOVES.lfiEdge, 'Right forward inside edge', 'RFI held on half a lobe'),
+    rboEdge: mirrorMove(MOVES.lboEdge, 'Right backward outside edge', 'RBO held on half a lobe'),
+    rbiEdge: mirrorMove(MOVES.lbiEdge, 'Right backward inside edge', 'RBI held on half a lobe'),
+  });
+}
+/* END EDGES */
 /* THE HOCKEY STOP — 18/12/2026, re-swept at Martyn's request. Ruled out on 19/09/2026
    (tools/drawn.mjs) when the knee faced wherever the hip yaw pointed; since Session 31 it
    follows its own foot, and the two-foot turn showed both blades can skid at ninety
@@ -4356,6 +4387,43 @@ const riseCamelLeg = M => {
       ] };
   }
 }
+
+/* THE FORWARD INSIDE MOHAWK ON ITS OWN PAGE — 19/12/2026. The Salchow's entrance already is
+   the turn: RFI, the T, the left blade down backwards at the instep lined up with the circle,
+   checked on LBI. Here it runs out on the back inside edge for a second instead of turning
+   into the jump, and the left-foot version is its mirror. */
+{
+  const E = ENTRANCES.rfiMohawk_salchow, OUT = 1.0, D = E.duration + OUT - E.path[1].span;
+  const keep = E.keys.slice(0, -1), last = keep[keep.length - 1];
+  const sc = E.duration / D;
+  MOVES.rfiMohawk = {
+    name: 'Right forward inside mohawk', note: FI_MOHAWK + ' · RFI to LBI on one circle',
+    radius: E.radius, duration: D,
+    path: [E.path[0], { ...E.path[1], sweep: E.path[1].sweep * (D - E.path[0].span) / E.path[1].span, span: D - E.path[0].span }],
+    keys: [...keep.map(k => ({ ...copyKey(k), t: +(k.t * sc).toFixed(5) })),
+      { ...copyKey(last), t: 1, ph: 'Gliding out on the back inside edge, the right foot over the tracing' }] };
+  MOVES.lfiMohawk = mirrorMove(MOVES.rfiMohawk, 'Left forward inside mohawk', FI_MOHAWK + ' · LFI to RBI on one circle');
+  /* THE FORWARD OUTSIDE MOHAWK, from the inside one. The open mohawk is the same at the feet
+     on either edge (BIS: the free heel at the inner side of the skating foot; coaches' FO
+     teaching: heel to instep), and the body turns the same way, toward the free side. What
+     changes is the circle: on LFO it curves the other way, so the free foot goes down on its
+     outside and the body turns against the curve, which is why the outside one is harder.
+     So the LFI mohawk's feet and hips, on the other edge, with the lean moved to the other
+     side: each key's feet shifted across so the weighted blade sits where it sat, mirrored
+     about the hip. */
+  const toOutside = (M, name, note) => {
+    const sw = o => o && o.edge === 'I' ? { ...o, edge: 'O' } : o;
+    const keys = M.keys.map(k => {
+      const n0 = k[k.skate]?.n ?? 0, s = -2 * n0;
+      const f = o => o ? { ...sw(o), n: +(o.n + s).toFixed(1) } : o;
+      return { ...copyKey(k), edge: k.edge === 'I' ? 'O' : k.edge, L: f(k.L), R: f(k.R) };
+    });
+    return { ...M, name, note, path: M.path.map(sw), keys };
+  };
+  MOVES.lfoMohawk = toOutside(MOVES.lfiMohawk, 'Left forward outside mohawk', 'Forward outside mohawk · LFO to RBO on one circle');
+  MOVES.rfoMohawk = mirrorMove(MOVES.lfoMohawk, 'Right forward outside mohawk', 'Forward outside mohawk · RFO to LBO on one circle');
+}
+/* END FI MOHAWK PAGES */
 
 /* The Lutz from backward crossovers by a direct backward step onto LBO was built and drawn
    on 04/10/2026 (Session 35) and taken down on 05/10: no source has that step, and Martyn

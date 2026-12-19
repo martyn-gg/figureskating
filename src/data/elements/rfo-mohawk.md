@@ -2,6 +2,7 @@
 name: Right forward outside mohawk
 kind: turn
 summary: "RFO to LBO: a step onto the other foot, holding the edge and staying on the same lobe. No cusp."
+rig: rfoMohawk
 entry: { foot: R, edge: O, dir: F }
 turn: mohawk
 aliases: ["C step", "open C step", "closed C step"]

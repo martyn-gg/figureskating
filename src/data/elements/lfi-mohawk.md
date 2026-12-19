@@ -2,6 +2,7 @@
 name: Left forward inside mohawk
 kind: turn
 summary: "LFI to RBI: a step onto the other foot, holding the edge and staying on the same lobe. No cusp."
+rig: lfiMohawk
 entry: { foot: L, edge: I, dir: F }
 turn: mohawk
 aliases: ["C step", "open C step", "closed C step"]
