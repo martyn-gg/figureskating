@@ -4,7 +4,13 @@ kind: hold
 summary: "The Kilian hold mirrored: both face the way they travel, the follow at the lead's left."
 aliases: ["reverse kilian", "reverse kilian hold", "reversed kilian position"]
 sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.ice-dance.com/site/dance-holds/
+    note: "the Kilian with the follow at the lead's left: agrees (one source)"
 ---
 
 Everything in the Kilian hold, mirrored. Both partners face the same way and skate the same

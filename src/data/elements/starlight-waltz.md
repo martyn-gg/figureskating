@@ -47,7 +47,13 @@ dance:
     - { n: "31", lead: "CR-RFO-SwR", follow: "CR-RFO-SwR", beats: "6" }
     - { n: "32a", lead: "LFO", follow: "LFO-Sw3", beats: "3" }
     - { n: "32b", hold: "Closed", lead: "RFI-SlCh", beats: "3" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Starlight Waltz shares its character and lilt with the Viennese Waltz. It opens in closed hold with three chassé sequences, each ending on a strong outside edge, then a six-beat change of edge and a six-beat swing roll. US Figure Skating then asks for a run of three-turns in closed hold, three for the lead partner and two for the follow, which must not be whipped.

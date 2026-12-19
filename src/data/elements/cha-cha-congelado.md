@@ -52,7 +52,13 @@ dance:
     - { n: "37a", lead: "RFI", follow: "RFI OpCSt", beats: "1" }
     - { n: "37b", hold: "Open", follow: "LBI", beats: "1" }
     - { n: "38", lead: "LFO", follow: "RBO", beats: "2" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Cha Cha Congelado brings a Latin rhythm to dancers early in their development, and US Figure Skating wants that rhythm felt through the body as well as the feet. The opening slip steps give the count of "1, 2, cha-cha-cha", and couples may add their own Cha Cha styling provided steps, free legs and holds stay intact.

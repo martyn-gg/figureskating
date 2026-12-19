@@ -33,7 +33,13 @@ dance:
     - { n: "17", lead: "RBO", follow: "LFO opCSt", beats: "1" }
     - { n: "18", lead: "XF-LBI", follow: "RBO", beats: "1" }
     - { n: "19", lead: "RFI", follow: "LBI", beats: "2" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Ten-Fox borrows from the Foxtrot and from the Tenstep, the social dance that grew into the 14 Step, and it changes hold several times: waltz hold to start, foxtrot hold for Steps 5 to 7, waltz hold again, then an offset closed hold across the ends with shoulders flat to the tracings.

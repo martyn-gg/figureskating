@@ -73,3 +73,12 @@ its parts) need their own source; its parts are checked on their own pages.
   tried: the blade-to-pick change and the kick fall within a frame or two of each other and the
   continuity checker refuses every timing tried. It needs the skating foot to roll from blade to
   pick over several frames, which is rig work. Both pages are left untagged until then.
+
+## Watching, not a source
+
+- **RinkScience Lab** (rinksciencelab.org, looked at 19/12/2026): 3D reconstructions of
+  broadcast programmes, five junior women's short programmes so far, with per-jump CoM rise,
+  flight time and air rotation rate, and per-spin rates and centring. Data, not coaching, and
+  graded by its own evidence tiers, so not a soft-check source. Worth re-reading as it grows for
+  the rig's numbers (jump height, spin rates, the 40 cm spin-centring allowance). Martyn: no
+  changes from it for now.

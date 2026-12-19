@@ -27,7 +27,13 @@ dance:
     - { n: "12", lead: "RBO", follow: "RBO", beats: "2" }
     - { n: "13", lead: "XF-LBI", follow: "XF-LBI", beats: "2" }
     - { n: "14", lead: "RFI", follow: "RFI", beats: "2" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Rocker Foxtrot takes its name from one turn. After an opening crossed chassé and progressive skated side by side, the follow partner skates a four-beat swing rocker, swinging the free leg forward and turning on the second beat, while the lead partner takes two outside edges and the couple closes up. The rulebook wants both partners' knees to bend together on beat three.

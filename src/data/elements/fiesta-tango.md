@@ -29,7 +29,13 @@ dance:
     - { n: 14, edge: RBO,  beats: 2 }
     - { n: 15, edge: LBI,  beats: 2, how: XF }
     - { n: 16, edge: RFI,  beats: 2 }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 Both partners skate the same sixteen steps. They start in reversed Kilian hold and change to

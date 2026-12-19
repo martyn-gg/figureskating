@@ -27,7 +27,13 @@ dance:
     - { n: "12", hold: "Open", lead: "RBO", follow: "RBO", beats: "4" }
     - { n: "13", lead: "LFI", follow: "LFI", beats: "2" }
     - { n: "14", lead: "RFI", follow: "RFI", beats: "2" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Foxtrot is skated on deep edges round semicircular lobes, and US Figure Skating insists it be danced with soft knees and flow, the free foot always set down close beside the skating foot. It opens in open hold with a crossed behind chassé for both, then closes up as the lead partner skates a cross-rolled three-turn and the follow partner holds a four-beat cross roll.

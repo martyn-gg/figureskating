@@ -35,7 +35,13 @@ dance:
     - { n: "22a", lead: "LFO", follow: "RFI3", beats: "1" }
     - { n: "22b", lead: "RFI-Ch", beats: "1" }
     - { n: "22c", hold: "Closed", lead: "LFO", beats: "4" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 Pairs of one-beat crossed steps on shallow curves, one crossed in front and one behind, lead into four-beat rolls on deeper curves, and during each roll the couple passes through closed hold and comes out on the other side in outside hold. The third lobe opens with a shallow crossed rocker for the lead partner.

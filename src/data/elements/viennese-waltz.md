@@ -35,7 +35,13 @@ dance:
     - { n: "22", lead: "RBO", follow: "LFO", beats: "3" }
     - { n: "23", lead: "CR-LBO", follow: "CR-RFO3", beats: "2+1" }
     - { n: "24", hold: "Closed", lead: "RFO-SwR", follow: "LBO-SwR", beats: "6" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Viennese Waltz is light and lilting, and US Figure Skating asks for strongly curved edges, soft knees, neat footwork and elegant carriage. Its progressive sequences are skated with the partners slightly offset in a partial outside hold, and their timing breaks the usual waltz count: two one-beat edges, a three-beat edge, then a one-beat cross roll. The rulebook insists this timing be kept.

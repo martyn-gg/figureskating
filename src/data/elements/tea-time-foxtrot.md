@@ -71,7 +71,13 @@ dance:
     - { n: "53", hold: "Closed to Kilian", lead: "RFO3-LBI", follow: "LBO", beats: "1+1" }
     - { n: "54", hold: "Kilian", lead: "LBO", follow: "RFO3-RBI", beats: "1" }
     - { n: "54a", lead: "RFO3-RBI", beats: "2+3" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Tea-Time Foxtrot is a smooth, travelling slow foxtrot, and US Figure Skating's picture of it is a full cup of tea balanced on the follow partner's head with not a drop spilled. It asks for an upright frame with no leaning, light contact in closed hold, slow-quick-quick timing and no break of hold, even through the twizzles.

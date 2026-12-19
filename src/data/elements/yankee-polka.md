@@ -63,7 +63,13 @@ dance:
     - { n: "50", lead: "LBI", follow: "RFI", beats: "1" }
     - { n: "51", lead: "RFI LFO-Ch", follow: "LFI OpCSt RBI", beats: "1" }
     - { n: "52", lead: "RFI", follow: "LBI", beats: "1" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Yankee Polka is bouncy and quick, with one-beat edges and very short steps on the "and" between counts, yet US Figure Skating still expects steady stroking and flow. Partners must stay close so the fast turns do not whip them apart.

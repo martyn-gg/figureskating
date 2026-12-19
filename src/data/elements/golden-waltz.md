@@ -73,6 +73,13 @@ dance:
     - { n: "46", lead: "RFI-Pr", follow: "RFI OpCSt", beats: "1" }
     - { n: "47a", hold: "Closed", lead: "LFO-RFI/LFO3", follow: "LBI", beats: "1", leadBeats: "2+0.5+0.5" }
     - { n: "47b", follow: "LBI-RBO", beats: "2" }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 U.S. Figure Skating calls the Golden Waltz a complex dance, and it was the first pattern dance

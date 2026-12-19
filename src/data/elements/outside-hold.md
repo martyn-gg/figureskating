@@ -4,7 +4,13 @@ kind: hold
 summary: "Partners face opposite ways like the closed hold, offset side by side so they pass hip to hip."
 aliases: ["tango hold", "tango position", "outside position"]
 sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.ice-dance.com/site/dance-holds/
+    note: "opposite directions, one forward and one backward, offset to one side: agrees (one source)"
 ---
 
 As in the closed hold, one partner skates forwards and the other backwards. The difference is

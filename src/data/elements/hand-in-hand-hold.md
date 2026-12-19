@@ -4,7 +4,13 @@ kind: hold
 summary: "Partners skate apart with arms extended and hands clasped, side by side or facing each other."
 aliases: ["hand in hand", "hand-in-hand position", "arm-in-arm"]
 sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.ice-dance.com/site/dance-holds/
+    note: "listed among the holds; the page's detail of the extended arms is not compared (one source)"
 ---
 
 The partners skate apart with arms extended and one pair of hands clasped. Facing the same way,

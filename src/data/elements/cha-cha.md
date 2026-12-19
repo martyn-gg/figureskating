@@ -25,7 +25,13 @@ dance:
     - { n: "12", lead: "RFO", beats: "2" }
     - { n: "13", lead: "XB-LFI", beats: "2" }
     - { n: "14", lead: "RFI-SwR", beats: "4" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Cha Cha is skated in open or Kilian position, with both partners on the same steps. US Figure Skating asks couples to show its unusual rhythm through free leg expression and upper body carriage, holding the tempo while still finding some edge depth.

@@ -43,7 +43,13 @@ dance:
     - { n: "29", lead: "CR-RFO", follow: "CR-LBO", beats: "1" }
     - { n: "30", lead: "CR-LFO", follow: "CR-RBO", beats: "1" }
     - { n: "31", lead: "CR-RFO-SwR", follow: "CR-LBO-SwR RFI", beats: "3" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Argentine Tango is a fast, travelling dance on strong edges, and US Figure Skating asks for real élan with no visible pushing. It opens in open hold with progressive and chassé sequences, then a cross behind with a change of edge on step 9 and a counter for the lead partner on step 10 bring the couple into closed hold.

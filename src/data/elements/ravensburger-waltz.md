@@ -56,7 +56,13 @@ dance:
     - { n: "39", lead: "LFO3", follow: "RBO", beats: "1+1" }
     - { n: "40", lead: "RBO", follow: "LFO3", beats: "0.5+0.5" }
     - { n: "41", lead: "LFO", follow: "RBO", beats: "3" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 US Figure Skating wants the Ravensburger Waltz to have the lilt of a Viennese Waltz: a continuous rise and fall of the knees that accents counts one and four, and a stress on the 2+1 count of many steps. It opens with three six-beat steps where the partners take turns at a lifted "Ravensburger-type" inside three against a swing roll.

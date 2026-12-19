@@ -27,7 +27,15 @@ dance:
     - { n: 14, edge: RFO, beats: 6, how: SwR }
     - { n: 15, edge: LFO, beats: 3 }
     - { n: 16, edge: RFI, beats: 3 }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+      - https://lbfsc.uplifterinc.com/sites/files/star2a-dance.pdf
+      - https://ajaxsc.uplifterinc.com/sites/files/Dutch%20Waltz.pdf
+    note: "tempo, hold and all 16 steps agree with Skate Canada's STAR 2a table, except that it marks steps 10 and 16 as progressives where the page's table does not; left as the USFS rulebook has it, flagged here"
 ---
 
 Both partners skate the same sixteen steps side by side in Kilian hold, and every edge is a

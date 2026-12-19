@@ -25,7 +25,13 @@ dance:
     - { n: "12", lead: "RBO", beats: "1" }
     - { n: "13", lead: "XF-LBI", beats: "1" }
     - { n: "14", lead: "RFI", beats: "1" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Kilian is short and fast: fourteen steps to sixteen beats, both partners on the same feet, travelling anticlockwise round an ellipse that can sit anywhere on the ice as long as it stays put once chosen. Only the two outside edges in steps 3 and 4 get two beats, and the rulebook wants them strong and unflattened.

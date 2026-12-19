@@ -35,7 +35,13 @@ dance:
     - { n: "21a", hold: "Reversed Kilian", lead: "LBO", follow: "RFO3", beats: "2+1" }
     - { n: "21b", follow: "LBO", beats: "3" }
     - { n: "22", hold: "Change sides", lead: "RFOI-SwR", follow: "RFOI-SwR", beats: "5+1" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Westminster Waltz is stately, and US Figure Skating asks for an upright stance that never breaks at the waist, with strong edges and softly flowing knees. It begins in Kilian hold, and an inside open C step on steps 5 and 6 brings both partners round individually so they finish in reversed Kilian.

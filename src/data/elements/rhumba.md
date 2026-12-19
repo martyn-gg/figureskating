@@ -27,7 +27,13 @@ dance:
     - { n: "14", lead: "RFI3", beats: "4+2" }
     - { n: "15", lead: "CR-LBO", beats: "2" }
     - { n: "16", lead: "XF-RBI", beats: "2" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Rhumba is lively yet soft, and US Figure Skating wants it skated with hidden power and control. Both partners skate the same steps in Kilian hold. Step 3 is a double change of edge, outside to inside and back to outside, with a lift of the free leg on the third beat.

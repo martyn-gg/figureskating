@@ -30,7 +30,13 @@ dance:
     - { n: "16a", lead: "LFO", follow: "LFO3", beats: "1" }
     - { n: "16b", hold: "Closed", lead: "RFI-Ch", beats: "1" }
     - { n: "17", lead: "LFO", follow: "RBO", beats: "2" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Blues asks for strong edges and deep knees from the opening cross rolls, forward for the lead partner and backward for the follow partner. On step 4 the lead partner skates a cross-rolled three-turn towards the side barrier while the follow partner crosses behind then in front, and the couple goes from outside to open hold.

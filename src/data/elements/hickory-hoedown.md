@@ -36,7 +36,13 @@ dance:
     - { n: "21b", follow: "RFI-Ch", beats: "1" }
     - { n: "22", lead: "LFO", follow: "LFO", beats: "1" }
     - { n: "23", lead: "RFI-Pr", follow: "RFI-Pr", beats: "1" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Hickory Hoedown takes its music from square dancing, and US Figure Skating wants it light, carefree and full of country-western flair. Partners choose their position for the first seventeen steps, then close up for the run round the end.

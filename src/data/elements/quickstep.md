@@ -29,7 +29,13 @@ dance:
     - { n: "16", lead: "CR-RFO", beats: "1" }
     - { n: "17", lead: "XB-LFIO", beats: "0.5+0.5" }
     - { n: "18", lead: "XF-RFI", beats: "1" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Quickstep is skated in Kilian hold from start to finish, both partners on the same steps, and US Figure Skating stresses that the couple must stay hip to hip throughout. The skating should match its fast, bright music. The pattern runs nearly the length of the rink, so the rulebook asks for a start near the midline at one end to keep the edges true.

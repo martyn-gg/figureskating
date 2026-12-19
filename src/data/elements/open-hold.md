@@ -4,7 +4,14 @@ kind: hold
 summary: "The arms of the closed hold, with both partners turned to face the way they travel."
 aliases: ["foxtrot hold", "foxtrot position", "open position"]
 sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://joomladev.skatecanada.ca/index.php/en-ca/other-categories/defined-terms/118-foxtrot-hold-or-open-hold.html
+      - https://www.ice-dance.com/site/dance-holds/
+    note: "the closed hold's arms, turned slightly away from each other so both skate the same way: agrees"
 ---
 
 The hands and arms are where they are in the closed hold: the lead's right hand on the

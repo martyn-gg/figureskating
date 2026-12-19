@@ -4,7 +4,13 @@ kind: hold
 summary: "Partners face each other, one skating forwards and one backwards, directly opposite with their shoulders parallel."
 aliases: ["closed position", "waltz hold", "waltz position"]
 sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.ice-dance.com/site/dance-holds/
+    note: "directly opposite, one forward and one backward, shoulders parallel: agrees (one source)"
 ---
 
 The partners stand directly opposite each other, so one faces the way the couple travels and

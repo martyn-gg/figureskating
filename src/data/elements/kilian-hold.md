@@ -4,7 +4,14 @@ kind: hold
 summary: "Both partners face the way they travel, the follow at the lead's right, right hands clasped at the follow's hip."
 aliases: ["kilian position"]
 sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.ice-dance.com/site/dance-holds/
+      - https://info.skatecanada.ca/index.php/en-ca/other-categories/defined-terms/133-leading-hand.html
+    note: "same way, follow to the lead's right, his right shoulder behind her left, her left arm across in front to his left hand, his right arm behind her back, right hands over her hip: agrees"
 ---
 
 Both partners face the same way and skate the same direction, the follow at the lead's right

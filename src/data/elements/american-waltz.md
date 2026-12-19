@@ -27,7 +27,13 @@ dance:
     - { n: "14", lead: "LFOSw3", follow: "RBO-SwR", beats: "3+3" }
     - { n: "15", lead: "RBO-SwR", follow: "LFOSw3", beats: "6" }
     - { n: "16", lead: "LFO-SwR", follow: "RBO-SwR", beats: "6" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The American Waltz has very few steps: every edge is held for six beats, two full bars, and each lobe of three steps mirrors the one before on the other foot. The rulebook still calls it one of the hardest dances to skate well, because of how much rotation the couple builds up.

@@ -40,7 +40,13 @@ dance:
     - { n: "26", lead: "CR-RFO", follow: "CR-RFO", beats: "1" }
     - { n: "27", lead: "CR-LFO", follow: "CR-LFO", beats: "1" }
     - { n: "28", lead: "CR-RFO-SwR", follow: "CR-RFO-SwR RFI OpCSt", beats: "3" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Paso Doble draws on bullring music, and US Figure Skating asks for strong body control and precise footwork. It opens in outside hold with a progressive and two chassés, then reaches its oddest moment: steps 8 and 9 are slip steps, skated on the flat with both blades on the ice while the free foot slides past to full extension, knees bent or straight.

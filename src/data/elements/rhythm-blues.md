@@ -27,7 +27,13 @@ dance:
     - { n: 14, edge: RFI, beats: 2, how: XB }
     - { n: 15, edge: LFO, beats: 2, opt: "may be a cross step behind, or an open stroke" }
     - { n: 16, edge: RFI, beats: 2, how: XB }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 Sixteen forward steps in Kilian hold, both partners together, at the slowest tempo of the first

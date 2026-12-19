@@ -7,7 +7,15 @@ names: {"nz": "Parallel side stop"}
 rig: hockeyStop
 prerequisites: [snowplough-stop]
 sourceUrl: https://www.nzifsa.org.nz/kiwiskate/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://ice-blog.riedellskates.com/?p=9930
+      - https://gofigureskating.com/stopping-figure-skating
+      - https://scienceinsights.org/how-to-stop-on-hockey-skates-for-beginners/
+    note: "both blades turned across the travel, the hips turning with them and the shoulders staying square to the travel, knees bent, the weight leaning back: agrees. One source has the blades a little short of a right angle, one a full right angle; the drawing has a right angle"
 ---
 
 Travelling forwards, you turn both feet sideways together, parallel, and skid to a stop. It is a fifth-level skill in Learn to Skate USA. New Zealand's KiwiSkate calls it the forward

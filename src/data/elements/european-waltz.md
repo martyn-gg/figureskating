@@ -29,7 +29,13 @@ dance:
     - { n: "16", lead: "LFO3", follow: "RBO", beats: "2+1" }
     - { n: "17", lead: "RBO", follow: "LFO3", beats: "3" }
     - { n: "18", lead: "LFO", follow: "RBO", beats: "3" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The European Waltz is a dance of steady turning. Each side lobe is three steps: the lead partner opens with a cross-rolled three-turn while the follow partner strokes onto a back outside edge, and every edge lasts three beats with the threes turned on the third count. Wider end lobes string together further three-turns and back edges.

@@ -27,7 +27,13 @@ dance:
     - { n: "12", lead: "RBO", follow: "LFO OpCSt", beats: "1" }
     - { n: "13", lead: "XF-LBI", follow: "RBO", beats: "1" }
     - { n: "14", hold: "Closed", lead: "RFI", follow: "LBI", beats: "2" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The 14 Step is a brisk march, and US Figure Skating wants it danced, with soft knees in time with the music and a strong lean to reach proper edges at pace. Along the side the couple is in closed hold, the follow partner skating backward, through two progressive sequences either side of a four-beat swing roll with matching free legs.

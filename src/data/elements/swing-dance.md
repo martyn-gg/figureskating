@@ -41,7 +41,13 @@ dance:
     - { n: 28, edge: RFI, beats: 2, opt: "may be a slide chassé" }
     - { n: 29, edge: LFO, beats: 2 }
     - { n: 30, edge: RFO, beats: 4, how: SwR }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 US Figure Skating describes the Swing Dance as teaching a relaxed change from forward to

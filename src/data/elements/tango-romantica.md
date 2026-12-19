@@ -68,7 +68,13 @@ dance:
     - { n: "47", lead: "RFI-Ch", follow: "RFI-Ch", beats: "1" }
     - { n: "48", lead: "LFO", follow: "LFO", beats: "1" }
     - { n: "49", lead: "CR-RFOI-Sw", follow: "CR-RFOI-Sw/RFI3/LBI", beats: "3+1" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 Tango Romantica is a soft, lyrical tango, though US Figure Skating still asks for deep edges to carry its mood. It opens with the "Helicopter", a double three-turn for both partners with the free leg lifted to the side, and moves through closed, outside, Kilian, reversed Kilian and open holds.

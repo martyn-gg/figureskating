@@ -63,7 +63,13 @@ dance:
     - { n: "47", lead: "RF-Lff Qlf", follow: "RF-Lff Qlf", beats: "0.5+0.5" }
     - { n: "48", lead: "LFI", follow: "LFI", beats: "2" }
     - { n: "49", lead: "RFI", follow: "RFI", beats: "2" }
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://krigorstudio.com/timing-chart-for-skaters-choice
+    note: "tempo and pattern length agree with a coach's published timing chart. The step table is not compared yet (one source so far)"
 ---
 
 The Silver Samba is a quick dance of runs, chassés and slips, and US Figure Skating lets couples add Samba character provided steps, free legs and holds stay intact. It starts in Kilian hold with two runs, each finished by a quick cross-over slip on steps 4 and 8, before the follow partner's swing three-turn takes the couple into closed hold.
