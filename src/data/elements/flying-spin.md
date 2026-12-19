@@ -6,7 +6,14 @@ aliases: ["flying entry", "flying entrance"]
 rig: flyingCamelSpin
 prerequisites: [camel-spin, sit-spin, waltz-jump]
 sourceUrl: https://www.isu.org/figure-skating-rules
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/?p=14657
+      - https://icoachskating.com/flying-camel-part-2-kim-ryan
+    note: "flying spin take-offs use the toe pick; jumping early off the edge without the pivot is the error named: agrees with the drawing, now that the rig pivots on the pick"
 ---
 
 You jump into it and land already spinning. The ISU names the spin by its landing position,

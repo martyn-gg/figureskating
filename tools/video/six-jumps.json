@@ -1,0 +1,12 @@
+{
+  "intro": { "secs": 2.5, "big": "Six jumps,<br><em>told apart</em>", "sub": "It's all in the take-off: which edge, and whether the toe pick goes in" },
+  "outro": { "secs": 3.5, "big": "Every jump, edge and turn", "sub": "Drawn from three sides, with the tracing it leaves on the ice", "url": "figureskating.guide" },
+  "scenes": [
+    { "move": "toeLoop", "name": "Toe loop", "line": "Back outside edge, toe pick" },
+    { "move": "salchow", "name": "Salchow", "line": "Back inside edge, no pick" },
+    { "move": "loop", "name": "Loop", "line": "Back outside edge, no pick" },
+    { "move": "flip", "name": "Flip", "line": "Back inside edge, toe pick" },
+    { "move": "lutz", "name": "Lutz", "line": "Back outside edge, toe pick, against the turn" },
+    { "move": "axel", "name": "Axel", "line": "Forwards take-off, one and a half turns" }
+  ]
+}

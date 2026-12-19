@@ -4489,6 +4489,7 @@ VARIANTS.crossStrokeCircles = { label: 'Direction', list: [{ id: '', name: 'Forw
   const SH = (h, z) => B(h, 30, 0, z + 42);
   const Lside = Math.sign(c0.L.n * lateral(180)[1]) * Math.abs(c0.L.n);   // the camel's free foot's side, in the body frame
   const base = { arm: [62, 4, 12] };
+  const PICK_A = 17, PICK_B = -9.2;
   const keys = [
     { ...base, t: 0, ph: 'Forward outside edge in a forward camel: the knee bent, the body forward, the right leg held back',
       hipZ: 92, hipYaw: 0, shYaw: 0, sh: SH(0, 92), L: P(8, 12, 0, -0.5), R: B(0, -70, 14, 98, { point: 24, turnout: 50 }),
@@ -4496,15 +4497,25 @@ VARIANTS.crossStrokeCircles = { label: 'Direction', list: [{ id: '', name: 'Forw
     { ...base, t: +(0.6 * b0).toFixed(5), ph: 'The knee bending deeper, the hips held back',
       hipZ: 90, hipYaw: 0, shYaw: 0, sh: SH(0, 90), L: P(9, 12, 0, -0.5), R: B(0, -66, 14, 90, { point: 24, turnout: 50 }),
       skate: 'L', edge: 'O', dir: 'F' },
-    { ...base, t: +(0.78 * b0).toFixed(5), ph: 'The kick beginning: the right leg sweeping down, long and turned out',
-      hipZ: 89, hipYaw: 3, shYaw: 3, sh: SH(3, 89), L: P(8, 11, 0, -0.5), R: B(3, -61, 15, 89 - 51, { point: 0, turnout: 55 }),
+    { ...base, t: +(0.75 * b0).toFixed(5), ph: 'The kick beginning: the right leg sweeping down, long and turned out',
+      hipZ: 89, hipYaw: 3, shYaw: 3, sh: SH(3, 89), L: P(8, 11, 0, -0.5), R: B(3, -61, 15, 89 - 51, { point: 10, turnout: 52 }),
       skate: 'L', edge: 'O', dir: 'F' },
-    { ...base, t: +(0.92 * b0).toFixed(5), ph: 'The kick: the right leg swinging through, the body still forward',
-      hipZ: 93, hipYaw: 8, shYaw: 8, sh: SH(8, 93), L: P(9, 10, 0, 1.5), R: B(8, -16, 16, 22, { point: 0, turnout: 45 }),
+    /* ONTO THE PICK — 19/12/2026. Coaches' public pages agree the edge is ridden up onto
+       the toe pick and the skater pivots there before flying; jumping straight off the
+       blade is the error they name. The heel rises within the blade's own pitch, then the
+       pick goes in, pinned where it went in, and the kick swings through over it. */
+    { ...base, t: +(0.785 * b0).toFixed(5), ph: 'Rising onto the front of the blade, the right leg sweeping down',
+      hipZ: 93, hipYaw: 5, shYaw: 5, sh: SH(5, 93), L: P(9, 11, 0.5, 3), R: B(5, -42, 15.5, 30, { point: 0, turnout: 50 }),
       skate: 'L', edge: 'O', dir: 'F' },
+    { ...base, t: +(0.82 * b0).toFixed(5), ph: 'On the toe pick: pivoting on it, the right leg swinging through',
+      hipZ: 90, hipYaw: 10, shYaw: 10, sh: SH(10, 90), L: { ...PIN(PICK_A, 11, 0, 22), dir: 'F', yaw: 0 }, R: B(10, -28, 16, 25, { point: 0, turnout: 48 }),
+      skate: null, edge: null, dir: 'F' },
+    { ...base, t: +(0.92 * b0).toFixed(5), ph: 'A quarter turn on the pick, the right leg kicking through, the body still forward',
+      hipZ: 93, hipYaw: 50, shYaw: 50, sh: SH(50, 93), L: { ...PIN(PICK_B, 9.9, 0, 30), dir: 'F', yaw: 45 }, R: B(50, -16, 16, 22, { point: 0, turnout: 45 }),
+      skate: null, edge: null, dir: 'F' },
     /* The flight, sampled every sixth of it: a key every 26 degrees of rotation, so nothing
        written in the body's frame is cut short by a straight blend across the turn. */
-    ...[0, 1, 2, 3, 4, 5].map(i => { const u = i / 6, h = 24 + 156 * u, e = u * u * (3 - 2 * u);
+    ...[0, 1, 2, 3, 4, 5].map(i => { const u = i / 6, h = 62 + 118 * u, e = u * u * (3 - 2 * u);
       const z = 100 + 48 * u * (1 - u) - 4 * u;
       return { ...base, t: +(b0 + u * (b1 - b0)).toFixed(5),
         ph: i === 0 ? 'Off the ice, the left leg beginning to rise behind' : 'Turning in the air, the left leg up behind and turned out, the body level',
@@ -4513,7 +4524,7 @@ VARIANTS.crossStrokeCircles = { label: 'Direction', list: [{ id: '', name: 'Forw
            to the camel's height behind; the right hanging long under the body for the landing */
         L: (() => { const ang = (12 + 92 * e) * Math.PI / 180, r = 82 - 6 * e;
           return B(h, -r * Math.sin(ang), -10 + (Lside + 10) * e, +(z - r * Math.cos(ang)).toFixed(1),
-            { point: +(24 * Math.max(0, (e - 0.5) / 0.5)).toFixed(1), turnout: +(36 + 24 * e).toFixed(1) }); })(),
+            { point: +(24 * Math.max(0, (e - 0.5) / 0.5)).toFixed(1), turnout: +(18 + 42 * e).toFixed(1) }); })(),
         R: B(h, 6, 14, +(z - 80).toFixed(1), { turnout: +(40 * (1 - e)).toFixed(1) }),
         skate: null, edge: null, dir: 'F' }; }),
     { ...copyKey(c0), t: +b1.toFixed(5), ph: 'Landing on the right back outside edge, the left leg still up',
