@@ -26,9 +26,11 @@ verified:
 
 1. **Read the page and its rig first.** Render frames (tools/frame-svg.mjs with `--body`) at the
    moments the sources talk about: the takeoff, the turn, the push.
-2. **Find at least one coach's public material for the element**: a teaching video page,
-   a club's technique handout, a governing body's description. Forums count only as a pointer to
-   something better. Two sources where they exist.
+2. **Find two independent sources that confirm the page**: a coach's teaching video page, a
+   club's technique handout, a governing body's description. Two that agree with the page is
+   the aim (Martyn, 19/12/2026): it narrows what a coach has to check when the page is
+   verified for real. One is the minimum for a tag; a page with one is listed by softcheck.mjs
+   as wanting a second. Forums count only as a pointer to something better.
 3. **Compare the mechanics**: edges, which foot, where the free leg goes, the timing, the
    body's rotation, the faults coaches name. Write down what agrees and what does not.
 4. **Fix what differs**, in the rig or the text, and run the checkers on it. A fix that a
@@ -56,5 +58,8 @@ its parts) need their own source; its parts are checked on their own pages.
 - The open coach questions: the pick foot is not pointed to the boot's limit (coaches teach
   it turned out, not straight down), so `pitch` stays authored. The snowplough's inward shin
   lean is the blades on their inside edges, as taught; shin.mjs measures against a level boot,
-  which is a model question left as it is. The T-stop's hip placement is still a coach's
-  question.
+  which is a model question left as it is.
+- T-stop: Martyn, the braking blade's hip slightly behind, neither in line nor flat, which is
+  the rig's 35°. The shoulders had turned with the hips; the sources keep them square to the
+  line of travel, and now they are. How far behind the gliding blade the hip sits is still
+  open.

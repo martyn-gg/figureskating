@@ -34,11 +34,13 @@ for (const r of rows) {
 const rank = r => { const i = ORDER.indexOf(r.kind); return (i < 0 ? ORDER.length : i) + (r.kind === 'drill' ? 1 : 0); };
 const todo = rows.filter(r => !r.soft && !r.checked).sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id));
 const done = rows.filter(r => r.soft);
-console.log(`${rows.length} pages: ${done.length} soft-checked, ${rows.filter(r => r.checked).length} checked by a coach, ${todo.length} to do`);
+const one = done.filter(r => r.sources < 2);
+console.log(`${rows.length} pages: ${done.length} soft-checked (${one.length} with one source, wanting a second), ${rows.filter(r => r.checked).length} checked by a coach, ${todo.length} to do`);
 const byKind = {};
 for (const r of todo) byKind[r.kind] = (byKind[r.kind] ?? 0) + 1;
 console.log('to do by kind: ' + Object.entries(byKind).map(([k, n]) => `${k} ${n}`).join(', '));
 const show = process.argv.includes('--all') ? todo : todo.slice(0, 20);
 console.log(`\nnext ${show.length}:`);
 for (const r of show) console.log(`  ${r.id.padEnd(48)} ${r.kind.padEnd(9)} ${r.rig ?? '(no rig)'}`);
+if (one.length) console.log(`\none source so far: ${one.map(r => r.id).join(', ')}`);
 process.exit(bad ? 1 : 0);

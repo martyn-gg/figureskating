@@ -6,7 +6,15 @@ aliases: ["T stop"]
 rig: tStop
 prerequisites: [one-foot-glide]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.usfigureskating.org/sites/default/files/media-files/Basic%20Techniques.pdf
+      - https://ice-blog.riedellskates.com/?p=9930
+      - https://icoachskating.com/?p=7318
+    note: "outside edge, stopping foot drawn into the heel, weight shifting back onto it; shoulders now square to the line (were turned with the hips); the braking hip slightly behind, neither in line nor flat (Martyn)"
 ---
 
 You glide on one foot, place the free foot behind it at right angles, in a T, and press it down

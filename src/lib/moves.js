@@ -1394,6 +1394,12 @@ export const MOVES = {
      gliding blade, which is where a braking skater's weight goes (a stop pushes the
      feet ahead of the body), but how far is a coach's question; Verified: NO.
 
+     THE HIPS AND THE SHOULDERS — 19/12/2026. Martyn: the hip of the braking blade is
+     slightly behind, neither in line nor flat, which is the thirty-five degrees the sweep
+     found. Learn to Skate USA's own description keeps the shoulders square to the line of
+     travel, and they were turned with the hips, forty degrees: they are now square, a few
+     degrees round, so the shoulders hold against the opened hips.
+
      Held rather than animated, like the other probes: a stop is a loss of speed and
      the path runs at one. This is the braking instant. */
   tStop: {
@@ -1403,11 +1409,11 @@ export const MOVES = {
           {kind:'arc', foot:'R', edge:'O', dir:'F', sweep:1, span:0.25}],
     radius:400, duration:3.0,
     keys:[
-      {t:0.00, ph:'The trailing blade set down across the glide', hipZ:88, hipYaw:35, shYaw:40,
+      {t:0.00, ph:'The trailing blade set down across the glide', hipZ:88, hipYaw:35, shYaw:4,
        sh:P(-2,0,141), R:P(12,-20,0,-0.5), L:SKID(-22,-20,0,90,'O'), skate:'R', edge:'O', dir:'F'},
-      {t:0.45, ph:'Weight easing onto it, the outside edge shaving', hipZ:88, hipYaw:35, shYaw:42,
+      {t:0.45, ph:'Weight easing onto it, the outside edge shaving', hipZ:88, hipYaw:35, shYaw:5,
        sh:P(-2,0,141), R:P(12,-20,0,-0.5), L:SKID(-22,-20,0,90,'O'), skate:'R', edge:'O', dir:'F'},
-      {t:1.00, ph:'Held: the glide holding its line, the trailing blade scraping', hipZ:88, hipYaw:35, shYaw:44,
+      {t:1.00, ph:'Held: the glide holding its line, the trailing blade scraping', hipZ:88, hipYaw:35, shYaw:6,
        sh:P(-2,0,141), R:P(12,-20,0,-0.5), L:SKID(-22,-20,0,90,'O'), skate:'R', edge:'O', dir:'F'},
     ]},
 
