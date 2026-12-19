@@ -5623,6 +5623,46 @@ const THREE_STEP = 72;
   m.note = 'LFO three LBI · step forward to RFO · RFO three RBI';
   MOVES.threesAtTheTop = m;
 }
+/* JUMP INTO BACK SPIN — 19/12/2026 (src/data/drills/jump-into-back-spin.md). An Axel landed on
+   RBO and straight into the back spin, no run-out between: the Axel up to the end of its
+   landing edge (its deepest landing key held to that boundary), then the back spin from
+   where its back outside edge starts to tighten onto the axis. Verified against a coach: NO. */
+{
+  const A0 = MOVES.axel, b = boundsOf(A0)[3];
+  /* The landing's deepest key held to the boundary: the knee absorbs and stays down into the
+     spin's entry edge. */
+  const deep = [...A0.keys].reverse().find(k => k.t < b - 1e-6);
+  const land = { ...copyKey(deep), t: b, ph: 'Landed on the back outside edge, the knee down, into the spin' };
+  const A1 = sliceMove({ ...A0, keys: [...A0.keys.filter(k => k.t < b - 1e-6), land, ...A0.keys.filter(k => k.t > b + 1e-6)] }, 0, 3);
+  /* The landing edge turns at about 50° a second and the spin's entry edge at about 250, so
+     a quarter of a second between them at 150 (continuity.mjs, the rate of turn), the knee
+     still down. */
+  const BR = 0.25, D1 = A1.duration + BR;
+  const A = { ...A1, duration: D1,
+    path: [...A1.path, { kind: 'arc', foot: 'R', edge: 'O', dir: 'B', sweep: 150 * BR, span: BR, radius: 120 }],
+    keys: [...A1.keys.map(k => ({ ...copyKey(k), t: +(k.t * A1.duration / D1).toFixed(5) })),
+           { ...copyKey(land), t: 1, ph: 'The edge tightening into the spin' }] };
+  /* The spin's first key a little way into its edge (withEntry's numeric keep), so the turn of
+     the body picks up over the edge rather than at the join (continuity.mjs, the rate of turn). */
+  const m = withEntry(A, sliceMove(MOVES.backSpin, 4), 'Jump into back spin', 'Axel · RBO landing · straight into the back spin', {}, 0.08);
+  delete m.entrance;
+  MOVES.jumpIntoBackSpin = m;
+}
+/* JUMP REPEAT PATTERNS — 19/12/2026 (src/data/drills/jump-repeat-patterns.md). Once round the
+   chart with the toe loop: LFO three to LBI, the back crossover's under-push onto RBO
+   (rboCrossover, segment 3), the toe loop from its back outside edge, the landing, the step
+   forward onto LFO (the back outside mohawk) and the cross roll onto RFO. Verified against a
+   coach: NO. */
+{
+  const secs = M => ({ ...M, path: secsPath(M) });
+  const parts = [secs(MOVES.threeTurn), sliceMove(MOVES.rboCrossover, 3, 4), sliceMove(MOVES.toeLoop, 2),
+    secs(MOVES.rboMohawk), secs(MOVES.lfoCrossroll)];
+  const m = parts.slice(0, -1).reduceRight((core, entry) => withEntry(entry, core, '', ''), parts[parts.length - 1]);
+  delete m.entrance;
+  m.name = 'Jump repeat patterns';
+  m.note = 'LFO three LBI · back crossover to RBO · toe loop · RBO landing · step forward to LFO · cross roll to RFO';
+  MOVES.jumpRepeatPatterns = m;
+}
 /* Where a move's entrance ends and its exit begins, as fractions of its clock. */
 export const phasesOf = (id) => {
   const m = MOVES[id]; if (!m) return null;

@@ -167,20 +167,25 @@ Then, the same afternoon:
 - **Forward power threes**: the three and the spin entrance's crossover and step forward,
   twice round.
 
+Then, from 13:00:
+
+- **Back inside mohawks and choctaws** (4). The step key is written in the stepped line's
+  frame; the departing foot is now mirrored in its own line's frame (moves.js, retarget).
+- **The held-back clusters** (48) and the bracket-cross rolls (4). lean.mjs now skips a
+  three's apex frame and turnout.mjs widens its apex skip to two frames, where a turn joined
+  into a longer run was sampled at points its own page never reaches; the check on the ice
+  still holds every turn's grip.
+- **Drills**: five-step mohawk (Learn to Skate USA's chart; the cross behind is the back
+  crossover's own LBI-RBO-LBI), three turns at the top (unhopped), jump into back spin (an
+  Axel into the spin's tightening edge, with a quarter-second edge between to carry the rate
+  of turn), and jump repeat patterns (once round, with the toe loop).
+
 Still left:
 
-- **Back inside mohawks (2) and back inside choctaws (2).** Retargeting the step forward onto
-  an inside entry puts the blade on the wrong side of the lobe at the step (lean.mjs, t=0.34);
-  the step needs authoring for that entry.
-- **Six cluster kinds held back** (moves.js, TURN COMBINATIONS): counter-mohawk,
-  rocker-counter-double twizzle, three-coe-double twizzle, choctaw-three-rocker, double
-  three-mohawk and counter-2½ twizzle. Joined, each reads one frame off at a join (lean.mjs
-  by about a millimetre, or turnout.mjs ALONG by a few degrees) where the turns alone pass.
-  Plus the clusters that need a back inside mohawk or choctaw.
-- **The Lutz entrance's mohawk** still uses the October angled step.
-- **Drills:** the five-step mohawk and three turns at the top need steps not yet drawn (a
-  cross behind onto a back inside edge; a back inside choctaw); jump into back spin and jump
-  repeat patterns need a jump joined to a spin or a step.
+- **The Lutz entrance's mohawk** still uses the October angled step (Martyn's call).
+- **The hopped three turn** in three turns at the top: a hop on one foot with a half turn.
+- **Undrawn by design**: edge warm-up, Russian stroking, perimeter stroking, change-of-edge
+  pull diagonals, cross-stroke circles, power pull lengths.
 - None of 19/12's moves is coach-checked.
 
 English Style waits: it is no longer practised (Martyn, 18/12/2026). Still undrawn by design:

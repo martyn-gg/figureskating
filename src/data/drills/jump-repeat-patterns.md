@@ -6,7 +6,7 @@ pattern: circle
 sequence: Forward three on a circle · back crossover · jump · landing · step forward · cross roll · again
 trains: [toe-loop, salchow]
 uses: [lfo-crossroll]
-notDrawn: the step forward off a landing and the cross roll after it are not joined to a jump in the body frame yet.
+rig: jumpRepeatPatterns
 variants: For the Salchow, one coach adds a held back inside edge before the take-off, to prove the edge is under control before jumping.
 sources: 2
 verified: {checked: false}

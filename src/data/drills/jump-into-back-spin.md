@@ -7,7 +7,7 @@ pattern: circle
 sequence: LFO take-off · land on RBO with the feet crossed · back spin
 trains: [axel, back-spin]
 uses: [waltz-jump]
-notDrawn: the body frame cannot yet land a jump straight into a spin.
+rig: jumpIntoBackSpin
 sources: 3
 verified: {checked: false}
 ---
