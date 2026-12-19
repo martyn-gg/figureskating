@@ -5574,6 +5574,20 @@ const THREE_STEP = 72;
     }
 }
 /* END TURN COMBINATIONS */
+/* FORWARD POWER THREES — 19/12/2026 (src/data/drills/forward-power-threes.md). LFO three
+   to LBI, a back crossover onto RBO and a step forward onto LFO, twice round one circle, as
+   the drill's chart has it. Every piece is drawn already: the three is threeTurn, and the
+   last under-push, the held RBO and the step forward are the spin entrance's
+   (rboCrossoverLfo), the coach-checked step. Verified against a coach: NO. */
+{
+  const T = { ...MOVES.threeTurn, path: secsPath(MOVES.threeTurn) };
+  const S = ENTRANCES.rboCrossoverLfo, nS = S.path.length, XS = sliceMove(S, nS - 4, nS);
+  const m = [T, XS, T].reduceRight((core, entry) => withEntry(entry, core, '', ''), XS);
+  delete m.entrance;
+  m.name = 'Forward power three turns';
+  m.note = 'LFO three LBI · back crossover to RBO · step forward to LFO · three · crossover · step forward';
+  MOVES.forwardPowerThrees = m;
+}
 /* Where a move's entrance ends and its exit begins, as fractions of its clock. */
 export const phasesOf = (id) => {
   const m = MOVES[id]; if (!m) return null;

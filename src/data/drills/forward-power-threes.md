@@ -18,7 +18,7 @@ trace:
   - {kind: arc, foot: L, edge: O, dir: F, sweep: 10, turn: three}
   - {kind: arc, foot: L, edge: I, dir: B, sweep: 60}
   - {kind: arc, foot: R, edge: O, dir: B, sweep: 60}
-notDrawn: the change of foot onto a new lobe, which the body frame is gaining next.
+rig: forwardPowerThrees
 variants: 'Coaches differ after the three: some take a full back crossover, others shift onto the inside edge of the other foot with a short push underneath.'
 sources: 5
 verified: {checked: false}
