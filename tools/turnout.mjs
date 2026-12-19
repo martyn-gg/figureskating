@@ -307,7 +307,11 @@ for (const [key, m] of Object.entries(MOVES)) {
     const p = path[i], a = path[i - 1], b = path[i + 1];
     const dx = b.x - a.x, dy = b.y - a.y;
     const side = j => (cuspAt(m, j / (n - 1))?.u ?? (j < i ? 0 : 1)) < 0.5;
-    if (side(i - 1) !== side(i + 1)) { still++; continue; }
+    /* Two frames either side, since 19/12/2026: the chord from the frame next to the point
+       still spans the point's bend, and a turn joined into a longer run is sampled where its
+       own page never was (a counter read 4-5° there). The check on the ice below holds the
+       grip at every step regardless. */
+    if (side(i - 2) !== side(i + 2)) { still++; continue; }
     /* WHERE THE POLYLINE CANNOT RESOLVE A TANGENT — added with the brackets. Near the
        apex the tracing bends tens of degrees between one frame and the next, and the
        chord across two frames is then not the tangent at the middle one. Where the

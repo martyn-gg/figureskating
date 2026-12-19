@@ -2,6 +2,7 @@
 name: Right backward inside counter-mohawk
 kind: combination
 summary: "RBI → RFI → LBI: 2 turns on two feet."
+rig: rbiCounterMohawk
 entry: { foot: R, edge: I, dir: B }
 turns: [counter, mohawk]
 prerequisites: [rbi-counter, rfi-mohawk]

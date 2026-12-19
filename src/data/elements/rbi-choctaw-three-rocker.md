@@ -2,6 +2,7 @@
 name: Right backward inside choctaw-three-rocker
 kind: combination
 summary: "RBI → LFO → LBI → LFI: 3 turns on two feet."
+rig: rbiChoctawThreeRocker
 entry: { foot: R, edge: I, dir: B }
 turns: [choctaw, three, rocker]
 prerequisites: [rbi-choctaw, lfo-three, lbi-rocker]

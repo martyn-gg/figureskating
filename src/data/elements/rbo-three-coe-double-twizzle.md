@@ -2,6 +2,7 @@
 name: Right backward outside 3-turn-change of edge-double twizzle
 kind: combination
 summary: "RBO → RFI → RFO → RFO: 3 elements on one foot."
+rig: rboThreeCoeDoubleTwizzle
 entry: { foot: R, edge: O, dir: B }
 turns: [three, coe, twizzle2]
 prerequisites: [rbo-three, rfi-coe, rfo-double-twizzle]

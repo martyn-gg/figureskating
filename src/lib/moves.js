@@ -5012,6 +5012,9 @@ const STEP_ANGLE = -72;
   const flipE = e => (e === 'O' ? 'I' : 'O');
   const retarget = (M, eIn, eOut, name, note) => {
     const S0 = M.path[0].foot, want = f => (f === S0 ? eIn : eOut);
+    const src = { [S0]: M.path[0].edge, [S0 === 'L' ? 'R' : 'L']: M.path[M.path.length - 1].edge };
+    const bnd = boundsOf(M);
+    const stepAt = t => { const i = M.path.findIndex((g, j) => g.step && Math.abs(bnd[j] - t) < 1e-4); return i < 0 ? 0 : M.path[i].step; };
     const path = M.path.map(g => g.foot ? { ...g, edge: want(g.foot) } : g);
     const keys = M.keys.map(k => {
       const o = copyKey(k);
@@ -5022,6 +5025,16 @@ const STEP_ANGLE = -72;
         const s = (both ? -1 : -2) * (k[k.skate]?.n ?? 0);
         for (const f of ['L', 'R']) if (o[f]) o[f] = { ...o[f], n: +(o[f].n + s).toFixed(1) };
         o.edge = want(k.skate);
+      }
+      /* A blade still down that is not the reference (the old foot at the step, leaving):
+         onto its other edge it is mirrored about the hip on its own, as the reference is
+         above, or it slides across the hip in the frames before the step (lean.mjs). */
+      /* At a step key the coordinates are the stepped line's, turned from the old line by
+         the step; the old foot is mirrored in its own line's frame, not this one. */
+      if (k.skate !== S0 && k[S0] && onIceOf(k, S0) && src[S0] !== want(S0)) {
+        const st = stepAt(k.t), th = -st * Math.PI / 180, c = Math.cos(th), sn = Math.sin(th), q = k[S0];
+        const ot = q.t * c - q.n * sn, on = -(q.t * sn + q.n * c);
+        o[S0] = { ...o[S0], t: +(ot * c + on * sn).toFixed(2), n: +(-ot * sn + on * c).toFixed(2) };
       }
       for (const f of ['L', 'R']) if (o[f] && o[f].edge) o[f] = { ...o[f], edge: want(f) };
       return o;
@@ -5052,12 +5065,8 @@ const STEP_ANGLE = -72;
     if (back) MOVES[`${fd}iMohawk`] = retarget(M, 'I', 'I', `${W[f]} backward inside mohawk`,
       `Back inside mohawk · ${f}BI to the other foot FI, on one lobe`);
   }
-  /* The back inside choctaws and mohawks are left out for now. Onto an inside entry edge the
-     step forward's last key before the step reads its blade on the wrong side of the lobe
-     (lean.mjs, t=0.34): the step key is written in the stepped line's frame, so moving feet
-     straight across there is not the mirror it is elsewhere. Needs the step re-authored for
-     an inside entry rather than retargeted. */
-  for (const f of ['l', 'r']) { delete MOVES[`${f}biChoctaw`]; delete MOVES[`${f}biMohawk`]; }
+  /* The back inside ones (19/12/2026, afternoon): retargeted like the rest once the old foot
+     at the step is mirrored in its own line's frame (above). */
 }
 /* END CHOCTAWS */
 /* KORI ADE'S LUTZ ENTRANCE — 06/10/2026, Session 36, as Martyn chose on 05/10: back
@@ -5551,11 +5560,6 @@ const THREE_STEP = 72;
   const camel = k => k.replace(/-(\w)/g, (_, c) => c.toUpperCase());
   for (const f of ['L', 'R']) for (const d of ['F', 'B']) for (const e of ['O', 'I'])
     for (const [ck, cl] of Object.entries(CLUSTERS)) {
-      /* Held back: joined, these six read one frame off at a join (lean.mjs by a millimetre
-         at a three's rise, turnout.mjs ALONG by a few degrees at a counter or a twizzle),
-         where the turns on their own pages pass. Each needs its join looked at. */
-      if (['counter-mohawk', 'rocker-counter-double-twizzle', 'three-coe-double-twizzle',
-           'choctaw-three-rocker', 'double-three-mohawk', 'counter-two-and-a-half-twizzle'].includes(ck)) continue;
       let st = { foot: f, edge: e, dir: d };
       const ids = [];
       for (const t of cl.turns) { ids.push(idOf(st, t)); st = exitState(st, t); }

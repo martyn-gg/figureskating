@@ -2,6 +2,7 @@
 name: Right forward inside counter-2½ twizzle
 kind: combination
 summary: "RFI → RBI → RFO: 2 elements on one foot."
+rig: rfiCounterTwoAndAHalfTwizzle
 entry: { foot: R, edge: I, dir: F }
 turns: [counter, twizzle25]
 prerequisites: [rfi-counter, rbi-two-and-a-half-twizzle]

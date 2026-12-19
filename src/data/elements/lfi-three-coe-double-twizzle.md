@@ -2,6 +2,7 @@
 name: Left forward inside 3-turn-change of edge-double twizzle
 kind: combination
 summary: "LFI → LBO → LBI → LBI: 3 elements on one foot."
+rig: lfiThreeCoeDoubleTwizzle
 entry: { foot: L, edge: I, dir: F }
 turns: [three, coe, twizzle2]
 prerequisites: [lfi-three, lbo-coe, lbi-double-twizzle]

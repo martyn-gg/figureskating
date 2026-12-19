@@ -2,6 +2,7 @@
 name: Left forward inside counter-2½ twizzle
 kind: combination
 summary: "LFI → LBI → LFO: 2 elements on one foot."
+rig: lfiCounterTwoAndAHalfTwizzle
 entry: { foot: L, edge: I, dir: F }
 turns: [counter, twizzle25]
 prerequisites: [lfi-counter, lbi-two-and-a-half-twizzle]

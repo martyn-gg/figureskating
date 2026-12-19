@@ -2,6 +2,7 @@
 name: Right forward outside double three-mohawk
 kind: combination
 summary: "RFO → RBI → RFO → LBO: 3 turns on two feet."
+rig: rfoDoubleThreeMohawk
 entry: { foot: R, edge: O, dir: F }
 turns: [three, three, mohawk]
 prerequisites: [rfo-three, rbi-three, rfo-mohawk]

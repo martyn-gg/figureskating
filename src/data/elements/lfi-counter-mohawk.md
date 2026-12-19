@@ -2,6 +2,7 @@
 name: Left forward inside counter-mohawk
 kind: combination
 summary: "LFI → LBI → RFI: 2 turns on two feet."
+rig: lfiCounterMohawk
 entry: { foot: L, edge: I, dir: F }
 turns: [counter, mohawk]
 prerequisites: [lfi-counter, lbi-mohawk]

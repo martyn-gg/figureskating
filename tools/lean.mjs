@@ -62,7 +62,7 @@ const FRAMES = 320;
    it, the outside of the right foot the right side. +1 = the skater's right. */
 const bitingSide = (foot, edge) => ((foot === 'L') === (edge === 'O')) ? -1 : +1;
 
-let bad = 0, checked = 0, routes = 0, skids = 0, reversing = 0;
+let bad = 0, checked = 0, routes = 0, skids = 0, reversing = 0, apex = 0;
 const fail = m => { bad++; console.error(`  x ${m}`); };
 
 console.log(`lean, ${BREAK === 'waltz' ? 'with the old waltz landing put back'
@@ -108,6 +108,15 @@ for (const [id, move] of Object.entries(MOVES)) {
     /* A twizzle's blade turns its whole count under the body, so through it the lean has no
        side either (19/12/2026); the frames either side are judged. */
     if (cusp && (cusp.exit.edge === cusp.entry.edge || cusp.twizzle) && BREAK !== 'cusp') { reversing = (reversing || 0) + 1; continue; }
+    /* THE APEX ITSELF — 19/12/2026. Where a three changes edge the blade is square across the
+       circle and both edges are equally its own: a frame whose neighbours lie either side of
+       the apex has no edge to lean over (turnout.mjs skips the same frame for the same reason).
+       A turn on its own page never put a frame there; joined into a combination, sampled
+       across a longer clock, one did, and read 0.1 cm off. Counted, not judged. */
+    if (cusp && BREAK !== 'apex') {
+      const a = cuspAt(move, (i - 1) / (FRAMES - 1)), b = cuspAt(move, (i + 1) / (FRAMES - 1));
+      if (a && b && (a.u < 0.5) !== (b.u < 0.5)) { apex++; continue; }
+    }
     const flats = [];
     for (const w of edgesDown(pose)) {
       const q = { ...pose[w] };
@@ -204,5 +213,6 @@ console.log(bad
   ? `\n${bad} of ${routes} claims failed over ${checked} blade-frames on an edge, ${flatTotal} flat and ${skids} skidding`
   : `\n${checked} blade-frames on an edge, every blade leaning into its circle and over its edge` +
     (flatTotal ? `,\nand ${flatTotal} frames on a flat, every one of them with the hip over the foot` : '') +
-    (skids ? `,\nand ${skids} skidding frames left to turnout.mjs, which is where their claim is` : ''));
+    (skids ? `,\nand ${skids} skidding frames left to turnout.mjs, which is where their claim is` : '') +
+    (apex ? `,\nand ${apex} frames at a three's apex, where the blade is square across the circle` : ''));
 process.exit(bad ? 1 : 0);

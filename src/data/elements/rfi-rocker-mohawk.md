@@ -2,6 +2,7 @@
 name: Right forward inside rocker-mohawk
 kind: combination
 summary: "RFI → RBI → LFI: 2 turns on two feet."
+rig: rfiRockerMohawk
 entry: { foot: R, edge: I, dir: F }
 turns: [rocker, mohawk]
 prerequisites: [rfi-rocker, rbi-mohawk]

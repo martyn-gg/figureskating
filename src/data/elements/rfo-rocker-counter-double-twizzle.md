@@ -2,6 +2,7 @@
 name: Right forward outside rocker-counter-double twizzle
 kind: combination
 summary: "RFO → RBO → RFO → RFO, back where it started: 3 elements on one foot."
+rig: rfoRockerCounterDoubleTwizzle
 entry: { foot: R, edge: O, dir: F }
 turns: [rocker, counter, twizzle2]
 prerequisites: [rfo-rocker, rbo-counter, rfo-double-twizzle]
