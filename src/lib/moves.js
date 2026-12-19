@@ -5140,6 +5140,29 @@ const STEP_ANGLE = -72;
         L: P(-3, -16, 0, -0.5), R: P(20, -8, 18, 0, NEUTRAL) },
       { ...lz, t: 1 },
     ] };
+  /* THE MOHAWK CORRECTED — 19/12/2026, Martyn agreeing. The October reading made Kori Ade's
+     "right forward mohawk" an outside one, straight onto the take-off edge, and no source has
+     that. Every coach's Lutz entrance found uses a forward INSIDE mohawk: Ade's traditional
+     pattern is a forward inside edge and a forward inside mohawk, with no switch to a back
+     inside edge on the preparation; Sheila Thelen gives the forward inside mohawk followed by
+     a push back to the back outside take-off edge. So, after the crossovers and the step
+     forward onto LFO (unchanged): a change of edge onto LFI, the LFI mohawk onto RBI, and the
+     RBI push back onto LBO, into the Lutz's long edge. Every piece is drawn on its own page.
+     The October run above is kept in the file and no longer used. */
+  {
+    /* The three pieces are drawn on their pages on practice circles of a metre or so; here they
+       sweep into the corner on one wide curve (their lengths, and so their timing, unchanged),
+       as the waltz eight puts its pieces on one circle. */
+    const RW = 400, S = ENTRANCES.rboCrossoverLfo;
+    const wide = M => ({ ...M, path: secsPath(M).map(g => g.kind === 'arc'
+      ? { ...g, sweep: g.sweep * (g.radius ?? M.radius) / RW, radius: RW } : g) });
+    const parts = [S, wide(MOVES.lfoCoe), wide(MOVES.lfiMohawk), wide(MOVES.rbiPushback)];
+    const r = parts.slice(0, -1).reduceRight((core, entry) => withEntry(entry, core, '', ''), parts[parts.length - 1]);
+    delete r.entrance;
+    r.name = 'Backward crossovers, a step forward, a forward inside mohawk and a push back onto the back outside edge';
+    r.borrows = { ...S.borrows, to: S.borrows.to * S.duration / r.duration };
+    ENTRANCES.rboCrossoverLutz = r;
+  }
   const run = ENTRANCES.rboCrossoverLutz, name = 'Backward crossovers and a mohawk';
   ENTRIES.lutz = { join: 0, list: [{ id: 'edge', name: 'Long back outside edge' },
     { id: 'crossovers', name, from: ['rboCrossoverLutz', run.path.length] }] };

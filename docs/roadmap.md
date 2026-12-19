@@ -180,13 +180,26 @@ Then, from 13:00:
   Axel into the spin's tightening edge, with a quarter-second edge between to carry the rate
   of turn), and jump repeat patterns (once round, with the toe loop).
 
-Still left:
+Then, at Martyn's go-ahead after checking coaches' material:
 
-- **The Lutz entrance's mohawk** still uses the October angled step (Martyn's call).
-- **The hopped three turn** in three turns at the top: a hop on one foot with a half turn.
+- **The Lutz entrance's mohawk corrected.** October read Kori Ade's "right forward mohawk" as
+  an outside one; every coach's Lutz entrance found uses a forward inside mohawk (Ade's
+  traditional pattern; Sheila Thelen's mohawk and push back to the back outside take-off edge).
+  Now: crossovers, step forward onto LFO, change of edge onto LFI, the LFI mohawk onto RBI and
+  the push back onto LBO, swept on one wide curve into the Lutz's long edge. Changes the Lutz
+  and double Lutz from crossovers.
+- **The hop around** in three turns at the top (Chris Conte: hop at the cusp, heel to toe, the
+  free leg to the side; lands on the three's own edge). The drill's "hopped three turn" was
+  not a coaches' name; it is "hop around" now.
+
+Still left, none of it drawing work that needs a rig change:
+
 - **Undrawn by design**: edge warm-up, Russian stroking, perimeter stroking, change-of-edge
   pull diagonals, cross-stroke circles, power pull lengths.
-- None of 19/12's moves is coach-checked.
+- **Coach review** of the 19/12 moves; the derived ones first (outside mohawks, choctaws, the
+  steps onto the other foot, twizzles, the hop around).
+- From earlier lists: the 'Tano and Rippon as an arm variant on the Lutz page; a smoother arch;
+  drawn.mjs requiring tracing-only pages to say so.
 
 English Style waits: it is no longer practised (Martyn, 18/12/2026). Still undrawn by design:
 the choreographic spin and sequences (no one pose) and the lifts, twists and throws (parked
