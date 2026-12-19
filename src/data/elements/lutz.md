@@ -20,3 +20,7 @@ It is also why it goes wrong. Every other jump shares its takeoff edge with anot
 the Lutz has that edge to itself. Let the shoulders come round early and the edge rolls from
 outside to inside, at which point you have jumped a flip and called it a Lutz. The fault is
 visible long before the takeoff, in the shoulder line.
+
+The drawing's second row of buttons shows two arm variations: the 'Tano, one arm held over
+the head through the air, and the Rippon, both. The arms go up as the skater leaves the ice
+and come down as the blade touches; the edge and the pick are unchanged.

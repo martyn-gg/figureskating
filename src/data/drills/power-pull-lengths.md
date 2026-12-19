@@ -20,7 +20,7 @@ trace:
   - {kind: arc, foot: R, edge: O, dir: F, sweep: 80}
   - {kind: arc, foot: R, edge: I, dir: F, sweep: 80}
   - {kind: arc, foot: R, edge: O, dir: F, sweep: 40}
-notDrawn: the pulls are drawn on their own page; the crossover between feet is not.
+rig: powerPullLengths
 sources: 5
 verified: {checked: false}
 ---

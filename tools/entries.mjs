@@ -31,7 +31,7 @@
    (Session 35: the counts read 7 against 6 built until the loop's crossovers made them 8.)
 
        node tools/entries.mjs [--break=edge|facing|splice|stale] */
-import { MOVES, ENTRIES, ENTRANCES, CORES, sliceMove, withEntry, boundsOf } from '../src/lib/moves.js';
+import { MOVES, ENTRIES, ENTRANCES, CORES, ARMS, entrancesOf, sliceMove, withEntry, boundsOf } from '../src/lib/moves.js';
 import { readFile, readdir } from 'node:fs/promises';
 
 const BREAK = (/--break=(\w+)/.exec(process.argv.join(' ')) || [])[1];
@@ -63,9 +63,18 @@ for (const [id, E] of Object.entries(ENTRIES)) {
 /* And the other way: nothing in MOVES calls itself an entrance that ENTRIES does not name,
    since rig-names.mjs lets an `@` move borrow its element's page. */
 for (const key of Object.keys(MOVES).filter(k => k.includes('@'))) {
-  const [id, v] = key.split('@');
+  const [id, v] = key.replace(/~\w+$/, '').split('@');
   ok(ENTRIES[id]?.list.some(x => x.id === v), `${key} is in MOVES and ENTRIES does not name it`);
 }
+
+/* An arm variation (`<move>~<arms>`, 19/12/2026) is named in ARMS for its jump, and every
+   entrance of that jump has each one, so the two rows of buttons always land on a move. */
+for (const key of Object.keys(MOVES).filter(k => k.includes('~'))) {
+  const [move, a] = key.split('~'), id = move.split('@')[0];
+  ok(ARMS[id]?.some(x => x.id === a), `${key} is in MOVES and ARMS does not name it`);
+}
+for (const [id, list] of Object.entries(ARMS)) for (const e of entrancesOf(id)) for (const a of list)
+  ok(!a.id || MOVES[`${e.move}~${a.id}`], `${e.move}~${a.id} is offered and not built`);
 
 console.log('2. every built entrance arrives where its core starts');
 let variants = 0;

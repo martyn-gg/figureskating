@@ -333,11 +333,13 @@ for (const id of Object.keys(MOVES)) {
     const at = MOVES[id]?.entrance?.at ?? 0, on = x => at + x * (1 - at);
     /* And an entrance borrowed from another move (loop@crossovers, Session 35) brings that
        move's declarations with it, onto [0, at] of this clock: the same lift, drawn again. */
-    const [base, vid] = id.split('@'), from = vid && ENTRIES[base]?.list.find(v => v.id === vid)?.from;
+    /* An arm variation (`<id>~tano`, moves.js ARMS) has its jump's feet, so its jump's declarations. */
+    const id0 = id.replace(/~\w+$/, '');
+    const [base, vid] = id0.split('@'), from = vid && ENTRIES[base]?.list.find(v => v.id === vid)?.from;
     const fromEnd = from ? boundsOf(MOVES[from[0]] ?? ENTRANCES[from[0]])[from[1]] : 1, inE = x => x / fromEnd * at;
     /* Replayed at the element's frame rate, the frame after a lift falls at a different
        instant of it, so a borrowed declaration carries the depth it reaches there (`entered`). */
-    const own = (handover[id] || []).find(e => r.w === e.foot && r.from >= on(e.from) - 0.002 && r.to <= on(e.to) + 0.002);
+    const own = (handover[id] || handover[id0] || []).find(e => r.w === e.foot && r.from >= on(e.from) - 0.002 && r.to <= on(e.to) + 0.002);
     const lent = !own && from ? (handover[from[0]] || []).find(e => r.w === e.foot && r.from >= inE(e.from) - 0.002 && r.to <= inE(e.to) + 0.002) : undefined;
     /* One step further: an entrance written for joining (ENTRANCES) that begins with another
        move borrows that move's declarations onto its own clock (lutz@crossovers). */
@@ -345,7 +347,7 @@ for (const id of Object.keys(MOVES)) {
        Session 37, the drills): its own clock, no entrance offset. */
     /* A drill that strings two moves together borrows from each (backCrossoversToBackEdges):
        `borrows` may be a list, and an entry's window may start later than 0 (`from`). */
-    const Bs = [].concat((from && ENTRANCES[from[0]]?.borrows) || (!from && MOVES[id]?.borrows) || []);
+    const Bs = [].concat((from && ENTRANCES[from[0]]?.borrows) || (!from && MOVES[id0]?.borrows) || []);
     const inB = (B, x) => { const a = B.from ?? 0, y = a + x / B.upto * (B.to - a); return from ? inE(y) : y; };
     let lent2;
     for (const B of (!own && !lent ? Bs : [])) {

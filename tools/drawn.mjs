@@ -33,9 +33,10 @@
        --break=blank  strip every tracing from the slalom .............. 1 page
        --break=stale  declare the slalom undrawable while it draws ..... 1 page
        --break=rig    strip the mounted rig from forward-stroking ...... 1 page
+       --break=traceonly  strip the rig from lfo-three, tracing left ..... 1 page
 
        node tools/drawn.mjs
-       node tools/drawn.mjs --break=blank|stale|rig
+       node tools/drawn.mjs --break=blank|stale|rig|traceonly
 */
 import { readFile, readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -91,6 +92,20 @@ Object.assign(cannotDraw, {
   'pattern-dance-element':        'drawn on the Westminster Waltz and Golden Waltz pages it names',
 });
 
+/* A TRACING AND NO BODY — 19/12/2026, the roadmap's "tracing-only pages must declare
+   themselves". A page can draw a tracing and still show no skater, and until today nothing
+   told that apart from a page that draws both: the check above is satisfied by any <svg>.
+   So a page that draws a picture but mounts no body frame (no data-move, data-pair or
+   data-synchro) is named here with why, and held both ways like cannotDraw: undeclared it
+   fails as TRACE, and declared while it mounts a body it fails as STALE.
+
+       --break=traceonly  strip the rig from lfo-three, leaving its tracing ... 1 page */
+const tracingOnly = {};
+for (const s of ['american-waltz', 'argentine-tango', 'baby-blues', 'blues', 'canasta-tango', 'cha-cha-congelado', 'cha-cha', 'dutch-waltz', 'european-waltz', 'fiesta-tango', 'fourteenstep', 'foxtrot', 'golden-waltz', 'hickory-hoedown', 'kilian', 'paso-doble', 'quickstep', 'ravensburger-waltz', 'rhumba', 'rhythm-blues', 'rocker-foxtrot', 'silver-samba', 'starlight-waltz', 'swing-dance', 'tango-romantica', 'tango', 'tea-time-foxtrot', 'ten-fox', 'viennese-waltz', 'westminster-waltz', 'willow-waltz', 'yankee-polka'])
+  tracingOnly[s] = 'a pattern dance: the couple\'s steps drawn on the rink, where a body frame shows one skater';
+for (const s of ['closed-hold', 'hand-in-hand-hold', 'kilian-hold', 'open-hold', 'outside-hold', 'reversed-kilian-hold'])
+  tracingOnly[s] = 'a dance hold, drawn from above and behind as the two skaters\' positions';
+
 if (BREAK === 'stale') cannotDraw.slalom = 'a deliberately stale exemption';
 
 /* Directories that are not element pages are not element pages. /elements/in/ holds
@@ -113,6 +128,7 @@ for (const slug of dirs) {
   /* The rig mutation needs a page whose ONLY picture is a rig, or stripping it
      proves nothing — which is precisely how the missing pattern stayed hidden. */
   if (BREAK === 'rig' && slug === 'forward-stroking') stripped = stripped.replace(/data-move=/g, 'x=');
+  if (BREAK === 'traceonly' && slug === 'lfo-three') stripped = stripped.replace(/data-move=/g, 'x=');
   /* A RIG IS NOT AN <svg> IN THE HTML. BodyFrame ships `<figure class="bf"
      data-move=...>` and mounts the three views from script, so the built page
      carries no SVG at all until a browser runs. The first version of this checker
@@ -125,6 +141,18 @@ for (const slug of dirs) {
      synchro formation by SynchroFrame, off `data-synchro`. */
   const draws = /<svg/.test(stripped) || /data-move=/.test(stripped) || /data-pair=/.test(stripped) || /data-synchro=/.test(stripped);
   const excused = Object.prototype.hasOwnProperty.call(cannotDraw, slug);
+  const body_ = /data-move=/.test(stripped) || /data-pair=/.test(stripped) || /data-synchro=/.test(stripped);
+  const traced = Object.prototype.hasOwnProperty.call(tracingOnly, slug);
+  if (draws && !body_ && !traced && !excused) {
+    console.log(`  TRACE   ${slug} draws a tracing and no skater, and tracingOnly does not say why`);
+    bad++;
+  } else if (traced && body_) {
+    console.log(`  STALE   ${slug} mounts a body frame, and tracingOnly still says it draws only a tracing`);
+    bad++;
+  } else if (traced && !draws) {
+    console.log(`  BLANK   ${slug} is declared tracing-only and draws nothing`);
+    bad++;
+  }
 
   if (draws) { drew++; if (excused) {
     console.log(`  STALE   ${slug} draws, and cannotDraw still says it cannot`);
@@ -137,7 +165,7 @@ for (const slug of dirs) {
 }
 
 console.log(`\n${dirs.length} element pages, ${drew} drawing, ` +
-  `${Object.keys(cannotDraw).length} declared undrawable`);
+  `${Object.keys(cannotDraw).length} declared undrawable, ${Object.keys(tracingOnly).length} declared tracing-only`);
 console.log(bad
   ? `\n${bad} problem${bad === 1 ? '' : 's'}`
   : 'every element page draws something, or names itself and its reason as one that cannot');

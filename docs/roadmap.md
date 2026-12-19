@@ -194,17 +194,19 @@ Then, at Martyn's go-ahead after checking coaches' material:
 
 Still left, none of it drawing work that needs a rig change:
 
-- **Undrawn by design**: edge warm-up, Russian stroking, perimeter stroking, change-of-edge
-  pull diagonals, cross-stroke circles, power pull lengths.
+- **Undrawn by design**: edge warm-up (its parts do not join without a made-up transition),
+  Russian stroking (no fixed chart), perimeter stroking (a lap is too long to play). Two wait on
+  a move the rig has only forwards: change-of-edge pull diagonals (back pulls) and cross-stroke
+  circles (the inside and back forms). Power pull lengths drawn 19/12/2026.
 - **Coach review** of the 19/12 moves; the derived ones first (outside mohawks, choctaws, the
   steps onto the other foot, twizzles, the hop around).
-- From earlier lists: the 'Tano and Rippon as an arm variant on the Lutz page; a smoother arch;
-  drawn.mjs requiring tracing-only pages to say so.
+- *Done 19/12/2026, evening:* the 'Tano and Rippon as an Arms row on the Lutz and double Lutz
+  drawings (moves.js ARMS, `<id>~tano`), the arch drawn as one curve through the waist
+  (body-frame.js), and drawn.mjs holding the 38 tracing-only pages to a declared reason.
 
 English Style waits: it is no longer practised (Martyn, 18/12/2026). Still undrawn by design:
 the choreographic spin and sequences (no one pose) and the lifts, twists and throws (parked
-until readers ask). A smoother arch (a second bend in the spine) if the single bend reads as
-angular.
+until readers ask). 
 
 ## Also on the list, unordered
 

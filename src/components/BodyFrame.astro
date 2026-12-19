@@ -1,5 +1,5 @@
 ---
-import { MOVES, entrancesOf, phasesOf } from '../lib/moves.js';
+import { MOVES, ARMS, entrancesOf, phasesOf } from '../lib/moves.js';
 import { RATES, rateIndex } from '../lib/body-frame.js';
 const { move, views = 'top,side,rear', controls = true } = Astro.props;
 const m = MOVES[move];
@@ -8,6 +8,9 @@ const m = MOVES[move];
    move of its own, so switching remounts the rig. The strip under the controls marks where
    the entrance ends and the exit begins, read off the move. */
 const options = controls ? entrancesOf(move) : [];
+/* ARMS — 19/12/2026. A jump with arm variations ('Tano, Rippon) offers them as a second row;
+   the move shown is the entrance's id with `~<arms>` after it, so the two rows combine. */
+const arms = controls ? (ARMS[move] ?? []) : [];
 const strip = id => { const p = phasesOf(id);
   return p && (p.entry > 0 || p.exit < 1) ? [p.entry, p.exit - p.entry, 1 - p.exit].map(x => (100 * x).toFixed(2)) : null; };
 const middle = m && m.path.some(g => g.kind === 'line') ? 'Jump' : 'Spin';
@@ -29,6 +32,14 @@ const [, rateText, rateWords] = RATES[rate0];
     </div>
   )}
   {options.length === 1 && <p class="bf-entries"><span>Entrance</span> {options[0].name}</p>}
+  {arms.length > 1 && (
+    <div class="bf-entries" role="group" aria-label="Arms">
+      <span>Arms</span>
+      {arms.map((a, i) => (
+        <button type="button" data-arms={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>{a.name}</button>
+      ))}
+    </div>
+  )}
   <div class="bf-views"></div>
   {controls && (<>
     <div class="bf-ctl">
@@ -139,16 +150,26 @@ const [, rateText, rateWords] = RATES[rate0];
     });
 
     const note = fig.querySelector('[data-note]'), phases = fig.querySelector('[data-phases]');
-    for (const b of fig.querySelectorAll('[data-entry]')) b.addEventListener('click', () => {
-      if (b.getAttribute('aria-pressed') === 'true') return;
+    /* The entrance and the arms combine: `<entrance move>~<arms>`, the arms left off when in. */
+    let entry = fig.dataset.move, arms = '';
+    const remount = () => {
       const playing = rig.playing, speed = rig.speed;
       rig.destroy();
-      rig = start(b.dataset.entry);
+      rig = start(arms ? `${entry}~${arms}` : entry);
       rig.playing = playing; rig.speed = speed;
       if (scrub) scrub.max = String(rig.frames - 1);
+    };
+    for (const b of fig.querySelectorAll('[data-entry]')) b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      entry = b.dataset.entry; remount();
       for (const o of fig.querySelectorAll('[data-entry]')) o.setAttribute('aria-pressed', String(o === b));
       if (note) note.textContent = b.dataset.note;
       if (phases && b.dataset.bar) b.dataset.bar.split(',').forEach((w, i) => { phases.children[i].style.flexBasis = w + '%'; });
+    });
+    for (const b of fig.querySelectorAll('[data-arms]')) b.addEventListener('click', () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      arms = b.dataset.arms; remount();
+      for (const o of fig.querySelectorAll('[data-arms]')) o.setAttribute('aria-pressed', String(o === b));
     });
 
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {

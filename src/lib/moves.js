@@ -5172,6 +5172,42 @@ const STEP_ANGLE = -72;
   MOVES['doubleLutz@crossovers'] = doubleOf(MOVES['lutz@crossovers'],
     `${MOVES.doubleLutz.name}, from backward crossovers and a mohawk`, `${name} · ${MOVES.doubleLutz.note}`);
 }
+
+/* ARM VARIATIONS — 19/12/2026, the roadmap's "'Tano and Rippon as an arm variant on the Lutz
+   page". A 'Tano holds one arm over the head through the air, a Rippon both. Only the arms
+   change, so each is the jump's own keys with the arms raised from the takeoff to the
+   touchdown: `<id>~tano`, `<id>~rippon`, and with an entrance `<id>@<entrance>~tano`. The
+   page offers them as a second row of buttons under the entrances (ARMS, BodyFrame.astro).
+   The 'Tano's raised arm is the left, for a skater who turns anticlockwise. Verified against
+   a coach: NO. */
+export const ARMS = {};
+{
+  const UP_L = [12, 4, -52], UP_R = UP_L;          // the hand above the head, the arm softly bent
+  const raise = (M, which, name, note) => {
+    const b = boundsOf(M), j = M.path.findIndex(g => g.kind === 'line');
+    const off = b[j], land = b[j + 1];             // the air, on this move's clock
+    const span = land - off;
+    const keys = M.keys.map(k0 => {
+      const k = copyKey(k0);
+      /* up from just before the pick leaves the ice, down again as the blade touches */
+      const up = k.t >= off - 0.15 * span && k.t <= land + 0.02;
+      if (!up) return k;
+      if (which === 'tano') k.armL = UP_L;
+      else { k.armL = UP_L; k.armR = UP_R; }
+      return k;
+    });
+    return { ...M, keys, name, note };
+  };
+  const LABEL = { tano: "'Tano, one arm over the head", rippon: 'Rippon, both arms over the head' };
+  for (const id of ['lutz', 'doubleLutz']) {
+    ARMS[id] = [{ id: '', name: 'Arms in' }, { id: 'tano', name: "'Tano" }, { id: 'rippon', name: 'Rippon' }];
+    for (const e of entrancesOf(id)) for (const v of ['tano', 'rippon']) {
+      const M = MOVES[e.move];
+      MOVES[`${e.move}~${v}`] = raise(M, v, `${M.name}, ${LABEL[v].split(',')[0]}`,
+        `${M.note} · ${LABEL[v].split(', ')[1]} in the air`);
+    }
+  }
+}
 /* THE WALTZ JUMP AND THE AXEL FROM BACKWARD CROSSOVERS — 06/10/2026, Session 36: "back
    crossovers, step forward onto LFO" is the commonest entrance to both (docs/model.md,
    *Entrances and exits*). The step forward the spins use, held on the forward outside edge for
@@ -5712,19 +5748,38 @@ const hopAroundOf = (T, name) => {
   m.note = 'LFO three LBI · back crossover to RBO · toe loop · RBO landing · step forward to LFO · cross roll to RFO';
   MOVES.jumpRepeatPatterns = m;
 }
+/* POWER PULLS DOWN THE RINK — 19/12/2026 (src/data/drills/power-pull-lengths.md). The forward
+   change-of-edge pulls on the left foot, one forward crossover onto the right forward inside
+   edge (lfoCrossover, segment 0), and the same pulls mirrored on the right. Verified against
+   a coach: NO. */
+{
+  const secs = M => ({ ...M, path: secsPath(M) });
+  const R = mirrorMove(MOVES.powerCoePulls, '', '');
+  /* The crossover is skated across the line of the pulls rather than round a circle, so its one
+     arc keeps its length and loses its turn: otherwise the second run sets off 29° to the left. */
+  const X = sliceMove(MOVES.lfoCrossover, 0, 1), RX = X.radius;
+  const straight = { ...X, path: X.path.map(g => g.kind === 'arc'
+    ? { ...g, radius: (g.radius ?? RX) * g.sweep / 4, sweep: 4 } : g) };
+  const parts = [secs(MOVES.powerCoePulls), straight, secs(R)];
+  const m = parts.slice(0, -1).reduceRight((core, entry) => withEntry(entry, core, '', ''), parts[parts.length - 1]);
+  delete m.entrance;
+  m.name = 'Power pulls down the rink';
+  m.note = 'LFI and LFO pulls · crossover onto RFI · RFI and RFO pulls';
+  MOVES.powerPullLengths = m;
+}
 /* Where a move's entrance ends and its exit begins, as fractions of its clock. */
 export const phasesOf = (id) => {
   const m = MOVES[id]; if (!m) return null;
-  const base = id.split('@')[0], E = ENTRIES[base], b = boundsOf(m);
+  const base = id.split(/[@~]/)[0], E = ENTRIES[base], b = boundsOf(m);
   const entry = m.entrance ? m.entrance.at : E ? b[E.join] : 0;
   return { entry, exit: b[m.path.length - 1] };
 };
 /* The entrances a page offers for a move: the default (the move itself) first. */
-export const entrancesOf = (id) => {
+export function entrancesOf(id) {
   const E = ENTRIES[id];
   if (!E) return [];
   return E.list.map((v, i) => ({ id: v.id, name: v.name, move: i ? `${id}@${v.id}` : id }));
-};
+}
 
 for(const m of Object.values(MOVES)) for(const k of m.keys){
   const R = lateral(k.shYaw), F = anterior(k.shYaw);

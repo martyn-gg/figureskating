@@ -26,3 +26,6 @@ takeoff.
 
 That is why both the Lutz and the flip can carry an edge call on a protocol sheet. Hold the
 outside edge to the moment the pick goes in, and the jump stays a Lutz.
+
+The drawing offers the same two arm variations as the single: the 'Tano, one arm over the
+head through the air, and the Rippon, both.

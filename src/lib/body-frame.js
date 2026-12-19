@@ -1129,30 +1129,41 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
       const yawAt = f => pose.hipYaw + (pose.shYaw - pose.hipYaw) * f;
       /* level: fraction up from hip to shoulder, width and depth in cm */
       const LV = [[-0.08, 30, 20], [0.5, 25, 17], [0.86, 36, 21], [1.0, 30, 18]];
+      /* ONE CURVE THROUGH THE WAIST — 19/12/2026. The spine was two straight halves, hip to
+         waist and waist to shoulders, so a layback bent at one point like a hinge. It is now
+         the quadratic through all three (control 2·waist − (hip + shoulders)/2), which passes
+         through the waist at f = 0.5 and is the same straight line as before for any pose
+         that names no spine. The outline is sampled densely along it so the bend reads as a
+         curve; width and depth go on interpolating between the four levels above. */
+      const hip3 = {t: 0, n: 0, z: pose.hipZ}, sh3 = pose.sh;
+      const Q = {t: 2*waist.t - (hip3.t + sh3.t)/2, n: 2*waist.n - (hip3.n + sh3.n)/2, z: 2*waist.z - (hip3.z + sh3.z)/2};
+      const curve = f => { const a = (1-f)*(1-f), b = 2*f*(1-f), c = f*f;
+        return {t: a*hip3.t + b*Q.t + c*sh3.t, n: a*hip3.n + b*Q.n + c*sh3.n, z: a*hip3.z + b*Q.z + c*sh3.z}; };
+      const dims = f => { let i = 0; while (i < LV.length - 2 && f > LV[i+1][0]) i++;
+        const [f0, w0, d0] = LV[i], [f1, w1, d1] = LV[i+1], u = Math.min(1, Math.max(0, (f - f0) / (f1 - f0)));
+        return [f, w0 + (w1 - w0)*u, d0 + (d1 - d0)*u]; };
       const at = ([f, w, d]) => {
-        /* along the spine as bent (hip, waist, shoulders), each half its own line */
-        const lo = f <= 0.5, a = lo ? {t: 0, n: 0, z: pose.hipZ} : waist, b = lo ? waist : pose.sh;
-        const g2 = lo ? f / 0.5 : (f - 0.5) / 0.5;
-        const c = {t: a.t + (b.t - a.t) * g2, n: a.n + (b.n - a.n) * g2, z: a.z + (b.z - a.z) * g2};
-        const cp = P2(c), e = extent(yawAt(f), w, d);
+        const c = curve(f), cp = P2(c), e = extent(yawAt(Math.max(0, f)), w, d);
         /* perpendicular to the spine as drawn, so a leaning torso stays a torso */
-        const pa = lo ? hipPt : waistPt, pb = lo ? waistPt : shPt;
+        const g0 = Math.min(Math.max(f, 0) , 0.98), pa = P2(curve(g0)), pb = P2(curve(g0 + 0.02));
         const dx = pb.x - pa.x, dy = pb.y - pa.y, L = Math.hypot(dx, dy) || 1;
         return { l: {x: cp.x - dy / L * -e, y: cp.y + dx / L * -e}, r: {x: cp.x + dy / L * -e, y: cp.y - dx / L * -e} };
       };
+      const LOWER = [-0.08, 0, 0.1, 0.2, 0.3, 0.4, 0.5].map(dims);
+      const UPPER = [0.5, 0.6, 0.7, 0.78, 0.86, 0.93, 1.0].map(dims);
       const ring = lv => { const pts = lv.map(at); const f = v => v.toFixed(2);
         return `M ${pts.map(p => `${f(p.l.x)} ${f(p.l.y)}`).join(' L ')} L ` +
           `${pts.slice().reverse().map(p => `${f(p.r.x)} ${f(p.r.y)}`).join(' L ')} Z`; };
       const torsoPart = (lv, which) => () => g.appendChild(el('path',{d:ring(lv), fill:'var(--body)',
         stroke:LIMB, 'stroke-width':1.6, 'stroke-linejoin':'round', 'data-torso':which, 'data-body':'',
         'data-depth':curDepth.toFixed(2)}));
-      items.push({part:'torso', depth:(hipD + waistD)/2, paint: torsoPart(LV.slice(0, 2), 'lower')});
-      items.push({part:'torso', depth:(waistD + shD)/2, paint: torsoPart(LV.slice(1), 'upper')});
+      items.push({part:'torso', depth:(hipD + waistD)/2, paint: torsoPart(LOWER, 'lower')});
+      items.push({part:'torso', depth:(waistD + shD)/2, paint: torsoPart(UPPER, 'upper')});
 
       /* THE HEAD, on a short neck up the line of the spine, with the back of it shaded
          so it says which way the skater faces. The head turns with the shoulders: the
          rig has no head of its own yet. */
-      const up = unit([pose.sh.t - waist.t, pose.sh.n - waist.n, pose.sh.z - waist.z]);   // the upper back's line
+      const up = unit([pose.sh.t - Q.t, pose.sh.n - Q.n, pose.sh.z - Q.z]);   // the upper back's line, the curve's tangent at the top
       const neckTop = {t: pose.sh.t + up[0]*9, n: pose.sh.n + up[1]*9, z: pose.sh.z + up[2]*9};
       const headC = {t: pose.sh.t + up[0]*22, n: pose.sh.n + up[1]*22, z: pose.sh.z + up[2]*22};
       items.push({part:'head', depth: shD + 0.01, paint: () => {
