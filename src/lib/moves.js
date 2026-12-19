@@ -16,7 +16,7 @@
    really is on the picks says so with PICK() below, not with a pitch nobody flagged. */
 
 import { anterior, lateral, ANKLE_POINT, buildPath, pinRuns, pinnedAt, reframe, HIP_OUT, KNEE_TWIST_OUT, poseAt, shoulderJoint, UPPER, FORE, trackRuns, trackedAt, onIceOf } from './rig-math.js';
-import { lobeSense } from './skating.js';
+import { lobeSense, CLUSTERS, exitState } from './skating.js';
 
 /* `point` is how hard the free foot is pointed, in degrees from the right angle
    you stand at, and it is clamped to the boot's allowance in bootDir. It is
@@ -5520,6 +5520,46 @@ const THREE_STEP = 72;
   m.frames = Math.max(m.frames, Math.round(ENTRY_FPS * m.duration));
   MOVES.backwardPowerThrees = m;
 }
+/* TURN COMBINATIONS — 19/12/2026. A cluster (skating.js CLUSTERS: a three-mohawk, a
+   rocker-counter, a double three and so on) is its turns skated one after the other, each
+   leaving on the edge the next begins on. Each turn is drawn on its own page; here they are
+   joined end to start with withEntry, the first turn's run-out carrying straight into the
+   next turn's approach on the same edge and lobe. Built for every entry edge whose turns
+   are all drawn; the rest wait on their missing turn. Verified against a coach: NO. */
+{
+  const T = { three: 'Three', bracket: 'Bracket', rocker: 'Rocker', counter: 'Counter', mohawk: 'Mohawk',
+    choctaw: 'Choctaw', twizzle: 'Twizzle', twizzle2: 'DoubleTwizzle', twizzle15: 'OneAndAHalfTwizzle',
+    twizzle25: 'TwoAndAHalfTwizzle', coe: 'Coe' };
+  const idOf = (st, turn) => {
+    const id = `${st.foot}${st.dir}${st.edge}`.toLowerCase() + T[turn];
+    return id === 'lfoThree' ? 'threeTurn' : id;
+  };
+  const camel = k => k.replace(/-(\w)/g, (_, c) => c.toUpperCase());
+  for (const f of ['L', 'R']) for (const d of ['F', 'B']) for (const e of ['O', 'I'])
+    for (const [ck, cl] of Object.entries(CLUSTERS)) {
+      /* Held back: joined, these five read one frame off at a join (lean.mjs by a millimetre
+         at a three's rise, turnout.mjs ALONG by a few degrees at a counter or a twizzle),
+         where the turns on their own pages pass. Each needs its join looked at. */
+      if (['counter-mohawk', 'rocker-counter-double-twizzle', 'three-coe-double-twizzle',
+           'choctaw-three-rocker', 'double-three-mohawk'].includes(ck)) continue;
+      let st = { foot: f, edge: e, dir: d };
+      const ids = [];
+      for (const t of cl.turns) { ids.push(idOf(st, t)); st = exitState(st, t); }
+      if (!ids.every(i => MOVES[i])) continue;
+      const id = `${f}${d}${e}`.toLowerCase() + camel(ck)[0].toUpperCase() + camel(ck).slice(1);
+      if (MOVES[id]) continue;
+      /* withEntry takes the entrance's path in seconds; a turn's own path is in shares. */
+      const parts = ids.map(i => ({ ...MOVES[i], path: secsPath(MOVES[i]) }));
+      const m = parts.slice(0, -1).reduceRight((core, entry) => withEntry(entry, core, '', ''), parts[parts.length - 1]);
+      delete m.entrance;
+      m.name = `${{ L: 'Left', R: 'Right' }[f]} ${{ F: 'forward', B: 'backward' }[d]} ${{ O: 'outside', I: 'inside' }[e]} ${cl.name}`;
+      m.note = parts.map(p => p.name).join(' · ');
+      /* At the turns' own frame rate (withEntry carries the last one's), as each plays on its
+         own page. */
+      MOVES[id] = m;
+    }
+}
+/* END TURN COMBINATIONS */
 /* Where a move's entrance ends and its exit begins, as fractions of its clock. */
 export const phasesOf = (id) => {
   const m = MOVES[id]; if (!m) return null;

@@ -2,6 +2,7 @@
 name: Left forward inside counter-three
 kind: combination
 summary: "LFI → LBI → LFO: 2 turns on one foot."
+rig: lfiCounterThree
 entry: { foot: L, edge: I, dir: F }
 turns: [counter, three]
 prerequisites: [lfi-counter, lbi-three]

@@ -2,6 +2,7 @@
 name: Right forward outside counter-three
 kind: combination
 summary: "RFO → RBO → RFI: 2 turns on one foot."
+rig: rfoCounterThree
 entry: { foot: R, edge: O, dir: F }
 turns: [counter, three]
 prerequisites: [rfo-counter, rbo-three]

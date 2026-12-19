@@ -2,6 +2,7 @@
 name: Left backward inside rocker-mohawk
 kind: combination
 summary: "LBI → LFI → RBI: 2 turns on two feet."
+rig: lbiRockerMohawk
 entry: { foot: L, edge: I, dir: B }
 turns: [rocker, mohawk]
 prerequisites: [lbi-rocker, lfi-mohawk]

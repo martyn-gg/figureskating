@@ -2,6 +2,7 @@
 name: Left forward outside double three
 kind: combination
 summary: "LFO → LBI → LFO, back where it started: 2 turns on one foot."
+rig: lfoDoubleThree
 entry: { foot: L, edge: O, dir: F }
 turns: [three, three]
 prerequisites: [lfo-three, lbi-three]

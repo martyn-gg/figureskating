@@ -2,6 +2,7 @@
 name: Left forward inside bracket-counter
 kind: combination
 summary: "LFI → LBO → LFO: 2 turns on one foot."
+rig: lfiBracketCounter
 entry: { foot: L, edge: I, dir: F }
 turns: [bracket, counter]
 prerequisites: [lfi-bracket, lbo-counter]

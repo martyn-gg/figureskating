@@ -2,6 +2,7 @@
 name: Right backward inside triple three
 kind: combination
 summary: "RBI → RFO → RBI → RFO: 3 turns on one foot."
+rig: rbiTripleThree
 entry: { foot: R, edge: I, dir: B }
 turns: [three, three, three]
 prerequisites: [rbi-three, rfo-three]

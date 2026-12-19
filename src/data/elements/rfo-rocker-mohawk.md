@@ -2,6 +2,7 @@
 name: Right forward outside rocker-mohawk
 kind: combination
 summary: "RFO → RBO → LFO: 2 turns on two feet."
+rig: rfoRockerMohawk
 entry: { foot: R, edge: O, dir: F }
 turns: [rocker, mohawk]
 prerequisites: [rfo-rocker, rbo-mohawk]

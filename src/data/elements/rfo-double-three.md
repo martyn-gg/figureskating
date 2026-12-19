@@ -2,6 +2,7 @@
 name: Right forward outside double three
 kind: combination
 summary: "RFO → RBI → RFO, back where it started: 2 turns on one foot."
+rig: rfoDoubleThree
 entry: { foot: R, edge: O, dir: F }
 turns: [three, three]
 prerequisites: [rfo-three, rbi-three]

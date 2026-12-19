@@ -2,6 +2,7 @@
 name: Right forward outside rocker-counter
 kind: combination
 summary: "RFO → RBO → RFO, back where it started: 2 turns on one foot."
+rig: rfoRockerCounter
 entry: { foot: R, edge: O, dir: F }
 turns: [rocker, counter]
 prerequisites: [rfo-rocker, rbo-counter]

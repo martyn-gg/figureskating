@@ -2,6 +2,7 @@
 name: Left backward outside rocker-counter
 kind: combination
 summary: "LBO → LFO → LBO, back where it started: 2 turns on one foot."
+rig: lboRockerCounter
 entry: { foot: L, edge: O, dir: B }
 turns: [rocker, counter]
 prerequisites: [lbo-rocker, lfo-counter]

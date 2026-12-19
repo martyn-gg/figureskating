@@ -2,6 +2,7 @@
 name: Right backward inside counter-three
 kind: combination
 summary: "RBI → RFI → RBO: 2 turns on one foot."
+rig: rbiCounterThree
 entry: { foot: R, edge: I, dir: B }
 turns: [counter, three]
 prerequisites: [rbi-counter, rfi-three]

@@ -2,6 +2,7 @@
 name: Left backward inside three-mohawk
 kind: combination
 summary: "LBI → LFO → RBO: 2 turns on two feet."
+rig: lbiThreeMohawk
 entry: { foot: L, edge: I, dir: B }
 turns: [three, mohawk]
 prerequisites: [lbi-three, lfo-mohawk]

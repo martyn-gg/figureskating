@@ -2,6 +2,7 @@
 name: Left backward outside counter-three
 kind: combination
 summary: "LBO → LFO → LBI: 2 turns on one foot."
+rig: lboCounterThree
 entry: { foot: L, edge: O, dir: B }
 turns: [counter, three]
 prerequisites: [lbo-counter, lfo-three]

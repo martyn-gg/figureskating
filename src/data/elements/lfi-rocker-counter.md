@@ -2,6 +2,7 @@
 name: Left forward inside rocker-counter
 kind: combination
 summary: "LFI → LBI → LFI, back where it started: 2 turns on one foot."
+rig: lfiRockerCounter
 entry: { foot: L, edge: I, dir: F }
 turns: [rocker, counter]
 prerequisites: [lfi-rocker, lbi-counter]

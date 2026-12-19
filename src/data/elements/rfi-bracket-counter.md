@@ -2,6 +2,7 @@
 name: Right forward inside bracket-counter
 kind: combination
 summary: "RFI → RBO → RFO: 2 turns on one foot."
+rig: rfiBracketCounter
 entry: { foot: R, edge: I, dir: F }
 turns: [bracket, counter]
 prerequisites: [rfi-bracket, rbo-counter]
