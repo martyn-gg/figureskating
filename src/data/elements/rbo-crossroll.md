@@ -2,6 +2,7 @@
 name: Right backward outside cross roll
 kind: transition
 summary: "RBO to LBO: a step onto the other foot, still travelling backwards, and the lobe reverses."
+rig: rboCrossroll
 entry: { foot: R, edge: O, dir: B }
 turn: crossroll
 prerequisites: [rbo, backward-stroking]

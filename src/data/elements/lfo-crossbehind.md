@@ -2,6 +2,7 @@
 name: Left forward outside crossed step behind
 kind: transition
 summary: "LFO to RFO: a step behind, with the legs crossed below the knee, still travelling forwards, and the lobe reverses."
+rig: lfoCrossbehind
 entry: { foot: L, edge: O, dir: F }
 turn: crossbehind
 prerequisites: [lfo, half-swizzle-pumps]

@@ -2,6 +2,7 @@
 name: Left forward outside cross roll
 kind: transition
 summary: "LFO to RFO: a step onto the other foot, still travelling forwards, and the lobe reverses."
+rig: lfoCrossroll
 entry: { foot: L, edge: O, dir: F }
 turn: crossroll
 prerequisites: [lfo, forward-stroking]

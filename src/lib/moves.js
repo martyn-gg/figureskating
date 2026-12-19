@@ -3918,11 +3918,19 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
    lifts straight up beside it, the lobe continuing; in a step wide it goes down out to the
    side and the lobe reverses. The edges either side are the edges' own keys. */
 {
-  const stepOf = (A, B, name, note, gap, lift) => {
+  const stepOf = (A, B, name, note, gap, lift, cross = 0) => {
     const k0 = A.keys[0], S = A.path[0].foot, N = S === 'L' ? 'R' : 'L';
-    /* Which side of the skating foot the free foot is on, so nothing crosses. */
-    const side = Math.sign(k0[N].n - k0[S].n) || 1, bk = B.keys[0], dir = A.path[0].dir;
-    const fwd = dir === 'F' ? 1 : -1, wide = gap > 15;
+    /* The side of the skating foot the other foot is on when the legs are not crossed:
+       the right foot to the skater's right. n is to the right of the travel, so facing
+       backwards it is to the skater's left. (Not the held free foot's side: on an edge the
+       free foot trails over the tracing, a little across.) */
+    const bk = B.keys[0], dir = A.path[0].dir;
+    const side = (S === 'L' ? 1 : -1) * (dir === 'F' ? 1 : -1);
+    const fwd = dir === 'F' ? 1 : -1, wide = gap > 15 || cross;
+    /* cross: +1 the free foot passes in front of the skating foot and lands on its far side
+       (a cross roll), -1 behind it (a crossed step behind). The old foot is then on the
+       new foot's far side, the way the feet were before but swapped. */
+    const far = cross ? -1 : 1;
     /* B's hips written in its own turn of the circle (184 and -176 are one direction):
        brought round to A's so the step does not spin the body through 360. */
     const wrap = 360 * Math.round((k0.hipYaw - bk.hipYaw) / 360);
@@ -3935,7 +3943,7 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
     const T = wide ? 0.5 : 0.476;
     const down = wide
       ? un({ ...copyKey(bk), t: 0.5, ph: 'The new blade down wide on its own edge, the weight going straight across',
-          [N]: ON(0, +(nN * 0.5).toFixed(1), 0, -0.5), [S]: ON(0, +(nN * 0.5 - side * gap).toFixed(1), 0, -0.5) })
+          [N]: ON(0, +(nN * 0.5).toFixed(1), 0, -0.5), [S]: ON(0, +(nN * 0.5 - far * side * gap).toFixed(1), 0, -0.5) })
       : { ...copyKey(k0), t: 0.476, edge: null, skate: N, hipYaw: midYaw,
           ph: 'The new blade down beside the old, the weight crossing, both blades flat under the hip',
           [S]: ON(0, 0, 0, -0.5), [N]: ON(0, side * gap, 0, -0.5) };
@@ -3944,10 +3952,12 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
       keys: [{ ...copyKey(k0), t: 0 },
         { ...copyKey(A.keys[1]), t: 0.3 },
         { ...copyKey(k0), t: 0.44, ph: 'The free foot drawn in beside the skating foot, just off the ice',
-          [S]: { ...k0[S], n: +(k0[S].n * 0.5).toFixed(1) }, [N]: P(0, +(k0[S].n * 0.5 + side * gap).toFixed(1), 9, 0, 0) },
+          [S]: { ...k0[S], n: +(k0[S].n * 0.5).toFixed(1) },
+          [N]: cross ? P(cross * fwd * 14, +(k0[S].n * 0.5 - side * 3).toFixed(1), 9, 0, 0)
+                     : P(0, +(k0[S].n * 0.5 + side * gap).toFixed(1), 9, 0, 0) },
         down,
         un({ ...copyKey(bk), t: 0.54, ph: lift,
-          [N]: { ...bk[N], n: nN }, [S]: P(-fwd * 4, +(nN - side * (gap / 2 + 6)).toFixed(1), 6, 0, 0) }),
+          [N]: { ...bk[N], n: nN }, [S]: P(-fwd * 4, +(nN - far * side * (gap / 2 + 6)).toFixed(1), 6, 0, 0) }),
         un({ ...copyKey(B.keys[1]), t: 0.76 }),
         un({ ...copyKey(B.keys[2]), t: 1, ph: 'Gliding on the new edge, the free foot extended' })] };
   };
@@ -3962,6 +3972,15 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
     rboChasse: mirrorMove(MOVES.lboChasse, 'Right backward outside chassé', 'Chassé · RBO to LBI, the lobe continuing'),
     rfiStepwide: mirrorMove(MOVES.lfiStepwide, 'Right forward inside step wide', 'Step wide · RFI to LFI, the lobe reversing'),
     rbiStepwide: mirrorMove(MOVES.lbiStepwide, 'Right backward inside step wide', 'Step wide · RBI to LBI, the lobe reversing') });
+  const XR = 'Crossed, the old foot lifting from under the new one', XB = 'Crossed behind, the old foot lifting in front';
+  Object.assign(MOVES, {
+    lfoCrossroll: stepOf(MOVES.lfoEdge, MOVES.rfoEdge, 'Left forward outside cross roll', 'Cross roll · LFO to RFO, the lobe reversing', 12, XR, 1),
+    lboCrossroll: stepOf(MOVES.lboEdge, MOVES.rboEdge, 'Left backward outside cross roll', 'Cross roll · LBO to RBO, the lobe reversing', 12, XR, 1),
+    lfoCrossbehind: stepOf(MOVES.lfoEdge, MOVES.rfoEdge, 'Left forward outside crossed step behind', 'Crossed step behind · LFO to RFO, the lobe reversing', 12, XB, -1),
+    lboCrossbehind: stepOf(MOVES.lboEdge, MOVES.rboEdge, 'Left backward outside crossed step behind', 'Crossed step behind · LBO to RBO, the lobe reversing', 12, XB, -1) });
+  for (const [a, b, n] of [['lfoCrossroll', 'rfoCrossroll', 'Right forward outside cross roll'], ['lboCrossroll', 'rboCrossroll', 'Right backward outside cross roll'],
+    ['lfoCrossbehind', 'rfoCrossbehind', 'Right forward outside crossed step behind'], ['lboCrossbehind', 'rboCrossbehind', 'Right backward outside crossed step behind']])
+    MOVES[b] = mirrorMove(MOVES[a], n, MOVES[a].note.replace(/L(.)O to R(.)O/, 'R$1O to L$2O'));
 }
 /* END CHASSÉ AND STEP WIDE */
 /* THE HOCKEY STOP — 18/12/2026, re-swept at Martyn's request. Ruled out on 19/09/2026

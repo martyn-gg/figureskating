@@ -2,6 +2,7 @@
 name: Left backward outside crossed step behind
 kind: transition
 summary: "LBO to RBO: a step behind, with the legs crossed below the knee, still travelling backwards, and the lobe reverses."
+rig: lboCrossbehind
 entry: { foot: L, edge: O, dir: B }
 turn: crossbehind
 prerequisites: [lbo, backward-half-swizzle-pumps]
