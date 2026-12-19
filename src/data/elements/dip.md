@@ -11,7 +11,14 @@ trace:
     - { kind: line, len: 240 }
 prerequisites: [two-foot-glide]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+      - https://Nashville.gov/departments/parks/centennial-sportsplex/ice-skating/public-skating/steps-public-skating-happiness
+    note: "from a two-foot glide, down into a squat, the hands out in front: agrees"
 ---
 
 From a two-foot glide you bend both knees down into a squat, arms stretched out in front, and

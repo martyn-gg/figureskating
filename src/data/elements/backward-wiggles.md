@@ -7,7 +7,15 @@ aliases: ["back wiggles", "wiggles", "back wiggle"]
 names: {"nz": "Back wiggles"}
 prerequisites: [two-foot-glide]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+      - https://www.usfigureskating.org/sites/default/files/media-files/Basic%20Techniques.pdf
+      - https://www.broadmoorworldarena.com/assets/doc/Basic-Skating-Techniques-871b010801.pdf
+    note: "feet parallel, knees bent, the hips wiggling against the shoulders on the balls of the feet: agrees"
 ---
 
 Both blades stay on the ice and you travel backwards in a zigzag, twisting from the waist so

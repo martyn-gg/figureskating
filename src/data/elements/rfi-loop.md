@@ -6,7 +6,14 @@ rig: rfiLoop
 entry: { foot: R, edge: I, dir: F }
 turn: loop
 prerequisites: [rfi]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/amy-brolsma-back-outside-figure-loops/
+      - https://en.wikipedia.org/wiki/Glossary_of_figure_skating_terms
+    note: "a small circle on one foot and edge inside the lobe, rejoining it: agrees"
 ---
 
 A loop on a forward inside edge: the same small circle, curving the other way. The free side

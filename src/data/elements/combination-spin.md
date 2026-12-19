@@ -7,7 +7,14 @@ entry: { foot: L, edge: I, dir: B }
 rig: combinationSpin
 prerequisites: [camel-spin, sit-spin, upright-spin]
 sourceUrl: https://www.isu.org/figure-skating-rules
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/?p=23541
+      - https://icoachskating.com/?p=19346
+    note: "sit rising to upright with the free leg kept in front: agrees"
 ---
 
 Two positions, one spin, and the rotation carried through the change. Dropping

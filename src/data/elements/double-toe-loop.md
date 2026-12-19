@@ -12,7 +12,14 @@ jump:
   landing: { foot: R, edge: O, dir: B }
   assisted: true
   rotations: 2
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/?p=4390
+      - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
+    note: "the toe loop with a second rotation; the pick change carries"
 ---
 
 The toe loop with a second turn. The back outside edge, the pick placed behind and the

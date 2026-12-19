@@ -6,7 +6,14 @@ rig: lbiCoe
 entry: { foot: L, edge: I, dir: B }
 turn: coe
 prerequisites: [lbi, two-foot-change-of-edge, backward-slalom]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.usfigureskating.org/sites/default/files/media-files/Glossary.pdf
+      - https://en.wikipedia.org/wiki/Edge_pull
+    note: "one foot, the edge rolling through a flat to the other, the lobe reversing, no turn: agrees"
 ---
 
 Backwards from the inside edge to the outside, the lobe reversing. The weakest entry edge

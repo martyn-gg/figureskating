@@ -11,7 +11,15 @@ trace:
     - { kind: line, len: 240 }
 prerequisites: [marching]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+      - https://www.usfigureskating.org/sites/default/files/media-files/Basic%20Techniques.pdf
+      - https://www.broadmoorworldarena.com/assets/doc/Basic-Skating-Techniques-871b010801.pdf
+    note: "held for three counts after a few marching steps, knees soft, arms forward: agrees"
 ---
 
 You push off, bring both feet under you, and let the skates run, both blades flat on the ice

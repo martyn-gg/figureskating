@@ -6,7 +6,14 @@ rig: lboDoubleTwizzle
 entry: { foot: L, edge: O, dir: B }
 turn: twizzle2
 prerequisites: [lbo, lbo-twizzle]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.ice-dance.com/site/definitions/
+      - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
+    note: "a quick travelling turn on one foot, two rotations, the weight on the skating foot and the free foot close beside it: agrees"
 ---
 
 Two rotations backwards on an outside edge, out on the same edge. This is the one

@@ -6,7 +6,14 @@ entry: { foot: L, edge: O, dir: F }
 turn: crossover
 rig: lfoCrossover
 prerequisites: [lfo, half-swizzle-pumps]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.usfigureskating.org/sites/default/files/media-files/Basic%20Techniques.pdf
+      - https://en.wikipedia.org/wiki/Crossover_(figure_skating)
+    note: "the outside foot on an outside edge, the inside foot crossing over onto its inside edge, the under-push: agrees"
 ---
 
 The free foot crosses in front of the skating foot and goes down on the inside

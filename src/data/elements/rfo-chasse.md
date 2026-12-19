@@ -7,7 +7,14 @@ entry: { foot: R, edge: O, dir: F }
 turn: chasse
 aliases: [open chassé, simple chassé]
 prerequisites: [rfo, forward-stroking]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.ice-dance.com/site/definitions/
+      - https://info.skatecanada.ca/index.php/en-ca/other-categories/defined-terms.html
+    note: "the free foot placed beside, not ahead, the new free foot lifted beside: agrees"
 ---
 
 Forwards, the free foot placed on the ice *beside* the skating foot with nothing crossing,

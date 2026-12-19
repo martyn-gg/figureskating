@@ -7,7 +7,15 @@ rig: pushOff
 alsoRig: pushOffT
 prerequisites: [swizzle, two-foot-glide, scooter-pushes]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+      - https://www.usfigureskating.org/sites/default/files/media-files/Basic%20Techniques.pdf
+      - https://www.broadmoorworldarena.com/assets/doc/Basic-Skating-Techniques-871b010801.pdf
+    note: "knees and ankles bent, the push on the inside edge, chest up: agrees"
 ---
 
 Push with the inside edge of one blade and glide on the other, then bring the pushing foot

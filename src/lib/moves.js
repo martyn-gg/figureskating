@@ -461,11 +461,17 @@ export const MOVES = {
          skater faces the way they are going, so the trailing leg is at negative t;
          after it they face backwards, so a leg extended behind them points along the
          direction of travel, at positive t. Getting that backwards is invisible frame
-         by frame and obvious on a contact sheet. */
+         by frame and obvious on a contact sheet.
+
+         THE FREE LEG IS COLLECTED BEFORE IT COMES THROUGH — 19/12/2026, coaches' public
+         material: the free leg is not held stretched back while the skating knee bends (a
+         straight free leg swung round makes the jump spinny and low); after the push it
+         drops in behind, then moves through before the skater rises off the knee. It was
+         55 cm back at the bend; it is 26. */
       {arm:[64,10,18], t:0.00, ph:'Set-up on the forward outside edge', hipZ:96, hipYaw:-8, shYaw:-24,
        sh:P(-4,0,148), L:P(-3.7,14,0,-0.5), R:P(-49,-6,27,0,NEUTRAL), skate:'L', edge:'O', dir:'F'},
-      {arm:[60,-2,24], t:0.14, ph:'Knee bends, edge deepens', hipZ:86, hipYaw:-6, shYaw:-20,
-       sh:P(2,0,132), L:P(19,18,0,-1), R:P(-55,-5,16,0,NEUTRAL), skate:'L', edge:'O', dir:'F'},
+      {arm:[60,-2,24], t:0.14, ph:'Knee bends, edge deepens, the free leg drawn in behind', hipZ:86, hipYaw:-6, shYaw:-20,
+       sh:P(2,0,132), L:P(19,18,0,-1), R:P(-26,-5,16,0,NEUTRAL), skate:'L', edge:'O', dir:'F'},
       {arm:[54,16,18], t:0.25, ph:'Free leg swings through', hipZ:92, hipYaw:-2, shYaw:-10,
        sh:P(0,0,138), L:P(15,16,0,0.5), R:P(0,-4,10,0,NEUTRAL), skate:'L', edge:'O', dir:'F'},
       {arm:[50,26,6], t:0.30, ph:'Takeoff: leg and knee drive up', hipZ:100, hipYaw:8, shYaw:2,
@@ -1395,10 +1401,15 @@ export const MOVES = {
      feet ahead of the body), but how far is a coach's question; Verified: NO.
 
      THE HIPS AND THE SHOULDERS — 19/12/2026. Martyn: the hip of the braking blade is
-     slightly behind, neither in line nor flat, which is the thirty-five degrees the sweep
-     found. Learn to Skate USA's own description keeps the shoulders square to the line of
-     travel, and they were turned with the hips, forty degrees: they are now square, a few
-     degrees round, so the shoulders hold against the opened hips.
+     slightly behind, neither in line nor flat, and only inches behind: a slight turn, the
+     weight shifted a little back for the extra braking. The sweep's thirty-five degrees came
+     from an ordinary hip's turnout, which cannot make a right angle between the feet from a
+     slight turn; a skater's trained hip can, so the move declares it (turnout.mjs) and the
+     hips turn eighteen degrees, the braking hip about five centimetres behind. The braking
+     foot is drawn in, 14 cm behind the hip rather than 22, and the shoulders sit 8 cm back:
+     the weight shifted back that balance.mjs asks of a brake. Learn to Skate
+     USA's description keeps the shoulders square to the line of travel, and they were turned
+     with the hips, forty degrees: they are now square, a few degrees round.
 
      Held rather than animated, like the other probes: a stop is a loss of speed and
      the path runs at one. This is the braking instant. */
@@ -1408,13 +1419,14 @@ export const MOVES = {
     path:[{kind:'arc', foot:'R', edge:'O', dir:'F', sweep:30, span:0.45}, {kind:'arc', foot:'R', edge:'O', dir:'F', sweep:9, span:0.3},
           {kind:'arc', foot:'R', edge:'O', dir:'F', sweep:1, span:0.25}],
     radius:400, duration:3.0,
+    turnout: { out: 75, why: 'a T-stop puts the braking foot at a right angle with the hips only slightly turned, so that foot is turned out about seventy degrees at the hip, as a trained skater holds it' },
     keys:[
-      {t:0.00, ph:'The trailing blade set down across the glide', hipZ:88, hipYaw:35, shYaw:4,
-       sh:P(-2,0,141), R:P(12,-20,0,-0.5), L:SKID(-22,-20,0,90,'O'), skate:'R', edge:'O', dir:'F'},
-      {t:0.45, ph:'Weight easing onto it, the outside edge shaving', hipZ:88, hipYaw:35, shYaw:5,
-       sh:P(-2,0,141), R:P(12,-20,0,-0.5), L:SKID(-22,-20,0,90,'O'), skate:'R', edge:'O', dir:'F'},
-      {t:1.00, ph:'Held: the glide holding its line, the trailing blade scraping', hipZ:88, hipYaw:35, shYaw:6,
-       sh:P(-2,0,141), R:P(12,-20,0,-0.5), L:SKID(-22,-20,0,90,'O'), skate:'R', edge:'O', dir:'F'},
+      {t:0.00, ph:'The trailing blade set down across the glide', hipZ:88, hipYaw:18, shYaw:4,
+       sh:P(-8,0,141), R:P(12,-20,0,-0.5), L:SKID(-14,-20,0,90,'O'), skate:'R', edge:'O', dir:'F'},
+      {t:0.45, ph:'Weight easing onto it, the outside edge shaving', hipZ:88, hipYaw:18, shYaw:5,
+       sh:P(-8,0,141), R:P(12,-20,0,-0.5), L:SKID(-14,-20,0,90,'O'), skate:'R', edge:'O', dir:'F'},
+      {t:1.00, ph:'Held: the glide holding its line, the trailing blade scraping', hipZ:88, hipYaw:18, shYaw:6,
+       sh:P(-8,0,141), R:P(12,-20,0,-0.5), L:SKID(-14,-20,0,90,'O'), skate:'R', edge:'O', dir:'F'},
     ]},
 
   /* A TWO-FOOT TURN — the rig for two-foot-turn, and the first element in this
@@ -2130,8 +2142,8 @@ export const MOVES = {
     keys:[
       {arm:[64,10,18], t:0.00, ph:'Set-up on the forward outside edge', hipZ:96, hipYaw:-8, shYaw:-24,
        sh:P(-4,0,148), L:P(-3.7,14,0,-0.5), R:P(-49,-6,27,0,NEUTRAL), skate:'L', edge:'O', dir:'F'},
-      {arm:[60,-2,24], t:0.14, ph:'Knee bends, edge deepens', hipZ:86, hipYaw:-6, shYaw:-20,
-       sh:P(2,0,132), L:P(19,18,0,-1), R:P(-55,-5,16,0,NEUTRAL), skate:'L', edge:'O', dir:'F'},
+      {arm:[60,-2,24], t:0.14, ph:'Knee bends, edge deepens, the free leg drawn in behind', hipZ:86, hipYaw:-6, shYaw:-20,
+       sh:P(2,0,132), L:P(19,18,0,-1), R:P(-26,-5,16,0,NEUTRAL), skate:'L', edge:'O', dir:'F'},
       {arm:[54,16,18], t:0.25, ph:'Free leg swings through', hipZ:92, hipYaw:-2, shYaw:-10,
        sh:P(0,0,138), L:P(15,16,0,0.5), R:P(0,-4,10,0,NEUTRAL), skate:'L', edge:'O', dir:'F'},
       {arm:[50,26,6], t:0.30, ph:'Takeoff: leg and knee drive up', hipZ:100, hipYaw:8, shYaw:2,

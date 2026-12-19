@@ -12,7 +12,15 @@ jump:
   landing: { foot: R, edge: O, dir: B }
   assisted: false
   rotations: 2.5
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
+      - https://en.wikipedia.org/wiki/Figure_skating_jumps
+      - https://icoachskating.com/joan-orvis-waltz-jump-part-3/
+    note: "the Axel with a second rotation; the Axel's free-leg change carries"
 ---
 
 The Axel with a second full turn: two and a half rotations, from a forward takeoff to a

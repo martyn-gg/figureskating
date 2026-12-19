@@ -6,7 +6,15 @@ summary: Both blades on the ice throughout, drawing two mirrored curves that ope
 aliases: ["lemon", "sculling", "forward swizzle"]
 names: {"nz": "Sculling"}
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+      - https://www.usfigureskating.org/sites/default/files/media-files/Basic%20Techniques.pdf
+      - https://www.broadmoorworldarena.com/assets/doc/Basic-Skating-Techniques-871b010801.pdf
+    note: "heels together, toes out, feet pressed apart about a foot on the inside edges and drawn together toes in: agrees"
 ---
 
 Both blades stay on the ice. Starting heels together, you turn the toes out and press the feet

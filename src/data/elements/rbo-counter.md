@@ -6,7 +6,15 @@ entry: { foot: R, edge: O, dir: B }
 rig: rboCounter
 turn: counter
 prerequisites: [rbo-bracket, rbo-rocker]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.usfigureskating.org/sites/default/files/media-files/Glossary.pdf
+      - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
+      - https://www.orthopt.org/uploads/content_files/skating_glossary.pdf
+    note: "one foot, same edge, new lobe, turned against the entry curve: agrees"
 ---
 
 Backwards on the outside edge, rotating away from the circle, out forwards on the

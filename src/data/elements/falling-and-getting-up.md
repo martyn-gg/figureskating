@@ -7,7 +7,15 @@ aliases: ["fall and get up", "correct way to fall and stand up", "proper way to 
 names: {"au": "Correct way to fall and stand up", "nz": "Proper way to fall and get up"}
 prerequisites: [dip]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+      - https://www.usfigureskating.org/sites/default/files/media-files/Basic%20Techniques.pdf
+      - https://www.broadmoorworldarena.com/assets/doc/Basic-Skating-Techniques-871b010801.pdf
+    note: "down to one side onto the hip, not backwards, no hands to break the fall; up through hands and knees, one foot between the hands, then the other: agrees"
 ---
 
 You sink into a dip, bring the arms in to the chest, and sit down onto the ice to one side of

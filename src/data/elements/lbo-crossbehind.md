@@ -6,7 +6,14 @@ rig: lboCrossbehind
 entry: { foot: L, edge: O, dir: B }
 turn: crossbehind
 prerequisites: [lbo, backward-half-swizzle-pumps]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.ice-dance.com/site/definitions/
+      - https://info.skatecanada.ca/index.php/en-ca/other-categories/defined-terms/104-crossed-step-behind.html
+    note: "the free foot down on the outer side of the skating foot, the leg crossed behind below the knee: agrees"
 ---
 
 Travelling backwards, with the foot going down behind the skating one on the outer edge

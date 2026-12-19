@@ -7,7 +7,15 @@ entry: { foot: R, edge: I, dir: B }
 turn: choctaw
 aliases: ["S step", "open S step", "closed S step"]
 prerequisites: [rbi-mohawk]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
+      - https://www.orthopt.org/uploads/content_files/skating_glossary.pdf
+      - https://www.ice-dance.com/site/definitions/
+    note: "two feet, the edge changes and the curve reverses: agrees (derived 19/12; definitions only)"
 ---
 
 Backwards on the inside edge, stepping onto the other foot to travel forwards on its outside

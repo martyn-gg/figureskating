@@ -12,7 +12,15 @@ jump:
   landing: { foot: R, edge: O, dir: B }
   assisted: true
   rotations: 2
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/?p=2365
+      - https://icoachskating.com/?p=2367
+      - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
+    note: "the flip with a second rotation"
 ---
 
 The flip with a second turn. The back inside edge, the pick placed behind and the vault are

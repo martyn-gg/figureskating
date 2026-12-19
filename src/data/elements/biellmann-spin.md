@@ -6,7 +6,14 @@ rig: biellmannSpin
 aliases: ["biellmann", "biellmann position"]
 prerequisites: [layback-spin]
 sourceUrl: https://www.isu.org/figure-skating-rules
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Layback_spin
+      - https://gofigureskating.com/skills/spins/figure-skating-layback-spin
+    note: "the free blade caught from behind and pulled above the head, usually after a layback: agrees"
 ---
 
 The ISU counts the Biellmann as a variation of the upright spin, even though the free knee is

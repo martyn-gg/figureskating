@@ -6,7 +6,14 @@ rig: lboCrossroll
 entry: { foot: L, edge: O, dir: B }
 turn: crossroll
 prerequisites: [lbo, backward-stroking]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.ice-dance.com/site/definitions/
+      - https://en.wikipedia.org/wiki/Glossary_of_figure_skating_terms
+    note: "started with the feet crossed, in front forwards and behind backwards, the impetus from the outside edge: agrees"
 ---
 
 Backwards, the free foot passing the skating foot and taking its own outside edge,

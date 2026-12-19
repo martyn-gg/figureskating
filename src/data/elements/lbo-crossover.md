@@ -6,7 +6,14 @@ entry: { foot: L, edge: O, dir: B }
 turn: crossover
 rig: lboCrossover
 prerequisites: [lbo, backward-half-swizzle-pumps]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.usfigureskating.org/sites/default/files/media-files/Basic%20Techniques.pdf
+      - https://en.wikipedia.org/wiki/Crossover_(figure_skating)
+    note: "the outside foot on an outside edge, the inside foot crossing over onto its inside edge, the under-push: agrees"
 ---
 
 Backwards, the free foot crossing over and going down on the inside edge of the

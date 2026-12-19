@@ -6,7 +6,14 @@ rig: rboLoop
 entry: { foot: R, edge: O, dir: B }
 turn: loop
 prerequisites: [rbo]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/amy-brolsma-back-outside-figure-loops/
+      - https://en.wikipedia.org/wiki/Glossary_of_figure_skating_terms
+    note: "a small circle on one foot and edge inside the lobe, rejoining it: agrees"
 ---
 
 A loop entered backwards on the outside edge. Blind, and the whole figure happens

@@ -7,7 +7,14 @@ entry: { foot: L, edge: I, dir: B }
 rig: changeFootSpin
 prerequisites: [upright-spin, backward-one-foot-glide]
 sourceUrl: https://www.isu.org/figure-skating-rules
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Glossary_of_figure_skating_terms
+      - https://icoachskating.com/back-spin-to-forward-spin-transition-charyl-brusch
+    note: "back inside on one foot to back outside on the other, same rotation: agrees (the coach's page is the reverse change)"
 ---
 
 You step from one foot to the other without going anywhere. The blade you leave

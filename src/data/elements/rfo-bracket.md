@@ -6,7 +6,15 @@ entry: { foot: R, edge: O, dir: F }
 turn: bracket
 rig: rfoBracket
 prerequisites: [rfo-three]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.usfigureskating.org/sites/default/files/media-files/Glossary.pdf
+      - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
+      - https://www.orthopt.org/uploads/content_files/skating_glossary.pdf
+    note: "one foot, edge changes, same lobe, turned against the curve: agrees"
 ---
 
 The same entry as a forward outside three, the same exit edge, and the opposite rotation.

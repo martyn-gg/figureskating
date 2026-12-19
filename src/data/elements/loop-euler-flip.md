@@ -10,7 +10,14 @@ combo:
   second: euler
   third: flip
   count: 1
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Figure_skating_jumps
+      - https://en.wikipedia.org/wiki/Euler_jump
+    note: "the combination's own facts: each landing is the next takeoff, nothing between; an Euler only between two jumps, as a single, with no change of foot before the next jump. The jumps are checked on their own pages"
 ---
 
 The loop lands on the edge it took off from, so the first jump hands the second its takeoff

@@ -6,7 +6,13 @@ summary: "A step in which the new foot passes the skating foot and goes down ahe
 aliases: ["run", "progressive run", "Pr"]
 prerequisites: [lfo-chasse, forward-stroking]
 sourceUrl: https://www.isu.org/figure-skating-rules
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.ice-dance.com/site/definitions/
+    note: "the free foot passes the skating foot before it goes down: agrees (one source)"
 ---
 
 The free foot passes the skating foot before it is placed on the ice, which leaves the foot you

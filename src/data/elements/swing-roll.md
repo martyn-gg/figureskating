@@ -6,7 +6,13 @@ summary: "A roll held for several beats while the free leg swings past the skati
 aliases: ["SwR"]
 prerequisites: [one-foot-glide, lfo]
 sourceUrl: https://www.isu.org/figure-skating-rules
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.ice-dance.com/site/definitions/
+    note: "a roll of several beats, the free leg swinging past and back before stepping beside: agrees (one source)"
 ---
 
 A long edge, held for several beats, during which the free leg swings past the skating foot and

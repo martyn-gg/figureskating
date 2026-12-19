@@ -12,7 +12,14 @@ jump:
   landing: { foot: R, edge: O, dir: B }
   assisted: false
   rotations: 2
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
+      - https://en.wikipedia.org/wiki/Figure_skating_jumps
+    note: "the Salchow with a second rotation"
 ---
 
 The Salchow with a second turn in the air. The entry, the three turn, the back inside

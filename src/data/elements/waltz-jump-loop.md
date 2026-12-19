@@ -8,7 +8,14 @@ combo:
   first: waltz
   second: loop
   count: 1
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Figure_skating_jumps
+      - https://en.wikipedia.org/wiki/Euler_jump
+    note: "the combination's own facts: each landing is the next takeoff, nothing between; an Euler only between two jumps, as a single, with no change of foot before the next jump. The jumps are checked on their own pages"
 ---
 
 The waltz jump is often the first jump a skater puts in front of another. Its half turn

@@ -6,7 +6,15 @@ summary: A forward leap from one foot onto the toe pick of the other, straight b
 aliases: ["bunny jump", "forward bunny hop"]
 prerequisites: [one-foot-glide, two-foot-hop]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+      - https://coachtube.com/course_lesson/learn-to-skate-in-30-min/bunny-hop/12686378
+      - https://www.redbull.com/us-en/beginner-figure-skating-moves
+    note: "glide on one foot, swing the free leg through, spring, land on the swung foot's toe pick and step on: agrees"
 ---
 
 Gliding forwards on one foot, you spring forwards off it, come down on the toe pick of the

@@ -6,7 +6,14 @@ rig: rfoTwoAndAHalfTwizzle
 entry: { foot: R, edge: O, dir: F }
 turn: twizzle25
 prerequisites: [rfo, rfo-twizzle]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.ice-dance.com/site/definitions/
+      - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
+    note: "a quick travelling turn on one foot, two and a half (derived 19/12), the weight on the skating foot and the free foot close beside it: agrees"
 ---
 
 Two and a half rotations from a forward outside entry: two curls in the tracing and then a

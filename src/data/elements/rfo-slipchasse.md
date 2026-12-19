@@ -7,7 +7,13 @@ entry: { foot: R, edge: O, dir: F }
 turn: slipchasse
 aliases: [slide chassé]
 prerequisites: [rfo, forward-stroking]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.ice-dance.com/site/definitions/
+    note: "the slide chass\u00e9: the free foot slides off along the ice, ahead going forward, behind going backward: agrees (one source)"
 ---
 
 The same shape as an open chassé until the free foot leaves. An open chassé lifts it

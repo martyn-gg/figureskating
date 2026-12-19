@@ -6,7 +6,14 @@ rig: lboTwoAndAHalfTwizzle
 entry: { foot: L, edge: O, dir: B }
 turn: twizzle25
 prerequisites: [lbo, lbo-twizzle]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.ice-dance.com/site/definitions/
+      - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
+    note: "a quick travelling turn on one foot, two and a half (derived 19/12), the weight on the skating foot and the free foot close beside it: agrees"
 ---
 
 Two and a half rotations entered backwards on an outside edge, finishing the other

@@ -11,7 +11,16 @@ jump:
   rotations: 0.5
 rig: waltz
 prerequisites: [lfo-three, bunny-hop]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://adultsskatetoo.com/pages/waltz-jump-guide-beginners
+      - https://gofigureskating.com/skills/jumps/figure-skating-waltz-jump
+      - https://icoachskating.com/joan-orvis-waltz-jump-part-3/
+      - https://icoachskating.com/?p=18435
+    note: "LFO, half turn, RBO, the free leg through; the free leg was stretched straight back at the knee bend, which coaches teach against: now drawn in behind first (rig changed)"
 ---
 
 Forward on a left outside edge, the free leg swings through, and you turn half a rotation in

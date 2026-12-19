@@ -6,7 +6,14 @@ rig: rboRockerMohawk
 entry: { foot: R, edge: O, dir: B }
 turns: [rocker, mohawk]
 prerequisites: [rbo-rocker, rfo-mohawk]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
+      - https://www.usfigureskating.org/sites/default/files/media-files/Glossary.pdf
+    note: "the edges follow from each turn's definition (same or changed edge, same or new lobe): agrees. Definitions only; the turns are checked on their own pages"
 ---
 
 A rocker from a backward edge into a step onto the other foot. This is the version the

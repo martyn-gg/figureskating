@@ -6,7 +6,15 @@ entry: { foot: L, edge: O, dir: B }
 rig: lboRocker
 turn: rocker
 prerequisites: [lbo-three]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://info.skatecanada.ca/index.php/en-ca/other-categories/defined-terms/159-rocker.html
+      - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
+      - https://en.wikipedia.org/wiki/Rocker_turn
+    note: "one foot, same edge, new lobe, turned in the direction of the entry curve: agrees"
 ---
 
 Backwards on the outside edge (the edge you land jumps on), rotating into the circle and

@@ -9,7 +9,15 @@ jump:
   landing: { foot: R, edge: O, dir: B }
   assisted: false
   rotations: 1
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Loop_jump
+      - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
+      - https://theweek.com/uk/articles/450782/peculiar-figure-skating-terms-explained
+    note: "back outside takeoff with the free leg already crossed in front, no pick, same-foot landing, crossover entrance: agrees"
 ---
 
 A back outside edge, no pick, and the rotation comes entirely from the edge and

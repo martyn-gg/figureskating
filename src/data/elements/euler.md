@@ -11,7 +11,15 @@ jump:
   landing: { foot: L, edge: I, dir: B }
   assisted: false
   rotations: 1
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Euler_jump
+      - https://www.usfigureskating.org/sites/default/files/media-files/Glossary.pdf
+      - https://en.wikipedia.org/wiki/Figure_skating_jumps
+    note: "back outside takeoff like the loop, back inside landing on the other foot, the old half loop, no change of foot before the next jump: agrees"
 ---
 
 A loop that lands on the other foot. It leaves the back outside edge the way a loop does,

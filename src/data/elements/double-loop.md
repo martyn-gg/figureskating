@@ -12,7 +12,14 @@ jump:
   landing: { foot: R, edge: O, dir: B }
   assisted: false
   rotations: 2
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Loop_jump
+      - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
+    note: "the loop with a second rotation"
 ---
 
 The loop with a second turn, and still nothing to help: no pick to vault off and no swing

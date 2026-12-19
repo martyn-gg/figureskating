@@ -6,7 +6,14 @@ rig: rfiRockerCounterDoubleTwizzle
 entry: { foot: R, edge: I, dir: F }
 turns: [rocker, counter, twizzle2]
 prerequisites: [rfi-rocker, rbi-counter, rfi-double-twizzle]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
+      - https://www.usfigureskating.org/sites/default/files/media-files/Glossary.pdf
+    note: "the edges follow from each turn's definition (same or changed edge, same or new lobe): agrees. Definitions only; the turns are checked on their own pages"
 ---
 
 The rocker-counter, and then two rotations on the edge it hands back. The pair returns the

@@ -7,7 +7,15 @@ entry: { foot: R, edge: I, dir: B }
 turn: mohawk
 aliases: ["C step", "open C step", "closed C step"]
 prerequisites: [rbi, backward-two-foot-turn]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.usfigureskating.org/sites/default/files/media-files/Glossary.pdf
+      - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
+      - https://www.ice-dance.com/site/definitions/
+    note: "two feet, same edge, same curve: agrees (the outside and back forms derived 19/12; definitions only, no coach's description of the derived forms)"
 ---
 
 Backwards on the inside edge, stepping onto the other foot to run forwards on its

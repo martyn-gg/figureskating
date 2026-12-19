@@ -7,7 +7,15 @@ entry: { foot: L, edge: I, dir: B }
 rig: camelSpin
 prerequisites: [upright-spin, spiral]
 sourceUrl: https://www.isu.org/figure-skating-rules
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Camel_spin
+      - https://icoachskating.com/?p=23541
+      - https://gofigureskating.com/skills/spins/figure-skating-camel-spin
+    note: "free leg back with the knee above the hip, body forward, toe turned out: agrees"
 ---
 
 The free leg extends behind and the body folds forward over the skating leg to counter it.

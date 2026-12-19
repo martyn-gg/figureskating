@@ -12,7 +12,15 @@ jump:
   landing: { foot: R, edge: O, dir: B }
   assisted: true
   rotations: 2
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Lutz_jump
+      - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
+      - https://icoachskating.com/?p=2365
+    note: "the Lutz with a second rotation; the pick change and the arm variations carry"
 ---
 
 The Lutz with a second turn. The long back outside edge, the pick placed behind and the vault

@@ -9,7 +9,14 @@ jump:
   assisted: false
   rotations: 1
 rig: salchow
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
+      - https://en.wikipedia.org/wiki/Figure_skating_jumps
+    note: "forward outside three entry, back inside takeoff on a bent knee, free leg extended behind then round to the front: agrees"
 ---
 
 From a back inside edge, no pick, the free leg swinging through to carry you

@@ -6,7 +6,14 @@ entry: { foot: L, edge: O, dir: F }
 rig: charlotte
 aliases: ["charlotte spiral"]
 prerequisites: [spiral]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://en.wikipedia.org/wiki/Charlotte_spiral
+      - https://en.wikipedia.org/wiki/Glossary_of_figure_skating_terms
+    note: "the body folded down to the skating leg, the free leg up behind towards a vertical split: agrees"
 ---
 
 A spiral with the body folded forward and down until the head and chest are close to the

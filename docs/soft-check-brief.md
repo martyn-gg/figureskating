@@ -63,3 +63,13 @@ its parts) need their own source; its parts are checked on their own pages.
   the rig's 35°. The shoulders had turned with the hips; the sources keep them square to the
   line of travel, and now they are. How far behind the gliding blade the hip sits is still
   open.
+
+## Found in the pass, not yet fixed
+
+- **Flying camel takeoff** (flying-camel-spin, flying-spin; 19/12/2026). Three coaches' public
+  pages agree the entrance edge is ridden onto the toe pick and the skater pivots on the pick
+  before flying; jumping straight off the edge, or a three turn at its end, are the errors they
+  name. The rig jumps off the blade. A pinned pick on the skating foot at the end of the edge was
+  tried: the blade-to-pick change and the kick fall within a frame or two of each other and the
+  continuity checker refuses every timing tried. It needs the skating foot to roll from blade to
+  pick over several frames, which is rig work. Both pages are left untagged until then.

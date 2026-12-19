@@ -5,7 +5,16 @@ summary: "LFI: the left foot travelling forwards on an inside edge, tracing a cl
 rig: lfiEdge
 entry: { foot: L, edge: I, dir: F }
 prerequisites: [forward-stroking, one-foot-glide]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://icoachskating.com/amy-brolsma-forward-outside-brackets/
+      - https://icoachskating.com/?p=6710
+      - https://icehockeysystems.com/print/standard/81836
+      - https://theartoflivingandskating.blogspot.com/2018/07/skating-technique-deep-edges-forward_18.html
+    note: "the edge made by the whole body leaning into the circle, ankle included, without the free hip dropping or the skating hip sticking out; leaning out of the circle is the named fault: agrees"
 ---
 
 Forwards with the skate rolling towards the big-toe side, leaning into a circle that

@@ -6,7 +6,15 @@ entry: { foot: L, edge: O, dir: B }
 turn: bracket
 rig: lboBracket
 prerequisites: [lbo-three]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.usfigureskating.org/sites/default/files/media-files/Glossary.pdf
+      - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
+      - https://www.orthopt.org/uploads/content_files/skating_glossary.pdf
+    note: "one foot, edge changes, same lobe, turned against the curve: agrees"
 ---
 
 Backwards on the outside edge, rotating away from the circle, out forwards on the

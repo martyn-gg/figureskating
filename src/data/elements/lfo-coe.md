@@ -6,7 +6,14 @@ rig: lfoCoe
 entry: { foot: L, edge: O, dir: F }
 turn: coe
 prerequisites: [lfo, two-foot-change-of-edge]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.usfigureskating.org/sites/default/files/media-files/Glossary.pdf
+      - https://en.wikipedia.org/wiki/Edge_pull
+    note: "one foot, the edge rolling through a flat to the other, the lobe reversing, no turn: agrees"
 ---
 
 The blade rolls from the outside edge to the inside edge without turning, and because one of

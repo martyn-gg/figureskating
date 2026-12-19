@@ -5,7 +5,16 @@ summary: "An upright spin with the head and shoulders leaning backwards and the 
 rig: laybackSpin
 aliases: ["layback"]
 sourceUrl: https://www.isu.org/figure-skating-rules
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://info.skatecanada.ca/index.php/en-ca/other-categories/defined-terms/132-layback-spin.html
+      - https://icoachskating.com/layback-spin-development-lesson-charyl-brusch/
+      - https://icoachskating.com/?p=23196
+      - https://icoachskating.com/?p=4681
+    note: "from an upright with the free foot in front, turning away from it to put it behind, the hips pressed forward, the head and shoulders back: agrees"
 ---
 
 The ISU counts the layback as an upright spin, not a position of its own: the skating leg is

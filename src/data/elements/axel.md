@@ -9,7 +9,16 @@ jump:
   landing: { foot: R, edge: O, dir: B }
   assisted: false
   rotations: 1.5
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
+      - https://en.wikipedia.org/wiki/Figure_skating_jumps
+      - https://icoachskating.com/joan-orvis-waltz-jump-part-3/
+      - https://icoachskating.com/?p=18435
+    note: "forward outside takeoff, free leg through, one and a half, back outside landing on the other foot; the free leg now drawn in behind before it comes through (rig changed, shared with the waltz jump)"
 ---
 
 The only jump here with a forward takeoff, which is why it carries an extra half rotation:

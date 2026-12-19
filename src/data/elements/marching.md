@@ -6,7 +6,15 @@ summary: "Walking on the ice with each foot lifted clear in turn, forwards first
 aliases: ["march", "march forward", "marching forwards", "backward marching", "march forward across the ice"]
 prerequisites: []
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
+      - https://www.usfigureskating.org/sites/default/files/media-files/Basic%20Techniques.pdf
+      - https://www.broadmoorworldarena.com/assets/doc/Basic-Skating-Techniques-871b010801.pdf
+    note: "small steps, toes turned slightly out, knees and ankles bent, then a two-foot glide: agrees"
 ---
 
 You walk across the ice, picking each foot up off it in turn. Ice Skating Australia asks for

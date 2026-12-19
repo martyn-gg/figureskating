@@ -6,7 +6,15 @@ entry: { foot: L, edge: I, dir: F }
 rig: lfiRocker
 turn: rocker
 prerequisites: [lfi-three]
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://info.skatecanada.ca/index.php/en-ca/other-categories/defined-terms/159-rocker.html
+      - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
+      - https://en.wikipedia.org/wiki/Rocker_turn
+    note: "one foot, same edge, new lobe, turned in the direction of the entry curve: agrees"
 ---
 
 Forwards on the inside edge, rotating into the circle, holding the inside edge out the back.

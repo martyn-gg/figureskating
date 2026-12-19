@@ -11,7 +11,13 @@ trace:
     - { kind: line, len: 300 }
 prerequisites: [two-foot-glide, forward-stroking]
 sourceUrl: https://www.iceskating.org.uk/
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.ice-dance.com/site/definitions/
+    note: "straight line, both blades flat, the free foot sliding forward to full extension; ice-dance.com has the knee well bent, the page allows straight too, as British Ice Skating does"
 ---
 
 You travel in a straight line with both blades held flat on the ice and the weight over the

@@ -6,7 +6,14 @@ summary: One foot glides while the other pushes, two or three times in a row, be
 aliases: ["scooter push"]
 prerequisites: [two-foot-glide]
 sourceUrl: https://www.learntoskateusa.com/sites/default/files/2026-08/Elements%20-%20Snowplow%20Sam-Basic%206.pdf
-verified: { checked: false }
+verified:
+  checked: false
+  soft:
+    on: 2026-12-19
+    sources:
+      - https://www.instructables.com/How-to-Ice-Skate-BeginnerAdvanced-Beginner
+      - https://www.learntoskateusa.com/media/1087/curriculum_basicskills.pdf
+    note: "one foot gliding, the other pushing from its inside edge behind, then back beside it: agrees"
 ---
 
 One foot glides while the other pushes, two or three times in a row, the way a child rides a
