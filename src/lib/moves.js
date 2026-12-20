@@ -4004,7 +4004,33 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
     path: [{ kind: 'line', len: 170, span: 1.8 }, { kind: 'line', len: 150, span: 2.4 },
            { kind: 'line', len: 60, span: 2.0 }, { kind: 'line', len: 4, span: 3.0 }],
     radius: 200, duration: 9.2, frames: 1472, keys: lunge };
-  VARIANTS.kneeSlide = { label: 'Version', list: [{ id: '', name: 'Both knees' }, { id: 'one', name: 'One knee' }, { id: 'lunge', name: 'From a lunge' }] };
+  /* TURNING ON THE KNEES (20/12/2026, Martyn): the slide that spins as it travels, which
+     skaters describe getting by putting the second knee down while still turning. Both knees
+     on the ice, the whole kneeling body turning about the hips as the slide runs (reframe,
+     rig-math.js: every hip-relative point turned with the hips), a key every fifteen degrees or so
+     so nothing is interpolated across a chord of the circle. It goes once round and gets up
+     facing forward. A half turn would get up travelling backwards, which needs the path's
+     direction to change under kneeling feet; the rig has no such handover yet, so it waits.
+     The knees slide where the turning hips carry them, which is what a knee slide is. */
+  const kneeTurn = (deg, D0, D1) => {
+    const slideKeys = both.filter(k => k.t >= 0.32 && k.t <= 0.66);
+    const at = t => { const i = slideKeys.findIndex(k => k.t >= t); const a = slideKeys[Math.max(0, i - 1)], b = slideKeys[i];
+      return t <= a.t ? a : b; };
+    const steps = Math.round(Math.abs(deg) / 15), out = [];
+    for (let j = 0; j <= steps; j++) {
+      const u = j / steps, t = +(0.32 + (0.64 - 0.32) * u).toFixed(4);
+      const src = at(t), D = deg * (u * u * (3 - 2 * u));
+      out.push({ ...reframe(copyKey(src), D), t,
+        ph: j === 0 ? 'Both knees on the ice, the turn starting' : j === steps ? 'Round, the slide running out' : 'Turning on the knees as the slide runs' });
+    }
+    const after = both.filter(k => k.t > 0.66).map(k => ({ ...reframe(copyKey(k), deg), t: k.t }));
+    return [...both.filter(k => k.t < 0.32), ...out, ...after];
+  };
+  MOVES['kneeSlide~spin'] = { name: 'Knee slide turning once round', views: ['side', 'rear'],
+    note: 'both knees down from a two-foot glide, the kneeling body turning once round as it slides, then up',
+    path, radius: 200, duration: 9, frames: 1440, keys: kneeTurn(360) };
+  VARIANTS.kneeSlide = { label: 'Version', list: [{ id: '', name: 'Both knees' }, { id: 'one', name: 'One knee' }, { id: 'lunge', name: 'From a lunge' },
+    { id: 'spin', name: 'Turning' }] };
 }
 /* END KNEE SLIDE */
 /* HIP SLIDE — 20/12/2026, Martyn: the other slide programmes use, down on one hip, often to

@@ -175,6 +175,7 @@ handover.hipSlide = [
   { foot: 'R', from: 0.728, to: 0.733, cm: 0.4, why: 'the right blade coming down flat between the hands, the frame before it lands' },
   { foot: 'L', from: 0.909, to: 0.910, cm: 0.1, why: 'the left blade coming down beside the right, the frame before it lands' },
 ];
+handover['kneeSlide~spin'] = handover.kneeSlide;
 handover['kneeSlide~lunge'] = [
   { foot: 'R', from: 0.880, to: 0.881, cm: 0.1, why: 'the right blade coming down beside the left, the frame before it lands' },
 ];

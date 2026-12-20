@@ -136,7 +136,9 @@ for (const [key, m] of Object.entries(MOVES))
          rather than a clean curve. Since 19/09/2026 the tracing can draw one — but
          only when the pose declares the skid, because that is what tells the
          renderer to smear the mark instead of drawing a line that would be a lie. */
-      if (yaw && w === k.skate && onIceOf(k, w) !== 'skid') {
+      /* Wrapped (20/12/2026): a blade turned a whole circle, as the turning knee slide's
+         get-up is, runs along its line exactly as one turned nought does. */
+      if (Math.abs(wrap(yaw)) > 1e-9 && w === k.skate && onIceOf(k, w) !== 'skid') {
         bad++;
         console.log(`  TRACING ${key.padEnd(13)} ${w} t=${k.t.toFixed(2)}  the reference blade is yawed ${yaw}° ` +
           `and not declared a skid —\n          so its tracing draws as a clean line along a path it is sliding across`);
@@ -286,7 +288,8 @@ for (const [key, m] of Object.entries(MOVES)) {
   for (let i = 1; i < n - 1; i++) {
     const t = i / (n - 1), pose = poseAt(m, t), w = pose.skate;
     if (!w || onIceOf(pose, w) !== 'blade') continue;
-    const yaw = pose[w].yaw || 0, cu = cuspAt(m, t);
+    /* Wrapped (20/12/2026): a whole circle, the turning knee slide's get-up, is along the line. */
+    const yaw = wrap(pose[w].yaw || 0), cu = cuspAt(m, t);
     if (!cu) {
       /* A BLADE BEGINNING TO SKID — 18/10/2026, the mohawk's gliding foot. A skid is
          declared on a key, and the state is held from that key on, so the frames before it
