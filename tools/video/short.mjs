@@ -116,7 +116,7 @@ function schedule(m, speed) {
 async function renderScene(sc, idx) {
   const m = MOVES[sc.move];
   const view = sc.view || 'side';
-  const { rig, byView } = rigFor(sc.move, ['top', view, 'rear'], { body: true });
+  const { rig, byView } = rigFor(sc.move, [...new Set(['top', view, 'rear'])], { body: true });
   const segs = schedule(m, sc.speed || 0.9);
   const hold = sc.hold ?? 1.2;
   const file = join(out, `scene-${String(idx + 1).padStart(2, '0')}.mp4`);
@@ -147,7 +147,7 @@ if (si !== -1) {
   const idx = Math.max(0, scenes.findIndex(s => s.move === id));
   const sc = scenes[idx] || { move: id, name: id, line: '' };
   const view = sc.view || 'side';
-  const { rig, byView } = rigFor(id, ['top', view, 'rear'], { body: true });
+  const { rig, byView } = rigFor(id, [...new Set(['top', view, 'rear'])], { body: true });
   rig.seek(Math.round((rig.frames - 1) * t));
   await paint(sceneHtml(sc, idx, scenes.length, standalone(byView[view]), lower(byView), capAt(MOVES[id], t)));
   await page.screenshot({ path: join(out, `still-${id}-${t}.png`) });
