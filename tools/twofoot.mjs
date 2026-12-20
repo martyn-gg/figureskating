@@ -258,6 +258,9 @@ for (const [id, m] of Object.entries(MOVES)) {
         const x = hx + T[0] * (h.t + sl) + N[0] * h.n, y = hy + T[1] * (h.t + sl) + N[1] * h.n;
         if (Math.abs(h.z) > ON_ICE) fail(`${id} f=${(i / (path.length - 1)).toFixed(3)}: the ${w} hand is claimed on the ice at z=${h.z.toFixed(2)}`);
         if (!run[w]) run[w] = { x, y };
+        /* A HAND SKIMMING THE ICE (20/12/2026, `drag` on the hand, rig-math.js lpP): the
+           hydroblade's hand trails on the ice as the skater travels, so it is not planted. */
+        else if (h.drag) run[w] = { x, y };
         else if (Math.hypot(x - run[w].x, y - run[w].y) > HAND_SLIDE) {
           fail(`${id} f=${(i / (path.length - 1)).toFixed(3)}: the ${w} hand slides ${Math.hypot(x - run[w].x, y - run[w].y).toFixed(1)} cm across the ice while it is down`);
           run[w] = { x, y };

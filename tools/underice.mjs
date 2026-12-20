@@ -168,6 +168,16 @@ handover.kneeSlide = [
   { foot: 'R', from: 0.727, to: 0.731, cm: 0.7, why: 'the right blade coming down flat in front, the frame before it lands' },
   { foot: 'L', from: 0.880, to: 0.881, cm: 0.1, why: 'the left blade coming down beside the right, the frame before it lands' },
 ];
+/* The hip slide gets up the fall's way, so its kneels are the fall's, retimed. */
+handover.hipSlide = [
+  { foot: 'L', from: 0.678, to: 0.681, cm: 0.0, why: KNEEL },
+  { foot: 'R', from: 0.678, to: 0.700, cm: 2.2, why: KNEEL },
+  { foot: 'R', from: 0.728, to: 0.733, cm: 0.4, why: 'the right blade coming down flat between the hands, the frame before it lands' },
+  { foot: 'L', from: 0.909, to: 0.910, cm: 0.1, why: 'the left blade coming down beside the right, the frame before it lands' },
+];
+handover['kneeSlide~lunge'] = [
+  { foot: 'R', from: 0.880, to: 0.881, cm: 0.1, why: 'the right blade coming down beside the left, the frame before it lands' },
+];
 handover['kneeSlide~one'] = [
   { foot: 'R', from: 0.880, to: 0.881, cm: 0.1, why: 'the right blade coming down beside the left, the frame before it lands' },
 ];

@@ -21,8 +21,8 @@ same with the other. The slide runs on the knees and shins, the body tall and th
 back with the arms open. To come up, one foot comes forward flat, a hand goes on that knee and
 the skater pushes up, as from a fall.
 
-The one-knee slide keeps the other blade running in front. Skaters also enter either from a
-lunge, bending the dragging leg under the body; the drawing starts from two feet.
+The one-knee slide keeps the other blade running in front. Programmes often come into it from
+a lunge, the third drawing: the back boot rolls up onto its toe and the knee goes down.
 
 It is a choreographic movement, not a scored element in singles. In ice dance a sliding
 movement is one of the choreographic elements, and both partners must slide for at least two

@@ -151,10 +151,13 @@ for (const [key, m] of Object.entries(MOVES)) {
            in tools/blade.mjs instead, by the pair that file owns: the sole's edge on
            the ice and the runner clear of it. Naming the excuse rather than widening
            the test is the difference between an exemption and a hole. */
-        if (planted && role !== 'boot' && Math.abs(drawn) > ROLL_LIMIT) {
+        /* A declared deep edge (moves.js `deepEdge`, tools/shin.mjs): the boot lies over
+           with the leg, to the declared angle and no further. */
+        const rollLimit = m.deepEdge ? Math.max(ROLL_LIMIT, m.deepEdge.across + 2) : ROLL_LIMIT;
+        if (planted && role !== 'boot' && Math.abs(drawn) > rollLimit) {
           overBad++;
           if (overBad <= 8) say(`OVER  ${key} ${mode} f=${i} ${which}  ${role} boot drawn at ${drawn.toFixed(1)}° ` +
-            `of roll, past the ${ROLL_LIMIT}° a boot allows`);
+            `of roll, past the ${rollLimit}° a boot allows`);
         }
       });
     }

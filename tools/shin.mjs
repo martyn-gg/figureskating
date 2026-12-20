@@ -85,10 +85,19 @@ for (const [key, m] of Object.entries(MOVES))
        for the reason written above. */
     for (const w of runnersDown(k)) {
     const s = shinInBoot(k, w);
-    if (bootFill(s) > 1 + 1e-9) {
+    /* A DECLARED DEEP EDGE (20/12/2026, the hydroblade). The across limit is the edge a
+       stiff boot keeps the shin to while the boot stays upright, and on a deep edge it does
+       not: the boot, the blade and the leg lie over together, as they do in a hydroblade
+       taken at speed. A move may declare that (`deepEdge: { across, why }` in moves.js),
+       the way it declares a trained turnout, and only the across limit moves; forward over
+       the toe is still the boot's flex and still held to FORWARD. */
+    const ACROSS = m.deepEdge ? m.deepEdge.across : LIMIT;
+    const back = Math.sqrt(Math.max(0, s.lean * s.lean - s.across * s.across));
+    const fill = Math.hypot((s.forward > 0 ? s.forward / FORWARD : back / LIMIT), s.across / ACROSS);
+    if ((m.deepEdge ? fill : bootFill(s)) > 1 + 1e-9) {
       bad++;
       console.log(`  OVER  ${key.padEnd(9)} t=${k.t.toFixed(2)} ${w} ${onIceOf(k, w)}  ${s.lean.toFixed(0)}° ` +
-        `(${s.forward.toFixed(0)}° forward against ${FORWARD}, ${s.across.toFixed(0)}° across against ${LIMIT})`);
+        `(${s.forward.toFixed(0)}° forward against ${FORWARD}, ${s.across.toFixed(0)}° across against ${ACROSS})`);
     }
   }
 

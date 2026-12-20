@@ -3911,6 +3911,7 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
      ice the whole way instead of flattening to a level boot on its way to the knee. */
   const KN = (t, n, z) => ({ ...P(t, n, z, 85, 0), onIce: 'knee' });
   const TOE = (t, n, pitch) => ({ ...PICK(t, n, 0, pitch), dir: 'F', drag: true });
+  const LROLL = -74;
   const open = u => ({ arm: [62, 6 - 6 * u, 18 - 46 * u] });
   const glide = [
     { ...base, t: 0, ph: 'Gliding on two feet, knees soft', hipZ: 94, sh: P(-1, 0, 146),
@@ -3985,9 +3986,100 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
   MOVES['kneeSlide~one'] = { name: 'Knee slide on one knee', views: ['side', 'rear'],
     note: 'a two-foot glide, sinking, the right toe drawn back until the knee is down, sliding on it with the left blade running, then up',
     path, radius: 200, duration: 9, frames: 1440, keys: one };
-  VARIANTS.kneeSlide = { label: 'Knees', list: [{ id: '', name: 'Both' }, { id: 'one', name: 'One' }] };
+  /* FROM A LUNGE (20/12/2026, Martyn): how skaters say they learnt it, and how a programme
+     usually comes into it, out of a drag. The back boot is on its side; the knee bends, the
+     boot rolls up onto its toe and draws back on it (the toe drag), and the knee goes down
+     where the boot was. Then the one-knee slide, the front blade running. */
+  const LG = { hipZ: 50, L: P(33, -5, 0, -0.5), skate: 'L' };
+  const lunge = [
+    { ...base, ...LG, t: 0, ph: 'In the lunge: the front knee bent deep, the back boot on its side',
+      sh: P(4, 0, 102), R: SIDE(-62, 9, 2.41, LROLL) },
+    { ...base, ...LG, t: 0.10, ph: 'Held, the back boot dragging on its side', sh: P(4, 0, 102), R: SIDE(-62, 9, 2.41, LROLL) },
+    { ...base, ...LG, t: 0.17, ph: 'The back knee bending, the boot rolling up onto its toe', sh: P(4, 0, 101), R: TOE(-58, 9, 84) },
+    { ...base, ...SL, t: 0.23, ph: 'The back knee down on the ice where the boot was', sh: P(2, 0, 100), arm: [60, 14, 20] },
+    ...one.filter(k => k.t > 0.23),
+  ];
+  MOVES['kneeSlide~lunge'] = { name: 'Knee slide from a lunge', views: ['side', 'rear'],
+    note: 'a lunge, the back boot rolling onto its toe and the knee going down, sliding on it with the front blade running, then up',
+    path: [{ kind: 'line', len: 170, span: 1.8 }, { kind: 'line', len: 150, span: 2.4 },
+           { kind: 'line', len: 60, span: 2.0 }, { kind: 'line', len: 4, span: 3.0 }],
+    radius: 200, duration: 9.2, frames: 1472, keys: lunge };
+  VARIANTS.kneeSlide = { label: 'Version', list: [{ id: '', name: 'Both knees' }, { id: 'one', name: 'One knee' }, { id: 'lunge', name: 'From a lunge' }] };
 }
 /* END KNEE SLIDE */
+/* HIP SLIDE — 20/12/2026, Martyn: the other slide programmes use, down on one hip, often to
+   end a programme or as an ice dance choreographic sliding movement (which may be on any part
+   of the body). It is the fall's sitting down, made on purpose and at speed: sink, sit down to
+   the left side, and slide on the left hip with the knees up and the blades on the ice, the
+   right arm lifting; then up the fall's way, onto hands and knees and up from one knee. The
+   keys are the fall's, retimed, with the slide put in where the fall sits still.
+   Verified against a coach: NO. */
+{
+  const F = MOVES.fallingAndGettingUp.keys;
+  const before = F.filter(k => k.t <= 0.34), after = F.filter(k => k.t >= 0.42);
+  const map = t => t <= 0.34 ? t * (0.24 / 0.34) : 0.56 + (t - 0.42) * (0.44 / 0.58);
+  const seated = F.find(k => k.t === 0.34);
+  const slide = [
+    { ...copyKey(seated), t: 0.30, ph: 'Sliding on the left hip, the knees up', arm: [60, 10, 10] },
+    { ...copyKey(seated), t: 0.38, ph: 'Sliding on, the right arm lifting', LH: undefined, RH: undefined, arm: [62, 4, -10] },
+    { ...copyKey(seated), t: 0.46, ph: 'Leaning back into the slide, the arms open', LH: undefined, RH: undefined, sh: P(-12, -6, 58), arm: [62, 0, -24] },
+    { ...copyKey(seated), t: 0.52, ph: 'The slide running out, sitting up', LH: undefined, RH: undefined, arm: [58, 12, 18] },
+  ].map(k => { const o = { ...k }; for (const x of ['LH', 'RH']) if (o[x] === undefined) delete o[x]; return o; });
+  MOVES.hipSlide = {
+    name: 'Hip slide', views: ['side', 'rear'],
+    note: 'a dip, sitting down to the left at speed, sliding on the left hip, then up from hands and knees',
+    path: [{ kind: 'line', len: 140, span: 1.4 }, { kind: 'line', len: 220, span: 2.8 },
+           { kind: 'line', len: 50, span: 1.8 }, { kind: 'line', len: 3, span: 5.0 }],
+    radius: 200, duration: 11, frames: 1760,
+    keys: [
+      ...before.map(k => ({ ...copyKey(k), t: +map(k.t).toFixed(4) })),
+      ...slide,
+      ...after.map(k => ({ ...copyKey(k), t: +map(k.t).toFixed(4) })),
+    ],
+  };
+}
+/* END HIP SLIDE */
+/* HYDROBLADE — 20/12/2026, Martyn: the low edge programmes use, in singles and as an ice dance
+   choreographic element. Skate Canada's definition: a low, counter-balanced, sit-like position,
+   the skating knee bent to at least ninety degrees, the torso and shoulders leaning far in
+   towards the centre of the circle, the free leg out beyond the circle, on one foot and an
+   edge, with neither the free leg nor the hands resting on the ice. The common singles version
+   is on a back inside edge with a hand skimming the ice: `hydroblade~hand`, the left hand on
+   the ice and trailing (`drag` on a hand, twofoot.mjs). Right back inside edge, as most
+   right-handed skaters do it. A held position, drawn from inside it: the way down is the
+   skater's own and not drawn. Verified against a coach: NO. */
+{
+  const RAD = 260, Z = 46;
+  const HB = (t, ph, dz, lean, hands) => ({ t, ph, hipZ: Z + dz, hipYaw: -176, shYaw: -150,
+    spine: P(0, 16 + lean / 2, Z + dz + 20), sh: P(4, 40 + lean, Z + dz + 26),
+    R: P(-38, -44 - lean / 2, 0, -0.5), L: { ...P(20, -80, 14, 0, 0), turnout: 30 },
+    skate: 'R', edge: 'I', dir: 'B', ...hands });
+  const noHands = { LH: PH(-6, 82, 22), RH: PH(26, 64, 34) };
+  const hand = { LH: { ...PH(-6, 84, 0), ice: true, drag: true }, RH: PH(26, 64, 34) };
+  const path = [{ kind: 'arc', foot: 'R', edge: 'I', dir: 'B', sweep: 140 }];
+  MOVES.hydroblade = { name: 'Hydroblade', path, radius: RAD, duration: 4.4,
+    note: 'right back inside edge, sitting low over the skating knee, the body laid in towards the centre, the free leg out beyond the circle',
+    keys: [
+      HB(0, 'Low over the right back inside edge, the knee bent past ninety degrees', 0, 0, noHands),
+      HB(0.5, 'The body laid in towards the centre of the circle, the free leg stretched out beyond it', -2, 4, noHands),
+      HB(1, 'Held low on the edge, the hands just clear of the ice', 0, 2, noHands),
+    ] };
+  MOVES['hydroblade~hand'] = { name: 'Hydroblade with a hand on the ice', path, radius: RAD, duration: 4.4,
+    note: 'the hydroblade with the left hand skimming the ice inside the circle',
+    keys: [
+      HB(0, 'Low over the right back inside edge, the left hand on the ice', 0, 0, hand),
+      HB(0.5, 'The hand trailing on the ice inside the circle, the body laid in', -2, 4, hand),
+      HB(1, 'Held low on the edge, the hand skimming', 0, 2, hand),
+    ] };
+  /* THE EDGE A HYDROBLADE IS ON is past what an upright boot allows the shin (shin.mjs, 28°
+     across): the boot and blade lie over with the leg. Declared, as a trained turnout is. */
+  const deepEdge = { across: 50, why: 'a hydroblade lays the boot, blade and leg over together on a deep edge taken at speed; the ankle does not bend across, the whole boot tilts' };
+  MOVES.hydroblade.deepEdge = deepEdge; MOVES['hydroblade~hand'].deepEdge = deepEdge;
+  VARIANTS.hydroblade = { label: 'Hands', list: [{ id: '', name: 'Clear of the ice' }, { id: 'hand', name: 'One on the ice' }] };
+}
+/* END HYDROBLADE */
+
+
 /* THE EIGHT EDGES — 19/12/2026. The most basic pages in the guide drew only their tracing.
    Each is the held glide its three turn opens with (the same foot, edge, direction, lean and
    carriage), on half a lobe: gliding with the free foot behind, drawing it in close over the
