@@ -231,7 +231,7 @@ const brkPose = pose => {
   return pose;
 };
 
-let frames = 0, twoFootFrames = 0, handoverFrames = 0, trackedFrames = 0, handFrames = 0, lowFrames = 0;
+let dragFrames = 0, frames = 0, twoFootFrames = 0, handoverFrames = 0, trackedFrames = 0, handFrames = 0, lowFrames = 0;
 /* A BODY ON THE ICE, PER FRAME — 18/12/2026 (rig-math.js, *a body on the ice*).
    HAND_SLIDE: how far a hand on the ice may move across the ice while it is down, in cm.
    A hand is planted, so it may not slide; the allowance is the interpolation's, not a
@@ -290,6 +290,13 @@ for (const [id, m] of Object.entries(MOVES)) {
         if (kz < 0 || kz > KNEE_ON_ICE) fail(`${at}: ${w} knee claimed on the ice at z=${kz.toFixed(2)}`);
         continue;
       }
+      /* A DRAGGING TOE GOING DOWN TO A KNEEL (20/12/2026, rig-math.js lpP, `drag`): the toe
+         stays on the ice while the knee comes down, and the authored point travels from the
+         toe (a pick's point is where it touches) to the kneeling boot's own point, which is the
+         blade's, twenty centimetres up behind the knee. Between those keys the authored z is
+         not the toe's height, so it is not asserted here once it has left the ice's band: the keys are (above, at the ice),
+         and underice.mjs holds the drawn boot to the line in every frame between them. */
+      if (on === 'pick' && f.drag && f.z > ON_ICE) { dragFrames++; continue; }
       if (on) {
         if (Math.abs(f.z) > ON_ICE)
           fail(`${at}: ${w} is claimed ${on} at z=${f.z.toFixed(2)} — more than ${ON_ICE} cm above the ice`);

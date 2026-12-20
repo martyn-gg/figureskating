@@ -7,6 +7,6 @@
     { "move": "spiral", "name": "Spiral", "line": "One foot, the free leg lifted high behind" },
     { "move": "spreadEagle", "name": "Spread eagle", "line": "Heels facing, one foot forwards, one back" },
     { "move": "inaBauer", "name": "Ina Bauer", "line": "Two tracings side by side, the front knee bent" },
-    { "move": "kneeSlide", "name": "Knee slide", "line": "Down onto one knee, and slide" }
+    { "move": "kneeSlide", "name": "Knee slide", "line": "Toes drawn back, down onto the knees, slide" }
   ]
 }

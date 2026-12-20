@@ -52,6 +52,10 @@ for (const [key, m0] of Object.entries(MOVES)) {
     const f = i / (N - 1), k = poseAt(m, f);
     for (const w of ['L', 'R']) {
       if (onIceOf(k, w) !== 'pick') continue;
+      /* A dragging toe on its way down to a kneel (twofoot.mjs, the same exception): between
+         the keys its authored point is travelling from the toe to the kneeling boot's own
+         point, so it is not a pick's point and a pick's reach does not apply. */
+      if (k[w].drag && k[w].z > 3) continue;
       pickFrames++;
       const q = k[w];
       const k0 = twoBone({ t: 0, n: 0, z: k.hipZ }, q, THIGH, SHIN, kneeFace(k, w));

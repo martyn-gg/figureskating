@@ -153,6 +153,10 @@ for (const [key, m0] of Object.entries(MOVES)) {
     const hipZ = BREAK === 'standing' ? k.hipZ + 30 : k.hipZ;
     for (const w of contactsDown(k)) {
       if (onIceOf(k, w) !== 'pick') continue;
+      /* A dragging toe in transit to a kneel (twofoot.mjs and reach.mjs, the same exception):
+         its authored point is travelling from the toe to the kneeling boot's point, so the
+         angle read off it is not the ankle's. The frames are looked at instead. */
+      if (k[w].drag && k[w].z > 3) continue;
       picks++;
       const q = k[w];
       const kn = twoBone({ t: 0, n: 0, z: hipZ }, q, THIGH, SHIN, kneeFace(k, w));

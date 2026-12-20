@@ -1415,7 +1415,15 @@ const lpP = (a,b,u)=>({t:lp(a.t,b.t,u),n:lp(a.n,b.n,u),z:lp(a.z,b.z,u),pitch:lp(
                        /* `release` (17/12/2026) is a STATE of a skid and carries with it:
                           a blade turning on the ice as its weight leaves it. See
                           bootSide and tools/release.mjs. */
-                       ...(a.release ? {release:true} : {})});
+                       ...(a.release ? {release:true} : {}),
+                       /* `drag` (20/12/2026) is a STATE of a pick and carries with it: the toe
+                          on the ice and SLIDING with the skater, a toe drag. A pick otherwise
+                          stays where it went in (continuity.mjs); a dragging one travels, so it
+                          never bears the skater alone (twofoot.mjs: a pick alone must be
+                          pinned). It is how a foot gets from the ice to a kneel behind the hip,
+                          the toe drawn back along the ice, which a free boot cannot do without
+                          its toe passing through the line (*a body on the ice*, below). */
+                       ...(a.drag ? {drag:true} : {})});
 
 /* A FOOT ARRIVING ON THE ICE, OR LEAVING IT — 20/09/2026, and it is DERIVED rather
    than authored because the keys either side already say it. docs/model.md,

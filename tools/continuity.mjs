@@ -380,6 +380,7 @@ for (const key of Object.keys(MOVES)) {
       return [hx + T[0] * q.t + N[0] * q.n, hy + T[1] * q.t + N[1] * q.n];
     };
     const { rig, byView } = rigFor(key, ['top']);
+    if (!byView.top) { MOVES[key] = orig; continue; }   // a move drawn without a top view (viewsOf)
     const prevW = {}, prevD = {};
     for (let i = 0; i < path.length; i++) {
       const pose = poseAt(m, i / (path.length - 1));
@@ -387,7 +388,9 @@ for (const key of Object.keys(MOVES)) {
       const drawn = Object.fromEntries(findAll(byView.top, n => n.attrs['data-boot'])
         .map(g => [g.attrs['data-foot'], num(g.attrs.transform, /translate\(([-\d.]+) ([-\d.]+)\)/)]));
       for (const w of ['L', 'R']) {
-        if (onIceOf(pose, w) !== 'pick') { delete prevW[w]; delete prevD[w]; continue; }
+        /* A DRAGGING TOE (20/12/2026, rig-math.js lpP, `drag`) slides with the skater by
+           definition; only a pick that bears into the ice has to stay put. */
+        if (onIceOf(pose, w) !== 'pick' || pose[w].drag) { delete prevW[w]; delete prevD[w]; continue; }
         const at = world(pose, w, i), d = drawn[w];
         if (prevW[w]) {
           pinFrames++;
