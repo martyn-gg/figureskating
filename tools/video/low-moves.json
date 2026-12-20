@@ -1,0 +1,12 @@
+{
+  "intro": { "secs": 2.5, "big": "Six moves<br><em>between the jumps</em>", "sub": "The positions and slides a choreographic sequence is built from" },
+  "outro": { "secs": 3.5, "big": "Every position, drawn", "sub": "From the side, from behind, and the tracing it leaves on the ice", "url": "figureskating.guide" },
+  "scenes": [
+    { "move": "drag", "name": "Drag", "line": "A deep lunge, the back boot on its side" },
+    { "move": "teapot", "name": "Teapot", "line": "Sitting low over one foot, the other leg forward" },
+    { "move": "spiral", "name": "Spiral", "line": "One foot, the free leg lifted high behind" },
+    { "move": "spreadEagle", "name": "Spread eagle", "line": "Heels facing, one foot forwards, one back" },
+    { "move": "inaBauer", "name": "Ina Bauer", "line": "Two tracings side by side, the front knee bent" },
+    { "move": "kneeSlide", "name": "Knee slide", "line": "Down onto one knee, and slide" }
+  ]
+}

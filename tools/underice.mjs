@@ -161,6 +161,14 @@ handover.fallingAndGettingUp = [
   { foot: 'R', from: 0.641, to: 0.648, cm: 0.6, why: 'the right blade coming down flat between the hands, the frame before it lands' },
   { foot: 'L', from: 0.880, to: 0.882, cm: 0.0, why: 'the left blade coming down beside the right, the frame before it lands' },
 ];
+/* 20/12/2026, the knee slide: the same kneel as the fall's, the right toe on the ice as the
+   knee goes down; the right blade leaving the ice from low over the feet, its heel the last
+   of it on the line; and the blade coming down beside the left on standing. */
+handover.kneeSlide = [
+  { foot: 'R', from: 0.153, to: 0.158, cm: 1.9, why: 'the right blade lifting from a deep knee bend, the frame it leaves the ice' },
+  { foot: 'R', from: 0.198, to: 0.213, cm: 0.3, why: KNEEL },
+  { foot: 'R', from: 0.880, to: 0.881, cm: 0.1, why: 'the right blade coming down beside the left, the frame before it lands' },
+];
 /* Session 34, the backward crossovers: the frame after the outside foot leaves the end of
    its push, three times, the boot glyph a millimetre through the line it has just come off.
    The departure case above, on a blade that was pushing with its heel turned out. */

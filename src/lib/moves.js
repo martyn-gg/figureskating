@@ -3891,6 +3891,59 @@ MOVES.progressive = {
    views read it through viewsOf. */
 MOVES.fallingAndGettingUp.views = ['side', 'rear'];
 /* END FALLING */
+/* KNEE SLIDE — 20/12/2026, Martyn: slides across the ice, which the knee contact the fall
+   added (rig-math.js, *a body on the ice*) now allows. From a glide on two feet the skater
+   sinks low, lifts the back of one foot and puts that knee down under the hip, the weight
+   moving onto it; the slide runs on the knee and shin with the other blade still on the ice
+   in front. Then up the way the fall comes up: a hand on the front knee, a push, the back
+   foot coming through. The speed falls segment by segment as the knee takes it.
+   Two entries were tried first and left: from the lunge (the drag's pose), the boot on its
+   side cannot leave the ice for the kneel without its toe passing 13 cm through it, the
+   free boot being square to a shin that points down; and onto both knees, the front foot
+   cannot travel back to a kneel the same way. Both want a state the model has not got, a
+   toe dragging back along the ice, and that is rig work for later.
+   Verified against a coach: NO. */
+{
+  const base = { hipYaw: 0, shYaw: 0, dir: 'F', edge: null };
+  const KN = (t, n, z) => ({ ...P(t, n, z, 0, 0), onIce: 'knee' });
+  const SL = { hipZ: 50, L: P(33, -4, 0, -0.5), R: KN(-54, 9, 20), skate: 'L' };
+  MOVES.kneeSlide = {
+    name: 'Knee slide',
+    note: 'a two-foot glide, sinking, the right knee down, sliding on it with the left blade running, leaning back, then up',
+    path: [{ kind: 'line', len: 150, span: 1.6 }, { kind: 'line', len: 150, span: 2.4 },
+           { kind: 'line', len: 60, span: 2.0 }, { kind: 'line', len: 4, span: 3.0 }],
+    radius: 200, duration: 9, frames: 1440,
+    keys: [
+      { ...base, t: 0, ph: 'Gliding on two feet, knees soft', hipZ: 94, sh: P(-1, 0, 146),
+        L: P(0, -7, 0, -0.5), R: ON(0, 7, 0, -0.5), skate: 'L' },
+      { ...base, t: 0.08, ph: 'Sinking: the knees bending, the arms forward', hipZ: 76, sh: P(10, 0, 124),
+        L: P(18, -7, 0, -0.5), R: ON(18, 7, 0, -0.5), skate: 'L', arm: [58, 22, 24] },
+      { ...base, t: 0.15, ph: 'Low over the feet, the weight on the left blade', hipZ: 60, sh: P(14, 0, 108),
+        L: P(28, -6, 0, -0.5), R: ON(26, 7, 0, -0.5), skate: 'L', arm: [58, 22, 24] },
+      { ...base, t: 0.163, ph: 'The right blade lifting', hipZ: 59, sh: P(13, 0, 107),
+        L: P(29, -5, 0, -0.5), R: P(26, 8, 9, 0, 0), skate: 'L', arm: [58, 20, 22] },
+      { ...base, t: 0.18, ph: 'The right knee folding down and back', hipZ: 57, sh: P(12, 0, 105),
+        L: P(30, -5, 0, -0.5), R: P(6, 8, 18, 0, 0), skate: 'L', arm: [58, 18, 22] },
+      { ...base, ...SL, t: 0.22, ph: 'The right knee down on the ice under the hip', sh: P(8, 0, 100), arm: [60, 14, 20] },
+      { ...base, ...SL, t: 0.28, ph: 'The weight moving back onto the knee', sh: P(-2, 0, 100), arm: [62, 6, 10] },
+      { ...base, ...SL, t: 0.38, ph: 'Sliding on the knee and shin, the left blade running', sh: P(-6, 0, 99), arm: [62, 2, -6] },
+      { ...base, ...SL, t: 0.50, ph: 'Leaning back, the arms opening up and out', sh: P(-14, 0, 97), arm: [60, 0, -26] },
+      { ...base, ...SL, t: 0.62, ph: 'Held back as the slide runs out', sh: P(-15, 0, 97), arm: [60, 0, -26] },
+      { ...base, ...SL, t: 0.68, ph: 'Upright again over the front foot', sh: P(14, 0, 98), arm: [60, 16, 24] },
+      { ...base, ...SL, t: 0.74, ph: 'The left hand on the front knee', sh: P(24, 0, 90), LH: PH(42, -4, 54), RH: PH(30, 22, 60) },
+      { ...base, ...SL, t: 0.79, ph: 'Pressing down on the front knee', sh: P(30, 0, 80), LH: PH(40, -4, 54), RH: PH(44, 20, 30) },
+      { ...base, t: 0.815, ph: 'Rising on the left foot, the right foot swinging through', hipZ: 67, sh: P(25, 0, 104),
+        L: P(30, -5, 0, -0.5), R: { ...P(12, 9, 30, 0, 0), turnout: 40 }, skate: 'L', LH: PH(36, -4, 53), RH: PH(34, 22, 76) },
+      { ...base, t: 0.84, ph: 'Pushing up, the right foot coming forward', hipZ: 74, sh: P(20, 0, 116),
+        L: P(24, -6, 0, -0.5), R: P(26, 8, 10, 0, 0), skate: 'L', LH: PH(34, -4, 53), RH: PH(28, 22, 92) },
+      { ...base, t: 0.92, ph: 'Standing up, the right blade down beside the left', hipZ: 90, sh: P(4, 0, 140),
+        L: P(2, -7, 0, -0.5), R: ON(2, 7, 0, -0.5), skate: 'L' },
+      { ...base, t: 1, ph: 'Standing on two feet', hipZ: 94, sh: P(-1, 0, 146),
+        L: P(0, -7, 0, -0.5), R: ON(0, 7, 0, -0.5), skate: 'L' },
+    ] };
+  MOVES.kneeSlide.views = ['side', 'rear'];
+}
+/* END KNEE SLIDE */
 /* THE EIGHT EDGES — 19/12/2026. The most basic pages in the guide drew only their tracing.
    Each is the held glide its three turn opens with (the same foot, edge, direction, lean and
    carriage), on half a lobe: gliding with the free foot behind, drawing it in close over the

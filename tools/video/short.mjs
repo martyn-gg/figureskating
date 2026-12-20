@@ -41,6 +41,7 @@ h2{position:absolute;top:322px;left:40px;right:40px;text-align:center;font:500 4
 .top svg{width:960px;height:280px;background:transparent!important}
 .legend{position:absolute;top:1505px;left:90px;display:flex;flex-direction:column;gap:6px;font:500 26px 'Helvetica Neue';color:${C['ink-soft']}}
 .legend b{display:inline-block;width:40px;height:9px;border-radius:5px;vertical-align:middle;margin-right:10px}
+.rearlab{position:absolute;top:14px;left:28px;font:500 26px 'Helvetica Neue';color:${C['ink-soft']}}
 .brand{position:absolute;bottom:40px;left:0;right:0;text-align:center;font:700 36px 'Literata',Georgia,serif;color:${C.accent}}
 .card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px;gap:40px;background:${C.ice}}
 .card .big{font:700 118px/1.05 'Literata',Georgia,serif;letter-spacing:-2px}
@@ -56,12 +57,15 @@ await page.setContent(`<html><head><style>${fontFace}${css}</style></head><body>
 const paint = html => page.evaluate(h => { document.body.innerHTML = h; }, html);
 const shot = () => page.screenshot({ type: 'jpeg', quality: 92 });
 
+/* The lower panel: the tracing from above, or for a move drawn without a top view (a
+   skater kneeling or sitting has no heading to draw), the view from behind. */
+const lower = bv => bv.top ? standalone(bv.top) : `<div class="rearlab">From behind</div>${standalone(bv.rear)}`;
 const crop = svg => svg.replace(/viewBox="[^"]+"/, 'viewBox="95 10 240 290" preserveAspectRatio="xMidYMax meet"');
 function sceneHtml(sc, idx, n, mainSvg, topSvg, cap) {
   const dots = Array.from({ length: n }, (_, i) => `<i class="${i < idx ? 'done' : i === idx ? 'on' : ''}">${i + 1}</i>`).join('');
   return `<div class="steps">${dots}</div><h1>${sc.name}</h1><h2>${sc.line}</h2>
   <div class="main">${crop(mainSvg)}</div><div class="cap">${cap ? `<span>${cap}</span>` : ""}</div><div class="top">${topSvg}</div>
-  <div class="legend"><span><b style="background:${C['edge-out']}"></b>outside edge</span><span><b style="background:${C['edge-in']}"></b>inside edge</span></div>
+  ${topSvg.startsWith('<div class="rearlab"') ? '' : `<div class="legend"><span><b style="background:${C['edge-out']}"></b>outside edge</span><span><b style="background:${C['edge-in']}"></b>inside edge</span></div>`}
   <div class="brand">figureskating.guide</div>`;
 }
 const cardHtml = c => `<div class="card">${c.big ? `<div class="big">${c.big}</div>` : ''}${c.sub ? `<div class="sub">${c.sub}</div>` : ''}${c.url ? `<div class="url">${c.url}</div>` : ''}</div>`;
@@ -112,7 +116,7 @@ function schedule(m, speed) {
 async function renderScene(sc, idx) {
   const m = MOVES[sc.move];
   const view = sc.view || 'side';
-  const { rig, byView } = rigFor(sc.move, ['top', view], { body: true });
+  const { rig, byView } = rigFor(sc.move, ['top', view, 'rear'], { body: true });
   const segs = schedule(m, sc.speed || 0.9);
   const hold = sc.hold ?? 1.2;
   const file = join(out, `scene-${String(idx + 1).padStart(2, '0')}.mp4`);
@@ -120,7 +124,7 @@ async function renderScene(sc, idx) {
   let n = 0;
   const frame = async (t, cap) => {
     rig.seek(Math.round((rig.frames - 1) * Math.min(1, t)));
-    await paint(sceneHtml(sc, idx, scenes.length, standalone(byView[view]), standalone(byView.top), cap));
+    await paint(sceneHtml(sc, idx, scenes.length, standalone(byView[view]), lower(byView), cap));
     await enc.write(await shot()); n++;
   };
   for (const g of segs) {
@@ -143,9 +147,9 @@ if (si !== -1) {
   const idx = Math.max(0, scenes.findIndex(s => s.move === id));
   const sc = scenes[idx] || { move: id, name: id, line: '' };
   const view = sc.view || 'side';
-  const { rig, byView } = rigFor(id, ['top', view], { body: true });
+  const { rig, byView } = rigFor(id, ['top', view, 'rear'], { body: true });
   rig.seek(Math.round((rig.frames - 1) * t));
-  await paint(sceneHtml(sc, idx, scenes.length, standalone(byView[view]), standalone(byView.top), capAt(MOVES[id], t)));
+  await paint(sceneHtml(sc, idx, scenes.length, standalone(byView[view]), lower(byView), capAt(MOVES[id], t)));
   await page.screenshot({ path: join(out, `still-${id}-${t}.png`) });
   if (spec.intro) { await paint(cardHtml(spec.intro)); await page.screenshot({ path: join(out, 'still-intro.png') }); }
   if (spec.outro) { await paint(cardHtml(spec.outro)); await page.screenshot({ path: join(out, 'still-outro.png') }); }
