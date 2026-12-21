@@ -1802,6 +1802,17 @@ export const MOVES = {
      Learn to Skate USA calls it and the guide names elements their way; `lunge` is an
      alias and reaches it through /elements/other-names/.
 
+     TURNED OUT BY A YAW NOW, NOT BY THE ROLL ALONE — 21/12/2026. Martyn: the drag's
+     trailing foot "should be turned out, not pointing forwards". The roll above lay the boot
+     on its inside but left the toe pointing along the travel, because when this was written
+     a foot off a blade had no yaw. A boot contact reads `yaw` as a planted foot does
+     (rig-math.js bootDir), so the toe now points out to the side (-90, the right foot's
+     outside), and turning it does most of the lying over by itself, because the shin now
+     enters the boot from the side: a roll of 15 more puts the inside down, about seventy-eight
+     degrees over in all. The foot went back to -85 so the leg stays long (82 of 86 cm of
+     reach) rather than folding at the knee, and the height is solved as before, 6.34, which
+     is the runner a sole's half-width clear (twofoot.mjs now bands a side boot by that).
+
      A HELD POSITION, and the entry is not drawn, for the reason toePick's is not: the
      frames between a free foot and a boot on its side are a state the model has not
      got, and inventing one to make a probe animate is authoring pose data to satisfy a
@@ -1813,11 +1824,11 @@ export const MOVES = {
     radius:400, duration:3.6,
     keys:[
       {t:0.00, ph:'Sunk into the skating knee, the free leg reaching back', hipZ:50, hipYaw:0, shYaw:-5,
-       sh:P(4,0,102), L:P(33,6,0,-0.5), R:SIDE(-62,-10,2.16,74), skate:'L', edge:'O', dir:'F'},
+       sh:P(4,0,102), L:P(33,6,0,-0.5), R:{...SIDE(-85,-10,6.34,15), yaw:-90, turnout:40}, skate:'L', edge:'O', dir:'F'},
       {t:0.45, ph:'The boot settling onto its side, the blade out of the ice', hipZ:50, hipYaw:0, shYaw:-4,
-       sh:P(4,0,102), L:P(33,6,0,-0.5), R:SIDE(-62,-10,2.16,74), skate:'L', edge:'O', dir:'F'},
+       sh:P(4,0,102), L:P(33,6,0,-0.5), R:{...SIDE(-85,-10,6.34,15), yaw:-90, turnout:40}, skate:'L', edge:'O', dir:'F'},
       {t:1.00, ph:'Held: the glide running, the trailing boot dragging on its inside', hipZ:50, hipYaw:0, shYaw:-3,
-       sh:P(5,0,102), L:P(33,6,0,-0.5), R:SIDE(-62,-10,2.16,74), skate:'L', edge:'O', dir:'F'},
+       sh:P(5,0,102), L:P(33,6,0,-0.5), R:{...SIDE(-85,-10,6.34,15), yaw:-90, turnout:40}, skate:'L', edge:'O', dir:'F'},
     ]},
 
   /* PROBE — a toe pick in the ice. Not an element page: it exists to hold the
@@ -3993,8 +4004,8 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
   const LG = { hipZ: 50, L: P(33, -5, 0, -0.5), skate: 'L' };
   const lunge = [
     { ...base, ...LG, t: 0, ph: 'In the lunge: the front knee bent deep, the back boot on its side',
-      sh: P(4, 0, 102), R: SIDE(-62, 9, 2.41, LROLL) },
-    { ...base, ...LG, t: 0.10, ph: 'Held, the back boot dragging on its side', sh: P(4, 0, 102), R: SIDE(-62, 9, 2.41, LROLL) },
+      sh: P(4, 0, 102), R: { ...SIDE(-85, 9, 6.34, 15), yaw: -90, turnout: 40 } },
+    { ...base, ...LG, t: 0.10, ph: 'Held, the back boot dragging on its side', sh: P(4, 0, 102), R: { ...SIDE(-85, 9, 6.34, 15), yaw: -90, turnout: 40 } },
     { ...base, ...LG, t: 0.17, ph: 'The back knee bending, the boot rolling up onto its toe', sh: P(4, 0, 101), R: TOE(-58, 9, 84) },
     { ...base, ...SL, t: 0.23, ph: 'The back knee down on the ice where the boot was', sh: P(2, 0, 100), arm: [60, 14, 20] },
     ...one.filter(k => k.t > 0.23),

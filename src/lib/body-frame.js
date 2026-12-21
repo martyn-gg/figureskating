@@ -954,7 +954,12 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
        They carry identical width and colour, so its measurement is unchanged —
        it now finds two elements per role rather than one and records the same
        value either way. */
-    const byDepth = ['L','R'].slice().sort((a,b)=>near(pose[a])-near(pose[b]));
+    /* WHICH LEG IS NEARER is read off the whole leg, hip joint and foot together (21/12/2026).
+       Read off the foot alone, two feet level along the camera's line, as the Ina Bauer's are
+       from behind, swapped near and far on the spline's last decimal and the shading flickered
+       frame to frame. The hip joints are half a pelvis apart and settle it. */
+    const legNear = w => near(pose[w]) + near(hipJoint(w === 'L' ? -1 : 1));
+    const byDepth = ['L','R'].slice().sort((a,b)=>legNear(a)-legNear(b));
     for(const which of byDepth){
       /* `skating` here has always meant "drawn as a blade on the ice" — heavier
          stroke, edge colour, a rockered blade under it, an edge dot. That is a

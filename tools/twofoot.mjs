@@ -84,7 +84,7 @@ import { ROOT } from './_rig.mjs';
 import { MOVES } from '../src/lib/moves.js';
 import { lobeSense, secondFoot, label } from '../src/lib/skating.js';
 import { onIceOf, edgeOf, dirOf, edgesDown, runnersDown, contactsDown, buildPath, poseAt, CLEAR,
-         trackRuns, trackedAt, TRACK_AGREE, kneeOf, groundedBy, handsDown, SEAT_Z, KNEE_ON_ICE } from '../src/lib/rig-math.js';
+         trackRuns, trackedAt, TRACK_AGREE, kneeOf, groundedBy, handsDown, SEAT_Z, KNEE_ON_ICE, BOOT_HALF_W } from '../src/lib/rig-math.js';
 
 const BREAK = (/--break=(\w+)/.exec(process.argv.join(' ')) || [])[1];
 /* CLEAR MOVED TO rig-math.js ON 20/09/2026 and is imported. It became load-bearing in
@@ -154,7 +154,15 @@ for (const [id, m] of Object.entries(MOVES))
         continue;
       }
       const z = k[w].z;
-      if (on) {
+      /* A BOOT ON ITS SIDE (21/12/2026, the drag turned out): the authored point is the blade's
+         centre and what touches is the sole's edge, which blade.mjs holds to the ice exactly. Lying
+         over with the toe turned out, the runner sits up to the sole's half-width clear, so the
+         band for it is that, and above nought. */
+      const band = on === 'boot' ? BOOT_HALF_W : ON_ICE;
+      if (on === 'boot' && !(z > 0 && z <= band)) {
+        fail(`${where(id, k)}: ${w} boot on its side with the runner at z=${z}, outside 0-${band}`);
+      } else if (on === 'boot') {
+      } else if (on) {
         if (Math.abs(z) > ON_ICE)
           fail(`${where(id, k)}: ${w} is on the ice at z=${z} — more than ${ON_ICE} cm above it`);
       } else if (k.skate && z < CLEAR) {
@@ -300,7 +308,10 @@ for (const [id, m] of Object.entries(MOVES)) {
          not the toe's height, so it is not asserted here once it has left the ice's band: the keys are (above, at the ice),
          and underice.mjs holds the drawn boot to the line in every frame between them. */
       if (on === 'pick' && f.drag && f.z > ON_ICE) { dragFrames++; continue; }
-      if (on) {
+      if (on === 'boot') {
+        if (!(f.z > 0 && f.z <= BOOT_HALF_W))
+          fail(`${at}: ${w} is claimed boot at z=${f.z.toFixed(2)} — outside 0-${BOOT_HALF_W}`);
+      } else if (on) {
         if (Math.abs(f.z) > ON_ICE)
           fail(`${at}: ${w} is claimed ${on} at z=${f.z.toFixed(2)} — more than ${ON_ICE} cm above the ice`);
       } else if (f.z < CLEAR && !f.arrival) {
