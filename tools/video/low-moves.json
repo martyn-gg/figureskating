@@ -32,8 +32,8 @@
       "line": "Heels facing, one foot forwards, one back"
     },
     {
-      "move": "laybackInaBauer",
-      "name": "Layback Ina Bauer",
+      "move": "inaBauer~layback",
+      "name": "Ina Bauer",
       "line": "Two tracings side by side, arched back",
       "view": "rear"
     },

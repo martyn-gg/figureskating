@@ -13,7 +13,8 @@ verified:
       - https://en.wikipedia.org/wiki/Ina_Bauer_(element)
       - https://icoachskating.com/?p=7169
       - https://icoachskating.com/figure-skating-tips-spread-eagles-and-ina-bauers-page-lipe/
-    note: "two parallel tracings, one blade forward and one back, the front leg bent and the back leg straight: agrees"
+      - https://reference.org/facts/Ina_Bauer_(element)/ApNs5NAD
+    note: "two parallel tracings, one blade forward and one back, the front leg bent and the back leg straight: agrees; the laid-back version with a deep backbend: agrees"
 ---
 
 Both feet are on the ice, one travelling forwards and the other backwards, on two tracings
@@ -21,9 +22,11 @@ that run side by side. That second tracing is the difference from the spread eag
 Figure Skating's definitions, where both feet share one. Its ice dance glossary adds where the
 weight goes: on the front foot, with the back foot extended behind the front foot's tracing.
 
-Ice Skating Australia asks for about two metres, on a curve or a straight line, at Free Skate 4:
-the front leg bent, the back leg extended on an inside edge, the back kept upright, and the
-movement done on each side. New Zealand's KiwiSkate assesses the inside Ina Bauer at Free
-skating 2, with a spread eagle accepted in its place. Like the spread eagle, it is one of the
-movements the national tests in Britain and the United States name for a choreographic
-sequence.
+Ice Skating Australia asks for about two metres at Free Skate 4, the front leg bent, the
+back leg extended on an inside edge and the back upright, on each side. KiwiSkate assesses it
+at Free skating 2. It is one of the movements the British and US national tests name for a
+choreographic sequence.
+
+Upright is where a learner starts. The finished Ina Bauer is laid back, the second drawing:
+the back arched from its middle, the head and shoulders behind and the arms raised, with the
+front knee still carrying the weight.

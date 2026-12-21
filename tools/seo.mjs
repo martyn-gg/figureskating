@@ -32,7 +32,10 @@ const fail = m => { bad++; if (bad <= 30) console.log(`  x ${m}`); };
 const files = [];
 const walk = d => { for (const f of readdirSync(d)) {
   const p = join(d, f);
-  if (statSync(p).isDirectory()) walk(p); else if (f === 'index.html') files.push(p);
+  if (statSync(p).isDirectory()) walk(p);
+  /* A page that only sends the visitor on (astro.config.mjs, redirects) carries noindex and
+     its target's canonical, which is what it should; it is not a page a search engine lists. */
+  else if (f === 'index.html' && !/<meta http-equiv="refresh"/.test(readFileSync(p, 'utf8').slice(0, 400))) files.push(p);
 } };
 walk(DIST);
 

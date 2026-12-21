@@ -8,4 +8,9 @@ export default defineConfig({
   site: 'https://figureskating.guide',
   base: '/',
   build: { format: 'directory' },
+  /* Pages that became part of another (21/12/2026: the laid-back Ina Bauer is the Ina
+     Bauer's own version). The host serves files only, so Astro writes a page that sends
+     the visitor on. */
+  redirects: Object.fromEntries(['', '/us', '/uk', '/au', '/nz'].map(cc =>
+    [`${cc}/elements/layback-ina-bauer`, `${cc}/elements/ina-bauer`])),
 });

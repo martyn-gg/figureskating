@@ -3589,7 +3589,11 @@ MOVES.progressive = {
   const lay = (k, f) => { const z = k.hipZ;
     return { ...copyKey(k), spine: P(0, -4 * f, z + 26), sh: P(0, -24 * f, z + 52 - 12 * f),
       arm: [40 - 14 * f, -6 * f, 16 - 46 * f] }; };
-  MOVES.laybackInaBauer = { ...B, name: 'Layback Ina Bauer',
+  /* ONE ELEMENT, TWO STAGES (21/12/2026). Martyn: the laid-back position is simply what an
+     Ina Bauer is; "layback" was his word for where a learner is heading, not a second
+     element. So it is the Ina Bauer's own version, and the old page redirects to the
+     Ina Bauer's (astro.config.mjs). */
+  MOVES['inaBauer~layback'] = { ...B, name: 'Ina Bauer, laid back',
     note: 'the inside Ina Bauer with the back arched and the head and shoulders laid back',
     keys: [
       { ...lay(B.keys[0], 0.3), ph: 'Into the Ina Bauer, the back beginning to arch' },
@@ -3597,6 +3601,7 @@ MOVES.progressive = {
       { ...lay(B.keys[2], 1), ph: 'Holding the curve, laid back over the front foot' },
     ] };
 }
+VARIANTS.inaBauer = { label: 'Version', list: [{ id: '', name: 'Upright' }, { id: 'layback', name: 'Laid back' }] };
 /* END LAYBACK INA BAUER */
 /* THE OUTSIDE INA BAUER — 18/12/2026, from Martyn's description of a coach's video (the
    guidance only): the front leg turns the hips slightly and the front boot shifts onto its

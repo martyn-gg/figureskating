@@ -66,6 +66,9 @@ const pages = [];
     const p = join(dir, f);
     if (statSync(p).isDirectory()) walk(p);
     else if (f === 'index.html') {
+      /* A page that only sends the visitor on (astro.config.mjs, redirects) is not a page
+         to find: search finds the one it sends them to. */
+      if (/<meta http-equiv="refresh"/.test(readFileSync(p, 'utf8').slice(0, 400))) continue;
       const u = relative(DIST, dir).split('\\').join('/');
       pages.push(u ? `${u}/` : '');
     }

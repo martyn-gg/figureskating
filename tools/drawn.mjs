@@ -114,7 +114,9 @@ if (BREAK === 'stale') cannotDraw.slalom = 'a deliberately stale exemption';
 const dirs = [];
 for (const e of (await readdir(DIST, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
   if (!e.isDirectory()) continue;
-  try { await readFile(join(DIST, e.name, 'index.html'), 'utf8'); dirs.push(e.name); } catch { /* not a page */ }
+  /* A page that only sends the visitor on (astro.config.mjs, redirects) is not an element. */
+  try { const h = await readFile(join(DIST, e.name, 'index.html'), 'utf8');
+        if (!/<meta http-equiv="refresh"/.test(h.slice(0, 400))) dirs.push(e.name); } catch { /* not a page */ }
 }
 
 let bad = 0, drew = 0;
