@@ -10,12 +10,13 @@ prerequisites: [rbo-mohawk]
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-22
     sources:
       - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
       - https://www.orthopt.org/uploads/content_files/skating_glossary.pdf
       - https://www.ice-dance.com/site/definitions/
-    note: "two feet, the edge changes and the curve reverses: agrees (derived 19/12; definitions only)"
+      - https://www.youtube.com/watch?v=kVBhb2U-q7Y
+    note: "two feet, the edge changes and the curve reverses: agrees (derived 19/12; definitions only). The free leg after the step is from a coach's video"
 ---
 
 Backwards on the outside edge, stepping onto the other foot to run forwards on its

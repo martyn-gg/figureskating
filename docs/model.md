@@ -3279,3 +3279,13 @@ physical fact behind "how far apart must two hands be before we name them". It i
 per **move**, not per frame: a painter only ever sees one frame, so testing the interpolated
 pose there makes the letters appear mid-glide on any move reaching a check from a neutral
 carriage.
+
+## The backward plough's legs were crossed, and free legs stretch — 22/12/2026
+
+Set beside coaches' videos. The backward snowplough had its feet written the forward stop's way
+round: facing backwards the skater's left is at positive n, so the legs were drawn crossed for the
+whole clip, and no checker measures which side of the body a foot is on. Both ploughs now open
+with the feet under the hips and press out. The swing roll, the progressive, the eight held
+edges, the slip chassés and the backward mohawks and choctaws have the free leg stretched where
+the videos have it, and the slip chassé's old foot stays in front once it has slid there. The hip
+slide leans back onto one hand with the lower leg along the ice; it had been the fall's seat.

@@ -10,10 +10,11 @@ prerequisites: [rfo, forward-stroking]
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-22
     sources:
       - https://www.ice-dance.com/site/definitions/
-    note: "the slide chass\u00e9: the free foot slides off along the ice, ahead going forward, behind going backward: agrees (one source)"
+      - https://www.youtube.com/watch?v=mhJ0VuNmVHk
+    note: "the slide chass\u00e9: the free foot slides off along the ice, ahead going forward, behind going backward: agrees (one source). The foot sliding forward, then lifting straight in front, is from a coach's video"
 ---
 
 The same shape as an open chassé until the free foot leaves. An open chassé lifts it

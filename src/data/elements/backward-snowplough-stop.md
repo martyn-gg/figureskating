@@ -9,19 +9,23 @@ sourceUrl: https://www.nzifsa.org.nz/kiwiskate/
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-22
     sources:
       - https://www.learntoskateusa.com/media/1087/curriculum_basicskills.pdf
       - https://www.learntoskateusa.com/media/1085/curriculum_adult.pdf
-    note: "Basic 3 and Adult 3, each foot; the technique is left to a coach on the page, and neither source describes it: agrees on level only"
+      - https://www.youtube.com/watch?v=0qYMeMdojAE
+      - https://www.youtube.com/watch?v=Iv-Tiy_sAw8
+    note: "Basic 3 and Adult 3, each foot; neither curriculum describes the technique: agrees on level only. The technique is from two coaches' videos: feet out from together, toes turned out, inside edges, weight held forward"
 ---
 
-The snowplough stop made travelling backwards: a skid that takes the speed off while you are
-moving the other way. New Zealand's KiwiSkate teaches it in two stages, the half snowplough
-first, one foot at a time and assessed on each foot at the Basic badge, then the two-foot
-backward snowplough as a teaching idea at Novice 1.
+The snowplough stop made travelling backwards. Glide back with your feet under your hips, bend
+your knees and push both feet out wide, turning the toes out as they go. The blades press on
+their inside edges and scrape the ice, and the scrape slows you. It is the forward stop's
+opposite: going forwards the toes turn in.
 
-None of the documents this guide holds describes how the backward stop is done, and the forward
-stop's description does not transfer by itself. Which end of the blade presses out, and where
-the weight goes as a backward skater slows, are questions for a coach. So this page names the
-stop and its place in the programmes, and leaves the technique for a coach to set.
+The stop holds your feet while your body carries on backwards, so lean a little forward against
+it. Keep off the outside edges, because they catch.
+
+The one-foot version keeps most of the weight on the gliding foot while the other pushes out
+and scrapes. New Zealand's KiwiSkate teaches that half snowplough first, on each foot at the
+Basic badge, and the two-foot stop as a teaching idea at Novice 1.

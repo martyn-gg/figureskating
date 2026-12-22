@@ -9,10 +9,11 @@ sourceUrl: https://www.isu.org/figure-skating-rules
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-22
     sources:
       - https://www.ice-dance.com/site/definitions/
-    note: "the free foot passes the skating foot before it goes down: agrees (one source)"
+      - https://www.youtube.com/watch?v=Q7nfJLtDgR8
+    note: "the free foot passes the skating foot before it goes down: agrees (one source). The feet close to the ice as they pass and the trailing leg stretched are from a coach's video"
 ---
 
 The free foot passes the skating foot before it is placed on the ice, which leaves the foot you
