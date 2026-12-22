@@ -49,7 +49,7 @@ for (const f of await readdir('src/data/elements')) {
 /* move → what its entrance waits on. Remove a line when the entrance is drawn. */
 /* The two-foot spin waited for its crossovers from 18/12/2026 until the next session wrote
    the spin's opening from the crossover (moves.js, THE TWO-FOOT SPIN FROM BACKWARD CROSSOVERS). */
-const waiting = {};
+const waiting = { butterfly: 'the pivot it is entered through is part of the element, and is drawn' };
 if (BREAK === 'stale') waiting.salchow = 'broken on purpose';
 
 console.log('1. every entrance named exists');

@@ -139,49 +139,19 @@ const handover = {
      drawn 1.4 and 1.7 cm into the ice either side of its pick. They went STALE the same
      day, when the pick's toe was turned to point back towards the skater, and were
      deleted, which is what the STALE check is for. */
-  changeFootSpin: [
-    { foot: 'R', from: 0.49, to: 0.51, cm: 0,
-      why: 'the one frame where the arriving right foot is at z 0 and has not '
-         + 'yet taken the weight — the boot glyph sitting on the ice at contact' },
-    { foot: 'L', from: 0.35, to: 0.37, cm: 0,
-      why: 'the two frames after the departing left foot leaves the ice at t=0.36, '
-         + 'the boot glyph still on the line it has just come off' },
-  ],
 };
-/* 18/12/2026, falling and getting up. A kneeling boot stands on its toe behind the knee
-   (rig-math.js, *a body on the ice*), and that is the contact the rig names the knee's: the
-   toe is on the ice as the knee goes down and as it comes up again, and the glyph's pick
-   reaches through the line there, as a contacting boot's does. Declared at its depth, span
-   by span, so a pose that sinks further fails as DEEPER. (The two blades leaving the seat had
-   entries too until 19/12/2026, when the feet were lifted flat before folding back.) */
+/* A kneeling boot stands on its toe behind the knee, and the contact the rig names is the
+   knee's: the toe is on the line as the knee goes down, and just through it as it comes up. */
 const KNEEL = 'the toe of a kneeling boot on the ice as the knee goes down or comes up';
 handover.fallingAndGettingUp = [
-  { foot: 'L', from: 0.543, to: 0.580, cm: 0.2, why: KNEEL },
-  { foot: 'R', from: 0.543, to: 0.607, cm: 2.2, why: KNEEL },
-  { foot: 'R', from: 0.641, to: 0.648, cm: 0.6, why: 'the right blade coming down flat between the hands, the frame before it lands' },
-  { foot: 'L', from: 0.880, to: 0.882, cm: 0.0, why: 'the left blade coming down beside the right, the frame before it lands' },
+  { foot: 'R', from: 0.570, to: 0.594, cm: 0.4, why: KNEEL },
 ];
-/* 20/12/2026, the knee slide. The toe drag (rig-math.js lpP, `drag`) took the kneel's toe out
-   of this list: the toe now stays on the line as the knee goes down. What is left is the
-   blades coming down on the way up, as the fall's do. */
-handover.kneeSlide = [
-  { foot: 'R', from: 0.727, to: 0.731, cm: 0.7, why: 'the right blade coming down flat in front, the frame before it lands' },
-  { foot: 'L', from: 0.880, to: 0.881, cm: 0.1, why: 'the left blade coming down beside the right, the frame before it lands' },
-];
-/* The hip slide gets up the fall's way, so its kneels are the fall's, retimed. */
 handover.hipSlide = [
-  { foot: 'L', from: 0.678, to: 0.681, cm: 0.0, why: KNEEL },
-  { foot: 'R', from: 0.678, to: 0.700, cm: 2.2, why: KNEEL },
-  { foot: 'R', from: 0.728, to: 0.733, cm: 0.4, why: 'the right blade coming down flat between the hands, the frame before it lands' },
-  { foot: 'L', from: 0.909, to: 0.910, cm: 0.1, why: 'the left blade coming down beside the right, the frame before it lands' },
+  { foot: 'R', from: 0.674, to: 0.692, cm: 0.4, why: KNEEL },
 ];
-handover['kneeSlide~spin'] = handover.kneeSlide;
-handover['kneeSlide~lunge'] = [
-  { foot: 'R', from: 0.880, to: 0.881, cm: 0.1, why: 'the right blade coming down beside the left, the frame before it lands' },
-];
-handover['kneeSlide~one'] = [
-  { foot: 'R', from: 0.880, to: 0.881, cm: 0.1, why: 'the right blade coming down beside the left, the frame before it lands' },
-];
+/* The rest of the kneels, the knee slides' last blade and the change of foot had entries here until
+   22/12/2026. The rig now levels a boot over its own length as it comes down (rig-math.js
+   bootDir) and lifts a free foot that would catch (carryFree), and they clear. */
 /* Session 34, the backward crossovers: the frame after the outside foot leaves the end of
    its push, three times, the boot glyph a millimetre through the line it has just come off.
    The departure case above, on a blade that was pushing with its heel turned out. */
@@ -193,9 +163,6 @@ handover.lboCrossover = [
     { foot: 'R', from: 0.054, to: 0.058, cm: 0.1, entered: 0.2, why: DEPART },
     { foot: 'R', from: 0.327, to: 0.331, cm: 0.1, entered: 0.2, why: DEPART },
     { foot: 'R', from: 0.600, to: 0.604, cm: 0.1, entered: 0.2, why: DEPART },
-    /* Met only in the backward crossover figure eight (18/10/2026), which samples the first
-       crossover's under-push at its own rate: rboCrossover's first UNDER_PUSH, mirrored. */
-    { foot: 'L', from: 0.190, to: 0.202, cm: 0, why: UNDER_PUSH },
 ];
 /* Session 37, backward power threes: the under-push after each mohawk is lboCrossover's last
    crossover, and lifts the way rboCrossover's under-push does when the loop's entrance replays it. */
@@ -206,11 +173,6 @@ handover.backwardPowerThrees = [
 /* 19/12/2026, the five-step mohawk: the cross behind is rboCrossover's own under-push and lift
    (R, as in the crossover), and the back inside mohawk's departing foot leaves the ice the way
    the step forward's does (L). */
-/* 19/12/2026, the hop around in three turns at the top: the frame the skating blade comes back
-   down from its hop, on the line it left. */
-handover.threesAtTheTop = [
-    { foot: 'L', from: 0.643, to: 0.647, cm: 0, why: 'the frame the hopping blade comes back down, on the line it left' },
-];
 handover.fiveStepMohawk = [
     { foot: 'R', from: 0.363, to: 0.367, cm: 0, why: UNDER_PUSH },
     { foot: 'L', from: 0.447, to: 0.452, cm: 0.2, why: UNDER_PUSH },

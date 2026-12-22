@@ -44,7 +44,7 @@ export const LEARN = {
     'half-flip', 'half-lutz', 'tap-toe-jump', 'cross-strokes', 'power-change-of-edge-pulls', 'power-pulls',
     'tango-stop', 'back-outside-edge-stop'],
   spin: ['two-foot-spin', 'upright-spin', 'back-spin', 'sit-spin', 'camel-spin', 'layback-spin', 'biellmann-spin', 'change-of-foot-spin', 'combination-spin',
-    'flying-spin', 'flying-camel-spin', 'choreographic-spin'],
+    'flying-spin', 'butterfly', 'flying-camel-spin', 'choreographic-spin'],
   position: ['extended-edge', 'teapot', 'spiral', 'charlotte', 'spread-eagle', 'ina-bauer', 'outside-ina-bauer', 'hydroblade', 'knee-slide', 'hip-slide'],
   step: ['slip-step', 'progressive', 'swing-roll', 'crossed-step-in-front'],
   sequence: ['step-sequence', 'choreographic-sequence'],

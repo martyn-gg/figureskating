@@ -19,8 +19,8 @@ verified:
 One foot on a deep edge, the skating knee bent to ninety degrees or more, the body laid in
 towards the centre of the circle and the free leg stretched out beyond it. Skate Canada's
 definition is a low, counter-balanced sit, the free leg and the hands clear of the ice. In
-singles it is usually skated on a back inside edge with one hand skimming the ice, which the
-second drawing shows.
+singles it is usually skated on a back inside edge, the back flat and low, with one hand
+skimming the ice or both.
 
 The edge is deeper than any other in the guide. The boot, blade and leg lie over together
 at about forty-five degrees, which takes speed into a tight curve.

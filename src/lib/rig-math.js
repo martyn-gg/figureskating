@@ -235,6 +235,9 @@ export const contactAlongOf = (pose, which, bd) => {
      which is the whole of the reach rather than only its last quarter second. */
   const ar = pose[which] && pose[which].arrival;
   if (!c && ar && ar.on === 'pick') return PICK_ALONG * ar.c;
+  /* AND ONE GOING FROM ONE CONTACT TO ANOTHER ON A DRAGGING TOE (22/12/2026, poseFree): the
+     same change of meaning with the foot on the ice throughout. */
+  if (c && pose[which].along !== undefined) return pose[which].along;
   return c === 'blade' ? contactAlong(pitchOf(bd)) : c === 'pick' ? PICK_ALONG : 0;
 };
 
@@ -513,7 +516,16 @@ export const elbowFace = (pose, side) => {
 
    Verified against a coach: NO. Both numbers are read off a study of injury, which
    is not the same as a study of what a position looks like. */
-export const ANKLE_MAX = 30;                       // degrees, the boot's allowance
+export const ANKLE_MAX = 10;                       // degrees, the boot's allowance. 30 until 22/12/2026, off
+                                                   // a study of ankle injury; Martyn, who skates: a laced
+                                                   // boot does not let the leg come out of its back
+/* AND THE OTHER WAY, how far the shin may come forward over the toe: 32 degrees, which was
+   tools/shin.mjs's FORWARD for a boot bearing weight and moved here on 22/12/2026, when
+   freefoot.mjs began measuring the ankle as drawn on every boot in the air or on its pick.
+   The pick had an allowance of its own, thirty degrees of point. It was read off a shin the
+   renderer does not draw: on the one it does, a picked boot is square or bent a little
+   forward, which is what a coach's toe loop shows, so the pick needs nothing extra. */
+export const ANKLE_FORWARD = 32;
 export const ANKLE_POINT = 10;                     // degrees, an unauthored foot
 
 /* HOW FAR A BLADE ON THE ICE MAY POINT OFF THE WAY THE PELVIS FACES — 19/09/2026.
@@ -672,6 +684,11 @@ const alongDir = (dir, pitchDeg, yawDeg) => {
   return [Math.cos(y)*Math.cos(p), -Math.sin(y)*Math.cos(p), -Math.sin(p)];
 };
 
+/* HOW FAR A BOOT'S LOW END HANGS BELOW ITS AUTHORED POINT, cm: the toe pick ahead of it or
+   the heel of the blade behind it, whichever is lower. `along` is contactAlongOf's. */
+export const BLADE_HEEL = 13;
+export const dipOf = (bd, along) => Math.max(0, -bd[2] * (PICK_ALONG - along), bd[2] * (BLADE_HEEL + along));
+
 export function bootDir(pose, which, knee, foot){
   const on = onIceOf(pose, which);
   const p = (foot.pitch || 0) * D2R;
@@ -733,16 +750,32 @@ export function bootDir(pose, which, knee, foot){
        HIP_IN, asserted per pose by tools/turnout.mjs. */
     return planted(dirOf(pose, which));
   }
-  const s = [foot.t-knee.t, foot.n-knee.n, foot.z-knee.z];
-  const sl = Math.hypot(...s) || 1, u = s.map(c => c/sl);
-  let a = transport([0,0,-1], u, freeTurnFace(pose, which));
-  const d = a[0]*u[0] + a[1]*u[1] + a[2]*u[2];
-  a = [a[0]-d*u[0], a[1]-d*u[1], a[2]-d*u[2]];
-  const al = Math.hypot(...a) || 1;
-  a = a.map(c => c/al);
+  /* SQUARE TO THE SHIN THAT IS DRAWN — 22/12/2026, Martyn, on a boot with the leg coming out
+     of its back. The knee handed in is solved to the CONTACT, and the shin drawn runs to the
+     ANKLE, up inside the boot and back of the blade's middle (ankleOf), with the knee solved
+     again from there. The boot was square to the first and drawn on the second, and the two
+     are 20 to 40 degrees apart on most free legs. Where the boot points moves the ankle and
+     the ankle moves the shin, so it is found by going round: each pass turns the boot half way
+     to square with the shin its last direction gives. It settles well inside the passes given. */
   const af = Math.min(ANKLE_MAX, Math.max(0, foot.point ?? ANKLE_POINT)) * D2R;
-  const c = Math.cos(af), sn = Math.sin(af);
-  const free = [a[0]*c + u[0]*sn, a[1]*c + u[1]*sn, a[2]*c + u[2]*sn];
+  const squareTo = s => {
+    const sl = Math.hypot(...s) || 1, u = s.map(c => c/sl);
+    let a = transport([0,0,-1], u, freeTurnFace(pose, which));
+    const d = a[0]*u[0] + a[1]*u[1] + a[2]*u[2];
+    a = [a[0]-d*u[0], a[1]-d*u[1], a[2]-d*u[2]];
+    const al = Math.hypot(...a) || 1;
+    a = a.map(c => c/al);
+    const c = Math.cos(af), sn = Math.sin(af);
+    return [a[0]*c + u[0]*sn, a[1]*c + u[1]*sn, a[2]*c + u[2]*sn];
+  };
+  const hip = {t:0, n:0, z:pose.hipZ}, toKnee = [knee.t-foot.t, knee.n-foot.n, knee.z-foot.z];
+  let free = squareTo(toKnee.map(c => -c));
+  for (let i = 0; i < 24; i++) {
+    const an = ankleOf(pose, which, free, toKnee), k = twoBone(hip, an, THIGH, SHIN, kneeFace(pose, which));
+    const q = squareTo([an.t-k.t, an.n-k.n, an.z-k.z]), v = free.map((x, j) => x + (q[j]-x)/2);
+    const vl = Math.hypot(...v) || 1;
+    free = v.map(x => x/vl);
+  }
 
   /* A FOOT ARRIVING ON THE ICE, OR LEAVING IT — 20/09/2026. Specified in
      docs/model.md before it was built.
@@ -765,9 +798,7 @@ export function bootDir(pose, which, knee, foot){
      over 0.14 of its duration, and at 16 cm the foot is plainly free; blending there
      would orient a boot at a contact it is nowhere near.
 
-     Lerp and renormalise rather than a slerp: it stays on the sphere, it is
-     continuous, and it is not constant-speed — which no checker asks for and
-     tools/continuity.mjs is the file that would object if it mattered. */
+     For a pick it is a lerp, renormalised; for a blade it is the arc, since 22/12/2026. */
   if (foot.arrival && foot.arrival.on === 'pick') {
     /* Toward the picked rule, by time (PICK_REACH, below). The target is the pick's
        own construction with the pitch of the key it is arriving at, so at w = 1 this
@@ -789,10 +820,25 @@ export function bootDir(pose, which, knee, foot){
     return free;
   }
   if (foot.arrival) {
-    const w = Math.min(1, Math.max(0, 1 - (foot.z / CLEAR)));
+    /* Over CLEAR, or over the height at which this boot's own low end would meet the ice if
+       that is more (22/12/2026): a boot tipped forty degrees has its toe 11 cm below the
+       blade's middle, and levelling it only in the last five put the toe through the line. A
+       little earlier than that, because the two directions meet on a chord and not an arc. */
+    /* And from nothing at the far key of the span, where the foot is simply free: a foot held
+       lower than that height would otherwise start its descent already half levelled. The
+       height is the authored one (`arrival.z`): read off the lifted one, a boot that levels is
+       lifted less and so levels more, and it dropped 6 cm in a frame. A foot that comes down
+       fast crosses that height in two frames, so the levelling also has LEVEL seconds. */
+    const w = Math.max(Math.min(1, Math.max(0, 1 - ((foot.arrival.z ?? foot.z) / Math.max(CLEAR, 1.2 * dipOf(free, 0) + 1))))
+            * Math.min(1, Math.max(0, (foot.arrival.near ?? 1) / 0.6)), foot.arrival.tail ?? 0);
     if (w > 0) {
+      /* Along the arc between the two (22/12/2026). It was a lerp, renormalised, which hurries
+         through the middle: a boot leaving the ice under turning hips has seventy degrees to
+         come round in three frames, and took thirty of them in one. */
       const q = planted(foot.arrival.dir);
-      const v = [free[0] + (q[0]-free[0])*w, free[1] + (q[1]-free[1])*w, free[2] + (q[2]-free[2])*w];
+      const an = Math.acos(Math.max(-1, Math.min(1, free[0]*q[0] + free[1]*q[1] + free[2]*q[2])));
+      const near = Math.sin(an) < 1e-3, A = near ? 1 - w : Math.sin((1 - w) * an), B = near ? w : Math.sin(w * an);
+      const v = free.map((x, j) => A * x + B * q[j]);
       const vl = Math.hypot(...v) || 1;
       return [v[0]/vl, v[1]/vl, v[2]/vl];
     }
@@ -1319,7 +1365,7 @@ export function buildPath(move){
   }
   let held = {t:0, n:0}, src = null, dx = 0, dy = 0, fr = 0;
   for(let i=0;i<n;i++){
-    const po = poseFree(move, i/(n-1));
+    const po = poseFree(move, i/(n-1), false);
     /* The held offset is a point in the frame it was read in; across a step it is read
        again in the new one, as reframe turns a key. */
     if (stepIdx.length) {
@@ -1438,14 +1484,17 @@ const lpP = (a,b,u)=>({t:lp(a.t,b.t,u),n:lp(a.n,b.n,u),z:lp(a.z,b.z,u),pitch:lp(
    are quantities and lpP is already interpolating them toward the target key, so by
    the moment of contact the two constructions in bootDir are being handed the same
    numbers. `dir` is a state and carries, so it has to be fetched. */
+const LEVEL = 0.1;                                  // seconds, a boot levelling to land
+const levelled = (dt, span) => Math.max(0, 1 - dt / Math.min(LEVEL, span)) ** 1.12;
 const arrivalOf = (a, b, which, move, t, u) => {
+  const D = move.duration || 1;
   const onA = onIceOf(a, which), onB = onIceOf(b, which);
   /* `contact` names what the foot is arriving at or leaving (18/12/2026): a boot coming
      off a knee on the ice is toe-down because the kneel was, and freefoot.mjs reads it. */
-  if (!onA && onB) return { phase: 'arriving',  contact: onB, dir: (b[which] && b[which].dir) || b.dir,
+  if (!onA && onB) return { phase: 'arriving',  contact: onB, near: u, tail: onB === 'blade' ? levelled((b.t - t) * D, (b.t - a.t) * D) : 0, dir: (b[which] && b[which].dir) || b.dir,
                             ...pickReach(onB, b[which], (b.t - t) * (move.duration || 1), u,
                                          (b.t - a.t) * (move.duration || 1)) };
-  if (onA && !onB) return { phase: 'departing', contact: onA, dir: (a[which] && a[which].dir) || a.dir,
+  if (onA && !onB) return { phase: 'departing', contact: onA, near: 1 - u, tail: onA === 'blade' ? levelled((t - a.t) * D, (b.t - a.t) * D) : 0, dir: (a[which] && a[which].dir) || a.dir,
                             ...pickReach(onA, a[which], (t - a.t) * (move.duration || 1), 1 - u,
                                          (b.t - a.t) * (move.duration || 1)) };
   return null;
@@ -1480,7 +1529,48 @@ const pickReach = (on, foot, dtSeconds, near, spanSeconds) => on !== 'pick' ? {}
   c: near,
 };
 
-function poseFree(move, t){
+/* HOW A FREE FOOT IS CARRIED — 22/12/2026, once the boot was square to the shin actually
+   drawn. A leg trailing behind tips its shin forward, so its boot points down at the ice, and
+   the low trailing feet of the turns, the crossovers and the landings went through it.
+
+   TURNED OUT BEHIND. In the coaching videos looked at that day (a back spin's entry and exit,
+   a camel, a toe loop) a free leg behind the skater is turned out at the hip, which lays the
+   boot over sideways and takes the toe away from the ice. So a free foot behind the pelvis
+   turns out by up to TRAIL_OUT, coming in over TRAIL_FROM to TRAIL_TO behind the hips, and
+   not in the air, where the legs are held together over the rotation. A key that authors
+   more keeps its own.
+
+   CLEAR OF THE ICE. What still dips is lifted by what it dips. The authored height says
+   roughly where the leg is; a skater whose toe would catch carries the foot higher.
+
+   Neither applies to a boot rolling on or off its side, nor to a skater sitting on the ice. A
+   foot coming off a kneel, whose toe starts on the ice, is only lifted, and by degrees. The turnout fades to nothing as the foot
+   nears a contact, so every planted pose is what it was. Verified against a coach: NO. */
+export const TRAIL_OUT = 35, TRAIL_FROM = 5, TRAIL_TO = 40;   // degrees, cm, cm
+const LIFT_SPARE = 1.1;                                        // cm, for the width of a leaning sole
+function carryFree(pose, w, a, b){
+  const f = pose[w];
+  if (!f || onIceOf(pose, w) || a.seat || b.seat) return;
+  const ar = f.arrival;
+  if (ar && ar.contact === 'boot') return;
+  if (ar) ar.z = f.z;
+  const near = ar ? ar.near : 0;
+  const A = anterior(pose.hipYaw), behind = -(f.t * A[0] + f.n * A[1]);
+  const out = TRAIL_OUT * S3(Math.min(1, Math.max(0, (behind - TRAIL_FROM) / (TRAIL_TO - TRAIL_FROM)))) * (1 - near)
+            * (1 - S3(Math.min(1, Math.max(0, (pose.hipZ - 100) / 10))));
+  const kneel = ar && ar.contact === 'knee';
+  if (out > (f.turnout || 0) && !kneel) f.turnout = out;
+  const hip = { t: 0, n: 0, z: pose.hipZ };
+  for (let i = 0; i < 3 && f.z < PICK_ALONG + 1; i++) {
+    const bd = bootDir(pose, w, twoBone(hip, f, THIGH, SHIN, kneeFace(pose, w)), f);
+    const short = dipOf(bd, contactAlongOf(pose, w, bd)) + LIFT_SPARE * Math.min(1, f.z / 2) - f.z;
+    if (short <= 0) break;
+    f.z += kneel ? short * Math.min(1, 4 * (1 - near)) : short;
+  }
+}
+
+/* `carry` is false for buildPath, which reads only the foot that is on the ice. */
+function poseFree(move, t, carry = true){
   const K = move.keys;
   let i = 0; while(i < K.length-2 && K[i+1].t <= t) i++;
   let a = K[i], b = K[Math.min(i+1,K.length-1)];
@@ -1510,6 +1600,19 @@ function poseFree(move, t){
     const f = lpP(a[which], b[which], u);
     if (!f) return f;
     const ar = arrivalOf(a, b, which, move, t, u);
+    /* FROM ONE CONTACT TO ANOTHER WITHOUT LEAVING THE ICE — 22/12/2026. A boot rolls off its
+       side onto its toe, the toe drags, and the knee comes down where it was: three contacts in
+       a row. The authored point is the teeth on a pick and the blade's middle on the other two,
+       and the contact is carried from the left key, so the point's meaning stepped PICK_ALONG
+       in one frame at each key: the lunge's back boot sank a boot's length through the ice and
+       then hung in the air. It moves across the span instead, as it does for a foot reaching for
+       a pick through the air (pickReach). Only where a DRAGGING pick is at one end: that is the
+       only pick a foot reaches without leaving the ice. */
+    const onA = onIceOf(a, which), onB = onIceOf(b, which);
+    if (onA && onB && onA !== onB && ((a[which].drag && onA === 'pick') || (b[which].drag && onB === 'pick'))) {
+      const at = on => on === 'pick' ? PICK_ALONG : 0;
+      f.along = lp(at(onA), at(onB), u);
+    }
     return ar ? { ...f, arrival: ar, ...(u > 0 ? { onIce: null } : {}) } : f;
   };
   const pose = {
@@ -1534,6 +1637,7 @@ function poseFree(move, t){
      re-read against the new direction there, so the heading does not move. The keys
      either side of the window carry the entry and the exit state, and nothing inside
      it is authored. */
+  if (carry) for (const w of ['L', 'R']) carryFree(pose, w, a, b);
   const cu = move.path && cuspFor(move, t, pose);
   if (cu && cu.twizzle) {
     /* Round and round: whichever way the blade faces of the two along the circle, forward

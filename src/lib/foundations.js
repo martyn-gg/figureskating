@@ -32,6 +32,7 @@ export const FOUNDATIONS = {
     { to: /^half-lutz$/, why: 'The half Lutz is the half flip taken off from a back outside edge.' },
   ],
   'pivot': [
+    { to: /^butterfly$/, why: 'The butterfly is entered through a pivot: one toe set, the other blade round it on a forward inside edge, before the weight goes across and the legs swing up.' },
     { to: /^back-spin$/, why: "KiwiSkate's Free skating 1 badge enters the back spin from a pivot." },
     { to: /^toe-loop$/, why: 'The back outside pivot, entered from a forward inside three turn, is the toe loop\'s entry and pick without the jump: the pick set behind on a back outside edge while the skating foot goes round it.' },
   ],

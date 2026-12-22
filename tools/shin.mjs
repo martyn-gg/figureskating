@@ -20,10 +20,10 @@
    both feet); the two limits swapped in bootFill fails the same 6. Nothing else
    in the guide leans forward past 28, which is why nothing else moved. */
 import { MOVES } from '../src/lib/moves.js';
-import { D2R, THIGH, SHIN, anterior, twoBone, kneeFace, bootDir, ankleOf, runnersDown, onIceOf } from '../src/lib/rig-math.js';
+import { ANKLE_FORWARD, D2R, THIGH, SHIN, anterior, twoBone, kneeFace, bootDir, ankleOf, runnersDown, onIceOf } from '../src/lib/rig-math.js';
 
 export const LIMIT = 28;      // across the boot, and backwards over the heel
-export const FORWARD = 32;    // over the toe, where a boot is made to flex
+export const FORWARD = ANKLE_FORWARD;    // 32, over the toe, where a boot is made to flex
 
 /* How full the boot is: 1 is at the limit. Forward lean is read against FORWARD,
    across against LIMIT; lean with no forward part is the old cone exactly. */

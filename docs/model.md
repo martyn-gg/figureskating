@@ -176,8 +176,16 @@ it to 93% put the free boot at 61° against a 60° limit. That is why it is bent
 
 Most of a free boot's angle comes from the leg, not the ankle: a leg hanging down and
 back puts the boot down and back with it. So a near-vertical boot is a sign the foot
-is authored too *low* — hanging rather than extended. `tools/freefoot.mjs` flags
-anything past 60° from level.
+is authored too *low* — hanging rather than extended.
+
+**The ankle, since 22/12/2026.** The boot is square to the shin that is drawn, which runs to
+the ankle inside the boot and not to the blade. `ANKLE_MAX` is 10° of point and
+`ANKLE_FORWARD` 32° of shin over the toe, and `tools/freefoot.mjs` holds every free, arriving
+and picked boot between them in every frame. It replaced a limit of 60° from level, which
+passed a leg coming out of the back of its boot; the 60s further down this file are from
+before that. A free foot behind the hips turns out by up to 35° and is lifted clear of the ice
+if its toe would catch (`carryFree` in `rig-math.js`), so the drawn height can be a few
+centimetres above the authored one.
 
 ## Body-relative, not track-relative
 
