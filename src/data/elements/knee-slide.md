@@ -19,14 +19,14 @@ verified:
 ---
 
 A slide on the knees. From a glide on two feet the skater sinks low, lifts one heel and draws
-that foot back along the ice on its toe until the knee is down under the hip, then the other.
+that foot back on its toe until the knee is down under the hip, then the other.
 It runs on the knees and shins, the body tall, then leaning back. To come up, one foot comes
-forward flat and the skater pushes up from that knee, as from a fall.
+forward flat and the skater pushes up from it, as from a fall.
 
 The one-knee slide keeps the other blade running in front. Programmes often come into it from
 a lunge: the back boot rolls up onto its toe and the knee goes down. From there the slide can
 turn: the front leg swings round, and either comes down beside the other or stays stretched
 out to the side while the skater turns on one knee.
 
-It is choreography, not a scored element in singles. In ice dance a sliding movement is one of
-the choreographic elements, and both partners must slide for at least two seconds.
+It is choreography in singles, not a scored element. In ice dance a sliding movement is a
+choreographic element, and both partners slide for at least two seconds.
