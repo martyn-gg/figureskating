@@ -155,6 +155,11 @@ handover.drag = [
   { foot: 'R', from: 0.312, to: 0.330, cm: 1.3, why: ON_ITS_SIDE },
   { foot: 'R', from: 0.700, to: 0.718, cm: 1.3, why: ON_ITS_SIDE },
 ];
+/* 23/12/2026, backward stroking: the pushing boot is still tipped onto its inside edge as it lifts. */
+handover.backStroke = [
+  { foot: 'R', from: 0.166, to: 0.174, cm: 0.4, why: 'the frames after the push lifts, the boot still tipped onto its edge' },
+  { foot: 'L', from: 0.754, to: 0.762, cm: 0.4, why: 'the frames after the push lifts, the boot still tipped onto its edge' },
+];
 handover.sideToeHop = [
   { foot: 'R', from: 0.210, to: 0.220, cm: 0.3, why: 'the pick going in, end-on in the side view' },
 ];

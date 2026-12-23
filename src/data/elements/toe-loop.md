@@ -13,12 +13,14 @@ jump:
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://icoachskating.com/?p=4390
       - https://icoachskating.com/?p=4387
       - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
-    note: "pick goes in as the feet draw together, not at full reach (rig changed); pick foot turned out (already so)"
+      - https://www.youtube.com/watch?v=yqGcZ6WBZnY
+      - https://www.youtube.com/watch?v=5LgY0eEsluQ
+    note: "pick goes in as the feet draw together, not at full reach (rig changed); pick foot turned out (already so); two slow-motion videos: the legs long under the body in the air (rig redrawn)"
 ---
 
 Backwards on a back outside edge, the free toe pick placed behind, and the vault carries

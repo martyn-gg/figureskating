@@ -3335,3 +3335,20 @@ with the free leg kept behind from the three turn on. The catch-foot spiral auth
 the Biellmann does.
 A foot marked `held` is drawn up by the hand, so `carryFree` leaves out the 35 degrees of trailing
 turnout it gives every other leg behind the hip; with it the knee went out to the side.
+
+## Three families set against video: the Ina Bauers, the legs in the air, the backward push — 23/12/2026
+
+Found by laying the undrawn-from-video moves out side by side and looking. No checker could have:
+each was legal and wrong.
+
+- **The Ina Bauers** had the feet level, one straight behind the other across the curve, with the front knee as
+  good as straight. The feet are now 60 cm apart along the travel, the back one further round the
+  same centre and turned by the angle between them. Its shin leans back 30 degrees behind a flat
+  blade, which `shin.mjs` lets a move declare (`deepEdge.back`).
+- **The full jumps** were drawn at their peak with both knees tucked, at about 62% of a leg's length, on
+  141 moves. In slow motion the legs hang long under the body. The feet are 30 cm lower at the peak and the
+  jump is the same height, since the hip did not move.
+- **The backward push** was one held instant with the pushing toe turned out, read off the forward push.
+  It is two strokes now, toe turned in and heel pressed out, the free leg stretched in front.
+  The same turned-out toe was in the push backs and in the back stroke between lobes that the backward
+  crossover drills use, and is turned in there too. The backward crossovers and pumps already had it right.

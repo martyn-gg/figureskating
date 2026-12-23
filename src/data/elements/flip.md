@@ -12,11 +12,13 @@ jump:
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://icoachskating.com/?p=2365
       - https://icoachskating.com/?p=2367
-    note: "pick goes in after the feet draw together (already so)"
+      - https://www.youtube.com/watch?v=yqGcZ6WBZnY
+      - https://www.youtube.com/watch?v=5LgY0eEsluQ
+    note: "pick goes in after the feet draw together (already so); two slow-motion videos: the legs long under the body in the air (rig redrawn)"
 ---
 
 Back inside edge, the free toe pick in, vault and rotate. Mechanically the pick action is

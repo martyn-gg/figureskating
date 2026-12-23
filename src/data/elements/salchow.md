@@ -12,11 +12,13 @@ rig: salchow
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
       - https://en.wikipedia.org/wiki/Figure_skating_jumps
-    note: "forward outside three entry, back inside takeoff on a bent knee, free leg extended behind then round to the front: agrees"
+      - https://www.youtube.com/watch?v=yqGcZ6WBZnY
+      - https://www.youtube.com/watch?v=5LgY0eEsluQ
+    note: "forward outside three entry, back inside takeoff on a bent knee, free leg extended behind then round to the front: agrees; two slow-motion videos: the legs long under the body in the air (rig redrawn)"
 ---
 
 From a back inside edge, no pick, the free leg swinging through to carry you

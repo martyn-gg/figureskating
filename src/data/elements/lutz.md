@@ -12,13 +12,15 @@ jump:
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://en.wikipedia.org/wiki/Lutz_jump
       - https://icoachskating.com/?p=2365
       - https://en.wikipedia.org/wiki/Brian_Boitano
       - https://www.goldenskate.com/forum/goto/post?id=1026036
-    note: "pick goes in as the feet draw together (rig changed); the Tano and Rippon arm variations"
+      - https://www.youtube.com/watch?v=yqGcZ6WBZnY
+      - https://www.youtube.com/watch?v=5LgY0eEsluQ
+    note: "pick goes in as the feet draw together (rig changed); the Tano and Rippon arm variations; two slow-motion videos: the legs long under the body in the air (rig redrawn)"
 ---
 
 A long back outside edge, the free toe pick placed behind, and the vault over the

@@ -7,11 +7,13 @@ prerequisites: [ina-bauer]
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://en.wikipedia.org/wiki/Ina_Bauer_(element)
       - https://icoachskating.com/?p=7169
-    note: "the front foot on an outside edge, the body leaning into the circle and back strongly: agrees"
+      - https://www.youtube.com/watch?v=NIpgkfEPx_0
+      - https://www.youtube.com/watch?v=whDNwM55FgM
+    note: "the front foot on an outside edge, the body leaning into the circle and back strongly: agrees; the stride and the bent front knee are from two videos (rig redrawn)"
 ---
 
 The same two feet as the Ina Bauer, one travelling forwards and the

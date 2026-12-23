@@ -90,10 +90,11 @@ for (const [key, m] of Object.entries(MOVES))
        not: the boot, the blade and the leg lie over together, as they do in a hydroblade
        taken at speed. A move may declare that (`deepEdge: { across, why }` in moves.js),
        the way it declares a trained turnout, and only the across limit moves; forward over
-       the toe is still the boot's flex and still held to FORWARD. */
+       the toe is still the boot's flex and still held to FORWARD. A leg reaching straight behind
+       a flat blade may declare `back` the same way (23/12/2026, the Ina Bauer's back leg). */
     const ACROSS = m.deepEdge ? m.deepEdge.across : LIMIT;
     const back = Math.sqrt(Math.max(0, s.lean * s.lean - s.across * s.across));
-    const fill = Math.hypot((s.forward > 0 ? s.forward / FORWARD : back / LIMIT), s.across / ACROSS);
+    const fill = Math.hypot((s.forward > 0 ? s.forward / FORWARD : back / (m.deepEdge?.back ?? LIMIT)), s.across / ACROSS);
     if ((m.deepEdge ? fill : bootFill(s)) > 1 + 1e-9) {
       bad++;
       console.log(`  OVER  ${key.padEnd(9)} t=${k.t.toFixed(2)} ${w} ${onIceOf(k, w)}  ${s.lean.toFixed(0)}° ` +
