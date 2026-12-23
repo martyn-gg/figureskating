@@ -2,7 +2,7 @@
 name: Toe loop
 kind: jump
 rig: toeLoop
-summary: RBO takeoff, off the pick, 1 rotation to RBO.
+summary: One turn off a back outside edge, helped up by the toe pick of the other foot.
 prerequisites: [rbo, lbo, pivot, rfi-three]
 jump:
   of: toeLoop

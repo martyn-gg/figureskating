@@ -1,7 +1,7 @@
 ---
 name: Double toe loop + Euler + double Salchow
 kind: combo
-summary: Double toe loop (RBO, off the pick) through an Euler into a double Salchow (LBI, off the edge), 5 rotations in all.
+summary: "A double toe loop, an Euler, then a double Salchow: five turns in all."
 aliases: [2T+1Eu+2S]
 prerequisites: [double-toe-loop, euler, double-salchow]
 rig: doubleToeLoopEulerDoubleSalchow

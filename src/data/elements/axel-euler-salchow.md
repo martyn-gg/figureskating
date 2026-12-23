@@ -1,7 +1,7 @@
 ---
 name: Axel + Euler + Salchow
 kind: combo
-summary: Axel (LFO, off the edge) through an Euler into a Salchow (LBI, off the edge), 3.5 rotations in all.
+summary: "An Axel, an Euler, then a Salchow: three and a half turns in all."
 aliases: [1A+1Eu+1S]
 prerequisites: [axel, euler, salchow]
 rig: axelEulerSalchow

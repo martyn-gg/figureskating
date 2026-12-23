@@ -1,7 +1,7 @@
 ---
 name: Salchow + Euler + flip
 kind: combo
-summary: Salchow (LBI, off the edge) through an Euler into a flip (LBI, off the pick), 3 rotations in all.
+summary: "A Salchow, an Euler, then a flip: three turns in all."
 aliases: [1S+1Eu+1F]
 prerequisites: [salchow, euler, flip]
 rig: salchowEulerFlip

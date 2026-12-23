@@ -2,7 +2,7 @@
 name: Double toe loop
 kind: jump
 rig: doubleToeLoop
-summary: RBO takeoff, off the pick, 2 rotations to RBO.
+summary: "The toe loop with a second turn: off a back outside edge, with the toe pick."
 aliases: [2T]
 prerequisites: [toe-loop]
 jump:

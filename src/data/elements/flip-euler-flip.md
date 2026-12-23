@@ -1,7 +1,7 @@
 ---
 name: Flip + Euler + flip
 kind: combo
-summary: Flip (LBI, off the pick) through an Euler into a flip (LBI, off the pick), 3 rotations in all.
+summary: "A flip, an Euler, then a flip: three turns in all."
 aliases: [1F+1Eu+1F]
 prerequisites: [flip, euler, flip]
 rig: flipEulerFlip

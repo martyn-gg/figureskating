@@ -1,7 +1,7 @@
 ---
 name: Double toe loop + Euler + double flip
 kind: combo
-summary: Double toe loop (RBO, off the pick) through an Euler into a double flip (LBI, off the pick), 5 rotations in all.
+summary: "A double toe loop, an Euler, then a double flip: five turns in all."
 aliases: [2T+1Eu+2F]
 prerequisites: [double-toe-loop, euler, double-flip]
 rig: doubleToeLoopEulerDoubleFlip

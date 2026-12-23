@@ -16,7 +16,7 @@ trace:
   - {kind: line, len: 2400}
   - {kind: arc, foot: L, edge: O, dir: F, sweep: 90}
   - {kind: arc, foot: R, edge: I, dir: F, sweep: 90}
-notDrawn: a whole lap is longer than the body frame plays; the strokes and crossovers are drawn on their own pages.
+notDrawn: a whole lap is longer than the drawings here play; the strokes and crossovers are drawn on their own pages.
 sources: 5
 verified:
   checked: false

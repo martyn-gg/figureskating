@@ -2,7 +2,7 @@
 name: Axel
 kind: jump
 rig: axel
-summary: LFO takeoff, off the edge, 1.5 rotations to RBO.
+summary: "A forward takeoff and one and a half turns: the waltz jump with a whole turn added."
 jump:
   of: axel
   takeoff: { foot: L, edge: O, dir: F }

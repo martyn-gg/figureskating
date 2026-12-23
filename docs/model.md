@@ -3431,3 +3431,20 @@ Martyn: check and clean up every page. Measured in dist/ by page type, then read
   stored, on the hub, tests, clusters, transitions and twizzles pages, now speaks to a skater.
 - Turn and edge pages KEEP the edge diagram beside the skater: the mark on the ice is the
   thing being learned there.
+
+## The look: skater first, one set of fonts, the width of a laptop (23/12/2026)
+
+Martyn agreed six changes after a look at phone and laptop size, light, dark and textbook.
+
+- The notice is one line, "Not checked by a coach yet", that opens for the rest. The front page
+  keeps it in full. The kind chip went (the breadcrumb says it) and the tick moved under the text.
+- The skater comes before the edge diagram, and the entrance and arm buttons sit under the
+  controls. The Salchow's drawing starts about 545 px down a phone; it was 900.
+- tools/jump-words.mjs writes the one-line summary of every jump, double and combination.
+- `--ui` is the font of notes, tables, buttons and readouts: the system sans in the textbook,
+  the book face in the notebook.
+- Ten side tabs, each as long as its word, ending about 655 px down. Grades left the tabs; it
+  is in the menu.
+- "Body frame" is "Watch the moves" ("Watch" in a phone's menu). The address is still /rig/.
+- From 66rem wide the three views stand in one row and the page is 58rem; everything but the
+  drawings keeps a 40rem measure.

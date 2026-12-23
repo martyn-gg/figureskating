@@ -2,7 +2,7 @@
 name: Axel + toe loop
 kind: combo
 rig: axelToeLoop
-summary: Axel (LFO, off the edge) straight into a toe loop (RBO, off the pick), 2.5 rotations in all.
+summary: "An Axel, then a toe loop straight from its landing: two and a half turns in all."
 aliases: [1A+1T]
 prerequisites: [axel, toe-loop]
 combo:

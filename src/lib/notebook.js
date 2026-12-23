@@ -58,7 +58,8 @@ export const TABS = [
      hyphenated so it cannot be misread as "Office".
      Its pages are found by path, like the grades. */
   { id: 'office', label: 'Off-ice', href: 'off-ice/', kinds: [], sections: [] },
-  { id: 'grade', label: 'Grades', href: 'grades/', kinds: [], sections: [] },
+  /* GRADES HAD THE LAST TAB until 23/12/2026. Eleven tabs ran off the bottom of a phone and
+     a laptop, and Grades is in the menu at the top of every page. */
 ];
 
 /** Which tab a page belongs to: from the element's kind if the page passed one,
@@ -67,7 +68,6 @@ export const tabFor = (pathname, kind) => {
   if (kind) return TABS.find(t => t.kinds.includes(kind))?.id ?? null;
   const sec = pathname.match(/\/elements\/in\/([a-z-]+)\/?$/)?.[1];
   if (sec) return TABS.find(t => t.sections.includes(sec))?.id ?? null;
-  if (/\/(grades|tests)\//.test(pathname)) return 'grade';
   if (/\/off-ice\//.test(pathname)) return 'office';
   if (/\/drills\//.test(pathname)) return 'drill';
   /* The watcher's pages on the two programmes (17/12/2026): pairs under Pairs, singles
@@ -109,6 +109,7 @@ export const notebookCSS = fontBase => {
   const tab = TABS.map(t => R(`.tabs a.t-${t.id}`, `background:var(--tab-${t.id})`)).join('');
 
   return faces + [
+    `${NB}{--ui:${BOOK}}`,
     /* The page: ruled paper, a margin line and three punched holes. The rules are
        28 px apart and the body runs at 28 px, so a paragraph sits on them. */
     R('body', `background-color:var(--paper);background-image:linear-gradient(var(--ruling) 1px,transparent 1px),var(--dust);
@@ -144,6 +145,8 @@ export const notebookCSS = fontBase => {
     R('.chip', `font-family:${HEAD};font-size:.92rem;background:var(--ice);border:1px solid var(--rule);
       border-radius:2px;padding:.05rem .6rem;box-shadow:1px 1px 0 rgba(0,0,0,.08);transform:rotate(-1.5deg)`),
     R('.chip:nth-child(even)', 'transform:rotate(1.2deg)'),
+    /* Three labels on one line of a phone. */
+    `@media (max-width:34rem){${NB} .chip{padding:.05rem .42rem}}`,
 
     /* The unverified warning, on a sticky note with a strip of tape. */
     R('.unverified', `position:relative;background:var(--sticky);color:var(--sticky-ink);border:0;border-radius:0;
@@ -151,6 +154,7 @@ export const notebookCSS = fontBase => {
       transform:rotate(-1.2deg);box-shadow:2px 3px 6px rgba(0,0,0,.16)`),
     R('.unverified::before', `content:"";position:absolute;top:-10px;left:50%;margin-left:-36px;width:72px;height:19px;
       background:var(--tape);transform:rotate(2deg)`),
+    R('details.unverified', 'padding:.2rem 1.1rem 0;margin:.9rem .4rem 1.3rem 0;transform:rotate(-.8deg)'),
     R('.unverified b', 'color:var(--warn)'),
 
     /* The drawings, taped in on white cards. No rotation: see the note at the top. */
@@ -166,6 +170,7 @@ export const notebookCSS = fontBase => {
     R('.bf-card .bf-h span', 'color:var(--ink)'),
     R('.bf-ctl', 'background:none;border:0;padding:.5rem 0'),
     R('.bf-ctl button', `background:none;border:1.5px solid var(--ink);font-family:${HEAD}`),
+    R('.bf-entries button,.rig-pick select', `font-family:${HEAD};font-size:1rem`),
     R('.bf-phase,.bf figcaption,.jumptrace figcaption', `font-family:${HAND};font-size:1.15rem;line-height:1.3`),
     R('.derived', 'background:none;border:1.5px dashed var(--ice-line);border-radius:4px'),
     /* The front page's eight edges: small cards, the code in Kalam and the name in
@@ -191,11 +196,13 @@ export const notebookCSS = fontBase => {
        at 42 px, inside the wrap's right padding (2.8rem, up from 2.6rem); a tab under the
        pointer or the keyboard pulls out further, to 54 px, over the edge of the
        text for as long as it is in use, and goes back when it is not. */
-    R('.tabs', 'z-index:4;align-items:flex-end'),
-    R('.tabs a', `position:relative;display:flex;align-items:center;justify-content:center;width:34px;min-height:84px;
-      padding:.55rem 0;box-sizing:border-box;
-      writing-mode:vertical-rl;color:var(--tab-ink);text-decoration:none;font-family:${HEAD};font-size:1.05rem;
-      line-height:1.2;letter-spacing:.02em;
+    /* SHORTER, SO ALL TEN FIT — 23/12/2026. They were 84 px each whatever the word; now each
+       is as long as its word, 48 px at least, and the last ends about 650 px down. */
+    R('.tabs', 'z-index:4;align-items:flex-end;gap:4px;top:6.2rem'),
+    R('.tabs a', `position:relative;display:flex;align-items:center;justify-content:center;width:34px;min-height:48px;
+      padding:.3rem 0;box-sizing:border-box;
+      writing-mode:vertical-rl;color:var(--tab-ink);text-decoration:none;font-family:${HEAD};font-size:1rem;
+      line-height:1.2;letter-spacing:.01em;
       border-radius:7px 0 0 7px;transition:width .15s ease-out,box-shadow .15s ease-out`),
     R('.tabs a::before', 'content:"";position:absolute;inset:0 0 0 -14px'),
     R('.tabs a[aria-current]', 'width:42px;font-weight:700;box-shadow:-1px 1px 3px rgba(0,0,0,.18)'),

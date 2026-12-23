@@ -2,7 +2,7 @@
 name: Axel + loop
 kind: combo
 rig: axelLoop
-summary: Axel (LFO, off the edge) straight into a loop (RBO, off the edge), 2.5 rotations in all.
+summary: "An Axel, then a loop straight from its landing: two and a half turns in all."
 aliases: [1A+1Lo]
 prerequisites: [axel, loop]
 combo:

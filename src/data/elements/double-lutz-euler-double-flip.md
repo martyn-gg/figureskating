@@ -1,7 +1,7 @@
 ---
 name: Double Lutz + Euler + double flip
 kind: combo
-summary: Double Lutz (LBO, off the pick) through an Euler into a double flip (LBI, off the pick), 5 rotations in all.
+summary: "A double Lutz, an Euler, then a double flip: five turns in all."
 aliases: [2Lz+1Eu+2F]
 prerequisites: [double-lutz, euler, double-flip]
 rig: doubleLutzEulerDoubleFlip

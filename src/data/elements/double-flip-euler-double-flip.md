@@ -1,7 +1,7 @@
 ---
 name: Double flip + Euler + double flip
 kind: combo
-summary: Double flip (LBI, off the pick) through an Euler into a double flip (LBI, off the pick), 5 rotations in all.
+summary: "A double flip, an Euler, then a double flip: five turns in all."
 aliases: [2F+1Eu+2F]
 prerequisites: [double-flip, euler, double-flip]
 rig: doubleFlipEulerDoubleFlip

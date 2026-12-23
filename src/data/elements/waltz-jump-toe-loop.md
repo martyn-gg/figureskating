@@ -2,7 +2,7 @@
 name: Waltz jump + toe loop
 kind: combo
 rig: waltzToeLoop
-summary: Waltz jump (LFO, off the edge) straight into a toe loop (RBO, off the pick), 1.5 rotations in all.
+summary: "A waltz jump, then a toe loop straight from its landing: one and a half turns in all."
 prerequisites: [waltz-jump, toe-loop]
 combo:
   first: waltz

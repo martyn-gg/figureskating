@@ -1,7 +1,7 @@
 ---
 name: Double flip + Euler + double Salchow
 kind: combo
-summary: Double flip (LBI, off the pick) through an Euler into a double Salchow (LBI, off the edge), 5 rotations in all.
+summary: "A double flip, an Euler, then a double Salchow: five turns in all."
 aliases: [2F+1Eu+2S]
 prerequisites: [double-flip, euler, double-salchow]
 rig: doubleFlipEulerDoubleSalchow

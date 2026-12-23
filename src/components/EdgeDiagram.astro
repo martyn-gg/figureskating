@@ -52,20 +52,20 @@ const visits = { O: states.some(s => s.edge === 'O'), I: states.some(s => s.edge
     background:var(--paper);color:var(--ink);cursor:pointer;font-size:13px;line-height:1}
   /* Wider than the play button, because it carries a label rather than a glyph. */
   .dctl button.spd{width:auto;min-width:44px;padding:0 .6rem;font-size:.86rem;
-    font-family:ui-sans-serif,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+    font-family:var(--ui);font-variant-numeric:tabular-nums}
   .dctl button.spd[data-slow]{border-color:var(--accent);color:var(--accent)}
   .dctl input[type=range]{flex:1;accent-color:var(--accent);min-width:0;height:44px}
-  .mir{font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.82rem;color:var(--ink-soft);
+  .mir{font-family:var(--ui);font-size:.82rem;color:var(--ink-soft);
     display:flex;align-items:center;gap:.4rem;cursor:pointer;white-space:nowrap;min-height:44px}
   .mir input{width:20px;height:20px;accent-color:var(--accent)}
   .key{display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;padding:.6rem .9rem;
-    border-top:1px solid var(--ice-line);font-family:ui-sans-serif,-apple-system,sans-serif;
+    border-top:1px solid var(--ice-line);font-family:var(--ui);
     font-size:.78rem;color:var(--ink-soft)}
   .key span{display:flex;align-items:center;gap:.4rem}
   .key .sw{display:block;width:26px;height:5px;border-radius:3px;flex:none}
   .key .sw.out{background:var(--edge-out)}
   .key .sw.in{background:var(--edge-in)}
-  figcaption{padding:.7rem .9rem;font-family:ui-sans-serif,-apple-system,sans-serif;
+  figcaption{padding:.7rem .9rem;font-family:var(--ui);
     font-size:.82rem;color:var(--ink-soft);border-top:1px solid var(--ice-line)}
   figcaption b{color:var(--ink)}
   @media (prefers-reduced-motion: reduce){ .diagram svg{--paused:1} }

@@ -2,7 +2,7 @@
 name: Salchow + loop
 kind: combo
 rig: salchowLoop
-summary: Salchow (LBI, off the edge) straight into a loop (RBO, off the edge), 2 rotations in all.
+summary: "A Salchow, then a loop straight from its landing: two turns in all."
 aliases: [1S+1Lo]
 prerequisites: [salchow, loop]
 combo:

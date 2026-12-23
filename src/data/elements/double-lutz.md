@@ -2,7 +2,7 @@
 name: Double Lutz
 kind: jump
 rig: doubleLutz
-summary: LBO takeoff, off the pick, 2 rotations to RBO.
+summary: "The Lutz with a second turn: off a back outside edge, with the toe pick."
 aliases: [2Lz]
 prerequisites: [lutz]
 jump:

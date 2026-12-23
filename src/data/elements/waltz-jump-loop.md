@@ -2,7 +2,7 @@
 name: Waltz jump + loop
 kind: combo
 rig: waltzLoop
-summary: Waltz jump (LFO, off the edge) straight into a loop (RBO, off the edge), 1.5 rotations in all.
+summary: "A waltz jump, then a loop straight from its landing: one and a half turns in all."
 prerequisites: [waltz-jump, loop]
 combo:
   first: waltz

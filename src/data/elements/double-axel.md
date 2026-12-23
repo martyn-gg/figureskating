@@ -2,7 +2,7 @@
 name: Double Axel
 kind: jump
 rig: doubleAxel
-summary: LFO takeoff, off the edge, 2.5 rotations to RBO.
+summary: "The Axel with another turn: a forward takeoff and two and a half turns."
 aliases: [2A]
 prerequisites: [axel]
 jump:

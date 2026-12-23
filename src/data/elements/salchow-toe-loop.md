@@ -2,7 +2,7 @@
 name: Salchow + toe loop
 kind: combo
 rig: salchowToeLoop
-summary: Salchow (LBI, off the edge) straight into a toe loop (RBO, off the pick), 2 rotations in all.
+summary: "A Salchow, then a toe loop straight from its landing: two turns in all."
 aliases: [1S+1T]
 prerequisites: [salchow, toe-loop]
 combo:

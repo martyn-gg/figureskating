@@ -2,7 +2,7 @@
 name: Loop
 kind: jump
 rig: loop
-summary: RBO takeoff, off the edge, 1 rotation to RBO.
+summary: One turn off a back outside edge with no toe pick, landing on the same edge it left.
 jump:
   of: loop
   takeoff: { foot: R, edge: O, dir: B }

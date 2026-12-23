@@ -21,6 +21,7 @@
 */
 
 import { writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { JUMP_SAYS, doubleSays, comboSays } from './jump-words.mjs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lobeSense, label, exitState, chainStates, TURNS, STEPS, TRANSITIONS, TWIZZLES, CLUSTERS, JUMPS, ALL_JUMPS, ALL_COMBOS, LANDING, ALL_TURNS, halves } from '../src/lib/skating.js';
@@ -1322,8 +1323,7 @@ for (const [key_, j] of Object.entries(JUMPS)) {
     front: [
       `name: ${j.name}`,
       `kind: jump`,
-      `summary: ${label(t)} takeoff, ${j.assisted ? 'off the pick' : 'off the edge'}, ` +
-        `${j.rotations} rotation${j.rotations === 1 ? '' : 's'} to ${label(x)}.`,
+      `summary: ${JSON.stringify(JUMP_SAYS[key_])}`,
       `jump:`,
       `  of: ${key_}`,
       `  takeoff: { foot: ${t.foot}, edge: ${t.edge}, dir: ${t.dir} }`,
@@ -1415,8 +1415,7 @@ for (const j of ALL_JUMPS.filter(j => j.count === 2)) {
       `name: ${j.name}`,
       `kind: jump`,
       ...(DOUBLE_RIG[j.key] ? [`rig: ${DOUBLE_RIG[j.key]}`] : []),
-      `summary: ${label(t)} takeoff, ${j.assisted ? 'off the pick' : 'off the edge'}, ` +
-        `${j.rotations} rotations to ${label(x)}.`,
+      `summary: ${JSON.stringify(doubleSays(j))}`,
       `aliases: [${j.code}]`,
       `prerequisites: [${SINGLE_SLUG[j.key]}]`,
       `jump:`,
@@ -1494,7 +1493,6 @@ for (const c of ALL_COMBOS) {
   const a = c.first, b = c.second;
   if (c.third) {
     const t = c.third;
-    const how = j => (j.assisted ? 'off the pick' : 'off the edge');
     const lower = j => (j.count === 1 && j.eponym ? j.name : j.name.charAt(0).toLowerCase() + j.name.slice(1));
     const edgePara = `The ${lower(a)} lands ${label(LANDING)} and the Euler takes off from it, turns once
 and lands ${label(b.landing)} on the other foot, where the ${lower(t)} takes off. Nothing comes between
@@ -1504,8 +1502,7 @@ them, and the Euler counts only here, between two jumps, as a single.`;
       front: [
         `name: ${c.name}`,
         `kind: combo`,
-        `summary: ${a.name} (${label(a.takeoff)}, ${how(a)}) through an Euler into a ${lower(t)} ` +
-          `(${label(t.takeoff)}, ${how(t)}), ${c.rotations} rotations in all.`,
+        `summary: ${JSON.stringify(comboSays(c))}`,
         ...(c.code ? [`aliases: [${c.code}]`] : []),
         `prerequisites: [${slugOf(a)}, euler, ${slugOf(t)}]`,
         /* Drawn since 19/12/2026, when comboOf learnt to join off a left landing. */
@@ -1522,7 +1519,6 @@ them, and the Euler counts only here, between two jumps, as a single.`;
     continue;
   }
   const rig = `${rigOf(a)}${cap(rigOf(b))}`;
-  const how = j => (j.assisted ? 'off the pick' : 'off the edge');
   const lower = j => (j.eponym ? j.name : j.name.charAt(0).toLowerCase() + j.name.slice(1));
   const edgePara = `The ${lower(a)} lands ${label(LANDING)} and the ${lower(b)} takes off from ${label(LANDING)}:
 one edge, held, with no step or turn on it. In a jump sequence the skater may hop or step
@@ -1533,8 +1529,7 @@ between the jumps; in a combination there is nothing between them.`;
       `name: ${c.name}`,
       `kind: combo`,
       ...(MOVES[rig] ? [`rig: ${rig}`] : []),
-      `summary: ${a.name} (${label(a.takeoff)}, ${how(a)}) straight into a ${lower(b)} ` +
-        `(${label(b.takeoff)}, ${how(b)}), ${c.rotations} rotations in all.`,
+      `summary: ${JSON.stringify(comboSays(c))}`,
       ...(c.code ? [`aliases: [${c.code}]`] : []),
       `prerequisites: [${slugOf(a)}, ${slugOf(b)}]`,
       `combo:`,

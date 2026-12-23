@@ -354,18 +354,18 @@ import { SECTION_NOTE } from '../../../../lib/element-groups.js';
 <style>
   .toc{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.1rem 0 1.6rem}
   .toc a{display:inline-flex;align-items:center;gap:.42rem;text-decoration:none;
-    font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.84rem;
+    font-family:var(--ui);font-size:.84rem;
     padding:.34rem .62rem;border:1px solid var(--ice-line);border-radius:999px;
     background:var(--ice);color:var(--ink)}
   .toc a:hover,.toc a:focus-visible{border-color:var(--accent);color:var(--accent)}
   .toc b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
   .toc a:hover b,.toc a:focus-visible b{color:var(--accent)}
 
-  .note{font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.84rem;
+  .note{font-family:var(--ui);font-size:.84rem;
     color:var(--ink-soft);margin:.2rem 0 .9rem}
   .scroller{overflow-x:auto;-webkit-overflow-scrolling:touch}
   table.grid{border-collapse:collapse;width:100%;
-    font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.86rem}
+    font-family:var(--ui);font-size:.86rem}
   table.grid th,table.grid td{border:1px solid var(--ice-line);padding:.5rem .4rem;text-align:center}
   /* Every cell that can be tapped is 44 px tall, and the link fills it rather than
      sitting in the middle of it — a link with its own padding leaves dead border
@@ -394,9 +394,9 @@ import { SECTION_NOTE } from '../../../../lib/element-groups.js';
   .matrix tbody th{text-align:center;padding-left:0}
   .combo{border-top:1px solid var(--rule);padding:.7rem 0}
   .combo h3{margin:0;font-size:.9rem;font-weight:600;letter-spacing:0;text-transform:none;
-    color:var(--ink);font-family:ui-sans-serif,-apple-system,sans-serif}
+    color:var(--ink);font-family:var(--ui)}
   .combo-chain{margin:.1rem 0 .45rem;font-size:.8rem;color:var(--ink-soft);
-    font-family:ui-sans-serif,-apple-system,sans-serif}
+    font-family:var(--ui)}
   .combo-links{margin:0;display:flex;flex-wrap:wrap;gap:.35rem}
   /* Same thumb as the matrix. These are the most-tapped links on the page — every
      transition and every cluster is reached through one — and they were the ones
@@ -404,7 +404,7 @@ import { SECTION_NOTE } from '../../../../lib/element-groups.js';
   .combo-links a,.combo-links span{display:flex;align-items:center;justify-content:center;
     min-height:44px;padding:0 .7rem;border-radius:999px;
     border:1px solid var(--ice-line);background:var(--ice);text-decoration:none;
-    font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.78rem;font-weight:600;
+    font-family:var(--ui);font-size:.78rem;font-weight:600;
     letter-spacing:.03em;font-variant-numeric:tabular-nums}
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (max-width:26rem){

@@ -1,7 +1,7 @@
 ---
 name: Double Axel + Euler + double flip
 kind: combo
-summary: Double Axel (LFO, off the edge) through an Euler into a double flip (LBI, off the pick), 5.5 rotations in all.
+summary: "A double Axel, an Euler, then a double flip: five and a half turns in all."
 aliases: [2A+1Eu+2F]
 prerequisites: [double-axel, euler, double-flip]
 rig: doubleAxelEulerDoubleFlip

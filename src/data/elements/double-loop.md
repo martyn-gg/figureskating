@@ -2,7 +2,7 @@
 name: Double loop
 kind: jump
 rig: doubleLoop
-summary: RBO takeoff, off the edge, 2 rotations to RBO.
+summary: "The loop with a second turn: off a back outside edge, no toe pick."
 aliases: [2Lo]
 prerequisites: [loop]
 jump:

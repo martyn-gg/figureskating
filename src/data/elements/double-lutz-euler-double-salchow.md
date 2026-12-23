@@ -1,7 +1,7 @@
 ---
 name: Double Lutz + Euler + double Salchow
 kind: combo
-summary: Double Lutz (LBO, off the pick) through an Euler into a double Salchow (LBI, off the edge), 5 rotations in all.
+summary: "A double Lutz, an Euler, then a double Salchow: five turns in all."
 aliases: [2Lz+1Eu+2S]
 prerequisites: [double-lutz, euler, double-salchow]
 rig: doubleLutzEulerDoubleSalchow

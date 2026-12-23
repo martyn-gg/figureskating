@@ -2,7 +2,7 @@
 name: Double Axel + double loop
 kind: combo
 rig: doubleAxelDoubleLoop
-summary: Double Axel (LFO, off the edge) straight into a double loop (RBO, off the edge), 4.5 rotations in all.
+summary: "A double Axel, then a double loop straight from its landing: four and a half turns in all."
 aliases: [2A+2Lo]
 prerequisites: [double-axel, double-loop]
 combo:

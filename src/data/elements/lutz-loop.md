@@ -2,7 +2,7 @@
 name: Lutz + loop
 kind: combo
 rig: lutzLoop
-summary: Lutz (LBO, off the pick) straight into a loop (RBO, off the edge), 2 rotations in all.
+summary: "A Lutz, then a loop straight from its landing: two turns in all."
 aliases: [1Lz+1Lo]
 prerequisites: [lutz, loop]
 combo:

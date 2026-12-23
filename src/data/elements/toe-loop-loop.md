@@ -2,7 +2,7 @@
 name: Toe loop + loop
 kind: combo
 rig: toeLoopLoop
-summary: Toe loop (RBO, off the pick) straight into a loop (RBO, off the edge), 2 rotations in all.
+summary: "A toe loop, then a loop straight from its landing: two turns in all."
 aliases: [1T+1Lo]
 prerequisites: [toe-loop, loop]
 combo:

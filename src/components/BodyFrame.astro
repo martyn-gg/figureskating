@@ -24,6 +24,24 @@ const [, rateText, rateWords] = RATES[rate0];
 ---
 {m && (
 <figure class="bf" data-move={move} data-views={views}>
+  <div class="bf-views"></div>
+  {controls && (<>
+    <div class="bf-ctl">
+      <button type="button" data-play aria-label="Play or pause">❚❚</button>
+      <button type="button" class="spd" data-speed data-rate={rate0} data-slow={rate0 ? '' : undefined}
+            aria-label={`Playback speed, currently ${rateWords}`}>{rateText}</button>
+      <input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub" />
+      <button type="button" class="fig" data-figure aria-pressed="true"
+            aria-label="Draw the skater as a body; press for the stick figure">Body</button>
+    </div>
+    {bar && (
+      <div class="bf-phases" aria-hidden="true" data-phases>
+        <span style={`flex-basis:${bar[0]}%`}>Entrance</span><span style={`flex-basis:${bar[1]}%`}>{middle}</span><span style={`flex-basis:${bar[2]}%`}>Exit</span>
+      </div>
+    )}
+    <p class="bf-phase" data-phase></p>
+  </>)}
+  {/* Under the drawing since 23/12/2026: above it, two buttons pushed the skater off a phone. */}
   {options.length > 1 && (
     <div class="bf-entries" role="group" aria-label="Entrance">
       <span>Entrance</span>
@@ -42,23 +60,6 @@ const [, rateText, rateWords] = RATES[rate0];
       ))}
     </div>
   )}
-  <div class="bf-views"></div>
-  {controls && (<>
-    <div class="bf-ctl">
-      <button type="button" data-play aria-label="Play or pause">❚❚</button>
-      <button type="button" class="spd" data-speed data-rate={rate0} data-slow={rate0 ? '' : undefined}
-            aria-label={`Playback speed, currently ${rateWords}`}>{rateText}</button>
-      <input type="range" min="0" max="1000" value="0" data-scrub aria-label="Scrub" />
-      <button type="button" class="fig" data-figure aria-pressed="true"
-            aria-label="Draw the skater as a body; press for the stick figure">Body</button>
-    </div>
-    {bar && (
-      <div class="bf-phases" aria-hidden="true" data-phases>
-        <span style={`flex-basis:${bar[0]}%`}>Entrance</span><span style={`flex-basis:${bar[1]}%`}>{middle}</span><span style={`flex-basis:${bar[2]}%`}>Exit</span>
-      </div>
-    )}
-    <p class="bf-phase" data-phase></p>
-  </>)}
   <div class="bf-readouts">
     <span><a href={url('rig/#twist')}>shoulder to hip</a> <b data-twist>—</b></span>
     <span>on the <b data-blade>—</b></span>

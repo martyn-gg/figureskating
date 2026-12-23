@@ -1,7 +1,7 @@
 ---
 name: Salchow
 kind: jump
-summary: LBI takeoff, off the edge, 1 rotation to RBO.
+summary: One turn off a back inside edge with no toe pick, started by the free leg swinging through.
 jump:
   of: salchow
   takeoff: { foot: L, edge: I, dir: B }

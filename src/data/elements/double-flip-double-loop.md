@@ -2,7 +2,7 @@
 name: Double flip + double loop
 kind: combo
 rig: doubleFlipDoubleLoop
-summary: Double flip (LBI, off the pick) straight into a double loop (RBO, off the edge), 4 rotations in all.
+summary: "A double flip, then a double loop straight from its landing: four turns in all."
 aliases: [2F+2Lo]
 prerequisites: [double-flip, double-loop]
 combo:

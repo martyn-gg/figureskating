@@ -261,8 +261,8 @@ const crumbs = [
       <>{i > 0 ? (i === aka.length - 1 ? ' or ' : ', ') : ''}<b>{a}</b></>)}.
       {' '}<a href={url('elements/other-names/')}>Other names</a>.</p>}
 
-  <div class="meta">
-    <span class="chip">{d.section ?? d.kind}</span>
+  <div class="headrow">
+  {(d.entry || d.jump || combo) && <div class="meta">
     {d.entry && !lean && <span class="chip">entry <b><Edge state={d.entry} /></b></span>}
     {d.entry && lean && <span class="chip">edge <b><a href={edgeHref(d.entry)}><Edge state={d.entry} /></a></b></span>}
     {turnExit && <span class="chip">exit <b><Edge state={turnExit} /></b></span>}
@@ -275,17 +275,12 @@ const crumbs = [
     {d.jump && <span class="chip">takeoff <b><a href={edgeHref(d.jump.takeoff)}><Edge state={d.jump.takeoff} /></a></b></span>}
     {d.jump && <span class="chip">landing <b><a href={edgeHref(d.jump.landing)}><Edge state={d.jump.landing} /></a></b></span>}
     {d.jump && <span class="chip">{d.jump.assisted ? 'toe jump' : 'edge jump'}</span>}
-    {d.jump && <span class="chip"><b>{d.jump.rotations}</b> rotation{d.jump.rotations === 1 ? '' : 's'}</span>}
     {combo && <span class="chip">takeoff <b><a href={edgeHref(combo.first.takeoff)}><Edge state={combo.first.takeoff} /></a></b></span>}
     {combo && combo.jumps.slice(0, -1).map(j => <span class="chip">between <b><a href={edgeHref(j.landing)}><Edge state={j.landing} /></a></b></span>)}
     {combo && <span class="chip">landing <b><a href={edgeHref(combo.landing)}><Edge state={combo.landing} /></a></b></span>}
-    {combo && <span class="chip"><b>{combo.rotations}</b> rotations</span>}
+  </div>}
+  <Unverified verified={d.verified} title={shown} />
   </div>
-  {/* The reader's own tick, kept in their browser. Base.astro wires it up and
-      unhides it; without JavaScript it stays hidden. */}
-  {/* Not on the pairs pages (17/12/2026): they are a watcher's guide, and nobody learns a
-      death spiral from this site. */}
-  {!['pair', 'synchro', 'icedance'].includes(d.kind) && <label class="can" hidden><input type="checkbox" data-tick={`can:${entry.id}`} /> I can do this</label>}
 
   {others.length > 0 && (
     <details class="variations">
@@ -306,9 +301,6 @@ const crumbs = [
     </details>
   )}
 
-  <Unverified verified={d.verified} title={shown} />
-
-  {d.entry && !lean && <EdgeDiagram entry={d.entry} turn={d.turn ?? null} turns={d.turns ?? null} />}
 
   {/* AN ELEMENT WITH NO ENTRY EDGE STILL LEAVES A MARK — 19/09/2026. The basics
       arrived on 06/09 and twenty-two of them drew nothing, which is exactly the
@@ -341,6 +333,8 @@ const crumbs = [
     <div class="holdviews"><HoldDiagram slug={entry.id} /><HoldRear slug={entry.id} /></div>
   )}
   {d.rig && <BodyFrame move={d.rig} />}
+  {/* The skater first, then the mark the blade leaves (23/12/2026). */}
+  {d.entry && !lean && <EdgeDiagram entry={d.entry} turn={d.turn ?? null} turns={d.turns ?? null} />}
   {d.rig && <ErrorFrame move={d.rig} />}
   {d.alsoRig && <BodyFrame move={d.alsoRig} />}
   {d.pair && <PairFrame pairs={d.pair.split(',').map(s => s.trim())} />}
@@ -399,6 +393,12 @@ const crumbs = [
   })()}
 
   <Content />
+
+  {/* The reader's own tick, kept in their browser. Base.astro wires it up and
+      unhides it; without JavaScript it stays hidden. */}
+  {/* Not on the pairs pages (17/12/2026): they are a watcher's guide, and nobody learns a
+      death spiral from this site. */}
+  {!['pair', 'synchro', 'icedance'].includes(d.kind) && <label class="can" hidden><input type="checkbox" data-tick={`can:${entry.id}`} /> I can do this</label>}
 
   {/* Every paragraph below is computed from an entry edge or a jump, and the basics
       and the slip step have neither — so for 23 pages this printed a heading over an

@@ -1,7 +1,7 @@
 ---
 name: Loop + Euler + flip
 kind: combo
-summary: Loop (RBO, off the edge) through an Euler into a flip (LBI, off the pick), 3 rotations in all.
+summary: "A loop, an Euler, then a flip: three turns in all."
 aliases: [1Lo+1Eu+1F]
 prerequisites: [loop, euler, flip]
 rig: loopEulerFlip

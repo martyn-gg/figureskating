@@ -2,7 +2,7 @@
 name: Double Salchow
 kind: jump
 rig: doubleSalchow
-summary: LBI takeoff, off the edge, 2 rotations to RBO.
+summary: "The Salchow with a second turn: off a back inside edge, no toe pick."
 aliases: [2S]
 prerequisites: [salchow]
 jump:

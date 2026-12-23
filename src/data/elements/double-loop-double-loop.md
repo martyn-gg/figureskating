@@ -2,7 +2,7 @@
 name: Double loop + double loop
 kind: combo
 rig: doubleLoopDoubleLoop
-summary: Double loop (RBO, off the edge) straight into a double loop (RBO, off the edge), 4 rotations in all.
+summary: "A double loop, then a double loop straight from its landing: four turns in all."
 aliases: [2Lo+2Lo]
 prerequisites: [double-loop, double-loop]
 combo:

@@ -2,7 +2,7 @@
 name: Euler
 kind: jump
 rig: euler
-summary: RBO takeoff, off the edge, 1 rotation to LBI, on the other foot.
+summary: One turn off a back outside edge that lands on the other foot, used to join two jumps.
 aliases: [1Eu, half loop]
 prerequisites: [loop]
 jump:

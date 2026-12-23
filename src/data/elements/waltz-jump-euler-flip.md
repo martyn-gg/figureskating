@@ -1,7 +1,7 @@
 ---
 name: Waltz jump + Euler + flip
 kind: combo
-summary: Waltz jump (LFO, off the edge) through an Euler into a flip (LBI, off the pick), 2.5 rotations in all.
+summary: "A waltz jump, an Euler, then a flip: two and a half turns in all."
 prerequisites: [waltz-jump, euler, flip]
 rig: waltzEulerFlip
 combo:

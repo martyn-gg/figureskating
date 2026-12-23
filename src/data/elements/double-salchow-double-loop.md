@@ -2,7 +2,7 @@
 name: Double Salchow + double loop
 kind: combo
 rig: doubleSalchowDoubleLoop
-summary: Double Salchow (LBI, off the edge) straight into a double loop (RBO, off the edge), 4 rotations in all.
+summary: "A double Salchow, then a double loop straight from its landing: four turns in all."
 aliases: [2S+2Lo]
 prerequisites: [double-salchow, double-loop]
 combo:

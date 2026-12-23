@@ -2,7 +2,7 @@
 name: Double flip
 kind: jump
 rig: doubleFlip
-summary: LBI takeoff, off the pick, 2 rotations to RBO.
+summary: "The flip with a second turn: off a back inside edge, with the toe pick."
 aliases: [2F]
 prerequisites: [flip]
 jump:

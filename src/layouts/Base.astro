@@ -39,7 +39,7 @@ const nav = p => curl(cc, p);
 /* The section links under the top bar. The one this page is in is marked: the
    page itself as 'page', anything below it as 'true'. */
 const SECTIONS = [['Elements', 'elements/'], ['Tests', 'tests/'], ['Grades', 'grades/'],
-  ['Kit', 'kit/'], ['Body frame', 'rig/'], ['Search', 'search/']];
+  ['Kit', 'kit/'], ['Watch the moves', 'rig/'], ['Search', 'search/']];
 const isHere = p => (rest.replace(/^\//, '') === p ? 'page' : rest.replace(/^\//, '').startsWith(p) ? 'true' : undefined);
 /* Where each choice in the selector goes: this page's own copy in that country
    where it has one, that country's front page where it does not. */
@@ -161,6 +161,10 @@ const alternates = hasCopies ? [
     </script>
   )}
   <style is:global>
+    /* THE UI FONT IS A TOKEN — 23/12/2026. Notes, tables, buttons and readouts were set in the
+       system sans in both looks, which sat oddly beside the notebook's hand and book type.
+       The textbook keeps it; notebook.js points the same token at the book face. */
+    :root{--ui:ui-sans-serif,-apple-system,'Segoe UI',Roboto,sans-serif}
     *{box-sizing:border-box} html,body{margin:0}
     /* THE PAGE DOES NOT MOVE SIDEWAYS BETWEEN PAGES — 03/10/2026, Martyn: the red
        line and the punched holes flick between two places. They hang off the
@@ -174,7 +178,7 @@ const alternates = hasCopies ? [
     body{background:var(--paper);color:var(--ink);line-height:1.6;
       font:17px/1.6 ui-serif,Georgia,'Times New Roman',serif;-webkit-font-smoothing:antialiased}
     .wrap{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 5rem}
-    h1,h2,h3,nav,.meta,.chip,footer{font-family:ui-sans-serif,-apple-system,'Segoe UI',Roboto,sans-serif}
+    h1,h2,h3,nav,.meta,.chip,footer{font-family:var(--ui)}
     h1{font-size:1.9rem;letter-spacing:-.02em;margin:0 0 .3rem;line-height:1.2}
     h2{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);
       margin:2.5rem 0 .75rem;font-weight:600}
@@ -187,7 +191,7 @@ const alternates = hasCopies ? [
        own above the nav, with the site name on the left, and that bar never wraps,
        so they are in the same place on every page at every width.
        Everything here is used one-handed in gloves, so every target is 44 px. */
-    .top{margin-bottom:2rem;border-bottom:1px solid var(--rule)}
+    .top{margin-bottom:1.4rem;border-bottom:1px solid var(--rule)}
     .topbar{display:flex;align-items:center;gap:.5rem;min-height:44px;margin-bottom:.4rem}
     .topbar .home{margin-right:auto;min-width:0;display:block;padding:.6rem 0;
       text-decoration:none;font-weight:700;font-size:1.1rem;line-height:1.2;color:var(--ink)}
@@ -216,11 +220,12 @@ const alternates = hasCopies ? [
     nav a[aria-current]{color:var(--ink);font-weight:700}
     /* On a phone the site name is cut to "Field Guide" so the bar stays one line. */
     @media (max-width:34rem){
-      .topbar .home .long{display:none}
+      .topbar .home .long,nav .long{display:none}
+      .top{margin-bottom:.9rem}
       nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0 .5rem}
       nav a{justify-content:center;text-align:center}
     }
-    /* Below about 350 px three columns cannot hold "Body frame", so two. */
+    /* Below about 350 px three columns are too narrow for a gloved thumb, so two. */
     @media (max-width:22rem){ nav{grid-template-columns:repeat(2,1fr)} }
     .lede{color:var(--ink-soft);margin:0 0 1.5rem;font-size:1.05rem}
     /* Other names for the same movement. Sits under the lede rather than in the
@@ -231,14 +236,28 @@ const alternates = hasCopies ? [
     .chip{background:var(--ice);border:1px solid var(--ice-line);border-radius:999px;
       padding:.28rem .72rem;color:var(--ink-soft)}
     .chip b{color:var(--ink);font-weight:600}
+    /* THE NOTICE IS ONE LINE THAT OPENS — 23/12/2026, Martyn: get the skater onto the first
+       screen. The words that matter are on the line; the rest opens under it. */
+    details.unverified{width:fit-content;max-width:100%;padding:0 1rem;margin-bottom:1.2rem}
+    details.unverified summary{min-height:44px;display:flex;align-items:center;gap:.6rem;cursor:pointer;list-style:none}
+    details.unverified summary::-webkit-details-marker{display:none}
+    details.unverified summary::after{content:"";width:.45rem;height:.45rem;flex:none;border:solid currentColor;
+      border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translateY(-2px)}
+    details.unverified[open] summary::after{transform:rotate(225deg) translateY(-2px)}
+    details.unverified p{margin:0;padding:0 0 .8rem}
+    .crumbs .lede{margin:0 0 .4rem}
+    /* The edge labels and the notice share a row where there is room for both. */
+    .headrow{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.4rem}
+    .headrow .meta{margin-bottom:1rem}
+    .variations{margin-bottom:.8rem}
     .unverified{border:1px solid var(--warn);border-left-width:4px;border-radius:8px;
       padding:.8rem 1rem;margin:0 0 1.75rem;font-size:.88rem;
-      font-family:ui-sans-serif,-apple-system,sans-serif;color:var(--ink-soft)}
+      font-family:var(--ui);color:var(--ink-soft)}
     .unverified b{color:var(--warn)}
     ul.plain{list-style:none;padding:0}
     ul.plain li{padding:.55rem 0;border-bottom:1px solid var(--rule)}
     ul.plain a{text-decoration:none;font-weight:600}
-    ul.plain span{color:var(--ink-soft);font-size:.9rem;display:block;font-family:ui-sans-serif,sans-serif}
+    ul.plain span{color:var(--ink-soft);font-size:.9rem;display:block;font-family:var(--ui)}
     /* A JUMP'S TWO EDGES. The tracings are square and small on purpose: they are a
        reference to the two edges the jump lives between, not the instrument — the
        full EdgeDiagram is what a reader scrubs, and these sit at a size that says
@@ -252,7 +271,7 @@ const alternates = hasCopies ? [
       border:1px solid var(--ice-line);border-radius:12px}
     .jumptrace figcaption{margin:.9rem 0 0;padding:.7rem .1rem .8rem;
       border-top:1px solid var(--ice-line);
-      font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.86rem;
+      font-family:var(--ui);font-size:.86rem;
       color:var(--ink-soft);line-height:1.5}
 
     .derived{background:var(--ice);border:1px solid var(--ice-line);border-radius:10px;
@@ -262,10 +281,23 @@ const alternates = hasCopies ? [
   .bf-views{display:grid;gap:.7rem}
   .bf-pair{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
   @media (max-width:34rem){.bf-pair{grid-template-columns:1fr}}
+  /* THE THREE VIEWS SIDE BY SIDE ON A LAPTOP — 23/12/2026, Martyn: use the width. One row,
+     so the skater from above, from the side and from behind and the controls are on one
+     screen. The page is wider on every page, so the column does not move between them, and
+     everything but the drawings keeps the reading measure it had. Only the figure's own
+     views: ErrorFrame already stands two sets side by side. */
+  @media (min-width:66rem){
+    .wrap{max-width:58rem}
+    main>:not(.bf,.ef,#rig-host,.bf-ctl){max-width:40rem}
+    .bf>.bf-views:has(>.bf-card + .bf-pair),#rig-host:has(>.bf-card + .bf-pair){grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);align-items:start}
+    .bf>.bf-views>.bf-pair,#rig-host>.bf-pair{gap:1.4rem}
+    /* A tall pattern is capped, so the controls stay on the same screen. */
+    .bf>.bf-views>.bf-card svg,#rig-host>.bf-card svg{max-height:20rem}
+  }
   .bf-card{background:var(--ice);border:1px solid var(--ice-line);border-radius:12px;overflow:hidden}
   .bf-card .bf-h{margin:0;padding:.5rem .8rem .45rem;font-size:.66rem;letter-spacing:.09em;
     text-transform:uppercase;color:var(--ink-soft);font-weight:600;border-bottom:1px solid var(--ice-line);
-    font-family:ui-sans-serif,-apple-system,sans-serif}
+    font-family:var(--ui)}
   .bf-card .bf-h span{text-transform:none;letter-spacing:0;font-weight:400;color:var(--ink-soft)}
   .bf-card svg{display:block;width:100%;height:auto}
   .bf-ctl{display:flex;align-items:center;gap:.6rem;margin-top:.7rem;padding:.5rem .7rem;
@@ -276,26 +308,26 @@ const alternates = hasCopies ? [
   /* The speed control carries a label rather than a glyph, so it sets its own width,
      and marks itself once the rig is no longer running at full speed. */
   .bf-ctl button.spd,.bf-ctl button.fig{width:auto;min-width:44px;padding:0 .6rem;font-size:.86rem;
-    font-family:ui-sans-serif,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+    font-family:var(--ui);font-variant-numeric:tabular-nums}
   .bf-ctl button.spd[data-slow]{border-color:var(--accent);color:var(--accent)}
   .bf-ctl input[type=range]{flex:1;accent-color:var(--accent);min-width:0;height:44px}
   /* Entrances (moves.js ENTRIES): a row of choices above the rig, and a strip under the
      controls marking where the entrance ends and the exit begins. */
-  .bf-entries{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:0 0 .6rem;
-    font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.86rem;color:var(--ink-soft)}
+  .bf-entries{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.2rem 0 .8rem;
+    font-family:var(--ui);font-size:.86rem;color:var(--ink-soft)}
   .bf-entries span{font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;margin-right:.2rem}
   .bf-entries button{min-height:44px;padding:0 .9rem;border-radius:999px;border:1px solid var(--ice-line);
     background:var(--paper);color:var(--ink);cursor:pointer;font:inherit}
   .bf-entries button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--ice)}
-  .bf-phases{display:flex;margin:.35rem .7rem 0;font-family:ui-sans-serif,-apple-system,sans-serif;
+  .bf-phases{display:flex;margin:.35rem .7rem 0;font-family:var(--ui);
     font-size:.7rem;color:var(--ink-soft)}
   .bf-phases span{flex-grow:0;flex-shrink:0;border-top:3px solid var(--ice-line);padding-top:.15rem;
     white-space:nowrap;overflow:hidden;text-overflow:clip}
   .bf-phases span:nth-child(2){border-top-color:var(--accent);text-align:center}
   .bf-phases span:nth-child(3){text-align:right}
   .bf-phase{margin:.45rem 0 0;font-size:.82rem;color:var(--ink-soft);
-    font-family:ui-sans-serif,-apple-system,sans-serif}
-  .bf figcaption{margin-top:.6rem;font-family:ui-sans-serif,-apple-system,sans-serif;
+    font-family:var(--ui)}
+  .bf figcaption{margin-top:.6rem;font-family:var(--ui);
     font-size:.82rem;color:var(--ink-soft)}
   .bf-twist{display:inline-block;background:var(--ice);border:1px solid var(--ice-line);
     border-radius:999px;padding:.15rem .6rem;margin-right:.4rem}
@@ -304,7 +336,7 @@ const alternates = hasCopies ? [
        that reflows the paragraph beside it is unreadable however correct it is. */
     .bf-phase{min-height:2.7em;margin:.45rem 0 0}
     .bf-readouts{display:grid;grid-template-columns:13rem 1fr;gap:.3rem 1rem;margin:.5rem 0 .1rem;
-      font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.82rem;color:var(--ink-soft)}
+      font-family:var(--ui);font-size:.82rem;color:var(--ink-soft)}
     @media (max-width:26rem){.bf-readouts{grid-template-columns:1fr}}
     .bf-readouts span{background:var(--ice);border:1px solid var(--ice-line);border-radius:999px;
       padding:.2rem .7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -332,7 +364,7 @@ const alternates = hasCopies ? [
     /* A reader's own ticks, kept on their phone. Hidden until the script has
        wired them up, so a reader without JavaScript never sees a box that does
        nothing. */
-    .can{display:flex;align-items:center;gap:.55rem;min-height:44px;margin:-.6rem 0 1.2rem;cursor:pointer}
+    .can{display:flex;align-items:center;gap:.55rem;min-height:44px;margin:.6rem 0 1.2rem;cursor:pointer;width:fit-content}
     .can input,.tick input{width:22px;height:22px;flex:none;accent-color:var(--accent);margin:0;cursor:pointer}
     :root:not([data-theme="formal"]) .can{font-family:Caveat,cursive;font-size:1.35rem}
   </style>
@@ -360,7 +392,7 @@ const alternates = hasCopies ? [
         <button class="scheme" type="button" aria-live="polite">Dark</button>
       </div>
       <nav aria-label="Site">
-        {SECTIONS.map(([label, p]) => <a href={nav(p)} aria-current={isHere(p)}>{label}</a>)}
+        {SECTIONS.map(([label, p]) => <a href={nav(p)} aria-current={isHere(p)}>{p === 'rig/' ? <span>Watch<span class="long"> the moves</span></span> : label}</a>)}
       </nav>
     </header>
     <aside class="tabs" aria-label="Sections">

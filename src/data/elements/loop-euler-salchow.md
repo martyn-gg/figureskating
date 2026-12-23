@@ -1,7 +1,7 @@
 ---
 name: Loop + Euler + Salchow
 kind: combo
-summary: Loop (RBO, off the edge) through an Euler into a Salchow (LBI, off the edge), 3 rotations in all.
+summary: "A loop, an Euler, then a Salchow: three turns in all."
 aliases: [1Lo+1Eu+1S]
 prerequisites: [loop, euler, salchow]
 rig: loopEulerSalchow
