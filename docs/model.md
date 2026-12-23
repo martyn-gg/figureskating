@@ -3380,3 +3380,16 @@ each was legal and wrong.
 - **The back inside three** holds its free foot in front through the turn. It was behind, like the back
   outside three, which a coach warns gets put down. Everything built from that turn follows.
 - The forward inside and back outside threes, the outside and back mohawks and the butterfly agreed.
+
+## The one-foot turns, the loops and the captions, set against video — 23/12/2026
+
+- **Forward brackets and counters** wound the shoulders into the circle, against the turn, on evidence
+  taken from backward lessons (10/10/2026). Three coaches' videos have the back to the circle. The
+  shoulders now lead the turn on all sixteen (`w = s`).
+- **The free foot in brackets and counters** keeps its place along the travel while the body turns (`c` in
+  `turnFrom`); it used to go round with the body. The forward inside rocker's does the same.
+- **Loops** were a 110 cm circle skated in one held pose. They are 40 cm across, tightened into and out
+  of, with the free foot trailing and then passing, the knee pressing and the shoulders unwinding.
+- **Twizzles**: the shoulders lead by 12 degrees. **Choctaws** agreed.
+- **Captions** built from another edge's step named the wrong edge on some 80 keys, and called choctaws
+  mohawks. A pass at the foot of `moves.js` reads the edge off the key.

@@ -9,12 +9,13 @@ prerequisites: [lbi-three]
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://info.skatecanada.ca/index.php/en-ca/other-categories/defined-terms/159-rocker.html
       - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
       - https://en.wikipedia.org/wiki/Rocker_turn
-    note: "one foot, same edge, new lobe, turned in the direction of the entry curve: agrees"
+      - https://www.youtube.com/watch?v=9X9bM38HYQ4
+    note: "one foot, same edge, new lobe, turned in the direction of the entry curve: agrees; coaches' video: the back to the circle going in, turned to face it coming out: agrees"
 ---
 
 Backwards on the inside edge, rotating into the circle, out forwards still on the inside

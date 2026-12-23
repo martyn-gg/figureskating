@@ -10,12 +10,14 @@ prerequisites: [lfi-mohawk]
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
       - https://www.orthopt.org/uploads/content_files/skating_glossary.pdf
       - https://www.ice-dance.com/site/definitions/
-    note: "two feet, the edge changes and the curve reverses: agrees (derived 19/12; definitions only)"
+      - https://www.youtube.com/watch?v=ST9-dNTC28s
+      - https://www.youtube.com/watch?v=Lfh_83YraE8
+    note: "two feet, the edge changes and the curve reverses: agrees (derived 19/12; definitions only); videos: the shoulders first, the free foot to the instep, the lean changing with the step, open and checked behind: agrees"
 ---
 
 Forwards on the inside edge, stepping onto the other foot to travel backwards on its outside

@@ -325,12 +325,28 @@ const turnFrom = (turn, foot, edge, dir, name, note) => {
      after the edge change, and nothing read says otherwise. For a three w = s, so every
      three turn draws exactly as before; frame-hash confirms it. The hips still turn with
      `s`, against the lobe on a bracket, which is what makes it one. */
-  const w = rotatesInto ? s : n * f;
+  /* THE FORWARD BRACKETS AND COUNTERS FACE OUT AGAIN — 23/12/2026. The lessons behind the change
+     above were on the backward ones, where facing in and leading the turn are the same thing. Going
+     forwards they are opposites, and three coaches' videos of the forward brackets agree: the
+     back to the circle, in on the skating shoulder with the free one held back, and "facing
+     outside my circle"; two say the same of the forward counters. (A third winds the
+     counter's shoulders in first and reverses them, which is drawn nowhere.) So on all sixteen
+     turns the shoulders lead the way the skater is about to turn. */
+  const w = s;
+  /* THE FREE FOOT STAYS WHERE IT IS WHILE THE BODY TURNS — 23/12/2026, off the same videos. In a
+     bracket or a counter it is kept on one side of the turn along the travel: behind the skating
+     foot on an outside entry, ahead of it on an inside one. So a foot at the heel going in is in
+     front of the toe coming out, and the other way about. The forward inside rocker's does the
+     same from the heel. `c` is that side, 0 for the turns whose free foot goes round with the
+     body. A foot that has to change sides passes the skating foot with room to spare. */
+  const c = !rotatesInto ? (edge === 'O' ? -1 : 1) : turn === 'rocker' && edge === 'I' && dir === 'F' ? -1 : 0;
   const into = w === n * f;
   const exit = { edge: edgeChanges ? (edge === 'O' ? 'I' : 'O') : edge, dir: dir === 'F' ? 'B' : 'F' };
   const g = exit.dir === 'F' ? 1 : -1;
   const nx = (foot === 'L' ? 1 : -1) * (exit.edge === 'O' ? 1 : -1) * g;
   const R = (t, n, z) => P(t, n, z, 0, NEUTRAL);
+  /* Across the hip, on the free leg's side of the skating foot: `q` the skating blade's side, `d` the way faced. */
+  const beside = (q, d) => q * d > 0 ? 15*q + 13*d : 2*d;
   const on = (x) => ({ skate: foot, edge: x.edge, dir: x.dir });
   const inn = { edge, dir };
   return turnMove({
@@ -344,7 +360,7 @@ const turnFrom = (turn, foot, edge, dir, name, note) => {
        hipZ:94, hipYaw:base - 4*s, shYaw:base + (turn === 'three' ? -10*s : 10*w),
        sh:P(-2*f,0,147), L:P(-1*f,15*n,0,-0.5), R:R(-30*f,8*f,14), ...on(inn)},
       {arm:[56,6,18], t:0.30, ph:`Knee bends, the shoulders turning ${into ? 'into' : 'out of'} the circle`, hipZ:89, hipYaw:base - 3*s, shYaw:base + 32*w,
-       sh:P(2*f,0,140), L:P(5*f,15*n,0,-1), R:R(-14*f,8*f,12), ...on(inn)},
+       sh:P(2*f,0,140), L:P(5*f,15*n,0,-1), R:c && c === f ? R(0, beside(n, f), 13) : R(-14*f,8*f,12), ...on(inn)},
       /* THE HIPS ARE HELD AGAINST THE TURN TO THE CUSP — 18/10/2026. Until today they had
          drifted 2° with it by this key, under a caption saying the free hip was held back.
          Coaches put it the same way facing either way: forwards the free hip is "held
@@ -352,11 +368,13 @@ const turnFrom = (turn, foot, edge, dir, name, note) => {
          forward (following)" (Olson), the trailing side for a skater going backwards. Both
          are the hips held against the rotation; the shoulders' wind does the turning. */
       {arm:[50,8,18], t:0.467, ph:`Rising onto the turn, the free hip held ${dir === 'F' ? 'back' : 'forward, following'}`, hipZ:94, hipYaw:base - 2*s, shYaw:base + 40*w,
-       sh:P(0,0,146), L:P(2*f,15*n,0,TURN_PITCH), R:R(-6*f,8*f,16), ...on(inn)},
-      {arm:[52,8,18], t:0.533, ph:'Out of the cusp, the check holding', hipZ:92, hipYaw:base + 178*s, shYaw:base + 150*s,
-       sh:P(0,0,144), L:P(2.4*g,15*nx,0,TURN_PITCH), R:R(-6*g,8*f,16), ...on(exit)},
-      {arm:[60,6,18], t:0.75, ph:'The check holding, the free leg extending back', hipZ:91, hipYaw:base + 176*s, shYaw:base + 160*s,
-       sh:P(2*g,0,143), L:P(1.2*g,15*nx,0,-0.5), R:R(-52*g,14*g,24), ...on(exit)},
+       sh:P(0,0,146), L:P(2*f,15*n,0,TURN_PITCH), R:c ? R(13*c,8*f,15) : R(-6*f,8*f,16), ...on(inn)},
+      {arm:[52,8,18], t:0.533, ph:'Out of the cusp, the check holding' + (!c ? '' : c === g ? ', the free foot now in front' : ', the free foot now at the heel'), hipZ:92, hipYaw:base + 178*s, shYaw:base + 150*s,
+       sh:P(0,0,144), L:P(2.4*g,15*nx,0,TURN_PITCH), R:c ? R(13*c,8*f,15) : R(-6*g,8*f,16), ...on(exit)},
+      ...(c !== g ? [] : [{arm:[56,6,18], t:0.68, ph:'The check holding, the free foot kept in front', hipZ:91, hipYaw:base + 176*s, shYaw:base + 155*s,
+       sh:P(2*g,0,143), L:P(4.7*g,15*nx,0,-0.5), R:R(18*c,8*g,15), ...on(exit)}]),
+      {arm:[60,6,18], t:c === g ? 0.84 : 0.75, ph:c === g ? 'The free foot going back past the skating foot' : 'The check holding, the free leg extending back', hipZ:91, hipYaw:base + 176*s, shYaw:base + 160*s,
+       sh:P(2*g,0,143), L:P((c === g ? 3.6 : 1.2)*g,15*nx,0,-0.5), R:c === g ? R(-4*g, beside(nx, g), 16) : R(-52*g,14*g,24), ...on(exit)},
       {arm:[62,6,18], t:1.00, ph:`Running out on the ${exit.dir === 'F' ? 'forward' : 'back'} ${exit.edge === 'O' ? 'outside' : 'inside'} edge`,
        hipZ:94, hipYaw:base + 178*s, shYaw:base + 164*s,
        sh:P(2*g,0,146), L:P(-1*g,15*nx,0,-0.5), R:R(-58*g,16*g,26), ...on(exit)},
@@ -4667,22 +4685,33 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
 }
 /* END CHANGES OF EDGE */
 /* THE LOOPS — 19/12/2026. One foot, one edge, a small circle traced and the edge carried on
-   out of it: the lobe continues. A body's length across (LOOP_R), so it is not a spin
-   (spin.mjs turns a full turn into a spin only on a circle the skater turns on). The free
-   foot is drawn in close behind while the blade goes round, and extended again after. */
+   out of it: the lobe continues. Wider than a spin's own circle (LOOP_R against R_SPIN). */
 {
-  const LOOP_R = 55;
+  /* REDRAWN 23/12/2026 off three coaches' videos. It was 110 cm across with the body held still and the
+     free foot at the heel throughout. The loop is about a blade across and a blade and a half long.
+     The free foot trails along the edge going in (behind a skater going forwards, in front of one
+     going backwards), waits there until the tightest part, and only then passes the skating foot, so it
+     is ahead of the skater coming out. The shoulders are wound the way the loop turns going in and
+     unwind to the other side; the knee is deepest at the bottom of the loop. */
+  const LOOP_R = 20;
   const loopOf = (E, name, note) => {
-    const g = E.path[0], k0 = E.keys[0], kin = E.keys[1];
-    return { name, note, radius: E.radius, duration: 6.2,
-      path: [{ ...g, sweep: 70, span: 1.7, radius: E.radius },
-             { ...g, sweep: 360, span: 2.8, radius: LOOP_R },
-             { ...g, sweep: 70, span: 1.7, radius: E.radius }],
-      keys: [{ ...copyKey(k0), t: 0 },
-        { ...copyKey(kin), t: 0.25, ph: 'Into the loop: the free foot drawn in close behind, the edge tightening' },
-        { ...copyKey(kin), t: 0.5, ph: 'Round the loop on the same edge, the shoulders leading' },
-        { ...copyKey(kin), t: 0.72, ph: 'Out of the loop onto the edge it left' },
-        { ...copyKey(k0), t: 1, ph: 'On the same edge, the lobe carried on, the free foot extended' }] };
+    const g = E.path[0], k0 = E.keys[0], S = g.foot, F = S === 'L' ? 'R' : 'L';
+    const q = lobeSense(g.foot, g.edge, g.dir), side = (F === 'R' ? 1 : -1) * (g.dir === 'F' ? 1 : -1);
+    const pass = q * side > 0 ? 15 * q + 13 * side : 2 * side;
+    const k = (t, ph, hipZ, wind, free, arm) => ({ ...copyKey(k0), t, ph, hipZ, shYaw: k0.hipYaw + wind * q, arm,
+      sh: { ...k0.sh, z: +(k0.sh.z + hipZ - k0.hipZ).toFixed(1) }, [F]: P(free[0], free[1], free[2], 0, NEUTRAL) });
+    return { name, note, radius: E.radius, duration: 4.92,
+      /* Tightened into and out of through a middle radius: straight onto the small circle, the
+         rate of turn stepped by more than a skater's can (continuity.mjs), and it is not the shape. */
+      path: [[50, 1.4, E.radius], [45, 0.36, 55], [310, 1.4, LOOP_R], [45, 0.36, 55], [50, 1.4, E.radius]]
+        .map(([sweep, span, radius]) => ({ ...g, sweep, span, radius })),
+      keys: [
+        k(0, 'On the edge, the free foot trailing along it, the shoulders starting to wind', 94, 14, [-52, 12 * q, 22], [60, 6, 18]),
+        k(0.34, 'Into the loop: the knee pressing, the shoulders wound, the free foot still trailing', 93, 32, [-34, 12 * q, 17], [58, 6, 18]),
+        k(0.50, 'The bottom of the loop, the knee at its deepest, the free foot coming in', 91.5, 32, [-15, pass, 12], [54, 8, 18]),
+        k(0.60, 'The free foot passing the skating foot, the shoulders unwinding', 93, 8, [2, pass, 12], [54, 8, 18]),
+        k(0.72, 'Out of the loop onto the edge it left, the free foot leading', 93.5, -14, [28, 10 * q, 17], [58, 6, 18]),
+        k(1, 'On the same edge, the lobe carried on, the free foot ahead', 94, -20, [44, 12 * q, 21], [60, 6, 18]) ] };
   };
   Object.assign(MOVES, {
     lfoLoop: loopOf(MOVES.lfoEdge, 'Left forward outside loop', 'Loop · LFO, a small circle on the same edge'),
@@ -4741,6 +4770,8 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
       inside[inside.length - 1][S] = { ...k0[S] };
       inside.push({ ...close(h0 + turnDeg, 'The last half turn, round onto the other edge, checked', b), [S]: { ...kx[S] } });
     }
+    /* The shoulders lead the way it turns, all the way round (a coach's video, 23/12/2026). */
+    for (const x of inside.slice(0, -1)) x.shYaw += 12 * sense;
     const end = inside[inside.length - 1];
     Object.assign(end, { edge: xe, dir: xd });
     const wrap = 360 * Math.round((end.hipYaw - kx.hipYaw) / 360);
@@ -7161,4 +7192,27 @@ function placePair(lead, follow, leadHand, followHand, apart, at = 0.5) {
     note: 'both partners in a camel on opposite sides of one axis, facing opposite ways, hands joined across it',
   };
   joinHands(PAIRS.pairCamelSpin);
+}
+/* A CAPTION NAMES THE EDGE ITS KEY IS ON — 23/12/2026. Moves built by putting another edge under a
+   drawn step (the outside mohawks and the choctaws from the inside mohawk, and the sequences from
+   them) kept the first one's words, so 80 captions named the wrong edge and the choctaws were called
+   mohawks. The key knows its edge, so the words are read off it. */
+{
+  const EDGE = { O: 'outside', I: 'inside' }, FOOT = { L: 'left', R: 'right' };
+  for (const M of Object.values(MOVES)) {
+    let was = null;
+    M.keys = M.keys.map(k => {
+      if (!k.skate || !k.edge || !k.ph) return k;
+      const way = k.dir === 'F' ? 'forward' : 'back';
+      const right = (foot, way2, edge) => (!foot || foot === FOOT[k.skate]) && way2.slice(0, 4) === way.slice(0, 4) && edge === EDGE[k.edge];
+      const all = [...k.ph.matchAll(/(?:(left|right) )?(forward|back)(?:ward)? (outside|inside) edge/g)];
+      let ph = k.ph;
+      if (all.length && !all.some(m => right(m[1], m[2], m[3])))
+        ph = ph.replace(/(?:(left|right) )?(forward|back)(ward)? (outside|inside) edge/, (x, foot) => `${foot ? FOOT[k.skate] + ' ' : ''}${way} ${EDGE[k.edge]} edge`);
+      ph = ph.replace(/(forward|back|backwards) on the (outside|inside) edge/, (x, d) => `${d} on the ${EDGE[k.edge]} edge`);
+      if (was && was !== k.edge) ph = ph.replace(/^The mohawk:/, 'The choctaw:');
+      was = k.edge;
+      return ph === k.ph ? k : { ...k, ph };
+    });
+  }
 }

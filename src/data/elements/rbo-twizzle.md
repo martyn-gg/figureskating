@@ -9,11 +9,13 @@ prerequisites: [rbo]
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://www.ice-dance.com/site/definitions/
       - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
-    note: "a quick travelling turn on one foot, one rotation, the weight on the skating foot and the free foot close beside it: agrees"
+      - https://www.youtube.com/watch?v=TvqVaTh9IpM
+      - https://www.youtube.com/watch?v=2FB6T15IY_U
+    note: "a quick travelling turn on one foot, one rotation, the weight on the skating foot and the free foot close beside it: agrees; coaches' videos: the same, pushed backwards: agrees"
 ---
 
 Backwards on an outside edge, one rotation, out where it started. This is the twizzle of ice
