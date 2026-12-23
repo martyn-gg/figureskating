@@ -1,6 +1,7 @@
 ---
 name: Split jump
 kind: basic
+section: jump
 rig: splitJump
 summary: "The half flip with the legs split in the air, front and back."
 aliases: ["split flip", "split"]

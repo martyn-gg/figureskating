@@ -361,15 +361,16 @@ export function describeTurn(entry, turnKey) {
    edge. That order is a real fact about the jumps — a waltz jump is the half
    rotation an Axel is built out of, and a Lutz is a flip fought against its own
    edge — so it lives here, where every page that lists jumps can inherit it,
-   rather than in each page's own sort. */
+   rather than in each page's own sort. The toe loop comes before the Salchow since
+   23/12/2026: Learn to Skate USA and KiwiSkate both teach it a level earlier. */
 /** Every listed jump lands here, which is why the takeoff is the whole story. The one
     exception is the Euler, which exists to connect two jumps and lands on the other foot. */
 export const LANDING = { foot: 'R', edge: 'O', dir: 'B' };
 
 export const JUMPS = {
   waltz:    { name: 'Waltz jump', takeoff: { foot: 'L', edge: 'O', dir: 'F' }, assisted: false, rotations: 0.5 },
-  salchow:  { name: 'Salchow',   takeoff: { foot: 'L', edge: 'I', dir: 'B' }, assisted: false, rotations: 1,   code: 'S',  eponym: true },
   toeLoop:  { name: 'Toe loop',  takeoff: { foot: 'R', edge: 'O', dir: 'B' }, assisted: true,  rotations: 1,   code: 'T' },
+  salchow:  { name: 'Salchow',   takeoff: { foot: 'L', edge: 'I', dir: 'B' }, assisted: false, rotations: 1,   code: 'S',  eponym: true },
   loop:     { name: 'Loop',      takeoff: { foot: 'R', edge: 'O', dir: 'B' }, assisted: false, rotations: 1,   code: 'Lo' },
   /* THE EULER — 04/10/2026, Session 28. A loop that lands on the other foot: off the
      back outside edge, one turn, down on the LEFT back inside edge. That landing is the

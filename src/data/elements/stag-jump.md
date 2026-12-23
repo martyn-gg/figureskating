@@ -1,6 +1,7 @@
 ---
 name: Stag jump
 kind: basic
+section: jump
 rig: stagJump
 summary: "A split jump with the front knee bent and its foot tucked underneath."
 aliases: ["stag leap", "stag"]

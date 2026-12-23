@@ -47,7 +47,7 @@ export async function GET() {
       k: 'section', a: [], e: '',
     })),
     ...elements.map(e => ({
-      u: `elements/${e.id}/`, t: e.data.name, s: e.data.summary, k: e.data.kind,
+      u: `elements/${e.id}/`, t: e.data.name, s: e.data.summary, k: e.data.section ?? e.data.kind,
       a: e.data.aliases ?? [], e: e.data.entry ? label(e.data.entry) : '',
       ...(Object.keys(e.data.names ?? {}).length ? { n: e.data.names } : {}),
     })),

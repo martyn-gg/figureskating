@@ -1,6 +1,7 @@
 ---
 name: Side toe hop
 kind: basic
+section: jump
 rig: sideToeHop
 summary: "A small hop sideways from one toe pick to the other, stepping out onto a forward glide."
 aliases: ["side toe hops", "toe hop"]

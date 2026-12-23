@@ -49,6 +49,10 @@ const elements = defineCollection({
       /* `icedance` added 17/12/2026: the competition ice dance elements, the watcher's guide
          to ice dance, from ISU Communications 2795 and 2797 (2026/27). */
       'icedance']),
+    /* Which list a page is in, when its kind would say otherwise (23/12/2026). The small
+       jumps are basics to the model, because they have no ISU takeoff and landing to
+       derive from, and jumps to a skater looking for one. */
+    section: z.enum(['jump']).optional(),
     summary: z.string(),
     entry: z.object({ foot, edge, dir }).optional(),
     /* One-foot turns first, then the two-foot ones. A mohawk and a choctaw change

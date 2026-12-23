@@ -1,6 +1,7 @@
 ---
 name: Toe walley
 kind: basic
+section: jump
 rig: toeWalley
 summary: "The toe loop's twin: the same pick and the same turn, taken from a back inside edge."
 aliases: ["toe-walley", "toewalley", "pat low"]

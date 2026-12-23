@@ -1,6 +1,7 @@
 ---
 name: Falling leaf
 kind: basic
+section: jump
 rig: fallingLeaf
 summary: "A half turn off a back outside edge with no toe pick set, the legs opening in the air."
 aliases: ["falling leaf jump", "split falling leaf", "split loop"]

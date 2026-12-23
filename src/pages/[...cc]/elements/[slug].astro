@@ -7,7 +7,6 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Unverified from '../../../components/Unverified.astro';
 import EdgeDiagram from '../../../components/EdgeDiagram.astro';
-import EdgeThumb from '../../../components/EdgeThumb.astro';
 import PathThumb from '../../../components/PathThumb.astro';
 import { familyOf, teachRank, syllabusRank, sectionOf, sectionLabel } from '../../../lib/element-groups.js';
 import { FOUNDATIONS, reasonFor } from '../../../lib/foundations.js';
@@ -91,17 +90,6 @@ const shares = jumpKey ? confusableAt(jumpKey, count) : [];
 /* A jump's name in the middle of a sentence: lower case, except the three named after
    a skater, which keep their capital ("the double Salchow", "the toe loop"). */
 const inText = j => (j.count === 1 && j.eponym) ? j.name : j.name[0].toLowerCase() + j.name.slice(1);
-/* What separates a pair that share a takeoff edge, derived rather than written:
-   either one uses the pick and the other does not, or they differ in rotations.
-   There is no third answer, because the takeoff edge is the only other thing a
-   jump is made of. */
-const sharesDetail = shares.map(j => ({
-  name: inText(j),
-  /* A third answer since the Euler (04/10/2026): the loop and the Euler share the takeoff,
-     the rotations and the lack of a pick, and differ only in which foot they land on. */
-  differsBy: j.assisted !== d.jump.assisted ? 'the pick'
-    : j.rotations !== d.jump.rotations ? 'the number of rotations' : 'the foot they land on',
-}));
 /* THE SAME JUMP AT THE OTHER COUNT — 04/10/2026. A double is its single with one more
    turn, so each page names the other and links it; the slug is gen-derived.mjs's
    ("double-" and the single's slug), found by `of` and count rather than by name. */
@@ -109,6 +97,11 @@ const sibling = jumpKey && maxCount(jumpKey) > 1
   ? (await getCollection('elements')).find(e => e.data.jump && e.data.jump.of === jumpKey && e.data.jump.count === (count === 1 ? 2 : 1))
   : null;
 const allElements = await getCollection('elements');
+/* A jump, a combination or a spin links to its edges and does not draw them. */
+const lean = ['jump', 'combo', 'spin'].includes(d.kind);
+const edgePage = s => allElements.find(e => e.data.kind === 'edge' && label(e.data.entry) === label(s));
+const edgeHref = s => url(`elements/${edgePage(s).id}/`);
+const edgeWords = s => `${s.foot === 'L' ? 'left' : 'right'} ${s.dir === 'F' ? 'forward' : 'back'} ${s.edge === 'O' ? 'outside' : 'inside'}`;
 /* A JUMP COMBINATION — 04/10/2026, Session 28. Everything about it is comboAt's; the
    page stores the two jump keys and the count. Its two jumps' pages are found by `of`
    and count, like the sibling above. */
@@ -174,6 +167,8 @@ const others = variations.filter(e => e.id !== entry.id);
 
 const KIND_NEAR = ['basic', 'edge', 'position', 'transition', 'turn', 'twizzle', 'jump', 'combo', 'spin', 'combination', 'sequence'];
 const leadsToAll = allElements
+  /* A jump's combinations are one link under Derived, not eight lines here (23/12/2026). */
+  .filter(e => !(d.kind === 'jump' && e.data.kind === 'combo'))
   .filter(e => e.id !== entry.id && (e.data.prerequisites || []).some(r => r.id === entry.id))
   .sort((a, b) => (KIND_NEAR.indexOf(a.data.kind) - KIND_NEAR.indexOf(b.data.kind))
                   || a.data.name.localeCompare(b.data.name));
@@ -201,13 +196,13 @@ const spin = d.entry ? (lobeSense(d.entry.foot, d.entry.edge, d.entry.dir) > 0 ?
 /* Everything else that starts on this entry edge. At six elements this was not worth
    having; at forty it is the main way anyone will move around the guide. The plain
    edge lists its four turns, a turn lists its three siblings and the edge itself. */
-const family = d.entry ? allElements.filter(e =>
+const family = d.entry && !lean ? allElements.filter(e =>
   e.data.entry && label(e.data.entry) === label(d.entry) && e.id !== entry.id
   && ['edge', 'turn', 'transition'].includes(e.data.kind)
   && !prereqs.some(p => p.id === e.id)) : [];
 /* Clusters starting here get their own list. Folded into the one above they would
    bury the single turns, which are what most people arrive looking for. */
-const clusters = d.entry ? allElements.filter(e =>
+const clusters = d.entry && !lean ? allElements.filter(e =>
   e.data.kind === 'combination' && e.data.entry && label(e.data.entry) === label(d.entry)
   && e.id !== entry.id).sort((a, b) => a.data.turns.length - b.data.turns.length) : [];
 /* Learning order, from the syllabus, as on the section pages (element-groups.js):
@@ -224,7 +219,7 @@ const crumbs = [
   { name: shown },
 ];
 ---
-<Base title={shown} subtitle={d.summary} kind={d.kind} measured={patternSource} crumbs={crumbs}>
+<Base title={shown} subtitle={d.summary} kind={d.section ?? d.kind} measured={patternSource} crumbs={crumbs}>
   {/* EVERY ELEMENT PAGE SAYS WHERE IT BELONGS — 04/10/2026. The holds had this alone,
       because they have no tab of their own; Martyn: give every page the same. A tab
       opens its first section, which is not always the list a page is in, and a reader
@@ -245,8 +240,9 @@ const crumbs = [
       {' '}<a href={url('elements/other-names/')}>Other names</a>.</p>}
 
   <div class="meta">
-    <span class="chip">{d.kind}</span>
-    {d.entry && <span class="chip">entry <b><Edge state={d.entry} /></b></span>}
+    <span class="chip">{d.section ?? d.kind}</span>
+    {d.entry && !lean && <span class="chip">entry <b><Edge state={d.entry} /></b></span>}
+    {d.entry && lean && <span class="chip">edge <b><a href={edgeHref(d.entry)}><Edge state={d.entry} /></a></b></span>}
     {turnExit && <span class="chip">exit <b><Edge state={turnExit} /></b></span>}
     {chainRoute && <span class="chip">exit <b><Edge state={chainRoute.at(-1)} /></b></span>}
     {chain && <span class="chip"><b>{chain.length}</b> turns</span>}
@@ -254,13 +250,13 @@ const crumbs = [
       && <span class="chip">one foot throughout</span>}
     {chainRoute && chainReturns(d.entry, chain)
       && <span class="chip">returns to <b><Edge state={d.entry} /></b></span>}
-    {d.jump && <span class="chip">takeoff <b><Edge state={d.jump.takeoff} /></b></span>}
-    {d.jump && <span class="chip">landing <b><Edge state={d.jump.landing} /></b></span>}
+    {d.jump && <span class="chip">takeoff <b><a href={edgeHref(d.jump.takeoff)}><Edge state={d.jump.takeoff} /></a></b></span>}
+    {d.jump && <span class="chip">landing <b><a href={edgeHref(d.jump.landing)}><Edge state={d.jump.landing} /></a></b></span>}
     {d.jump && <span class="chip">{d.jump.assisted ? 'toe jump' : 'edge jump'}</span>}
     {d.jump && <span class="chip"><b>{d.jump.rotations}</b> rotation{d.jump.rotations === 1 ? '' : 's'}</span>}
-    {combo && <span class="chip">takeoff <b><Edge state={combo.first.takeoff} /></b></span>}
-    {combo && combo.jumps.slice(0, -1).map(j => <span class="chip">between <b><Edge state={j.landing} /></b></span>)}
-    {combo && <span class="chip">landing <b><Edge state={combo.landing} /></b></span>}
+    {combo && <span class="chip">takeoff <b><a href={edgeHref(combo.first.takeoff)}><Edge state={combo.first.takeoff} /></a></b></span>}
+    {combo && combo.jumps.slice(0, -1).map(j => <span class="chip">between <b><a href={edgeHref(j.landing)}><Edge state={j.landing} /></a></b></span>)}
+    {combo && <span class="chip">landing <b><a href={edgeHref(combo.landing)}><Edge state={combo.landing} /></a></b></span>}
     {combo && <span class="chip"><b>{combo.rotations}</b> rotations</span>}
   </div>
   {/* The reader's own tick, kept in their browser. Base.astro wires it up and
@@ -290,7 +286,7 @@ const crumbs = [
 
   <Unverified verified={d.verified} title={shown} />
 
-  {d.entry && <EdgeDiagram entry={d.entry} turn={d.turn ?? null} turns={d.turns ?? null} />}
+  {d.entry && !lean && <EdgeDiagram entry={d.entry} turn={d.turn ?? null} turns={d.turns ?? null} />}
 
   {/* AN ELEMENT WITH NO ENTRY EDGE STILL LEAVES A MARK — 19/09/2026. The basics
       arrived on 06/09 and twenty-two of them drew nothing, which is exactly the
@@ -313,78 +309,12 @@ const crumbs = [
     </figure>
   )}
 
-  {/* A JUMP HAS TWO EDGES AND THE GUIDE WAS DRAWING NEITHER. Six of the seven jump
-      pages contained no picture at all — not a tracing, not a rig — on a site whose
-      own subtitle promises every jump drawn. These come from `jump:`, which every
-      page already carries, so there is no new data and nothing to keep in step.
-
-      EdgeThumb rather than EdgeDiagram, for the reason the front page uses it: it
-      draws in the frontmatter and ships a path, where the full instrument costs a
-      script and a requestAnimationFrame loop per copy. Two of those on an element
-      page that may already be running a body frame is a poor trade for a curve that
-      does not need to move. */}
-  {d.jump && (
-    <figure class="jumptrace">
-      <div class="jt-pair">
-        <div>
-          <EdgeThumb entry={d.jump.takeoff} />
-          <b>{label(d.jump.takeoff)}</b><span>takes off</span>
-        </div>
-        <div>
-          <EdgeThumb entry={d.jump.landing} />
-          <b>{label(d.jump.landing)}</b><span>lands</span>
-        </div>
-      </div>
-      <figcaption>
-        The two edges, drawn. What happens between them is not: a tracing is the record
-        of a blade on the ice, and for most of a jump the blade is not on it.
-        {/* Two jumps leave and return to the same edge, and drawn side by side that
-            reads as a mistake unless the page says otherwise. Derived from the two
-            labels rather than listed, so a jump added tomorrow gets it too. */}
-        {label(d.jump.takeoff) === label(d.jump.landing) && (
-          <> These two are the same curve because they are the same edge: it leaves and
-          returns to <b>{label(d.jump.takeoff)}</b>.</>
-        )}
-        {sharesDetail.length > 0 && (
-          <> Each of these curves is drawn by more than one jump. What separates this
-          one from the {sharesDetail.map(x => x.name).join(' and the ')} is{' '}
-          {[...new Set(sharesDetail.map(x => x.differsBy))].join(' and ')}, and no curve
-          can show either.</>
-        )}
-      </figcaption>
-    </figure>
-  )}
-
-  {/* A COMBINATION HAS THREE EDGES ON THE ICE: the first takeoff, the one edge the
-      first jump lands on and the second leaves from, and the second landing. The
-      middle one is a single edge, so it is drawn once. */}
-  {combo && (
-    <figure class="jumptrace">
-      <div class={`jt-pair jt-${combo.jumps.length + 1}`}>
-        <div>
-          <EdgeThumb entry={combo.first.takeoff} />
-          <b>{label(combo.first.takeoff)}</b><span>takes off</span>
-        </div>
-        {combo.jumps.slice(0, -1).map(j => (
-          <div>
-            <EdgeThumb entry={j.landing} />
-            <b>{label(j.landing)}</b><span>lands, takes off</span>
-          </div>
-        ))}
-        <div>
-          <EdgeThumb entry={combo.landing} />
-          <b>{label(combo.landing)}</b><span>lands</span>
-        </div>
-      </div>
-      <figcaption>
-        The edges, drawn: the {inText(combo.first)}'s takeoff, the edge between each jump and
-        the next, and the {inText(combo.jumps[combo.jumps.length - 1])}'s landing. Each edge in
-        between is one edge: one jump lands on it and the next leaves from it.
-        {!d.rig && <> The body is not drawn yet{combo.third ? ', because the Euler is not drawn on its own page either' : <>, because the {inText(combo.second.key !== 'loop' ? combo.second : combo.first)} is not drawn on its own page either</>}.</>}
-      </figcaption>
-    </figure>
-  )}
-
+  {/* NO EDGE CURVES ON A JUMP, A COMBINATION OR A SPIN — 23/12/2026, Martyn: do the edge
+      diagrams make these pages too busy, when a skater learning a jump already knows its
+      edges by name? They did. Two or more curves and a long caption stood above the skater,
+      and every spin carried an animated edge and two lists of what else starts on it. The
+      edges are links now, in the chips and in the first line under Derived, and the skater
+      is the first picture on the page. */}
   {d.kind === 'hold' && (
     <div class="holdviews"><HoldDiagram slug={entry.id} /><HoldRear slug={entry.id} /></div>
   )}
@@ -455,10 +385,13 @@ const crumbs = [
   {(d.entry || d.jump || combo) && (<>
   <h2>Derived</h2>
   <div class="derived">
-    {(d.entry || d.jump) && (
+    {d.entry && lean && (
+      <p>Turns on the <a href={edgeHref(d.entry)}>{edgeWords(d.entry)} edge</a> ({label(d.entry)}).</p>
+    )}
+    {d.entry && !lean && (
       <p class="notation">
-        <b>{label(d.entry ?? d.jump.takeoff)}</b> is three letters (foot, direction, edge):
-        {' '}{describeEdge(d.entry ?? d.jump.takeoff)}. Every edge in the guide is written
+        <b>{label(d.entry)}</b> is three letters (foot, direction, edge):
+        {' '}{describeEdge(d.entry)}. Every edge in the guide is written
         that way, so <b>RBI</b> is a right foot travelling backwards on an inside edge.
       </p>
     )}
@@ -469,16 +402,16 @@ const crumbs = [
         order of its turns; every edge in between is chained out of the same rule that
         draws a single turn.</p>
     )}
-    {d.entry && !d.turn && !d.turns && (
+    {d.entry && !lean && !d.turn && !d.turns && (
       <p>{label(d.entry)} traces {spin === 'anticlockwise' ? 'an' : 'a'} {spin} lobe seen from
         above the ice. Change any one of the three letters and it curves the other way;
         change two and it curves the same way again.</p>
     )}
     {d.jump && (
-      <p>{[
-        `Takes off ${label(d.jump.takeoff)} and lands ${label(d.jump.landing)}`,
+      <p>Takes off from the <a href={edgeHref(d.jump.takeoff)}>{edgeWords(d.jump.takeoff)} edge</a> ({label(d.jump.takeoff)}) and
+        lands on the <a href={edgeHref(d.jump.landing)}>{edgeWords(d.jump.landing)} edge</a> ({label(d.jump.landing)}){[
         label(d.jump.landing) === label(LANDING)
-          ? ', the same edge every jump in this guide but the Euler lands on, so the takeoff is what tells them apart.'
+          ? ', the same edge every jump from the waltz jump to the Axel lands on, the Euler apart, so the takeoff is what tells them apart.'
           : '.',
         d.jump.assisted ? ' The toe pick provides the vault.' : ' The spring comes from the edge, with no pick.',
       ].join('')}</p>
@@ -488,7 +421,7 @@ const crumbs = [
         the pair that get mistaken for each other.</p>
     )}
     {d.jump && shares.length === 0 && (
-      <p>No other {count === 1 ? 'jump' : 'double'} takes off from {label(d.jump.takeoff)}. That is exactly why it drifts:
+      <p>No other {count === 1 ? 'jump of a full turn' : 'double'} takes off from {label(d.jump.takeoff)}. That is exactly why it drifts:
         roll onto the other edge and it becomes a different jump entirely.</p>
     )}
     {sibling && (count === 1
@@ -496,7 +429,8 @@ const crumbs = [
       : <p>The <a href={url(`elements/${sibling.id}/`)}>{inText(jumpAt(jumpKey, 1))}</a> with one more turn in the air: the same takeoff and the same landing.</p>)}
     {startsCombos.length > 0 && (
       <p>Lands on {label(LANDING)}, where the toe loop and the loop take off, so it can start a
-        combination: {startsCombos.map(({ c, el }, i) => <>{i > 0 ? ' or ' : ''}<a href={url(`elements/${el.id}/`)}>{c.first.count === 1 && c.first.eponym ? el.data.name : el.data.name[0].toLowerCase() + el.data.name.slice(1)}</a></>)}.</p>
+        combination: {startsCombos.map(({ c, el }, i) => <>{i > 0 ? ' or ' : ''}<a href={url(`elements/${el.id}/`)}>{c.first.count === 1 && c.first.eponym ? el.data.name : el.data.name[0].toLowerCase() + el.data.name.slice(1)}</a></>)}. All of them are
+        in <a href={url('elements/in/combo/')}>jump combinations</a>.</p>
     )}
     {afterEuler && (
       <p>Takes off from {label(JUMPS.euler.landing)}, where the <a href={url('elements/euler/')}>Euler</a> lands, so it
@@ -508,7 +442,7 @@ const crumbs = [
         All of them are in <a href={url('elements/in/combo/')}>jump combinations</a>.</p>
     )}
     {isSecond && (
-      <p>Takes off from {label(LANDING)}, the edge every other jump here lands on, so it can follow any of
+      <p>Takes off from {label(LANDING)}, the edge every jump from the waltz jump to the Axel lands on, the Euler apart, so it can follow any of
         them in a <a href={url('elements/in/combo/')}>jump combination</a>.</p>
     )}
     {combo && (
@@ -570,8 +504,8 @@ const crumbs = [
       <h2>Leads to</h2>
       <p class="lede">
         {leadsToAll.length === 1
-          ? 'One element in the guide is built on this one.'
-          : <>{leadsToAll.length} elements in the guide are built on this one{!isFoundation && leadsToAll.length > leadsTo.length
+          ? `One element in the guide is built on this one${d.kind === 'jump' ? ', besides its combinations' : ''}.`
+          : <>{leadsToAll.length} elements in the guide are built on this one{d.kind === 'jump' ? ', besides its combinations' : ''}{!isFoundation && leadsToAll.length > leadsTo.length
               ? <>, and the {leadsTo.length} nearest are listed here</> : null}.</>}
       </p>
       <ul class="plain">

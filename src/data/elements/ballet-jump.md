@@ -1,6 +1,7 @@
 ---
 name: Ballet jump
 kind: basic
+section: jump
 rig: balletJump
 summary: "A hop up and down on one toe pick, turning half way, with the other leg stretched out to the side."
 aliases: ["ballet hop"]

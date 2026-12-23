@@ -1,6 +1,7 @@
 ---
 name: Half Lutz
 kind: basic
+section: jump
 rig: halfLutz
 summary: "The half flip from a back outside edge, the take-off of the Lutz, landing on the other toe and stepping forwards."
 prerequisites: [half-flip]

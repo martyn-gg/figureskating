@@ -166,7 +166,7 @@ export const notebookCSS = fontBase => {
     R('.bf-card .bf-h span', 'color:var(--ink)'),
     R('.bf-ctl', 'background:none;border:0;padding:.5rem 0'),
     R('.bf-ctl button', `background:none;border:1.5px solid var(--ink);font-family:${HEAD}`),
-    R('.bf-phase,.bf figcaption,.jumptrace figcaption,.jt-pair span', `font-family:${HAND};font-size:1.15rem;line-height:1.3`),
+    R('.bf-phase,.bf figcaption,.jumptrace figcaption', `font-family:${HAND};font-size:1.15rem;line-height:1.3`),
     R('.derived', 'background:none;border:1.5px dashed var(--ice-line);border-radius:4px'),
     /* The front page's eight edges: small cards, the code in Kalam and the name in
        Caveat. Not rotated, like every card that holds a drawing. The page's own

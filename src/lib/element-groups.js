@@ -11,7 +11,7 @@
    the collection as an argument instead of fetching it. Two pages computing their
    own groups would be two answers to "what is a twizzle family", and the second
    one would go stale. */
-import { label, exitState, describeEdge, chainStates, clusterOf, TURNS, STEPS, TRANSITIONS, TWIZZLES, ALL_TURNS, JUMPS, ALL_COMBOS } from './skating.js';
+import { label, exitState, describeEdge, chainStates, clusterOf, TURNS, STEPS, TRANSITIONS, TWIZZLES, ALL_TURNS, ALL_COMBOS } from './skating.js';
 
 /* LISTS ARE IN THE ORDER A SKATER LEARNS THEM — 02/10/2026, Martyn: review the list
    orders and present in learning order anything that should be.
@@ -26,26 +26,42 @@ import { label, exitState, describeEdge, chainStates, clusterOf, TURNS, STEPS, T
    WHERE IT IS SILENT, THE ORDER IS A PEDAGOGICAL CLAIM AND IS WRITTEN DOWN, in LEARN,
    with the same rule as SECTION_RANK below: an element of these kinds that LEARN does
    not name throws, so a new basic is a build failure and not a quietly misplaced line.
-   - Jumps follow JUMPS in skating.js, which is already the usual teaching
-     progression: waltz, Salchow, toe loop, loop, flip, Lutz, Axel.
-   - Basics follow the Learn to Skate USA Basic 1 to 6 progression as closely as the
-     guide's basics map onto it. Falling and marching come first, as they do in Ice
-     Skating Australia's and KiwiSkate's first levels, and the two-foot hop sits where
-     Australia teaches it, beside the two-foot turn. Verified against a coach: NO.
-   - Spins: upright, sit, camel, then the two ways of joining positions. NO coach yet.
-   - Positions: the extended edge (Skills 1), the teapot (a Learn to Skate glide),
-     then the spiral (Skills 3). */
+   - Basics, jumps and spins were set again on 23/12/2026 (Martyn: the order grading or a
+     coach would recommend), from the level at which each programme in src/data/grades first
+     names the element, and the published Learn to Skate USA Free Skate levels above Basic 6:
+       Basic 6      bunny hop, one-foot spin, spiral
+       Pre-Free     mazurka, waltz jump
+       Free Skate 1 half flip, toe loop; side toe hop and ballet jump as bonus
+       Free Skate 2 half Lutz, Salchow, first back spin
+       Free Skate 3 loop, back spin
+       Free Skate 4 half loop (Euler), flip, sit spin, forward to back upright spin; split,
+                    stag and falling leaf as bonus
+       Free Skate 5 Lutz, camel
+       Free Skate 6 Axel, camel-sit combination, layback, attitude or cross-foot spin
+     https://ice-blog.riedellskates.com/figure-skating-levels-free-skate-1-6/
+     KiwiSkate agrees on the toe loop before the Salchow. Skate Canada's STAR and British
+     Ice Skating's National levels put the flying entries after the combination spin.
+     No programme here places the walley, the tango stop, the back outside edge stop, the
+     butterfly, the illusion or the Biellmann; those are the guide's own judgement, by
+     what each is built on. Verified against a coach: NO.
+   - The small jumps are kind `basic` and carry `section: jump`, so they are listed with
+     the jumps they lead to.
+   - Positions: the teapot (a Learn to Skate glide), the extended edge (Skills 1), the
+     spiral, then the spread eagle and Ina Bauer (Skills 3), then what no test asks for. */
 export const LEARN = {
-  basic: ['falling-and-getting-up', 'marching', 'two-foot-glide', 'dip', 'swizzle', 'snowplough-stop', 'backward-wiggles', 'one-foot-glide', 'scooter-pushes',
-    'backward-two-foot-glide', 'backward-swizzle', 'two-foot-turn', 'two-foot-hop', 'forward-stroking',
-    'half-swizzle-pumps', 'two-foot-change-of-edge', 'slalom', 'backward-one-foot-glide',
-    'backward-half-swizzle-pumps', 'backward-snowplough-stop', 'backward-slalom',
-    'backward-two-foot-turn', 'backward-stroking', 't-stop', 'bunny-hop', 'hockey-stop', 'pivot', 'drag',
-    'side-toe-hop', 'half-flip', 'half-lutz', 'tap-toe-jump', 'mazurka', 'ballet-jump', 'falling-leaf', 'split-jump', 'stag-jump', 'toe-walley', 'cross-strokes', 'power-change-of-edge-pulls', 'power-pulls', 'walley',
-    'tango-stop', 'back-outside-edge-stop'],
-  spin: ['two-foot-spin', 'upright-spin', 'back-spin', 'sit-spin', 'camel-spin', 'cross-foot-spin', 'attitude-spin', 'layback-spin', 'biellmann-spin', 'change-of-foot-spin', 'combination-spin', 'illusion',
-    'flying-spin', 'butterfly', 'flying-camel-spin', 'flying-sit-spin', 'choreographic-spin'],
-  position: ['extended-edge', 'teapot', 'spiral', 'backward-spiral', 'catch-foot-spiral', 'charlotte', 'spread-eagle', 'ina-bauer', 'outside-ina-bauer', 'hydroblade', 'knee-slide', 'hip-slide'],
+  basic: ['falling-and-getting-up', 'marching', 'two-foot-glide', 'dip', 'swizzle', 'backward-wiggles', 'snowplough-stop',
+    'scooter-pushes', 'one-foot-glide', 'backward-two-foot-glide', 'backward-swizzle', 'two-foot-turn', 'two-foot-hop',
+    'forward-stroking', 'half-swizzle-pumps', 'slalom', 'two-foot-change-of-edge', 'backward-one-foot-glide', 'backward-snowplough-stop',
+    'backward-half-swizzle-pumps', 'backward-stroking', 'backward-slalom', 'backward-two-foot-turn',
+    't-stop', 'hockey-stop', 'pivot', 'drag', 'tango-stop', 'back-outside-edge-stop',
+    'power-change-of-edge-pulls', 'cross-strokes', 'power-pulls'],
+  jump: ['bunny-hop', 'tap-toe-jump', 'mazurka', 'waltz-jump', 'ballet-jump', 'side-toe-hop', 'half-flip', 'toe-loop', 'half-lutz',
+    'salchow', 'loop', 'toe-walley', 'euler', 'flip', 'falling-leaf', 'stag-jump', 'split-jump', 'lutz', 'walley', 'axel',
+    'double-salchow', 'double-toe-loop', 'double-loop', 'double-flip', 'double-lutz', 'double-axel'],
+  spin: ['two-foot-spin', 'upright-spin', 'back-spin', 'sit-spin', 'camel-spin', 'change-of-foot-spin', 'combination-spin',
+    'cross-foot-spin', 'attitude-spin', 'layback-spin', 'flying-spin', 'flying-camel-spin', 'flying-sit-spin',
+    'butterfly', 'illusion', 'biellmann-spin', 'choreographic-spin'],
+  position: ['teapot', 'extended-edge', 'spiral', 'backward-spiral', 'spread-eagle', 'ina-bauer', 'outside-ina-bauer', 'catch-foot-spiral', 'charlotte', 'hydroblade', 'knee-slide', 'hip-slide'],
   step: ['slip-step', 'progressive', 'swing-roll', 'crossed-step-in-front'],
   sequence: ['step-sequence', 'choreographic-sequence'],
   /* The holds in the order U.S. Figure Skating's rule 8107 builds them: the Kilian
@@ -74,16 +90,8 @@ export const LEARN = {
     'yankee-polka', 'tango-romantica', 'viennese-waltz', 'westminster-waltz'
   ],
 };
-/* Singles in JUMPS order, then the doubles in the same order: the order a skater
-   meets them in. Keyed on the page's `of`, not its name, since 04/10/2026. */
-const JUMP_ORDER = Object.keys(JUMPS);
 const handRank = e => {
-  const k = e.data.kind;
-  if (k === 'jump') {
-    const i = JUMP_ORDER.indexOf(e.data.jump?.of);
-    if (i < 0) throw new Error(`element-groups: the jump "${e.data.name}" names no jump in JUMPS`);
-    return (e.data.jump.count - 1) * JUMP_ORDER.length + i;
-  }
+  const k = sectionOf(e.data);
   /* A jump combination sits where comboAt's ALL_COMBOS puts it: singles, then doubles,
      each first jump in learning order. Keyed on what the page is, not its name. */
   if (k === 'combo') {
@@ -207,7 +215,7 @@ export function elementGroups(elements, exercises = []) {
      would be a second answer to the same question. Left unsorted on purpose:
      SECTIONS sorts them. */
   const KIND_ORDER = [];
-  const restKinds = [...new Set(rest.map(e => e.data.kind))];
+  const restKinds = [...new Set(rest.map(e => sectionOf(e.data)))];
 
   const nEdges = elements.filter(e => e.data.kind === 'edge').length;
   const nTurns = elements.filter(e => e.data.kind === 'turn').length;
@@ -264,9 +272,15 @@ export function elementGroups(elements, exercises = []) {
        nothing in it. A transition is how you get from one edge to the next; a step is
        a way of moving that changes neither. Both come before a skater turns. */
     basic: 1, edges: 2, transitions: 3, step: 4, 'one-foot': 5, 'two-foot': 6,
-    twizzles: 7, clusters: 8, position: 9, jump: 10,
+    position: 7, jump: 8,
     /* JUMP COMBINATIONS FOLLOW THE JUMPS — 04/10/2026. A combination is two of them. */
-    combo: 10.5, spin: 11,
+    combo: 9, spin: 10,
+    /* CLUSTERS AND TWIZZLES MOVED BELOW THE SPINS — 23/12/2026. Every programme in the guide
+       names a spiral, a waltz jump and a one-foot spin before it names a twizzle: Learn to
+       Skate USA has the spiral, a first jump and a first spin by Basic 6, and U.S. Figure
+       Skating's first twizzle is at Pre-Silver. British Ice Skating's Skills tests ask for
+       a held position at 1, a cluster at 2 and a twizzle at 3. */
+    clusters: 11, twizzles: 11.5,
     /* SEQUENCES COME LAST — 03/10/2026. A step or choreographic sequence is a run of
        everything above it, so it cannot be met before what it is made of. */
     sequence: 12,
@@ -308,6 +322,7 @@ export function elementGroups(elements, exercises = []) {
    throws: it would otherwise be listed nowhere and crumbed somewhere. */
 const BESPOKE = { edge: 'edges', twizzle: 'twizzles', transition: 'transitions', combination: 'clusters' };
 export function sectionOf(d) {
+  if (d.section) return d.section;
   if (d.kind === 'turn') {
     if (TURNS[d.turn]) return 'one-foot';
     if (STEPS[d.turn]) return 'two-foot';
@@ -334,11 +349,11 @@ export const SECTION_NOTE = {
   twizzles:    'Turns that travel, by rotation count.',
   transitions: 'Getting from one edge to the next: crossovers, chassés, cross rolls, changes of edge, and the step wide and push back the Skills tests ask for.',
   clusters:    'Turns run together, where each one\'s exit is the next one\'s entry.',
-  basic:       'The floor: the push, the glide, the swizzle, the stop, the two-foot turn.',
-  jump:        'The waltz jump, the six singles and their doubles, in the order they are usually learned.',
+  basic:       'The floor: the push, the glide, the swizzle, the stop, the two-foot turn, in the order they are usually learned.',
+  jump:        'From the bunny hop to the double Axel, in the order they are usually learned.',
   combo:       'Jumps joined edge to edge: a toe loop or a loop after any jump, or a Salchow or flip through an Euler.',
   position:    'Held shapes: the spiral, the teapot, the extended edge.',
-  spin:        'The two-foot spin, the three basic positions, and the two ways of joining them: a change of foot and a combination.',
+  spin:        'From the two-foot spin to the flying spins, in the order they are usually learned.',
   sequence:    'Step sequences and choreographic sequences: runs of turns, steps and movements judged as one element.',
   hold:        'How the two partners hold each other: where each stands, which way each faces, and where every hand goes.',
   dance:       'Pattern dances: set steps to set music, each step an edge held for a count of beats.',

@@ -3393,3 +3393,21 @@ each was legal and wrong.
 - **Twizzles**: the shoulders lead by 12 degrees. **Choctaws** agreed.
 - **Captions** built from another edge's step named the wrong edge on some 80 keys, and called choctaws
   mohawks. A pass at the foot of `moves.js` reads the edge off the key.
+
+## Jump and spin pages lose their edge curves, and the lists follow the grades (23/12/2026)
+
+Martyn asked whether the edge diagrams make the jump and spin pages too busy, and for the
+elements, jumps and spins to be listed in the order grading or a coach would teach them.
+
+- Jump, combination and spin pages no longer draw edge curves above the skater, and spin pages
+  no longer list everything else that starts on LBI. The edge chips and the first line under
+  Derived link to the edge pages. A jump's combinations are a link to the tables.
+- Twelve small jumps (bunny hop to walley) are listed with the jumps. They stay `kind: basic`
+  and carry `section: jump`, which sectionOf reads, so the crumb, tab, count, search and list
+  all agree.
+- LEARN in src/lib/element-groups.js holds the orders and the level each came from. The toe
+  loop now comes before the Salchow, in JUMPS too, because Learn to Skate USA and KiwiSkate
+  both teach it a level earlier. The change-of-foot and combination spins come before the
+  layback, attitude and flying spins. Clusters and twizzles follow the spins.
+- No programme in the guide places the walley, tango stop, back outside edge stop, butterfly,
+  illusion or Biellmann. Those places are judgement and no coach has checked them.

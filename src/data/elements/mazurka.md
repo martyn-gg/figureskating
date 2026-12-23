@@ -1,6 +1,7 @@
 ---
 name: Mazurka
 kind: basic
+section: jump
 rig: mazurka
 summary: "A half turn off the toe pick with the legs crossed in the air, landing on the other toe."
 aliases: ["mazurka jump"]

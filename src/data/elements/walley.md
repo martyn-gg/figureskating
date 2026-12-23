@@ -1,6 +1,7 @@
 ---
 name: Walley
 kind: basic
+section: jump
 rig: walley
 summary: "A full turn off a back inside edge with no toe pick, landing on the back outside edge of the same foot."
 aliases: ["walley jump", "wally", "wally jump"]
