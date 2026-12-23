@@ -9,12 +9,13 @@ sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instru
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://skateisi.org/coach-connection-may-21-2018/
       - https://icoachskating.com/?p=2303
       - https://icoachskating.com/backspin-lesson-charyl-brusch/
-    note: "forward inside three onto the back outside edge, staying low, the free leg in by stages: page text added (it said no source named the edge)"
+      - https://www.youtube.com/watch?v=7F9SaSoQJDQ
+    note: "forward inside three onto the back outside edge, staying low, the free leg in by stages: page text added (it said no source named the edge); the skating leg long once centred (it was bent about 40 degrees, now 26; rig redrawn)"
 ---
 
 You spin upright on a back edge with the free leg crossed over the skating leg, and leave on

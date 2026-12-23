@@ -10,12 +10,13 @@ sourceUrl: https://www.isu.org/figure-skating-rules
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://skateisi.org/coach-connection-may-21-2018/
       - https://icoachskating.com/charyl-brusch-forward-inside-three-turn-entrance-for-forward-spins/
       - https://icoachskating.com/ijs-spin-gateways-opposite-direction-part-2-kim-ryan/
-    note: "forward outside entry, three turn, centred on it, spun on the back inside edge: agrees"
+      - https://www.youtube.com/watch?v=G6gcWeC5zhs
+    note: "forward outside entry, three turn, centred on it, spun on the back inside edge: agrees; the skating leg long once centred (it was bent about 40 degrees, now 26; rig redrawn)"
 ---
 
 The skating leg stays straight, or close to it, and everything else gathers in

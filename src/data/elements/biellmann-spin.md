@@ -9,11 +9,13 @@ sourceUrl: https://www.isu.org/figure-skating-rules
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://en.wikipedia.org/wiki/Layback_spin
       - https://gofigureskating.com/skills/spins/figure-skating-layback-spin
-    note: "the free blade caught from behind and pulled above the head, usually after a layback: agrees"
+      - https://www.youtube.com/watch?v=jvkmeJvbXmA
+      - https://www.youtube.com/watch?v=wDqyipDB-nc
+    note: "the free blade caught from behind and pulled above the head, usually after a layback: agrees; the skating leg long once centred (it was bent about 40 degrees, now 26; rig redrawn); the free knee bent, the foot behind and above the head: agrees"
 ---
 
 The ISU counts the Biellmann as a variation of the upright spin, even though the free knee is

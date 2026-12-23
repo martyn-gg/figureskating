@@ -10,13 +10,14 @@ prerequisites: [rbo, backward-two-foot-turn]
 verified:
   checked: false
   soft:
-    on: 2026-12-22
+    on: 2026-12-23
     sources:
       - https://www.usfigureskating.org/sites/default/files/media-files/Glossary.pdf
       - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
       - https://www.ice-dance.com/site/definitions/
       - https://www.youtube.com/watch?v=Z7yqAw6XZFQ
-    note: "two feet, same edge, same curve: agrees (the outside and back forms derived 19/12; definitions only, no coach's description of the derived forms). The free leg stretching out behind after the step is from a coach's video"
+      - https://www.youtube.com/watch?v=PQrhFfhOS7s
+    note: "two feet, same edge, same curve: agrees (the outside and back forms derived 19/12; definitions only, no coach's description of the derived forms). The free leg stretching out behind after the step is from a coach's video; videos: the shoulders open first, the feet together, then the step, with no push: agrees"
 ---
 
 Backwards on the outside edge, stepping onto the other foot and coming out forwards

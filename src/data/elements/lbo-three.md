@@ -9,12 +9,13 @@ prerequisites: [lbo, backward-two-foot-turn]
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://www.usfigureskating.org/sites/default/files/media-files/Glossary.pdf
       - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
       - https://en.wikipedia.org/wiki/Three-turn
-    note: "one foot, edge changes, the exit on the same lobe, turned into the circle: agrees"
+      - https://www.youtube.com/watch?v=gstfxAQXv_I
+    note: "one foot, edge changes, the exit on the same lobe, turned into the circle: agrees; coach's video: back to the circle, the free foot at the heel, turned over the heel: agrees"
 ---
 
 Backwards on the outside edge, rotating into the circle, out forwards on the inside

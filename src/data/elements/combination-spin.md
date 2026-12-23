@@ -10,11 +10,14 @@ sourceUrl: https://www.isu.org/figure-skating-rules
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://icoachskating.com/?p=23541
       - https://icoachskating.com/?p=19346
-    note: "sit rising to upright with the free leg kept in front: agrees"
+      - https://www.youtube.com/watch?v=7F9SaSoQJDQ
+      - https://www.youtube.com/watch?v=2Zy_NU95V3Y
+      - https://www.youtube.com/watch?v=G6gcWeC5zhs
+    note: "sit rising to upright with the free leg kept in front: agrees; videos: camel, sit, upright, the free leg kept stretched as it comes round into the sit; that version now drawn"
 ---
 
 Two positions, one spin, and the rotation carried through the change. Dropping
@@ -28,6 +31,6 @@ revolutions you spend arriving somewhere count towards the length of the spin. T
 count towards the position you are arriving at. British Ice Skating asks four revolutions in
 total without a change of foot and six with one.
 
-A camel makes a third, and scores higher for it. The animation here leaves it
-out, because this rig cannot honestly draw a free leg changing into or out of a
-camel.
+A camel makes a third, scores higher, and comes first when it is there: the buttons switch
+to it. Keep the free leg long as it comes round the side into the sit, because
+bending it loses the speed.

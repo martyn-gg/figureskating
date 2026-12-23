@@ -3369,3 +3369,14 @@ each was legal and wrong.
 - **The charlotte** is drawn at 140 degrees between the legs, not 157: the general skater's aim.
 - **Camels and spirals** stood on a knee bent 43 degrees. The hip is at 98.5 (`straighten`): 26 degrees.
 - Sit, change-of-foot spin, spread eagle and three turn agreed and are unchanged.
+
+## The spins' skating leg, the camel combination and the back inside three — 23/12/2026
+
+- **Upright spins** stood on a knee bent about 40 degrees once centred; videos show it long. The hip goes
+  to `STRAIGHT_HIP` there too, and the back, change-of-foot, layback, attitude, cross-foot, Biellmann
+  and illusion inherit it. Entrance edges and the way into a sit keep their bend.
+- **The combination spin has a camel version** (`combinationSpin~camel`). The page said a free leg leaving
+  a camel could not be drawn. It can if it goes round the side, long and turned out, as skaters take it.
+- **The back inside three** holds its free foot in front through the turn. It was behind, like the back
+  outside three, which a coach warns gets put down. Everything built from that turn follows.
+- The forward inside and back outside threes, the outside and back mohawks and the butterfly agreed.

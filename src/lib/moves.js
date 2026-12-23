@@ -1239,7 +1239,8 @@ export const MOVES = {
      the boot. Measured both ways; see camelSpin's note and docs/model.md. A
      two-position combination is a real element rather than a consolation, and
      drawing a three-position one would mean drawing a change nothing could
-     skate. The page says which is missing and why.
+     skate. SUPERSEDED 23/12/2026: the leg goes round the side, long and turned
+     out, and combinationSpin~camel, below, draws all three.
 
      THE CHANGE BETWEEN POSITIONS GETS ITS OWN SEGMENT, claiming nothing. A
      skater half way out of a sit is not in a basic position, and saying so in
@@ -3028,6 +3029,29 @@ const straighten = M => {
   return M;
 };
 for (const id of ['camelSpin', 'spiral']) straighten(MOVES[id]);
+/* AND IN THE UPRIGHT SPINS, off videos of the combination, the layback and the Biellmann: once the
+   spin is centred the skating leg is long. The hip was at 95 to 98, a knee bent up to 43 degrees. The
+   first key is the entrance edge and keeps its bend, as does everything on the way to a sit. */
+for (const id of ['uprightSpin', 'backSpin', 'changeFootSpin', 'combinationSpin'])
+  MOVES[id].keys = MOVES[id].keys.map(k => {
+    const d = STRAIGHT_HIP - k.hipZ;
+    if (k.t < 1e-6 || k.hipZ < 95 || d <= 0) return k;
+    const f = k.skate === 'L' ? 'R' : 'L', up = q => q && { ...q, z: +(q.z + d).toFixed(2) };
+    return { ...k, hipZ: STRAIGHT_HIP, sh: up(k.sh), ...(k.LH ? { LH: up(k.LH) } : {}), ...(k.RH ? { RH: up(k.RH) } : {}),
+      [f]: k[f].onIce ? k[f] : up(k[f]) };
+  });
+/* THE BACK INSIDE THREE'S FREE FOOT IN FRONT — 23/12/2026, off a coach's video of all four backward
+   three turns: on the outside edge the free foot waits at the skating heel, on the inside edge it is
+   held in front with the legs squeezed together, because a foot kept behind there gets put down.
+   It was behind on both. */
+{
+  const M = MOVES.lbiThree;                              // the right one is its mirror, below
+  const put = (k, t, n, z, ph) => ({ ...k, ...(ph ? { ph } : {}), R: { ...k.R, t, n, z } });
+  M.keys = M.keys.flatMap((k, i) => i === 1 ? [put(k, -10, -2, 12, `${k.ph}, the free foot coming in front`)]
+    : i === 2 ? [put(k, -9, -2, 15, 'Rising onto the turn, the free foot held in front, the legs together')]
+    : i === 3 ? [put(k, 9, 24, 15), { ...put(k, -10, 27, 14, 'The free foot going back past the skating foot'), t: 0.63, hipZ: 92.5, L: P(1.2, 15, 0, -0.5),
+        hipYaw: (k.hipYaw + M.keys[4].hipYaw) / 2, shYaw: (k.shYaw + M.keys[4].shYaw) / 2 }] : [k]);
+}
 /* THE SNOWPLOUGH'S FEET SLIDE OUT EVENLY WITH THE GROUND COVERED — 23/12/2026. Five keys eased
    between would push the blades out in five shoves and draw the scrape as ripples, so the
    authored keys are filled in every twentieth of the clock, the width read off the distance. */
@@ -3914,7 +3938,7 @@ VARIANTS.inaBauer = { label: 'Version', list: [{ id: '', name: 'Upright' }, { id
     return { ...k, t, ph, arm: [26 + 20 * (1 - frac), -8 * frac, 20 - 52 * frac],
       spine, sh: P(26 * frac, 0, z + 52 - (13) * frac),
       L: { ...k.L, t: k.L.t - (-6) * frac },
-      R: { ...P(k.R.t + (26 - k.R.t) * frac, k.R.n + (-42 - k.R.n) * frac, k.R.z + (46 - k.R.z) * frac, 0, 10), turnout: 60 * frac } };
+      R: { ...P(k.R.t + (26 - k.R.t) * frac, k.R.n + (-42 - k.R.n) * frac, k.R.z + (48.5 - k.R.z) * frac, 0, 10), turnout: 60 * frac } };
   };
   const keys = [
     ...k0.filter(k => k.t <= 0.3354).map(copyKey),
@@ -3949,7 +3973,7 @@ VARIANTS.inaBauer = { label: 'Version', list: [{ id: '', name: 'Upright' }, { id
     const c = B.keys.find(q => /^Centred/.test(q.ph)), mix = (a, b) => +(a + (b - a) * frac).toFixed(2);
     return { ...copyKey(c), t: k.t, ph, hipZ: mix(c.hipZ, 98.5), arm: [mix(54, 62), mix(8, 0), mix(18, 2)], armR: [mix(54, 14), mix(8, 6), mix(18, -52)],
       sh: P(-7 * frac, 0, c.hipZ + 51), L: { ...c.L, t: mix(c.L.t, 2) },
-      R: { ...P(mix(c.R.t, 80), mix(c.R.n, 18), mix(c.R.z, 80), 0, 10), turnout: 70 * frac } };
+      R: { ...P(mix(c.R.t, 80), mix(c.R.n, 18), mix(c.R.z, 82.5), 0, 10), turnout: 70 * frac } };
   };
   const keys = B.keys.map(k => !held(k) ? copyKey(k)
     : /^Arching/.test(k.ph) ? att(k, 0.55, 'The free leg lifting behind, the knee bending, one arm rising')
@@ -3959,13 +3983,13 @@ VARIANTS.inaBauer = { label: 'Version', list: [{ id: '', name: 'Upright' }, { id
      straight down and has no direction (continuity.mjs). */
   const put = (re, R) => { const k = keys.find(q => re.test(q.ph)); k.R = R; return k; };
   put(/^The circle tightening/, { ...P(38, 2, 26, 0, 10), turnout: 30 });
-  { const c = put(/^Centred/, { ...P(56, 6, 44, 0, 10), turnout: 50 }); c.sh = P(-7, 0, 146); c.L = { ...c.L, t: 0 }; }
-  { const c = put(/^The free leg lifting/, { ...P(70, 13, 64, 0, 10), turnout: 62 }); c.sh = P(-7, 0, 147); c.L = { ...c.L, t: 1 }; }
+  { const c = put(/^Centred/, { ...P(56, 6, 44, 0, 10), turnout: 50 }); c.sh = P(-7, 0, 148.5); c.L = { ...c.L, t: 0 }; }
+  { const c = put(/^The free leg lifting/, { ...P(70, 13, 64, 0, 10), turnout: 62 }); c.sh = P(-7, 0, 149.5); c.L = { ...c.L, t: 1 }; }
   const h = keys.findIndex(k => /^Held/.test(k.ph)), a0 = keys[h], a1 = keys[h + 1];
   const between = (u, ph, R) => ({ ...copyKey(a0), t: +(a0.t + (a1.t - a0.t) * u).toFixed(5), ph, R,
-    arm: [40, 2, 6], armR: [30, 6, -16], sh: P(-2.5, 0, 149) });
+    arm: [40, 2, 6], armR: [30, 6, -16], sh: P(-2.5, 0, 151.5) });
   keys.splice(h + 1, 0, between(0.34, 'The free leg coming down round the side', { ...P(34, -34, 52, 0, 10), turnout: 60 }),
-    { ...between(0.66, 'The free foot coming in to the front', { ...P(-6, -28, 34, 0, 10), turnout: 40 }), sh: P(6, 0, 149), L: { ...a0.L, t: -1 }, arm: [32, 2, 10], armR: [30, 4, 8] });
+    { ...between(0.66, 'The free foot coming in to the front', { ...P(-6, -28, 34, 0, 10), turnout: 40 }), sh: P(6, 0, 151.5), L: { ...a0.L, t: -1 }, arm: [32, 2, 10], armR: [30, 4, 8] });
   MOVES.attitudeSpin = { ...B, name: 'Attitude spin',
     turnout: { out: 70, why: 'in an attitude the free leg is turned out at the hip, the knee to the side, as a trained skater holds it' },
     note: 'back inside edge: entered, centred, held upright with the free leg bent behind, wound up and stepped out', keys };
@@ -4024,13 +4048,13 @@ VARIANTS.inaBauer = { label: 'Version', list: [{ id: '', name: 'Upright' }, { id
      back in two frames, turning the boot over with it. Kept short of full reach and turned
      out, the knee points to the side all the way up, the way a Biellmann is held, and the
      foot stays behind the axis (+t) so the shin never passes through vertical. */
-  const reach = { ...P(46, -22, 108, 0, POINTED), turnout: 90 };
-  const pull = { ...P(54, -8, 134, 0, POINTED), turnout: 100 };
-  const top = { ...P(18, 4, 174, 0, POINTED), turnout: 100 };
+  const reach = { ...P(46, -22, 110.5, 0, POINTED), turnout: 90 };
+  const pull = { ...P(54, -8, 136.5, 0, POINTED), turnout: 100 };
+  const top = { ...P(18, 4, 176.5, 0, POINTED), turnout: 100 };
   const extra = [
     up(T(4, 0.35), 'Reaching back: the free leg rising behind, the right hand taking the blade', {
       spine: P(4, 0, z0 + 26), sh: P(14, 0, z0 + 46), R: reach,
-      LH: PH(-6, 26, 178), RH: PH(reach.t, reach.n - BLADE_GRIP, reach.z + 2) }),
+      LH: PH(-6, 26, 180.5), RH: PH(reach.t, reach.n - BLADE_GRIP, reach.z + 2) }),
     up(T(4, 0.7), 'Both hands on the blade, drawing it up behind the head as the torso comes up', {
       spine: P(2, 0, z0 + 26), sh: P(6, 0, z0 + 48), R: pull, ...hands(pull) }),
     up(T(5, 0), 'The Biellmann: the free foot above the head, close to the axis', {
@@ -4040,11 +4064,11 @@ VARIANTS.inaBauer = { label: 'Version', list: [{ id: '', name: 'Upright' }, { id
     up(T(6, 0.22), 'Letting go: the free leg coming down behind the way it went up', {
       spine: P(0, 0, z0 + 26), sh: P(-10, 0, z0 + 49), R: pull, ...hands(pull) }),
     up(T(6, 0.6), 'Letting go: the free leg coming down behind, the arms opening', {
-      spine: P(0, 0, z0 + 26), sh: P(-2, 0, z0 + 50), R: { ...P(26, -32, 80, 0, POINTED), turnout: 50 }, arm: [50, 6, 18] }),
+      spine: P(0, 0, z0 + 26), sh: P(-2, 0, z0 + 50), R: { ...P(26, -32, 82.5, 0, POINTED), turnout: 50 }, arm: [50, 6, 18] }),
     up(T(7, 0), 'Upright, opened out, the free leg turned out behind', {
-      spine: undefined, sh: P(0, 0, z0 + 50), R: { ...P(14, -28, 40, 0, 0), turnout: 30 }, arm: [54, 8, 18] }),
+      spine: undefined, sh: P(0, 0, z0 + 50), R: { ...P(14, -28, 42.5, 0, 0), turnout: 30 }, arm: [54, 8, 18] }),
     up(T(7, 1), 'Held upright, opened out, before the wind-up', {
-      spine: undefined, sh: P(0, 0, z0 + 50), R: { ...P(14, -28, 40, 0, 0), turnout: 30 }, arm: [54, 8, 18] }),
+      spine: undefined, sh: P(0, 0, z0 + 50), R: { ...P(14, -28, 42.5, 0, 0), turnout: 30 }, arm: [54, 8, 18] }),
   ].map(k => { if (!k.LH) { delete k.LH; delete k.RH; } if (!k.spine) delete k.spine; return k; });
   keys.splice(iHeld + 1, 0, ...extra);
   const duration = +path.reduce((x, g) => x + g.span, 0).toFixed(2);
@@ -5729,6 +5753,43 @@ export const CORES = {};
 }
 ENTRIES.flyingSitSpin = { join: 0, list: [{ id: 'edge', name: 'Left forward outside edge' }] };
 /* END FLYING SIT */
+/* THE COMBINATION SPIN WITH ITS CAMEL — 23/12/2026, off a coach's drills and a skater's camel, sit
+   and back scratch. Camel, sit, upright on one foot. The page used to say this rig could not draw a
+   free leg going out of a camel; the flying sit found the way: long and turned out, round the side
+   and down, never folded under the hip. The coach asks for exactly that, the leg kept stretched as it
+   comes round into the sit, because a bent one loses the speed. The skating knee gives as the leg
+   passes the side. The camel is the camel spin's own and the rest is the combination's. */
+{
+  const A = CORES.camelSpin, C = CORES.combinationSpin;
+  const swing = { kind: 'arc', foot: 'L', edge: 'I', dir: 'B', sweep: 360, radius: R_SPIN, rate: 0.95 };
+  const segs = [...A.path.slice(0, 5), { ...swing, span: swing.sweep / 360 / swing.rate }, ...C.path.slice(3)];
+  const total = segs.reduce((x, g) => x + g.span, 0);
+  const secsA = A.path.reduce((x, g) => x + g.span, 0), secsC = C.path.reduce((x, g) => x + g.span, 0);
+  const a1 = A.path.slice(0, 5).reduce((x, g) => x + g.span, 0), c0 = C.path.slice(0, 3).reduce((x, g) => x + g.span, 0);
+  const b1 = a1 + swing.sweep / 360 / swing.rate, T = x => +(x / total).toFixed(5);
+  const cam = A.keys.filter(k => k.t * secsA <= a1 + 1e-6).map(k => ({ ...copyKey(k), t: T(k.t * secsA) }));
+  const last = copyKey(cam[cam.length - 1]), sit = C.keys.filter(k => k.t * secsC >= c0 - 0.02);
+  if (last.t < T(a1) - 1e-6) cam.push({ ...last, t: T(a1), ph: 'The camel held to the end' });
+  const mid = (u, ph, hipZ, lt, sh, R, turnout, arm) => ({ t: T(a1 + (b1 - a1) * u), ph, hipZ, hipYaw: 180, shYaw: 174, sh: P(...sh), arm,
+    L: P(lt, 12, 0, 2.2), R: { ...P(...R, 0, NEUTRAL), turnout }, skate: 'L', edge: 'I', dir: 'B' });
+  const keys = [...cam,
+    mid(0.32, 'The free leg coming down and round the side, kept long', 97, -2, [-34, 0, 137], [58, -64, 66], 45, [60, 14, 10]),
+    mid(0.56, 'The free leg out to the side, the skating knee giving', 90, -10, [-20, 0, 135], [-4, -92, 50], 40, [60, 16, 8]),
+    mid(0.79, 'The free leg coming round to the front, sinking into the sit', 70, -34, [-26, 0, 113], [-66, -56, 32], 25, [54, 16, 10]),
+    ...sit.map((k, i) => ({ ...copyKey(k), t: i ? T(b1 + k.t * secsC - c0) : T(b1) }))];
+  const core = { ...C, name: 'Combination spin, camel first', path: segs, keys, duration: +total.toFixed(4),
+    note: 'back inside edge: camel, sit, upright, one foot and one centre' };
+  CORES['combinationSpin~camel'] = core;
+  MOVES['combinationSpin~camel'] = withEntry(ENTRANCES.spinEntry, core, core.name, `forward outside edge and three turn · ${core.note}`, {}, 'entry');
+  riseCamelLeg(MOVES['combinationSpin~camel']);
+  { const v = MOVES['combinationSpin~camel'], o = MOVES.combinationSpin;       // as many frames a second as the shorter one
+    v.frames = Math.max(v.frames ?? 320, Math.round(1.1 * (o.frames ?? 320) / o.duration * v.duration)); }
+  for (const k of MOVES['combinationSpin~camel'].keys)
+    if (k.skate === 'L' && k.edge === 'O' && k.dir === 'F') { k.armL = [34, 40, 22]; k.armR = [64, 2, 18]; }
+  MOVES['combinationSpin~camel'].turnout = { out: 60, why: 'the camel\u2019s free leg is turned out at the hip and stays so as it comes round the side' };
+  VARIANTS.combinationSpin = { label: 'Positions', list: [{ id: '', name: 'Sit, upright' }, { id: 'camel', name: 'Camel, sit, upright' }] };
+}
+/* END CAMEL COMBINATION */
 /* THE ILLUSION — 23/12/2026, off a coach's lesson. The upright spin's entrance; in the first turn
    after the three the body drops forward and the free leg goes up behind, the two one line
    swinging about the hip, the free-side hand down to the ice close by the skating foot; then
@@ -5736,7 +5797,7 @@ ENTRIES.flyingSitSpin = { join: 0, list: [{ id: 'edge', name: 'Left forward outs
    attitude spin's reason. Coaches who name things strictly call this the bounce and keep "illusion"
    for the back spin's; the page says so. Verified against a coach: NO. */
 {
-  const C = CORES.uprightSpin, z0 = 95, D2 = Math.PI / 180;
+  const C = CORES.uprightSpin, z0 = 98.5, D2 = Math.PI / 180;   // z0 was 95 until 23/12/2026 (straighten)
   const ill = { kind: 'arc', foot: 'L', edge: 'I', dir: 'B', sweep: 400, radius: 12, rate: 1.0 };
   ill.span = ill.sweep / 360 / ill.rate;
   const src = C.path.map(g => ({ ...g, span: g.rate ? g.sweep / 360 / g.rate : g.span }));
@@ -5754,13 +5815,13 @@ ENTRIES.flyingSitSpin = { join: 0, list: [{ id: 'edge', name: 'Left forward outs
   Object.assign(tight, { t: at(1, 0), ph: 'The circle tightening, the free leg kept behind', R: { ...P(32, -14, 28, 0, NEUTRAL), turnout: 35 } });
   const keys = [
     { ...first, t: 0 }, tight,
-    mk(at(2, 0), 'Centred, the body still upright', 6, 32, 78, -12, { z: 96, to: 40 }),
+    mk(at(2, 0), 'Centred, the body still upright', 6, 32, 78, -12, { to: 40 }),
     mk(at(2, 0.24), 'The body dropping forward, the free leg swinging up behind', 62, 74, 93, -8, h([-36, 62, 128], [-62, -40, 70])),
-    mk(at(2, 0.46), 'The illusion: the head below the hips, the hand to the ice, the leg high', 122, 130, 96, -6, h([-4, 64, 92], [-36, -14, 7])),
-    mk(at(2, 0.58), 'At the bottom of the swing', 126, 133, 97, -6, h([-2, 62, 90], [-34, -13, 6])),
+    mk(at(2, 0.46), 'The illusion: the head below the hips, the hand to the ice, the leg high', 122, 130, 96, -6, h([-4, 64, 95], [-38, -14, 9])),
+    mk(at(2, 0.58), 'At the bottom of the swing', 126, 133, 97, -6, h([-2, 62, 93], [-36, -13, 8])),
     mk(at(2, 0.80), 'Swinging back up, the leg coming down as the body rises', 62, 76, 93, -8, h([-40, 60, 124], [-50, -58, 104])),
-    mk(at(3, 0), 'Upright again, the free leg behind', 6, 26, 72, -24, { z: 96, to: 30 }),
-    { ...mk(at(3, 0.8), 'Spinning upright, the arms gathering', 3, 12, 62, -28, { z: 97, to: 30 }), arm: [44, 6, 16] },
+    mk(at(3, 0), 'Upright again, the free leg behind', 6, 26, 72, -24, { to: 30 }),
+    { ...mk(at(3, 0.8), 'Spinning upright, the arms gathering', 3, 12, 62, -28, { to: 30 }), arm: [44, 6, 16] },
     { ...near(/^Wind-up/), t: at(5, 0.45) }, { ...near(/^Wind-up/), t: at(6, 0), ph: 'The last of the wind-up, still centred' },
     { ...copyKey(k0[k0.length - 1]), t: 1 },
   ];
@@ -5975,6 +6036,13 @@ const STEP_ANGLE = -72;
     for (const k of MOVES[`${id}@crossovers`].keys)
       if (k.skate === 'L' && k.edge === 'O' && k.dir === 'F') { k.armL = [34, 40, 22]; k.armR = [64, 2, 18]; }
     ENTRIES[id].list.push({ id: 'crossovers', name: BACK_X, from: ['rboCrossoverThree', run.path.length] });
+    if (id === 'combinationSpin') {                       // and its camel version, the same way in
+      const c = CORES['combinationSpin~camel'], v = MOVES['combinationSpin@crossovers~camel'] = withEntry(sliceMove(run, 0, run.path.length), c,
+        `${c.name}, from backward crossovers`, `${BACK_X} and a step forward, forward outside three turn · ${c.note}`, {}, 'entry');
+      riseCamelLeg(v); v.turnout = MOVES['combinationSpin~camel'].turnout;
+      v.frames = Math.max(v.frames, Math.round(ENTRY_FPS * v.duration));
+      for (const k of v.keys) if (k.skate === 'L' && k.edge === 'O' && k.dir === 'F') { k.armL = [34, 40, 22]; k.armR = [64, 2, 18]; }
+    }
   }
 }
 /* THE BACK OUTSIDE MOHAWKS — 19/12/2026. The back outside mohawk is the step forward

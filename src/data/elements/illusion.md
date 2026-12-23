@@ -15,7 +15,7 @@ verified:
       - https://icoachskating.com/?p=6929
       - https://icoachskating.com/?p=12148
       - https://www.oocities.org/vienna/3271/spins.html
-    note: "the shape and timing are from a coach video; the split between bounces (forward spin) and illusions (back spin), both windmills, is from two coaching pages"
+    note: "the shape and timing are from a coach video; the split between bounces (forward spin) and illusions (back spin), both windmills, is from two coaching pages; the skating leg long once centred (it was bent about 40 degrees, now 26; rig redrawn); head below the hips, hand down by the skating foot, one swing: agrees"
 ---
 
 The body and the free leg swing like one straight line about the hip. The head goes down past the

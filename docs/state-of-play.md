@@ -294,7 +294,8 @@ asserts it and asserts the other side, that the first segment is not centred.
 `lobeSense` is +1 for LBI and for RBO, so a change of foot continues one circle about one
 centre — the ISU's own rule about the spinning centres, satisfied by construction. The
 combination is sit into upright; a camel cannot be changed into or out of, for the reason in
-`docs/model.md` under *A free leg that is up and behind cannot be brought down*. The layback,
+`docs/model.md` under *A free leg that is up and behind cannot be brought down*. (Superseded 23/12/2026: it can go
+round the side, and `combinationSpin~camel` draws it.) The layback,
 the Biellmann and flying entries are still absent and are model work.
 
 **`tools/gather.mjs` is the twenty-second checker.** Bringing the arms in must speed the spin

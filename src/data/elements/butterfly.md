@@ -9,12 +9,13 @@ sourceUrl: https://info.skatecanada.ca/index.php/en-ca/other-categories/defined-
 verified:
   checked: false
   soft:
-    on: 2026-12-22
+    on: 2026-12-23
     sources:
       - https://info.skatecanada.ca/index.php/en-ca/other-categories/defined-terms/71-butterfly.html
       - https://www.youtube.com/shorts/c9D5ATIDYGs
       - https://www.youtube.com/shorts/B6Fs2o91b9Y
-    note: "body near horizontal from take-off to landing, free leg swung above the body and head, no revolutions required after it: agrees. The pivot into it, the chest swept low and the weight moving from the right foot to the left are from the two videos"
+      - https://www.youtube.com/watch?v=ISgXZU-BNnk
+    note: "body near horizontal from take-off to landing, free leg swung above the body and head, no revolutions required after it: agrees. The pivot into it, the chest swept low and the weight moving from the right foot to the left are from the two videos; a freestyle skater's tutorial: the low sweep, the arms and the leg thrown up, the body level: agrees"
 ---
 
 You go into a pivot with your feet wide and fold at the hips, so your chest sweeps low round
