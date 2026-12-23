@@ -25,6 +25,7 @@
 
 export const FOUNDATIONS = {
   'power-change-of-edge-pulls': [
+    { to: /^walley$/, why: 'A walley goes up off the back inside edge a pull arrives on, over the same foot. The pull is how both coaches behind that page set it up.' },
     { to: /^power-pulls$/, why: "Power pulls are the backward change of edge pulls skated on the diagonal with quick rockers between them, three levels later in U.S. Figure Skating's tests." },
   ],
   'half-flip': [

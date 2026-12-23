@@ -1472,7 +1472,10 @@ const lpP = (a,b,u)=>({t:lp(a.t,b.t,u),n:lp(a.n,b.n,u),z:lp(a.z,b.z,u),pitch:lp(
                           pinned). It is how a foot gets from the ice to a kneel behind the hip,
                           the toe drawn back along the ice, which a free boot cannot do without
                           its toe passing through the line (*a body on the ice*, below). */
-                       ...(a.drag ? {drag:true} : {})});
+                       ...(a.drag ? {drag:true} : {}),
+                       /* HELD IN THE HAND (23/12/2026, the catch-foot spiral): the hand draws the foot up
+                          behind the hip, so the leg is not turned out for trailing (carryFree). */
+                       ...(a.held ? {held:true} : {})});
 
 /* A FOOT ARRIVING ON THE ICE, OR LEAVING IT — 20/09/2026, and it is DERIVED rather
    than authored because the keys either side already say it. docs/model.md,
@@ -1576,7 +1579,7 @@ function carryFree(pose, w, a, b){
   const out = TRAIL_OUT * S3(Math.min(1, Math.max(0, (behind - TRAIL_FROM) / (TRAIL_TO - TRAIL_FROM)))) * (1 - near)
             * (1 - S3(Math.min(1, Math.max(0, (pose.hipZ - 100) / 10))));
   const kneel = ar && ar.contact === 'knee';
-  if (out > (f.turnout || 0) && !kneel) f.turnout = out;
+  if (out > (f.turnout || 0) && !kneel && !f.held) f.turnout = out;
   const hip = { t: 0, n: 0, z: pose.hipZ };
   for (let i = 0; i < 3 && f.z < PICK_ALONG + 1; i++) {
     const bd = bootDir(pose, w, twoBone(hip, f, THIGH, SHIN, kneeFace(pose, w)), f);

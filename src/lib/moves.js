@@ -4489,6 +4489,38 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
   MOVES.toeWalley = draft;
 }
 /* END TOE WALLEY */
+/* THE WALLEY — 23/12/2026, off two coaches' videos. The loop's flight and landing taken off from the
+   back INSIDE edge of the same foot: a pull from back outside to back inside, the shoulders held
+   round towards the right hip, the free leg stretched out behind and a little to the side, and up
+   through the toe with no pick set. Against the curve, as the toe walley is. A basic here for the
+   toe walley's reason: one in skating.js's jumps would grow doubles. Verified against a coach: NO. */
+{
+  const T = MOVES.loop, r = 160, V = 130 * 120 / 0.48;                    // the loop's own speed, degrees times cm
+  const a = r * 62 / V, b = r * 64 / V, total = a + b + 0.52;
+  const path = [{ kind: 'arc', foot: 'R', edge: 'O', dir: 'B', sweep: 62, radius: r, span: a },
+    { kind: 'arc', foot: 'R', edge: 'I', dir: 'B', sweep: 64, radius: r, span: b }, ...T.path.slice(1).map(g => ({ radius: T.radius, ...g }))];
+  const F = (t, n, z) => P(t, n, z, 0, NEUTRAL), tail = t => +(1 - (1 - t) / total).toFixed(5);
+  const k = (t, edge, ph, hipZ, hipYaw, shYaw, sh, L, R, arm) => ({ t: +t.toFixed(5), ph, hipZ, hipYaw, shYaw, sh, L, R, arm, skate: 'R', edge, dir: 'B' });
+  const A = a / total, U = (a + b) / total, g = u => A + (U - A) * u;
+  const air = T.keys.filter(x => x.t > 0.48).map(x => ({ ...copyKey(x), t: tail(x.t) }));
+  air[0].L = F(8, 4, 36);
+  const keys = [
+    k(0, 'O', 'Gliding back on the outside edge, the free leg behind', 93, 180, 176, P(-2, 0, 145), F(40, -4, 22), P(-3, 12, 0, -0.5), [60, 8, 18]),
+    k(A * 0.55, 'O', 'The knee bent into the outside curve, the pull', 88, 180, 180, P(-5, 0, 139), F(34, -2, 20), P(-9, 12, 0, -0.5), [60, 8, 18]),
+    k(A, null, 'Rising through the change, the blade flat under the hip', 93, 180, 172, P(-3, 0, 145), F(30, 8, 20), P(-4, 0, 0, -0.5), [60, 8, 18]),
+    k(g(0.07), 'I', 'Over onto the inside edge', 92, 180, 168, P(-3, 0, 144), F(33, 11, 20), P(-5, -4, 0, -0.5), [60, 9, 18]),
+    k(g(0.40), 'I', 'Onto the back inside edge, the shoulders held round towards the right hip', 89, 178, 146, P(-6, 0, 140), F(54, 18, 22), P(-7, -13, 0, -0.5), [60, 10, 16]),
+    k(g(0.74), 'I', 'Pressing into the inside edge, the free leg stretched behind', 83, 176, 142, P(-8, 0, 131), F(60, 18, 22), P(-18, -14, 0, -1), [60, 10, 16]),
+    k(g(0.92), 'I', 'Rising, the arms going first', 92, 186, 186, P(-4, 0, 144), F(38, 14, 24), P(-10, -12, 0, 1), [48, 16, 10]),
+    k(g(0.985), 'I', 'Takeoff: up through the toe, the knee snapping straight', 101, 200, 226, P(-2, 0, 154), F(22, 9, 30), P(-4, -8, 2, 3), [36, 20, 6]),
+    ...air,
+  ];
+  const draft = { ...T, name: 'Walley', path, duration: +(T.duration * total).toFixed(3), frames: Math.round(320 * total * 1.15), keys,
+    note: 'RBO pulled over onto RBI · off the inside edge, no pick · one rotation · RBO landing' };
+  delete draft.entrance;
+  MOVES.walley = draft;
+}
+/* END WALLEY */
 /* THE CHANGES OF EDGE — 19/12/2026. One foot, no turn: a quarter circle on the first edge,
    the blade rolling flat under the hip, a quarter circle on the other edge with the lobe
    reversed. Built from the two edges' own keys, so the lean on each side is the edge's. */
@@ -5527,6 +5559,121 @@ export const CORES = {};
   ENTRIES.backSpin = { join: entry.path.length, list: [{ id: 'three', name: 'Right forward inside three turn', from: ['backSpinEntry', entry.path.length] }] };
 }
 /* END BACK SPIN ENTRANCE */
+/* THE CATCH-FOOT SPIRAL — 23/12/2026, off two skaters' videos. The forward spiral, then the free
+   knee bends, the hand on the same side takes the boot, thumb up, and the foot is lifted by
+   it. Drawn for an ordinary back: the thigh about level behind, the boot at the height of the
+   head, the body between the spiral's lean and upright. The skating-side arm stays forward,
+   which is what balances the leg. Verified against a coach: NO. */
+{
+  const S = MOVES.spiral, base = { skate: 'L', edge: 'O', dir: 'F', L: P(0, 13, 0, 0), arm: [66, 8, 20], hipYaw: -4 };
+  const F = (t, n, z, turnout) => ({ ...P(t, n, z, 0, NEUTRAL), turnout }), H = (t, n, z) => PH(t, n, z);
+  const held = { hipZ: 94, hipYaw: 0, shYaw: -48, sh: P(17, 0, 143), spine: P(13, 0, 116), LH: H(76, -16, 146) };
+  MOVES.catchFootSpiral = { ...S, name: 'Catch-foot spiral', duration: 6,
+    note: 'left forward outside edge · the spiral, the right hand to the right boot, the foot lifted',
+    keys: [
+      { ...base, t: 0, ph: 'Gliding on the edge, the free leg stretched behind', hipZ: 95, shYaw: -10, sh: P(8, 0, 145), R: F(-64, 4, 34, 25) },
+      { ...base, t: 0.20, ph: 'Into the spiral, the free leg rising', hipZ: 94, shYaw: -14, sh: P(26, 0, 136), R: F(-93, 4, 88, 30), LH: H(78, -20, 126), RH: H(4, 62, 118) },
+      { ...base, t: 0.36, ph: 'The free knee bending, the right hand reaching back, thumb up', hipZ: 94, shYaw: -34, sh: P(22, 0, 138), R: { ...F(-76, 10, 116, 35), held: true }, LH: H(78, -18, 136), RH: H(-32, 34, 126) },
+      { ...base, ...held, t: 0.48, ph: 'The boot in the hand', sh: P(17, 0, 141), R: { ...F(-70, 10, 126, 6), held: true }, RH: H(-57, 12, 131) },
+      { ...base, ...held, t: 0.64, ph: 'Lifting the foot with the hand, the arm in front', R: { ...F(-68, 10, 136, 0), held: true }, RH: H(-56, 12, 140) },
+      { ...base, ...held, t: 1, ph: 'Held: the foot at the height of the head, the edge running', R: { ...F(-68, 10, 139, 0), held: true }, RH: H(-56, 12, 143) },
+    ] };
+}
+/* END CATCH-FOOT SPIRAL */
+/* THE FLYING SIT SPIN — 23/12/2026, off a coach's lesson and the ISU's own video. In on the forward
+   spins' edge, deep, the free leg level behind and the arms back; the leg swings round the side to the
+   front as the skater comes up onto the toe; then the jump, the skating thigh pulled up and the
+   free leg open in front, half a turn in the air and no more; down on the toe of the SAME foot with
+   the free leg still open, and only then into the sit. The flight's speed and the pinned pick are the
+   flying camel's (above), and so is the body frame. Verified against a coach: NO. */
+{
+  const C = CORES.sitSpin, V = 110 * Math.PI / MOVES.backCamelSpin.path[0].span;
+  const segs = [
+    { kind: 'arc', foot: 'L', edge: 'O', dir: 'F', sweep: 50, radius: 380 },
+    { kind: 'arc', foot: 'L', edge: 'O', dir: 'F', sweep: 60, radius: 300 },
+    { kind: 'line', len: 185 },
+    { kind: 'arc', foot: 'L', edge: 'I', dir: 'B', sweep: 30, radius: 220 },
+  ].map(g => ({ ...g, span: (g.kind === 'line' ? g.len : g.radius * g.sweep * Math.PI / 180) / V }));
+  const D = segs.reduce((a, g) => a + g.span, 0), b0 = (segs[0].span + segs[1].span) / D, b1 = b0 + segs[2].span / D;
+  const B = (h, fwd, side, z, extra = {}) => { const A = anterior(h), R = lateral(h);
+    return { ...P(+(A[0] * fwd + R[0] * side).toFixed(1), +(A[1] * fwd + R[1] * side).toFixed(1), +z.toFixed(1), 0, NEUTRAL), ...extra }; };
+  const SH = (h, z, lean) => { const q = lean * Math.PI / 180; return B(h, 52 * Math.sin(q), 0, z + 52 * Math.cos(q)); };
+  const on = { skate: 'L', edge: 'O', dir: 'F' }, off = { skate: null, edge: null, dir: 'F' };
+  const k = (t, ph, z, h, lean, L, R, st, arm) => ({ t: +t.toFixed(5), ph, hipZ: +z.toFixed(1), hipYaw: +h.toFixed(1), shYaw: +h.toFixed(1), sh: SH(h, z, lean), L, R, arm, ...st });
+  const blade = (t, p = -0.5) => P(t, 13, 0, p);
+  const keys = [
+    k(0, 'Onto the left forward outside edge, the arms back', 90, 0, 14, blade(8), B(0, -60, 12, 34, { turnout: 30 }), on, [58, -20, 14]),
+    k(0.42 * b0, 'Deep into the skating knee, the free leg level behind', 76.5, 0, 32, blade(18.5), B(0, -90, 14, 60, { turnout: 45 }), on, [58, -26, 6]),
+    k(0.66 * b0, 'The free leg starting round, the edge held', 74, 2, 26, blade(20), B(2, -64, 58, 48, { turnout: 45 }), on, [64, -10, 8]),
+    k(0.80 * b0, 'The free leg swinging out past the side', 80, 4, 16, blade(16), B(4, 2, 84, 46, { turnout: 35 }), on, [66, 6, 6]),
+    k(0.89 * b0, 'Rising onto the front of the blade, the free leg coming to the front', 92, 8, 8, P(8, 12, 0.5, 3), B(8, 50, 62, 52, { turnout: 25 }), on, [62, 20, 2]),
+    k(0.925 * b0, 'On the toe pick, the free leg in front', 91, 14, 6, { ...PIN(17, 12, 0, 22), dir: 'F', yaw: 0 }, B(14, 66, 40, 56, { turnout: 15 }), off, [58, 28, 0]),
+    k(0.968 * b0, 'Springing up off the toe, the arms in front', 97, 46, 6, { ...PIN(-9, 11, 0, 30), dir: 'F', yaw: 40 }, B(46, 74, 28, 66), off, [50, 36, 0]),
+    ...[0, 1, 2, 3, 4, 5].map(i => { const u = i / 6, h = 58 + 122 * u, up = Math.sin(Math.PI * Math.min(1, u * 1.15 + 0.02));
+      const z = 100 + 40 * u * (1 - u) - 5 * u;
+      return k(b0 + u * (b1 - b0), i === 0 ? 'Off the ice, the skating thigh pulling up' : i < 4 ? 'The sit in the air: the thigh up, the free leg open in front' : 'The skating leg reaching down for the ice',
+        z, h, 6 + 26 * up, B(h, 4 + 22 * up, -8, z - 82 + 37 * up), B(h, 76 + 4 * up, 24, z - 36 + 8 * up), off, [46, 38, 4]); }),
+    { ...k(b1, 'Down on the front of the same foot, the free leg still open', 93, 180, 14, P(-4, 16, 0, 1.6), B(180, 74, 22, 46), { skate: 'L', edge: 'I', dir: 'B' }, [46, 38, 6]) },
+    { ...k(1, 'The knee giving, the free leg closing in front', 86, 180, 24, P(-18, 16, 0, 1.6), B(180, 80, 12, 36), { skate: 'L', edge: 'I', dir: 'B' }, [48, 34, 8]) },
+  ];
+  const entry = { name: 'Flying sit entrance', path: segs, radius: 300, duration: +D.toFixed(4), keys };
+  const probe = { ...entry, keys: keys.map(x => ({ ...x, LH: x.sh, RH: x.sh })) };
+  for (const r of pinRuns(probe)) for (let i = r.keys[0] + 1; i <= r.keys[1]; i++) {
+    const at = pinnedAt(r, keys[i].t);
+    keys[i] = { ...keys[i], [r.foot]: { ...keys[i][r.foot], t: +at.t.toFixed(2), n: +at.n.toFixed(2) } };
+  }
+  const core = { ...C, keys: C.keys.map(copyKey) };
+  Object.assign(core.keys[1], { ph: 'The circle tightening, sinking towards the sit', hipZ: 74, sh: P(-22, 0, 118), L: P(-32, 14, 0, 1.9), R: P(-86, -4, 28, 0, POINTED) });
+  MOVES.flyingSitSpin = withEntry(entry, core, 'Flying sit spin',
+    'left forward outside edge · up off the toe, the thigh pulled up and the free leg in front · landing on the same foot, down into the sit', {}, 'entry');
+  MOVES.flyingSitSpin.turnout = { out: 60, why: 'the free leg is held turned out behind on the edge and through the swing round the side' };
+}
+ENTRIES.flyingSitSpin = { join: 0, list: [{ id: 'edge', name: 'Left forward outside edge' }] };
+/* END FLYING SIT */
+/* THE ILLUSION — 23/12/2026, off a coach's lesson. The upright spin's entrance; in the first turn
+   after the three the body drops forward and the free leg goes up behind, the two one line
+   swinging about the hip, the free-side hand down to the ice close by the skating foot; then
+   straight back up into the upright spin. The free leg is kept behind from the three turn on, for the
+   attitude spin's reason. Coaches who name things strictly call this the bounce and keep "illusion"
+   for the back spin's; the page says so. Verified against a coach: NO. */
+{
+  const C = CORES.uprightSpin, z0 = 95, D2 = Math.PI / 180;
+  const ill = { kind: 'arc', foot: 'L', edge: 'I', dir: 'B', sweep: 400, radius: 12, rate: 1.0 };
+  ill.span = ill.sweep / 360 / ill.rate;
+  const src = C.path.map(g => ({ ...g, span: g.rate ? g.sweep / 360 / g.rate : g.span }));
+  const path = [...src.slice(0, 2), ill, { ...src[2], sweep: 400, span: 400 / 360 / src[2].rate }, ...src.slice(3)];
+  const total = path.reduce((x, g) => x + g.span, 0), bd = [0]; for (const g of path) bd.push(bd[bd.length - 1] + g.span / total);
+  const at = (i, u) => +(bd[i] + (bd[i + 1] - bd[i]) * u).toFixed(5);
+  const k0 = C.keys, near = re => copyKey(k0.find(x => re.test(x.ph)));
+  const mk = (t, ph, lean, deg, r, side, extra = {}) => ({ t, ph, hipZ: extra.z ?? z0, hipYaw: 180, shYaw: extra.sy ?? 180, arm: [62, 6, 14],
+    sh: P(+(-52 * Math.sin(lean * D2)).toFixed(1), 0, +((extra.z ?? z0) + 52 * Math.cos(lean * D2)).toFixed(1)), L: P(-3.9, 12, 0, 2.2),
+    R: { ...P(+(r * Math.sin(deg * D2)).toFixed(1), side, +((extra.z ?? z0) - r * Math.cos(deg * D2)).toFixed(1), 0, deg > 70 ? POINTED : NEUTRAL), turnout: extra.to ?? 40 },
+    skate: 'L', edge: 'I', dir: 'B', ...(extra.h ?? {}) });
+  const h = (l, r) => ({ h: { LH: PH(...l), RH: PH(...r) } });
+  const first = copyKey(k0[0]), tight = near(/^The circle tightening/), cen = near(/^Centred/);
+  Object.assign(first, { R: { ...P(26, -14, 24, 0, NEUTRAL), turnout: 30 } });
+  Object.assign(tight, { t: at(1, 0), ph: 'The circle tightening, the free leg kept behind', R: { ...P(32, -14, 28, 0, NEUTRAL), turnout: 35 } });
+  const keys = [
+    { ...first, t: 0 }, tight,
+    mk(at(2, 0), 'Centred, the body still upright', 6, 32, 78, -12, { z: 96, to: 40 }),
+    mk(at(2, 0.24), 'The body dropping forward, the free leg swinging up behind', 62, 74, 93, -8, h([-36, 62, 128], [-62, -40, 70])),
+    mk(at(2, 0.46), 'The illusion: the head below the hips, the hand to the ice, the leg high', 122, 130, 96, -6, h([-4, 64, 92], [-36, -14, 7])),
+    mk(at(2, 0.58), 'At the bottom of the swing', 126, 133, 97, -6, h([-2, 62, 90], [-34, -13, 6])),
+    mk(at(2, 0.80), 'Swinging back up, the leg coming down as the body rises', 62, 76, 93, -8, h([-40, 60, 124], [-50, -58, 104])),
+    mk(at(3, 0), 'Upright again, the free leg behind', 6, 26, 72, -24, { z: 96, to: 30 }),
+    { ...mk(at(3, 0.8), 'Spinning upright, the arms gathering', 3, 12, 62, -28, { z: 97, to: 30 }), arm: [44, 6, 16] },
+    { ...near(/^Wind-up/), t: at(5, 0.45) }, { ...near(/^Wind-up/), t: at(6, 0), ph: 'The last of the wind-up, still centred' },
+    { ...copyKey(k0[k0.length - 1]), t: 1 },
+  ];
+  const core = { ...C, name: 'Illusion', path, duration: +total.toFixed(4), keys, note: 'back inside edge: centred, the body down and the leg up in one swing, then upright' };
+  CORES.illusion = core;
+  MOVES.illusion = withEntry(ENTRANCES.spinEntry, core, 'Illusion', `forward outside edge and three turn · ${core.note}`, {}, 'entry');
+  MOVES.illusion.frames = Math.max(MOVES.illusion.frames, MOVES.uprightSpin.frames);
+  for (const k of MOVES.illusion.keys)
+    if (k.skate === 'L' && k.edge === 'O' && k.dir === 'F') { k.armL = [34, 40, 22]; k.armR = [64, 2, 18]; }
+}
+ENTRIES.illusion = { join: ENTRANCES.spinEntry.path.length, list: [{ id: 'three', name: FO_THREE, from: ['spinEntry', ENTRANCES.spinEntry.path.length] }] };
+/* END ILLUSION */
 /* THE CROSS-FOOT SPIN — 23/12/2026. Skate Canada: an upright spin with both feet on the ice,
    the feet crossed in front or behind. Entered here from the back spin, which a skater known
    for it gives as one of the easier ways in: the crossed free foot is put down, the weight goes

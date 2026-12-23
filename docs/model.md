@@ -3324,3 +3324,14 @@ side and the move stands up again at the end. The page is still at `drag`. The s
 new: a skater standing at 90 to the travel, toe, toe, blade. The toe walley is the toe loop's
 flight off a back inside edge. It is a basic here, not one of JUMPS in skating.js, because a jump there
 grows doubles and combinations the guide has no use for.
+
+## The walley, the flying sit, the illusion and the catch-foot spiral — 23/12/2026
+
+All four off videos. The walley is the loop's flight off a pull onto the back inside edge, a basic
+for the toe walley's reason. The flying sit takes the flying camel's body frame, speed and pinned
+pick, with the free leg swung round the side and the landing on the foot that left; its core is the
+sit spin's. The illusion is one extra centred turn in the upright spin's core, claiming no position,
+with the free leg kept behind from the three turn on. The catch-foot spiral authors its hands as
+the Biellmann does.
+A foot marked `held` is drawn up by the hand, so `carryFree` leaves out the 35 degrees of trailing
+turnout it gives every other leg behind the hip; with it the knee went out to the side.
