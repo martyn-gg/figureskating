@@ -359,7 +359,9 @@ def extract_chain(pdf, pageno, chart=None, circuit=None, who='lead'):
     rowsby = {str(r['n']): r for r in chart} if chart else {}
     def pointlike(n):
         r = rowsby.get(n, {})
-        return bool(re.search(r'hop|pick', str(r.get(who) or ''), re.I)) or str(r.get('beats')) in ('0', 'and')
+        c = str(r.get(who) or '')
+        # "RF/Hop" is an edge that ends in a hop, and has a tracing; "L Toe Pick Hop" has none
+        return bool(re.search(r'pick|stationary', c, re.I) or (re.search(r'hop', c, re.I) and '/Hop' not in c and 'CSt' not in c)) or str(r.get('beats')) in ('0', 'and')
     optional = [k for k, n in enumerate(order) if pointlike(n)]
     lab = [boxes[n] for n in order]
     SP = [pts(s) for s in strokes]

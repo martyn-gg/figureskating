@@ -4,11 +4,11 @@ governingBody: BIS
 discipline: iceDance
 level: 1
 order: 1
-elements: [rhythm-blues, dance-spin, dance-twizzles, dance-choreographic-elements]
+elements: [novice-foxtrot, rhythm-blues, dance-spin, dance-twizzles, dance-choreographic-elements]
 dances:
   choose: all
   list:
-    - { name: "Novice Foxtrot", sequences: 2 }
+    - { name: "Novice Foxtrot", sequences: 2, element: novice-foxtrot }
     - { name: "Rhythm Blues", sequences: 2, element: rhythm-blues }
 marks:
   - { part: "Pattern dance", each: "-2", components: "1.25" }

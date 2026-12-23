@@ -368,10 +368,11 @@ const crumbs = [
                 : r.beats.replace(/\+/g, ' + ')}</td></tr>)}
           </tbody>
         </table>
-        <p class="small">The steps are in the rulebook's own notation: foot, direction and edge,
-          with Pr for a progressive, Ch for a chassé, SwR for a swing roll, XB and XF for a cross
+        <p class="small">The steps are in {D.source ? 'the usual dance' : "the rulebook's own"} notation: foot, direction and edge,
+          with Pr for a progressive, Ch for a chassé, SlCh for a slide chassé, SwR for a swing roll, CR for a
+          cross roll, Wd for a wide step, Tw for a twizzle, XB and XF for a cross
           step behind or in front, 3 for a three turn, CSt and SSt for C and S steps, Op for open
-          and Cl for closed. From the step chart in US Figure Skating's 2026-27 rulebook.</p>
+          and Cl for closed. {D.source ? `From ${D.source}, written in that notation.` : "From the step chart in US Figure Skating's 2026-27 rulebook."}</p>
       </>)}
       {D.steps && (<>
         <table class="grid steps">
@@ -388,8 +389,7 @@ const crumbs = [
           </tbody>
         </table>
         <p class="small">Edges are written foot, direction, edge, and a change of edge carries
-          both letters. The steps and beats are read off the dance diagram in US Figure
-          Skating's 2026-27 rulebook{used.length > 0 && <>, and the words for {used.map((h, i) =>
+          both letters. The steps and beats are read off {D.source ? `the diagram in ${D.source}` : "the dance diagram in US Figure Skating's 2026-27 rulebook"}{!D.source && used.length > 0 && <>, and the words for {used.map((h, i) =>
             <>{i > 0 ? (i === used.length - 1 ? ' and ' : ', ') : ''}{h}</>)} come from its key</>}.</p>
       </>)}
     </>);

@@ -10,6 +10,7 @@ dance:
   hold: Kilian
   sameSteps: true
   patternSeconds: 21.8
+  source: "Skate Canada's Pattern Dance Competition Technical Requirements"
   steps:
     - { n: 1,  edge: RFO,  beats: 2 }
     - { n: 2,  edge: LFI,  beats: 2, how: Pr }

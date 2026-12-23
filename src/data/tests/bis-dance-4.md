@@ -4,15 +4,15 @@ governingBody: BIS
 discipline: iceDance
 level: 4
 order: 4
-elements: [hickory-hoedown, dance-lift, dance-spin, dance-twizzles, dance-step-sequence, one-foot-turns-sequence, dance-choreographic-elements]
+elements: [golden-skaters-waltz, cha-cha, riverside-rhumba, hickory-hoedown, festival-quickstep, dance-lift, dance-spin, dance-twizzles, dance-step-sequence, one-foot-turns-sequence, dance-choreographic-elements]
 dances:
   choose: 2
   list:
-    - { name: "Golden Skaters Waltz", sequences: 2 }
-    - { name: "Canadian Cha Cha", sequences: 2 }
-    - { name: "Riverside Rhumba", sequences: 2 }
+    - { name: "Golden Skaters Waltz", sequences: 2, element: golden-skaters-waltz }
+    - { name: "Canadian Cha Cha", sequences: 2, element: cha-cha }
+    - { name: "Riverside Rhumba", sequences: 2, element: riverside-rhumba }
     - { name: "Hickory Hoedown", sequences: 2, element: hickory-hoedown }
-    - { name: "Festival Quickstep", sequences: 2 }
+    - { name: "Festival Quickstep", sequences: 2, element: festival-quickstep }
 marks:
   - { part: "Pattern dance", combined: "-3", each: "-4", components: "2.25" }
   - { part: "Free dance", combined: "-3", each: "-4", components: "2.50" }

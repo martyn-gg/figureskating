@@ -1,0 +1,113 @@
+"""FIVE BRITISH TEST DANCES FROM SCANNED DIAGRAMS — 23/12/2026.
+
+The Novice Foxtrot, Golden Skaters Waltz, Festival Cha Cha, Riverside Rhumba and Festival
+Quickstep are not in any rulebook that draws them as vectors. Each is an image, and each
+image draws every step as its own stroke, so the strokes are found (raster.py's skeleton)
+and matched to the steps BY EYE: `order` lists, step by step, a pixel on that step's stroke.
+A step the scan breaks in two lists two.
+
+`centre` is the middle of the ice in the image: the point half way between where the pattern
+starts and where its repeat starts, since the second half is the first turned through 180
+degrees. `half` is the pixels to the side and end barriers. The Novice Foxtrot and Golden
+Skaters Waltz are drawn on a rink outline. The other three are drawn on the two axes alone, so
+their size is chosen: the widest lobe 12.5 m out and the ends 27 m, like the two that are drawn,
+and the record says `fitted`.
+"""
+import numpy as np
+from PIL import Image
+from scipy import ndimage as ndi
+from raster import order_skeleton
+
+SOLO = 'sources/bis/BIS Solo Ice Dance National Criteria 2627 Update Nov26.pdf'
+B = "British Ice Skating's National Solo Dance Criteria 2026/27, page "
+SCANS = {
+ 'novice-foxtrot': dict(img=(SOLO, 12), scale=2, thr=130, source=B + '12', centre=(434, 763), half=(428, 757), join=True, start=(670, 1465),
+   order=[[(739,1440)],[(787,1366)],[(755,1226)],[(606,1170)],[(540,1092)],[(568,944)],[(724,887)],[(788,811)],[(757,654)],
+     [(613,602)],[(548,527)],[(580,371)],[(736,315)],[(768,198)],[(736,103),(613,92)],[(557,233)],[(454,294)],[(332,253)]]),
+ 'golden-skaters-waltz': dict(img=(SOLO, 14), scale=2, thr=150, source=B + '14', centre=(553, 805), half=(468, 698),
+   order=[[(899,1372)],[(923,1309)],[(884,1224)],[(765,1198)],[(674,1114)],[(692,956)],[(888,846)],[(917,694)],[(764,568)],[(928,379)],
+     [(880,232)],[(818,191)],[(711,218)],[(536,364)],[(408,244)],[(307,173)]]),
+ 'festival-cha-cha': dict(img=(SOLO, 15), scale=4, thr=140, source=B + '15', fitted=(207, 531), centre=(1443, 636), trim={11: 0.3},
+   order=[[(1416,1155)],[(1520,1143)],[(1588,1137)],[(1630,1117)],[(1635,1048)],[(1558,931)],[(1610,835)],[(1627,786)],[(1602,722)],[(1549,666)],[(1519,639)],
+     [(1529,568)],[(1596,499)],[(1588,432)],[(1614,389)],[(1578,282)],[(1641,161)],[(1570,111)]]),
+ 'riverside-rhumba': dict(img=('sources/isa-au/C-Riverside-Rhumba.pdf', 2), scale=2, thr=150, source="Ice Skating Australia's Riverside Rhumba sheet",
+   fitted=(390, 632), centre=(626, 766),
+   order=[[(937,1397)],[(1007,1321)],[(993,1237)],[(906,1174)],[(817,1168)],[(748,1027)],[(862,953)],[(915,979)],[(1013,892)],[(933,788)],[(877,796)],[(813,732)],
+     [(811,656)],[(789,610)],[(779,537)],[(921,380)],[(945,225)],[(933,174)],[(798,136)],[(704,238)],[(663,264)],[(537,279)],[(425,185)],[(387,142)]]),
+ 'festival-quickstep': dict(img='sources/other/festival-quickstep-diagram.jpg', scale=3, thr=140,
+   source="the dance's own sheet, kept by the Skate Dance Diagrams archive", fitted=(496, 1061), centre=(704, 1264),
+   order=[[(1087,594)],[(1188,438)],[(1123,314)],[(1046,231)],[(954,241)],[(854,289)],[(745,232)],[(622,204)],[(527,218)],[(442,215)],[(351,271)],[(247,327)],[(202,541)],
+     [(368,728)],[(444,785)],[(531,978)],[(410,1183)],[(377,1275)],[(371,1398)],[(388,1547)],[(380,1633)],[(336,1759)]]),
+}
+
+
+def image(src):
+    if isinstance(src, str): return Image.open(src).convert('L')
+    import pymupdf
+    d = pymupdf.open(src[0]); p = d[src[1] - 1]
+    x = max(p.get_images(full=True), key=lambda im: im[2] * im[3])[0]
+    px = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.Pixmap(d, x))
+    return Image.frombytes('RGB', (px.width, px.height), px.samples).convert('L')
+
+
+def scanned(slug, linepath, anchor, f2):
+    import yaml
+    S = SCANS[slug]
+    im = image(S['img']); im = im.resize((im.width * S['scale'], im.height * S['scale']), Image.LANCZOS)
+    lab, _ = ndi.label(np.array(im) < S['thr'], structure=np.ones((3, 3)))
+    cx, cy = S['centre']; hx, hy = S.get('half') or S['fitted']
+    ax, ay = (15, 30) if 'half' in S else (12.5, 27)
+    m = lambda P: np.stack([(cy - P[:, 1]) * ay / hy, (P[:, 0] - cx) * ax / hx], 1)
+    ys, xs = np.nonzero(lab)
+    pieces, dist, used = [], [], []
+    for seeds in S['order']:
+        part = []
+        for x, y in seeds:
+            d = np.hypot(xs - x, ys - y); i = int(d.argmin()); dist.append(float(d[i]))
+            used.append(int(lab[ys[i], xs[i]])); part.append(order_skeleton(lab == used[-1]))
+        P = part[0]
+        for Q in part[1:]:
+            _, a, b = min((np.linalg.norm(P[a] - Q[b]), a, b) for a in (0, -1) for b in (0, -1))
+            P = np.vstack([P if a == -1 else P[::-1], Q if b == 0 else Q[::-1]])
+        pieces.append(m(P))
+    # every seed on ink, and no stroke given to two steps
+    assert max(dist) < 12 and len(set(used)) == len(used), (slug, max(dist), len(used) - len(set(used)))
+    near = lambda P, q: min(np.linalg.norm(P[0] - q), np.linalg.norm(P[-1] - q))
+    if near(pieces[1], pieces[0][0]) < near(pieces[1], pieces[0][-1]): pieces[0] = pieces[0][::-1]
+    for i in range(1, len(pieces)):
+        e = pieces[i-1][-1]
+        if np.linalg.norm(pieces[i][-1] - e) < np.linalg.norm(pieces[i][0] - e): pieces[i] = pieces[i][::-1]
+    for n, f in S.get('trim', {}).items():   # the end of a stroke that runs into a ruled line
+        pieces[n-1] = pieces[n-1][:int(len(pieces[n-1]) * (1 - f))]
+    if S.get('start'): pieces[0] = np.vstack([m(np.array([S['start']], float)), pieces[0]])   # the start line, where the scan is faint
+    if S.get('join'):
+        # a faint scan loses the ends of its strokes: each runs on to near the middle of the gap
+        for i in range(len(pieces) - 1):
+            a, b = pieces[i][-1].copy(), pieces[i+1][0].copy(); g = b - a; L = np.linalg.norm(g)
+            if L > 0.5:
+                k = 0.5 - 0.12 / L
+                pieces[i] = np.vstack([pieces[i], a + g * k]); pieces[i+1] = np.vstack([b - g * k, pieces[i+1]])
+    D = yaml.safe_load(open(f'src/data/elements/{slug}.md').read().split('---')[1])['dance']
+    codes = [s['edge'] for s in D['steps']] if D.get('steps') else [r['lead'] for r in D['chart']]
+    assert len(codes) == len(pieces), (slug, len(codes), len(pieces))
+    gaps = [float(np.linalg.norm(pieces[i][-1] - pieces[i+1][0])) for i in range(len(pieces) - 1)]
+    rep = float(np.linalg.norm(pieces[-1][-1] + pieces[0][0]))
+    # which way each stroke bends, against the edge its step names: a left outside and a
+    # right inside forward edge both curve to the left, and the other way about
+    wrong = []
+    for k, (P, c) in enumerate(zip(pieces, codes)):
+        import re
+        e = re.search(r'([LR])([FB])(O|I)(?![OI3])', c)
+        if not e: continue
+        a, b, z = P[0], P[len(P)//2], P[-1]
+        turn = (b[0]-a[0])*(z[1]-b[1]) - (b[1]-a[1])*(z[0]-b[0])   # +y is to the right of travel
+        left = (e[1] == 'L') == (e[3] == 'O')
+        if e[2] == 'B': left = not left
+        sag = abs(turn) / (np.linalg.norm(z - a) + 1e-9)
+        if sag > 0.12 and (turn < 0) != left: wrong.append(f'{k+1} {c}')
+    print(f'  {slug}: widest gap {max(gaps):.2f} m, the repeat starts {rep:.2f} m from the end, bends against its edge: {", ".join(wrong) or "none"}')
+    out = {'source': S['source'], 'measured': 'raster', 'circuit': 'half',
+           'steps': [{'n': str(k+1), 'label': codes[k], 'd': linepath(P), 'at': anchor(P)} for k, P in enumerate(pieces)],
+           'check': {'method': 'strokes matched to steps by eye (scans.py)', 'maxGap': f2(max(gaps)), 'repeatGap': f2(rep)}}
+    if 'fitted' in S: out['fitted'] = True
+    return out

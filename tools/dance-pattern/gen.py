@@ -252,6 +252,99 @@ def cha_cha(page, label):
     return {'source': f'U.S. Figure Skating 2026-27 Rulebook, {label}', 'measured': 'vector', 'circuit': 'half',
             'steps': steps, 'check': {'method': 'by hand (see cha_cha)', 'maxGap': f2(max(gaps)), 'beats': []}}
 
+def finnstep():
+    """The Finnstep by hand, both partners (23/12/2026). Seventy steps, most of them half a
+    beat long, on one circuit: the labels sit nearer other steps' strokes than their own, and
+    nine of the steps are danced on the spot, which no reader of tracings can place. So each
+    step is given its strokes by their number on the page, read off a picture of the page with
+    the strokes numbered. The toe steps are the diagram's own black dots, and steps 34 to 42
+    are points where the slide stops."""
+    chart = chart_of('finnstep')
+    def read(page, who, order):
+        S, _, _, _ = page_geometry(RB, page)
+        D = pymupdf.open(RB)[page-1].get_drawings()
+        fills = [d for d in D if d['type'] == 'f' and d['rect'].width > 200]
+        rink = max(fills, key=lambda d: d['rect'].width*d['rect'].height)['rect']
+        m = lambda q: np.array([((rink.y0+rink.y1)/2-q.y)*60/rink.height, (q.x-(rink.x0+rink.x1)/2)*30/rink.width])
+        dots = [m((d['rect'].tl+d['rect'].br)/2) for d in D if d['type'] == 'f' and d.get('fill') and max(d['fill']) < 0.4
+                and 2 < d['rect'].width < 7 and abs(d['rect'].width-d['rect'].height) < 0.3]
+        rows = [r for r in chart if r.get(who)]
+        assert sorted(k for k in order) == sorted(str(r['n']) for r in rows if str(r['n']) in order), 'a step number the chart does not have'
+        flip = lambda segs: [[g[3], g[2], g[1], g[0]] for g in reversed(segs)]
+        ends = lambda segs: (np.array(segs[0][0]), np.array(segs[-1][3]))
+        flat = [i for v in order.values() for i in v]
+        assert len(flat) == len(set(flat)), 'a stroke given to two steps'
+        out, cur, stop = [], ends(S[order['1'][0]])[1], None
+        a, b = ends(S[order['1'][0]]); two = S[order['2'][0]]
+        cur = a if min(np.linalg.norm(q-b) for q in ends(two)) < min(np.linalg.norm(q-a) for q in ends(two)) else b
+        for r in rows:
+            n = str(r['n'])
+            if n in order:
+                segs = []
+                for i in order[n]:
+                    g = S[i]; a, b = ends(g)
+                    g = g if np.linalg.norm(a-cur) <= np.linalg.norm(b-cur) else flip(g)
+                    segs += g; cur = ends(g)[1]
+                out.append({'n': n, 'text': r[who], 'segs': segs, 'labelDist': 0.0})
+            else:
+                on_spot = 34 <= int(re.match(r'\d+', n).group()) <= 43
+                q = cur if on_spot else min(dots, key=lambda q: np.linalg.norm(q-cur))
+                if not on_spot: dots = [d for d in dots if np.linalg.norm(d-q) > 0.1]; cur = q
+                out.append({'n': n, 'text': r[who], 'segs': [[q, q, q, q]], 'point': True, 'labelDist': 0.0})
+        gaps = [float(np.linalg.norm(np.array(out[i]['segs'][-1][3]) - np.array(out[i+1]['segs'][0][0]))) for i in range(len(out)-1)]
+        unused = sorted(set(range(len(S))) - set(flat))
+        print(f'  finnstep, {who}: widest gap {max(gaps):.2f} m at step {out[int(np.argmax(gaps))]["n"]}, strokes left over {unused}')
+        done = steps_of({'steps': out})
+        # ten steps on one spot: one number for them all, "34-43", on the first
+        for x in done:
+            k = int(re.match(r'\d+', x['n']).group())
+            if 34 <= k <= 43: x['tag'] = '34\u201343' if x['n'] == '34' else ''
+        return done, {'method': 'by hand (see finnstep)', 'maxGap': f2(max(gaps)), 'beats': []}
+    own = {str(n): [i] for n, i in zip([1,2,3,4,7,8,9,10,11], [63,64,65,66,67,68,69,1,2])}
+    lead = {**own, '12a':[3],'12b':[4],'13':[5],'14':[6],'15':[7],'16':[8],'17':[9],'18':[0],'19a':[10],'19b':[11],'20':[12],'21':[15,16,13,14],'22':[17],'23':[18],'24':[19],
+            '27':[20],'28':[21],'29':[22],'30':[23],'31':[24],'32':[25],'33a':[26],'33b':[27],'33c':[28,29],'44':[31],'45':[30],'46':[32],'47':[33],'48':[34],'49':[36],'50':[35],
+            '51a':[38],'51b':[37],'52':[39],'53':[40],'54':[41,61],'55':[42],'56':[59],'57':[44],'58':[43],'59':[45],'60':[46],'61':[47,62],'62':[48],'63a':[60],'64':[49],
+            '65':[50,52,51,53],'66':[55],'67':[54],'68':[56],'69':[57],'70':[58]}
+    foll = {**own, '10':[21],'11':[22],'12a':[23,6,5,4],'13':[24],'14':[25],'15':[7],'16':[1],'17':[2],'18':[0],'19a':[34,35,36],'20':[3],'21':[39,40,37,38],'22':[41],'23':[26],'24':[27],
+            '27':[28],'28':[29],'29':[30],'30':[31],'31':[32],'32':[33],'33a':[42,44,43],'44':[9],'45':[8],'46':[10],'47':[45],'48':[46],'49':[48],'50':[47],'51a':[60],'52':[49],'53':[50],
+            '54':[51,70],'55':[52],'56':[59],'57':[54],'58':[53],'59':[55],'60':[56],'61':[57,71],'62':[58],'63a':[61],'63b':[62],'64':[11],'65':[12,14,13,15],'66':[17],'67':[16],'68':[18],'69':[19],'70':[20]}
+    a, ca = read(411, 'lead', lead); b, cb = read(412, 'follow', foll)
+    src = 'U.S. Figure Skating 2026-27 Rulebook, page Dance-'
+    return {'source': src + "83, the lead's diagram", 'measured': 'vector', 'circuit': 'full', 'steps': a, 'check': ca,
+            'follow': {'source': src + "84, the follow's diagram", 'steps': b, 'check': cb}}
+
+RADIUS, CLEAR = 8.5, 0.5
+def past_barrier(P):
+    """How far the furthest of these points is past the barrier of a 60 x 30 m rink with
+    8.5 m corners, in metres; negative is how far inside it."""
+    x, y = np.abs(P[:, 0]), np.abs(P[:, 1]); dx, dy = x - (30 - RADIUS), y - (15 - RADIUS)
+    return float(np.where((dx > 0) & (dy > 0), np.hypot(dx, dy) - RADIUS, np.maximum(x - 30, y - 15)).max())
+
+def keep_on_ice(rec):
+    """THE CORNERS — 23/12/2026, Martyn: "step 31 is off the ice". U.S. Figure Skating's
+    diagrams draw a rink whose corners are about 4.4 m round; the ice here has corners of
+    8.5 m, so a step skated deep into a corner of theirs fell outside ours: sixteen dances,
+    the Tango Romantica by 1.3 m. The whole pattern is drawn smaller about the centre until
+    every step is CLEAR metres inside, both partners by the same amount. Every curve keeps
+    its shape, which moving only the corner steps would not do. `scaled` records the factor
+    and the caption gives it."""
+    layers = [rec['steps']] + ([rec['follow']['steps']] if 'follow' in rec else [])
+    P = np.vstack([q for L in layers for s in L for q in [sample_d(s) if s.get('d') else np.array([s['point']], float)] if len(q)])
+    if past_barrier(P) <= -0.4: return   # near enough: a tenth of a per cent is not worth a caption
+    lo, hi = 0.8, 1.0
+    for _ in range(40):
+        k = (lo + hi) / 2
+        if past_barrier(P * k) <= -CLEAR - 0.005: lo = k
+        else: hi = k
+    k = lo
+    num = lambda d: re.sub(r'-?\d+(?:\.\d+)?', lambda m: str(f2(float(m[0]) * k)), d)
+    for L in layers:
+        for s in L:
+            if s.get('d'): s['d'] = num(s['d'])
+            if s.get('point'): s['point'] = [f2(v * k) for v in s['point']]
+    if rec.get('dashed'): rec['dashed']['d'] = [num(d) for d in rec['dashed']['d']]
+    rec['scaled'] = float(f'{k:.3f}')
+
 def place_labels(layers):
     """Step numbers that do not sit on each other or on a line. For each step, in
     order, candidate spots beside it: either side, at three distances, at three
@@ -266,6 +359,7 @@ def place_labels(layers):
         allpts = np.vstack([allpts, -allpts]) if half and len(allpts) else allpts
         placed = []
         for s, P in zip(steps, polys):
+            if s.get('tag') == '': s['at'] = s['point']; continue
             if s.get('point'):
                 base = [(np.array(s['point']), None)]
             else:
@@ -393,6 +487,10 @@ DANCES = [  # slug, rulebook page index (1-based in the PDF), the page's own lab
   "the start of the lead's step 26c, which the diagram draws dashed for both its options, the spread eagle and the rocker"),
 ]
 JOIN_DASHED = {'golden-waltz': '26c'}
+DANCES += [
+ ('austrian-waltz', 401, "page Dance-73, the lead's diagram", None),
+ ('midnight-blues', 422, "page Dance-94, the lead's diagram", None),
+]
 CROSS = {'dutch-waltz': ('dutch', [300,562], [58,120], []),
          'canasta-tango': ('canasta', [228,538], [140,140], []),
          'fiesta-tango': ('fiesta', [320,578], [82,136], [1, 8])}
@@ -400,7 +498,8 @@ only = set(sys.argv[1:])
 out = {}
 FOLLOW_PAGE = {'paso-doble': 378, 'starlight-waltz': 382, 'viennese-waltz': 386, 'westminster-waltz': 390,
                'argentine-tango': 397, 'ravensburger-waltz': 427, 'silver-samba': 434, 'yankee-polka': 451,
-               'tango-romantica': 439, 'tea-time-foxtrot': 446, 'golden-waltz': 418}
+               'tango-romantica': 439, 'tea-time-foxtrot': 446, 'golden-waltz': 418,
+               'austrian-waltz': 402, 'midnight-blues': 423}
 for slug, page, label, dashed in DANCES:
     if only and slug not in only: continue
     rec = usfs(slug, page, label, dashed, FOLLOW_PAGE.get(slug)); rec['slug'] = slug
@@ -415,7 +514,14 @@ if not only or 'cha-cha' in only:
 # its strokes, its labels and its beats are all printed on that one page (baby_blues).
 if not only or 'baby-blues' in only:
     out['baby-blues'] = baby_blues()
+if not only or 'finnstep' in only:
+    out['finnstep'] = finnstep()
+# FIVE BRITISH TEST DANCES — 23/12/2026, from scanned diagrams (scans.py).
+from scans import SCANS, scanned
+for slug in SCANS:
+    if not only or slug in only: out[slug] = scanned(slug, linepath, anchor, f2)
 for rec in out.values():
+    keep_on_ice(rec)
     half = rec['circuit'] == 'half'
     place_labels([(rec['steps'], half)] + ([(rec['follow']['steps'], half)] if 'follow' in rec else []))
 os.makedirs('src/data/patterns', exist_ok=True)

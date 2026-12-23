@@ -4,11 +4,11 @@ governingBody: BIS
 discipline: iceDance
 level: 3
 order: 3
-elements: [fiesta-tango, dance-spin, dance-twizzles, dance-choreographic-elements]
+elements: [festival-cha-cha, fiesta-tango, dance-spin, dance-twizzles, dance-choreographic-elements]
 dances:
   choose: all
   list:
-    - { name: "Festival Cha Cha", sequences: 2 }
+    - { name: "Festival Cha Cha", sequences: 2, element: festival-cha-cha }
     - { name: "Fiesta Tango", sequences: 2, element: fiesta-tango }
 marks:
   - { part: "Pattern dance", each: "-2", components: "1.75" }

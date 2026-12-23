@@ -95,7 +95,7 @@ const layers = P ? [{ who: 'lead', steps: P.steps }, ...(P.follow ? [{ who: 'fol
             {st && <circle cx={st[1]} cy={st[2]} r="0.7" class="start" />}
           </g>
           <g class="nums">
-            {steps.filter(s => inside(s.n)).map(s => <text x={s.at[1]} y={-s.at[0]}>{s.n}</text>)}
+            {steps.filter(s => inside(s.n) && s.tag !== '').map(s => <text x={s.at[1]} y={-s.at[0]}>{s.tag ?? s.n}</text>)}
           </g>
         </g>); })}
     </svg>
@@ -109,8 +109,10 @@ const layers = P ? [{ who: 'lead', steps: P.steps }, ...(P.follow ? [{ who: 'fol
       {P.circuit === 'half' && ' The faint half is the same steps skated again.'}
       {P.dashed && ` The dashed line is ${P.dashed.is}.`}
       {layers.some(l => l.steps.some(s => s.point)) && ' A ring marks a hop or a toe pick, which leaves no tracing of its own.'}
+      {layers.some(l => l.steps.some(s => s.tag)) && ' Several steps danced on the spot share one ring and one number.'}
       {' '}Rinks vary, and on a smaller one the pattern shrinks to fit.
-      Measured from the diagram in {P.source}{P.follow && P.follow.source !== P.source ? `, and the follow's from ${P.follow.source.replace(/^U\.S\. Figure Skating 2026-27 Rulebook, /, '')}` : ''}.
+      Measured from the diagram in {P.source}{P.fitted ? ', which draws no barrier, so the size of the pattern on the ice is a fitted one' : ''}{P.follow && P.follow.source !== P.source ? `, and the follow's from ${P.follow.source.replace(/^U\.S\. Figure Skating 2026-27 Rulebook, /, '')}` : ''}.
+      {P.scaled && ` It is drawn ${Math.round((1 - P.scaled) * 100)}% smaller than there, because that rink has tighter corners than this one.`}
       {X && ` Skate Canada's diagram of the same dance is drawn at a different size; allowing for that, its steps sit on average ${X.meanApartAfterScaling.toFixed(1)} m from these.`}
     </figcaption>}
   </figure>

@@ -157,6 +157,8 @@ const elements = defineCollection({
          tempo it says how many beats the step list should come to, which is the check
          on a list read off a page by hand. */
       patternSeconds: z.number().positive().optional(),
+      /* Where the steps were read from, when it is not U.S. Figure Skating's rulebook. */
+      source: z.string().optional(),
       /* THE STEP CHART, for the dances whose steps carry turns, double steps or a
          different step for each partner. Each row keeps the rulebook's notation as
          written, because a three turn inside a progressive or a wide step on two feet

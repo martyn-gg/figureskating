@@ -3507,3 +3507,30 @@ dances, the sequences and the pass marks as data (`dances` and `marks` on the te
 `tools/dance-tests.mjs` holding them to the two documents. The U.S. free dance and pair tests have one page
 each: their element lists are a season's chart that could not be read here, so the pages say where it
 is and give only what the rulebook itself says. No published British pairs criteria were found.
+
+## Eight more pattern dances (23/12/2026)
+
+Every dance on the British lists now has a page except two. The Austrian Waltz, Finnstep and Midnight
+Blues are the U.S. rulebook's. The Finnstep is matched to its strokes by hand (`finnstep` in
+`tools/dance-pattern/gen.py`): seventy steps, ten of them on one spot, which the drawing shows as one
+ring numbered 34 to 43. The Novice Foxtrot, Festival Cha Cha, Golden Skaters Waltz, Riverside Rhumba
+and Festival Quickstep are traced from scans (`scans.py`). The check on those is that each stroke must
+bend the way the edge its step names bends, and all 98 do. Three of the scans draw no barrier, so
+their size on the ice is chosen, and the caption says so.
+
+- **The Canadian Cha Cha is the Cha Cha**: same fourteen steps, tempo and slalom.
+- **Riverside Rhumba, step 4** is RFI on the step list and RFO on the diagram. A coach's tutorial
+  calls it a second run, and the stroke bends as an RFI does, so it is RFI.
+- **The Austrian Waltz is 48 seconds**, where the rulebook prints 49: its step chart and its prose
+  both come to 144 beats.
+- **Not found:** the 22 Step and the Novice Waltz. No published steps for either.
+
+**The corners.** Martyn saw the Finnstep's step 31 off the ice. The U.S. rulebook draws rinks with corners
+of about 4.4 m and ours are 8.5 m, so sixteen dances ran outside a corner, by up to 1.3 m, and a
+seventeenth came within 0.2 m of the barrier. `tools/dance.mjs` had tested a square-cornered box. Those
+seventeen are now drawn 1 to 6 per cent smaller, whole, so every curve keeps its shape
+(`keep_on_ice` in `gen.py`), the caption gives the figure, and the check holds every step 0.3 m inside the
+round-cornered barrier (`--break=corner`).
+
+The 8.5 m is settled (Martyn, 23/12/2026). The IIHF rule book allows 7.0 to 8.5 m, and the ISU documents
+held here give no corner radius; 8.5 is the strictest case, so a pattern that clears it clears any of them.

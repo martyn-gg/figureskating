@@ -222,9 +222,9 @@ the choreographic spin and sequences (no one pose).
 - **Pairs and dance tests** *Done 23/12/2026:* ten BIS dance levels (National 1 to 8, Gold Bar, Gold
   Star), eight US pattern dance levels, and one page each for the US free dance and pair tests, held to
   the documents by `tools/dance-tests.mjs`. Still open: the US season charts for pairs and free dance (their
-  site refuses automated reading), BIS pairs criteria (none found published), and pages for the eleven
-  BIS dances with none: Novice Foxtrot, Festival Cha Cha, Golden Skaters Waltz, Canadian Cha Cha,
-  Riverside Rhumba, Festival Quickstep, Novice Waltz, 22 Step, Finnstep, Midnight Blues, Austrian Waltz.
+  site refuses automated reading), BIS pairs criteria (none found published), and pages for two BIS
+  dances, the 22 Step and the Novice Waltz. *Nine of the eleven done 23/12/2026* (the Canadian Cha Cha is the Cha Cha).
+  No published steps were found for these two: British Ice Skating's ice dance officials would have the sheets.
 - **Equipment** *Done 04/10/2026: `/kit/` (blade, boot, care), the rocker and the hollow drawn by `BladeRocker` and `BladeHollow`.* (04/10/2026, from reading adultsskatetoo.com's guides for gaps). The
   guide has nothing on kit. First the blade's rocker, drawn from the geometry the rig
   already stands on (`blade.mjs`): the curve along the blade, the sweet spot, where a

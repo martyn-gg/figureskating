@@ -41,6 +41,7 @@
                       and the diagram's label for it)
      --break=beat     one beat added to the first step of every dance ... the dances, and the
                       patterns whose diagrams print beats
+     --break=corner   the Finnstep drawn 4 per cent larger ............. its corner steps
      --break=pattern  the first pattern's step labels moved along by one . every edge that differs
 
        node tools/dance.mjs
@@ -77,6 +78,14 @@ const pathPoints = d => {
 };
 /* "XB-LFI", "RFI-Pr", "RFOI" → "LFI", "RFI", "RFOI": foot, direction, edge or edges. */
 const bareEdge = c => (/[LR][FB](?:OI|IO|O|I)/.exec(c || '') || [''])[0];
+/* THE BARRIER HAS ROUND CORNERS — 23/12/2026, Martyn saw a step off the ice. This tested a
+   square-cornered box, with 0.3 m to spare outside it, and sixteen dances were past the
+   corner while it passed them. Metres past the barrier drawn by DancePattern.astro (corners
+   of 8.5 m); every step has to be at least 0.3 m inside. */
+const pastBarrier = ([x, y]) => {
+  const R = 8.5, dx = Math.abs(x) - (30 - R), dy = Math.abs(y) - (15 - R);
+  return dx > 0 && dy > 0 ? Math.hypot(dx, dy) - R : Math.max(Math.abs(x) - 30, Math.abs(y) - 15);
+};
 const BREAK = (/--break=(\w+)/.exec(process.argv.join(' ')) || [])[1];
 const PER_BAR = { '3/4': 3, '4/4': 4, '2/4': 2, '6/8': 6 };
 
@@ -161,6 +170,7 @@ for (const f of readdirSync(DIR).filter(f => f.endsWith('.md')).sort()) {
     const Sd = D.chart ? S.filter(r => r[who]) : S;
     const tag = who === 'lead' ? '' : ` (${who})`;
     let st = steps.map(x => ({ ...x }));
+    if (BREAK === 'corner' && id === 'finnstep') st = st.map(x => ({ ...x, d: x.d && x.d.replace(/-?\d+(\.\d+)?/g, v => v / 0.96) }));
     if (BREAK === 'pattern' && firstPattern) st = st.map((x, i) => ({ ...x, label: st[(i + 1) % st.length].label }));
     firstPattern = false;
     if (st.length !== Sd.length) fail(`${id}${tag}: the pattern has ${st.length} steps and the step list ${Sd.length}`);
@@ -170,7 +180,7 @@ for (const f of readdirSync(DIR).filter(f => f.endsWith('.md')).sort()) {
     const pts = st.map(x => x.point ? [x.point] : pathPoints(x.d));
     st.forEach((x, i) => {
       const row = Sd[i];
-      if (x.point && row && !/hop|pick/i.test(row[who] || row.lead || '') && !['0', 'and'].includes(String(row.beats)))
+      if (x.point && row && !/hop|pick|stationary/i.test(row[who] || row.lead || '') && !['0', 'and'].includes(String(row.beats)))
         fail(`${id}${tag}: step ${x.n} is drawn as a point, and ${row[who] || row.lead} is not a hop or a toe pick`);
     });
     for (let i = 0; i + 1 < pts.length; i++) {
@@ -178,7 +188,7 @@ for (const f of readdirSync(DIR).filter(f => f.endsWith('.md')).sort()) {
       if (g > 2.5) fail(`${id}${tag}: steps ${st[i].n} and ${st[i + 1].n} are ${g.toFixed(1)} m apart on the drawing`);
     }
     for (const [i, q] of pts.entries())
-      if (q.some(([x, y]) => Math.abs(x) > 30.3 || Math.abs(y) > 15.3)) fail(`${id}${tag}: step ${st[i].n} leaves the ice`);
+      if (q.some(p => pastBarrier(p) > -0.3)) fail(`${id}${tag}: step ${st[i].n} is ${Math.max(...q.map(pastBarrier)) > 0 ? 'off the ice' : 'against the barrier'} (${Math.max(...q.map(pastBarrier)).toFixed(2)} m)`);
     st.forEach((x, i) => {
       const row = Sd[i]; if (!row) return;
       /* A chart cell can hold two steps on one count ("LFO XF-RFI"), and the diagram

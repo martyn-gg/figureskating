@@ -25,3 +25,7 @@ sources/**
 # used to make it. Uploaded by hand to Instagram and Facebook; not part of the site,
 # and not something a fork should inherit.
 social/
+
+# diagrams the measuring script takes out of governing bodies' PDFs: read, never redistributed
+tools/dance-pattern/sc-*.png
+tools/dance-pattern/__pycache__/

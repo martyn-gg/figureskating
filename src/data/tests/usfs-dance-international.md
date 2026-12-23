@@ -4,15 +4,15 @@ governingBody: USFS
 discipline: patternDance
 level: International
 order: 8
-elements: [cha-cha-congelado, golden-waltz, ravensburger-waltz, rhumba, silver-samba, tango-romantica, tea-time-foxtrot, yankee-polka]
+elements: [austrian-waltz, cha-cha-congelado, finnstep, golden-waltz, midnight-blues, ravensburger-waltz, rhumba, silver-samba, tango-romantica, tea-time-foxtrot, yankee-polka]
 dances:
   choose: all
   list:
-    - { name: "Austrian Waltz", sequences: 2 }
+    - { name: "Austrian Waltz", sequences: 2, element: austrian-waltz }
     - { name: "Cha Cha Congelado", sequences: 2, element: cha-cha-congelado }
-    - { name: "Finnstep", sequences: 2 }
+    - { name: "Finnstep", sequences: 2, element: finnstep }
     - { name: "Golden Waltz", sequences: 2, element: golden-waltz }
-    - { name: "Midnight Blues", sequences: 2 }
+    - { name: "Midnight Blues", sequences: 2, element: midnight-blues }
     - { name: "Ravensburger Waltz", sequences: 2, element: ravensburger-waltz }
     - { name: "Rhumba", sequences: 3, element: rhumba }
     - { name: "Silver Samba", sequences: 2, element: silver-samba }

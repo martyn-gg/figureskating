@@ -2,6 +2,7 @@
 name: Cha Cha
 kind: dance
 summary: "A pre-bronze set pattern dance in Cha Cha rhythm, skated side by side on identical steps, built around quick chassés and a two-foot slalom."
+aliases: ["Canadian Cha Cha"]
 sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
 dance:
   rhythm: Cha Cha
@@ -38,4 +39,4 @@ The Cha Cha is skated in open or Kilian position, with both partners on the same
 
 The rulebook singles out the two-foot slalom at Step 7: both blades stay on the ice with knees bent, rising and falling at each change of curve while the hips twist under quiet shoulders, until the push onto the RFO at Step 8. A half-beat chassé leads into the closing lobe, where Step 12 may be an open stroke or an optional cross in front, and the free leg on the two swing rolls is the skater's choice.
 
-The Cha Cha is not on the British Ice Skating national pattern dance list. US Figure Skating tests it at Pre-bronze.
+British Ice Skating lists it at National 4 as the Canadian Cha Cha, one of five dances to choose from. US Figure Skating tests it at Pre-bronze.

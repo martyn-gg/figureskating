@@ -82,12 +82,13 @@ export const LEARN = {
   /* In British Ice Skating's pattern dance order, National 1 to Gold Star, then the
      U.S. Figure Skating dances British Ice Skating does not test. */
   dance: [
-    'rhythm-blues', 'dutch-waltz', 'canasta-tango', 'baby-blues', 'fiesta-tango', 'hickory-hoedown',
+    'novice-foxtrot', 'rhythm-blues', 'dutch-waltz', 'canasta-tango', 'baby-blues', 'festival-cha-cha', 'fiesta-tango',
+    'golden-skaters-waltz', 'cha-cha', 'riverside-rhumba', 'hickory-hoedown', 'festival-quickstep',
     'willow-waltz', 'swing-dance', 'foxtrot', 'fourteenstep', 'rocker-foxtrot',
     'european-waltz', 'blues', 'silver-samba', 'american-waltz', 'tango', 'kilian',
     'quickstep', 'argentine-tango', 'starlight-waltz', 'paso-doble', 'rhumba',
-    'cha-cha-congelado', 'ravensburger-waltz', 'golden-waltz', 'cha-cha', 'ten-fox', 'tea-time-foxtrot',
-    'yankee-polka', 'tango-romantica', 'viennese-waltz', 'westminster-waltz'
+    'cha-cha-congelado', 'westminster-waltz', 'viennese-waltz', 'yankee-polka', 'tango-romantica', 'tea-time-foxtrot',
+    'ravensburger-waltz', 'finnstep', 'midnight-blues', 'golden-waltz', 'austrian-waltz', 'ten-fox'
   ],
 };
 const handRank = e => {
