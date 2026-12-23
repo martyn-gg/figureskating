@@ -6,7 +6,7 @@ import { MOVES, PAIRS, CARRIED, placedAt, pairAt } from './moves.js';
 import {
   D2R, anterior, lateral, THIGH, SHIN, UPPER, FORE,
   ankleOf, twoBone, kneeFace, shoulderJoint, elbowFace, bootDir, buildPath, poseAt, profilePoseAt,
-  contactAlongOf, PICK_ALONG, bladeZone, onIceOf, edgeOf, BLADE_FRONT, BLADE_BACK, reframe,
+  contactAlongOf, PICK_ALONG, bladeZone, onIceOf, edgeOf, BLADE_FRONT, BLADE_BACK, reframe, inBody, outOf, alongOf,
   groundedBy,
 } from './rig-math.js';
 
@@ -650,6 +650,10 @@ function viewTop(svg, move, path, frames, SHOW, OPTS = {}){
     const rel=(q)=>({x:hip.x+T.x*q.t*BS+Nv.x*q.n*BS, y:hip.y+T.y*q.t*BS+Nv.y*q.n*BS});
 
     const bar=(pos,yawDeg,halfCm,colour)=>{
+      if (pose.turn) { const R = alongOf(pose, lateral(yawDeg)), h = halfCm * BS;
+        const vx = (T.x*R[0] + Nv.x*R[1]) * h, vy = (T.y*R[0] + Nv.y*R[1]) * h;
+        body.appendChild(el('line',{x1:pos.x-vx,y1:pos.y-vy,x2:pos.x+vx,y2:pos.y+vy,stroke:colour,'stroke-width':4/s,'stroke-linecap':'round'}));
+        body.appendChild(el('circle',{cx:pos.x,cy:pos.y,r:2.6/s,fill:colour})); return; }
       const a=p.th - yawDeg*D2R;            // + yaw = anticlockwise on ice = −θ on screen
       const dx=Math.cos(a+Math.PI/2)*halfCm*BS, dy=Math.sin(a+Math.PI/2)*halfCm*BS;
       body.appendChild(el('line',{x1:pos.x-dx,y1:pos.y-dy,x2:pos.x+dx,y2:pos.y+dy,
@@ -675,9 +679,9 @@ function viewTop(svg, move, path, frames, SHOW, OPTS = {}){
          boolean: three values, and the glyph reads them apart. */
       const contact = onIceOf(pose, which), down = contact != null;
       if(!SHOW.free && !down) return;
-      const q=pose[which], pos=pinDrawn[idx]?.[which] ?? rel(q);
-      const kn0 = twoBone({t:0,n:0,z:pose.hipZ}, q, THIGH, SHIN, kneeFace(pose, which));
-      const bd0 = bootDir(pose, which, kn0, q);
+      const q=pose[which], pos=pinDrawn[idx]?.[which] ?? rel(q), B = inBody(pose);
+      const kn0 = twoBone({t:0,n:0,z:pose.hipZ}, B[which], THIGH, SHIN, kneeFace(B, which));
+      const bd0 = alongOf(pose, bootDir(B, which, kn0, B[which]));
       /* data-boot, data-foot and data-heading, on the same argument that put them
          on the profile glyphs: role, side and orientation are facts the renderer
          knows and the markup was throwing away. Nothing could read this glyph, so
@@ -712,7 +716,10 @@ function viewTop(svg, move, path, frames, SHOW, OPTS = {}){
         fill, stroke: LIMB, 'stroke-width': lw / s, 'stroke-linejoin': 'round', 'data-body': '', ...attrs }));
       const caps = (a, b, da, db, fill, lw, attrs) => shape([...ring(rel(a), W(da) / 2), ...ring(rel(b), W(db) / 2)], fill, lw, attrs);
       /* an ellipse across the body, w wide and d deep, turned to the yaw at its level */
-      const oval = (c, yaw, w, d) => { const a = p.th - yaw * D2R, F = {x: Math.cos(a), y: Math.sin(a)}, L = {x: -F.y, y: F.x}, o = rel(c);
+      const oval = (c, yaw, w, d) => { if (pose.turn) { const R = alongOf(pose, lateral(yaw)), A = alongOf(pose, anterior(yaw));
+          return Array.from({length: 20}, (_, i) => { const u = i / 20 * 2 * Math.PI, x = Math.cos(u) * w / 2, y = Math.sin(u) * d / 2;
+            return rel({ t: c.t + R[0]*x + A[0]*y, n: c.n + R[1]*x + A[1]*y }); }); }
+        const a = p.th - yaw * D2R, F = {x: Math.cos(a), y: Math.sin(a)}, L = {x: -F.y, y: F.x}, o = rel(c);
         return Array.from({length: 20}, (_, i) => { const u = i / 20 * 2 * Math.PI;
           return { x: o.x + L.x * Math.cos(u) * W(w) / 2 + F.x * Math.sin(u) * W(d) / 2,
                    y: o.y + L.y * Math.cos(u) * W(w) / 2 + F.y * Math.sin(u) * W(d) / 2 }; }); };
@@ -720,23 +727,23 @@ function viewTop(svg, move, path, frames, SHOW, OPTS = {}){
       /* legs: the same two-pass solve the profile views make, ending at the ankle */
       for (const which of ['L', 'R']) {
         const contact = onIceOf(pose, which); if (!SHOW.free && contact == null) continue;
-        const q = pose[which];
-        const kn0 = twoBone(hipC, q, THIGH, SHIN, kneeFace(pose, which));
-        const bd = bootDir(pose, which, kn0, q);
-        const ank = ankleOf(pose, which, bd, [kn0.t - q.t, kn0.n - q.n, kn0.z - q.z]);
-        const kn = twoBone(hipC, ank, THIGH, SHIN, kneeFace(pose, which));
-        const Rl = lateral(pose.hipYaw), side = which === 'L' ? -1 : 1;
-        const hj = {t: Rl[0] * 9 * side, n: Rl[1] * 9 * side, z: pose.hipZ};
+        const B = inBody(pose), q = B[which];
+        const kn0 = twoBone(hipC, q, THIGH, SHIN, kneeFace(B, which));
+        const bd = bootDir(B, which, kn0, q);
+        const ankB = ankleOf(B, which, bd, [kn0.t - q.t, kn0.n - q.n, kn0.z - q.z]);
+        const kn = outOf(pose, twoBone(hipC, ankB, THIGH, SHIN, kneeFace(B, which))), ank = outOf(pose, ankB);
+        const Rl = alongOf(pose, lateral(B.hipYaw)), side = which === 'L' ? -1 : 1;
+        const hj = {t: Rl[0] * 9 * side, n: Rl[1] * 9 * side, z: pose.hipZ + Rl[2] * 9 * side};
         const lw = contact != null ? 2.3 : 1.4;
         items.push({ z: (hj.z + kn.z) / 2, paint: () => caps(hj, kn, 15, 10.5, 'var(--body)', lw, {'data-leg': 'thigh', 'data-foot': which}) });
         items.push({ z: (kn.z + ank.z) / 2, paint: () => caps(kn, ank, 10.5, 6.5, 'var(--body)', lw, {'data-leg': 'shin', 'data-foot': which}) });
       }
       /* the torso, from the hips' cross-section to the shoulders' */
       items.push({ z: (pose.hipZ + pose.sh.z) / 2, paint: () =>
-        shape([...oval(hipC, pose.hipYaw, 30, 20), ...oval(pose.sh, pose.shYaw, 36, 21)], 'var(--body)', 1.6, {'data-torso': ''}) });
+        shape([...oval(hipC, inBody(pose).hipYaw, 30, 20), ...oval(pose.sh, inBody(pose).shYaw, 36, 21)], 'var(--body)', 1.6, {'data-torso': ''}) });
       if (SHOW.arm) for (const [side, which] of [[-1, 'L'], [1, 'R']]) {
         const j = shoulderJoint(pose, side), hand = pose[which + 'H'];
-        const eb = twoBone(j, hand, UPPER, FORE, elbowFace(pose, side));
+        const eb = elbowAt(pose, side, which);
         items.push({ z: (j.z + eb.z) / 2, paint: () => caps(j, eb, 9, 7, 'var(--body)', 1.4, {'data-arm': 'upper'}) });
         items.push({ z: (eb.z + hand.z) / 2, paint: () => caps(eb, hand, 7, 5.5, 'var(--body)', 1.4, {'data-arm': 'fore'}) });
       }
@@ -746,7 +753,9 @@ function viewTop(svg, move, path, frames, SHOW, OPTS = {}){
       const up = unit([pose.sh.t - Q.t, pose.sh.n - Q.n, pose.sh.z - Q.z]);
       const headC = {t: pose.sh.t + up[0]*22, n: pose.sh.n + up[1]*22, z: pose.sh.z + up[2]*22};
       items.push({ z: headC.z, paint: () => {
-        const c = rel(headC), r = W(21) / 2, a = p.th - pose.shYaw * D2R;
+        const c = rel(headC), r = W(21) / 2;
+        /* Tipped over, the face may look up or down; from above it is the way it leans that shows. */
+        const Fv = pose.turn && alongOf(pose, anterior(inBody(pose).shYaw)), a = Fv ? p.th + Math.atan2(Fv[1], Fv[0]) : p.th - pose.shYaw * D2R;
         const Lx = -Math.sin(a), Ly = Math.cos(a), f = v => v.toFixed(2);
         body.appendChild(el('circle', {cx: c.x, cy: c.y, r, fill: 'var(--body-shade)', 'data-head': ''}));
         /* the front half pale: from one side, round through the face, to the other */
@@ -760,15 +769,15 @@ function viewTop(svg, move, path, frames, SHOW, OPTS = {}){
     }
     /* The hip and shoulder bars sit on the body at their own heights, so the head is drawn
        over the shoulder line as it is seen from above. */
-    if (BODY && SHOW.hip) items.push({ z: pose.hipZ + 0.5, paint: () => bar(hip, pose.hipYaw, 17, 'var(--hip)') });
-    if (BODY && SHOW.sh) items.push({ z: pose.sh.z + 0.5, paint: () => bar(rel(pose.sh), pose.shYaw, 21, 'var(--shoulder)') });
+    if (BODY && SHOW.hip) items.push({ z: pose.hipZ + 0.5, paint: () => bar(hip, inBody(pose).hipYaw, 17, 'var(--hip)') });
+    if (BODY && SHOW.sh) items.push({ z: pose.sh.z + 0.5, paint: () => bar(rel(pose.sh), inBody(pose).shYaw, 21, 'var(--shoulder)') });
     for (const it of items.sort((a, b) => a.z - b.z)) it.paint();
     /* Arms belong here more than anywhere: seen from above, "out to the sides"
        is unambiguous, where a side view foreshortens them to nothing. */
     if(SHOW.arm && !BODY){
       for(const [side, which] of [[-1,'L'],[1,'R']]){
         const j = shoulderJoint(pose, side), hand = pose[which+'H'];
-        const eb = twoBone(j, hand, UPPER, FORE, elbowFace(pose, side));
+        const eb = elbowAt(pose, side, which);
         const a = rel(j), b = rel(eb), c = rel(hand);
         body.appendChild(el('path',{d:`M ${a.x} ${a.y} L ${b.x} ${b.y} L ${c.x} ${c.y}`,
           fill:'none',stroke:LIMB,'stroke-width':ARM_W/s,
@@ -778,10 +787,20 @@ function viewTop(svg, move, path, frames, SHOW, OPTS = {}){
         body.appendChild(el('circle',{cx:c.x,cy:c.y,r:2.8/s,fill:LIMB}));
       }
     }
-    if(SHOW.hip && !BODY) bar(hip, pose.hipYaw, 17, 'var(--hip)');
-    if(SHOW.sh && !BODY)  bar(rel(pose.sh), pose.shYaw, 21, 'var(--shoulder)');
+    if(SHOW.hip && !BODY) bar(hip, inBody(pose).hipYaw, 17, 'var(--hip)');
+    if(SHOW.sh && !BODY)  bar(rel(pose.sh), inBody(pose).shYaw, 21, 'var(--shoulder)');
   };
 }
+
+/* The outline round a set of points, for a cross-section seen at any angle. */
+const hullOf = pts => { const P = pts.slice().sort((a, b) => a.x - b.x || a.y - b.y);
+  const cr = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x), lo = [], up = [];
+  for (const q of P) { while (lo.length > 1 && cr(lo[lo.length-2], lo[lo.length-1], q) <= 0) lo.pop(); lo.push(q); }
+  for (const q of P.slice().reverse()) { while (up.length > 1 && cr(up[up.length-2], up[up.length-1], q) <= 0) up.pop(); up.push(q); }
+  return lo.slice(0, -1).concat(up.slice(0, -1)); };
+/* An elbow, solved standing up and turned with the body (rig-math.js, *a body tipped*). */
+const elbowAt = (pose, side, which) => { const B = inBody(pose);
+  return outOf(pose, twoBone(shoulderJoint(B, side), B[which + 'H'], UPPER, FORE, elbowFace(B, side))); };
 
 /* ═══ views: side and rear (orthographic, cm) ════════════════ */
 let profileCount = 0;
@@ -877,8 +896,8 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
        its sides. The legs' own geometry is still solved from the hip centre, as the rig
        always has; 9 cm is far less than a thigh, so the knee does not move visibly. */
     const HIP_HALF = 9;
-    const hipJoint = side => { const R = lateral(pose.hipYaw);
-      return {t: R[0]*HIP_HALF*side, n: R[1]*HIP_HALF*side, z: pose.hipZ}; };
+    const hipJoint = side => { const R = alongOf(pose, lateral(inBody(pose).hipYaw));
+      return {t: R[0]*HIP_HALF*side, n: R[1]*HIP_HALF*side, z: pose.hipZ + R[2]*HIP_HALF*side}; };
     const fillOf = nearer => nearer ? 'var(--body)' : 'var(--body-shade)';
 
     /* ═══ ONE sorted list, one granularity ═════════════════════
@@ -970,12 +989,12 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
       const onIce = contact != null, skating = contact === 'blade';
       const edge = edgeOf(pose, which);
       if(!SHOW.free && !onIce) continue;
-      const q=pose[which];
+      const q=pose[which], B = inBody(pose), qB = B[which];
       // two passes: the boot direction needs a shin, the shin needs an ankle
-      const kn0 = twoBone({t:0,n:0,z:pose.hipZ}, q, THIGH, SHIN, kneeFace(pose, which));
-      const bd  = bootDir(pose, which, kn0, q);
-      const ank = ankleOf(pose, which, bd, [kn0.t - q.t, kn0.n - q.n, kn0.z - q.z]);
-      const kn  = twoBone({t:0,n:0,z:pose.hipZ}, ank, THIGH, SHIN, kneeFace(pose, which));
+      const kn0 = twoBone({t:0,n:0,z:pose.hipZ}, qB, THIGH, SHIN, kneeFace(B, which));
+      const bdB = bootDir(B, which, kn0, qB), bd = alongOf(pose, bdB);
+      const ankB = ankleOf(B, which, bdB, [kn0.t - qB.t, kn0.n - qB.n, kn0.z - qB.z]), ank = outOf(pose, ankB);
+      const kn  = outOf(pose, twoBone({t:0,n:0,z:pose.hipZ}, ankB, THIGH, SHIN, kneeFace(B, which)));
       const pt  = {x:ax(ank), y:H(ank.z)};                 // the leg ends at the ankle
       const kp  = {x:ax(kn), y:H(kn.z)};
       const bootPt = {x:ax(q), y:H(q.z)};                  // the boot sits on the blade
@@ -1235,7 +1254,15 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
       const ring = lv => { const pts = lv.map(at); const f = v => v.toFixed(2);
         return `M ${pts.map(p => `${f(p.l.x)} ${f(p.l.y)}`).join(' L ')} L ` +
           `${pts.slice().reverse().map(p => `${f(p.r.x)} ${f(p.r.y)}`).join(' L ')} Z`; };
-      const torsoPart = (lv, which) => () => g.appendChild(el('path',{d:ring(lv), fill:'var(--body)',
+      /* TIPPED OVER, a cross-section is a disc at any angle to the camera, so the outline is
+         the hull of the discs as seen, which is right even looking up the length of the body. */
+      const discs = lv => { const f2 = v => v.toFixed(2), pts = [];
+        for (const [f, w, d] of lv) { const c = curve(f), yaw = inBody(pose).hipYaw + (inBody(pose).shYaw - inBody(pose).hipYaw) * Math.max(0, f);
+          const R = alongOf(pose, lateral(yaw)), A = alongOf(pose, anterior(yaw));
+          for (let i = 0; i < 20; i++) { const u = i / 10 * Math.PI, x = Math.cos(u) * w / 2, y = Math.sin(u) * d / 2;
+            pts.push(P2({ t: c.t + R[0]*x + A[0]*y, n: c.n + R[1]*x + A[1]*y, z: c.z + R[2]*x + A[2]*y })); } }
+        return `M ${hullOf(pts).map(q => `${f2(q.x)} ${f2(q.y)}`).join(' L ')} Z`; };
+      const torsoPart = (lv, which) => () => g.appendChild(el('path',{d:pose.turn ? discs(lv) : ring(lv), fill:'var(--body)',
         stroke:LIMB, 'stroke-width':1.6, 'stroke-linejoin':'round', 'data-torso':which, 'data-body':'',
         'data-depth':curDepth.toFixed(2)}));
       items.push({part:'torso', depth:(hipD + waistD)/2, paint: torsoPart(LOWER, 'lower')});
@@ -1250,7 +1277,11 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
       items.push({part:'head', depth: shD + 0.01, paint: () => {
         capsule(shPt, P2(neckTop), rad(10), rad(8.5), 'var(--body)', 1.4, {'data-neck':''});
         const hc = P2(headC), r = rad(21);
-        const A = anterior(pose.shYaw), fx = A[sx];
+        const A = alongOf(pose, anterior(inBody(pose).shYaw));
+        /* Tipped over, the face also looks up or down: the ball is drawn facing right and
+           turned in the picture to where the face points. */
+        const inView = Math.hypot(A[sx], A[2]), fx = pose.turn ? 1 : A[sx];
+        const lean = pose.turn && inView > 1e-6 ? Math.atan2(-A[2], A[sx]) * 180 / Math.PI : 0;
         const toward = mode === 'side' ? A[1] : -A[0];        // + = face toward the viewer
         /* The head as a ball whose front half is pale and back half shaded. The line
            between them is a great circle, which the view sees as an ellipse as tall as
@@ -1262,7 +1293,8 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
         const sweepFace = s > 0 ? 1 : 0;
         const sweepBack = (toward >= 0) === (s > 0) ? 1 : 0;
         g.appendChild(el('path', {d:`M ${top} A ${f(r)} ${f(r)} 0 0 ${sweepFace} ${bot} ` +
-          `A ${f(rx)} ${f(r)} 0 0 ${sweepBack} ${top} Z`, fill:'var(--body)', 'data-face':''}));
+          `A ${f(rx)} ${f(r)} 0 0 ${sweepBack} ${top} Z`, fill:'var(--body)', 'data-face':'',
+          ...(lean ? { transform: `rotate(${f(lean)} ${f(hc.x)} ${f(hc.y)})` } : {})}));
         g.appendChild(el('circle', {cx:hc.x, cy:hc.y, r, fill:'none', stroke:LIMB, 'stroke-width':1.6}));
       }});
     } else {
@@ -1284,7 +1316,7 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
     if(SHOW.arm){
       for(const [side, which] of [[-1,'L'],[1,'R']]){
         const j = shoulderJoint(pose, side), hand = pose[which+'H'];
-        const eb = twoBone(j, hand, UPPER, FORE, elbowFace(pose, side));
+        const eb = elbowAt(pose, side, which);
         const jp={x:ax(j),y:H(j.z)}, ep={x:ax(eb),y:H(eb.z)}, hp={x:ax(hand),y:H(hand.z)};
         /* A hand on the ice is a contact (rig-math.js, *a body on the ice*), ringed where it
            touches like a blade or a knee. */
@@ -1365,8 +1397,8 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
     for (let k = firstItem; k < items.length; k++) {
       items[k].depth += off.depth; items[k].paint = moved(items[k].paint); }
     bars.push(moved(() => {
-      if(SHOW.hip) bar(hipPt, pose.hipYaw, 17, 'var(--hip)');
-      if(SHOW.sh)  bar(shPt,  pose.shYaw,  21, 'var(--shoulder)');
+      if(SHOW.hip) bar(hipPt, inBody(pose).hipYaw, 17, 'var(--hip)', pose);
+      if(SHOW.sh)  bar(shPt,  inBody(pose).shYaw,  21, 'var(--shoulder)', pose);
     }));
     };
     if (frame.pair) for (const sk of frame.pair) drawSkater(sk.pose, sk.off);
@@ -1380,7 +1412,10 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
 
     // hip and shoulder bars foreshorten as they rotate — that IS the rotation cue
     const barF = (yaw) => mode==='side' ? Math.sin(yaw*D2R) : Math.cos(yaw*D2R);
-    const bar=(pt,yaw,halfCm,col)=>{
+    const bar=(pt,yaw,halfCm,col,pose)=>{
+      if (pose?.turn) { const R = alongOf(pose, lateral(yaw)), x = (mode==='side' ? R[0] : R[1])*halfCm*S, y = -R[2]*halfCm*S;
+        g.appendChild(el('line',{x1:pt.x-x,y1:pt.y-y,x2:pt.x+x,y2:pt.y+y,stroke:col,'stroke-width':SHOW.body ? 3 : 4.5,'stroke-linecap':'round'}));
+        g.appendChild(el('circle',{cx:pt.x,cy:pt.y,r:SHOW.body ? 2.4 : 3,fill:col})); return; }
       const half = Math.abs(barF(yaw))*halfCm*S;
       g.appendChild(el('line',{x1:pt.x-half,y1:pt.y,x2:pt.x+half,y2:pt.y,
         stroke:col,'stroke-width':SHOW.body ? 3 : 4.5,'stroke-linecap':'round'}));

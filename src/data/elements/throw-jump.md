@@ -1,7 +1,7 @@
 ---
 name: Throw jump
 kind: pair
-pair: throwJump
+pair: throwJump, throwLoop
 summary: "The lead launches the follow into a jump, and the follow lands it alone on a back outside edge."
 aliases: ["throw", "throw Salchow", "throw loop"]
 sourceUrl: https://www.isu.org/en/figure-skating-rules/figure-skating-rule/handbooks-single-and-pair-skating

@@ -3468,11 +3468,34 @@ dance lift, one foot turns, choreographic elements, pattern dance element. Not c
 - tools/hold.mjs gained four claims for them: the arms reach, something holds the follow up, a
   blade called down is down, the follow does not jump. It found the dance lift's hand 74 cm from
   its shoulder on its first run.
-- **What is simplified.** One example of each. The twist's body leans 52 degrees at most, where
-  good ones are close to flat, because the rig turns a body about the vertical. The flights are
-  slower than life, as the jumps' are.
+- **What is simplified.** The flights are slower than life, as the jumps' are.
 - One foot turns and three choreographic movements are two copies of a drawn move side by side
   (`apart`). The pattern dance element draws its sections on the rink (`patternSections`).
 - The wording of every drawn page was read against its new drawing; nine were corrected.
 - tools/share.mjs hashes the frame the card shows. It hashed only the page, which names a move and
   does not draw it, so two days of redraws had left every card unchanged. 404 were redrawn, 15 are new.
+
+## A body that can lie down (23/12/2026)
+
+Martyn: update the rig and improve the throws and lifts. A yaw turns a body about the vertical,
+so nobody could lie on their side or spin about their own length, and the twist stopped at 52
+degrees off upright where the photographs show it nearly flat.
+
+- **`turn` and `upright`** (rig-math.js, *a body tipped off upright as a whole*). A carried pose is
+  authored standing, then turned as one rigid thing about its hip. Knees, elbows and boots are
+  solved on the upright pose and turned with it, so "hanging down" keeps its meaning. A key says
+  `tip: [degrees, way]`. A pose without one goes through unchanged: frame-hash gave the same hash
+  for all 469 moves before and after.
+- The torso of a tipped body is the hull of its cross-sections as the camera sees them, and the
+  face is turned in the picture to where it looks.
+- **Found on the way:** `reframe` turned the shoulders and hands and left the spine behind, so any
+  leaning skater in a pair scene, and in the snowplough stop, was drawn with a bent back. Fixed.
+- **Five pair lifts, one from each group**, over one lead's footwork, since the hold is what names
+  the group. Videos: Xs_Q8pVBDwA (armpit), fyByfGu8zJY (platter), HgcN6bGix2M (press),
+  MHApnAAv9hM and 9ph1rkZKV-Q (lasso). No video was found of a waist lift skated on its own; it
+  is drawn from the handbook's words, a waist hold with the follow upright and the head up.
+- **The twist** spins about its own length at up to 78 degrees off upright. **The throws** land
+  deeper, the lead holds to the last and finishes on one foot with the arms wide (HzxUewGt0n0,
+  3NwbCR2_rbs); the loop is drawn beside the Salchow.
+- **The dance lifts:** the straight line lift lies on the back with the face up, and a rotational
+  lift is added (Ve7VUs0SQdk), the follow across the chest through three turns.

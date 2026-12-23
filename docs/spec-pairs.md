@@ -76,8 +76,8 @@ alone, as now. This is an accounted exception: it applies only where `hold.mjs` 
 Parked until 23/12/2026, when Martyn asked for the gaps in the drawings to be filled. The lift,
 the twist, the throw and the dance lift are drawn; docs/model.md, *One partner held or thrown*,
 says how. The follow's poses are in `CARRIED` and placed off the lead; `tools/hold.mjs` asks what
-holds the follow up. One lift of the five groups is drawn (group 4, the press), one twist, one
-throw and one type of dance lift.
+holds the follow up. Drawn: a lift from each of the five groups, a double twist, a throw Salchow
+and a throw loop, and a straight line and a rotational dance lift.
 
 ## Order of work
 

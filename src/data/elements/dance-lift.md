@@ -1,7 +1,7 @@
 ---
 name: Dance lift
 kind: icedance
-pair: danceLift
+pair: danceLift, rotationalLift
 summary: "One partner lifts the other for a few seconds while gliding: a short lift of one type, or a combination lift of two, judged on the lifted partner's poses and the lifting partner's control."
 aliases: ["ice dance lift", "short lift", "combination lift", "rotational lift", "curve lift"]
 sourceUrl: https://www.isu.org/isu-communications/

@@ -15,7 +15,8 @@
    touching, which is most of what distinguishes one edge from another. A foot that
    really is on the picks says so with PICK() below, not with a pitch nobody flagged. */
 
-import { anterior, lateral, ANKLE_POINT, buildPath, pinRuns, pinnedAt, reframe, HIP_OUT, KNEE_TWIST_OUT, poseAt, shoulderJoint, UPPER, FORE, trackRuns, trackedAt, onIceOf } from './rig-math.js';
+import { anterior, lateral, ANKLE_POINT, buildPath, pinRuns, pinnedAt, reframe, HIP_OUT, KNEE_TWIST_OUT, poseAt, shoulderJoint, UPPER, FORE, trackRuns, trackedAt, onIceOf,
+  inBody, outOf, intoBody, tipTowards, tipped } from './rig-math.js';
 import { lobeSense, CLUSTERS, exitState } from './skating.js';
 
 /* `point` is how hard the free foot is pointed, in degrees from the right angle
@@ -7208,16 +7209,20 @@ function placePair(lead, follow, leadHand, followHand, apart, at = 0.5) {
 
    THE HOLDS ARE SOLVED ON EVERY FRAME, not at the keys, since the two bodies turn between
    them. A hold is two hands in one place, at the midpoint of the two shoulders, or one hand
-   on the partner's body: `on: {u, side, up}` is `u` of the way from hip to shoulders, `side`
-   cm to the skater's right and `up` cm up. It runs `from` to `to` and eases in and out over
-   EASE either side, where the hand is on its way from the pose's own place. */
+   on the partner's body: `on: {u, side, fwd, up}` is `u` of the way from hip to shoulders,
+   `side` cm to the skater's right, `fwd` cm out from the front and `up` cm up the body. It runs `from` to `to` and eases in and out over
+   EASE either side, where the hand is on its way from the pose's own place.
+
+   A CARRIED BODY MAY LIE DOWN. A key's `tip: [degrees, way]` leans the whole body, `way` round
+   from the frame's forward axis to its right, and the pose is authored standing up: a yaw is
+   then a spin about the body's own length (rig-math.js, *a body tipped off upright*). */
 export const CARRIED = {};
 const smooth = u => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
 const EASE = 0.035;
 /* `off` between keys: monotone cubic, so a follow set down does not swing past the spot. */
-const offAt = (keys, t, a) => {
+const channel = (keys, t, get) => {
   let i = 0; while (i < keys.length - 2 && t > keys[i + 1].t) i++;
-  const v = j => keys[j].off[a], h = j => keys[j + 1].t - keys[j].t, d = j => (v(j + 1) - v(j)) / h(j);
+  const v = j => get(keys[j]), h = j => keys[j + 1].t - keys[j].t, d = j => (v(j + 1) - v(j)) / h(j);
   const m = j => { if (j === 0 || j === keys.length - 1) return 0; const p = d(j - 1), q = d(j);
     return p * q <= 0 ? 0 : 3 * (h(j - 1) + h(j)) / ((2 * h(j) + h(j - 1)) / p + (h(j) + 2 * h(j - 1)) / q); };
   const H = h(i), u = Math.max(0, Math.min(1, (t - keys[i].t) / H)), u2 = u * u, u3 = u2 * u;
@@ -7226,7 +7231,7 @@ const offAt = (keys, t, a) => {
 /* Which way a riding follow's frame points: the lead's own hips and shoulders, evened out
    over a third of a second, because the lead's three turn is quicker than a body held at
    arm's length can be turned. */
-const facing = (lead, place, t) => { let s = 0, w = 0; const W = 0.35 / lead.duration;
+const facing = (lead, place, t, secs = 0.35) => { let s = 0, w = 0; const W = secs / lead.duration;
   for (let j = -8; j <= 8; j++) { const u = Math.max(0, Math.min(1, t + j / 8 * W)), g = 1 - Math.abs(j) / 9, p = poseAt(lead, u);
     s += g * (placedAt(lead, place, u).th - (p.hipYaw + p.shYaw) / 2 * Math.PI / 180); w += g; }
   return s / w; };
@@ -7236,9 +7241,11 @@ export function pairAt(P, t) {
   const place = P.place ?? { lead: { x: 0, y: 0, deg: 0 } };
   const L = { pose: poseAt(lead, t), w: placedAt(lead, place.lead, t) }, F = { pose: poseAt(follow, t) };
   if (P.rides) {
-    const th = P.rides === 'lead' ? facing(lead, place.lead, t) : L.w.th;
+    const th = P.rides === 'lead' ? facing(lead, place.lead, t, P.even) : L.w.th;
     const T = { x: Math.cos(th), y: Math.sin(th) }, N = { x: -T.y, y: T.x };
-    const o = { t: offAt(follow.keys, t, 't'), n: offAt(follow.keys, t, 'n') };
+    const o = { t: channel(follow.keys, t, k => k.off.t), n: channel(follow.keys, t, k => k.off.n) };
+    const deg = channel(follow.keys, t, k => k.tip?.[0] ?? 0);
+    if (deg > 0.05) F.pose = tipped(F.pose, tipTowards(deg, channel(follow.keys, t, k => k.tip?.[1] ?? 0)));
     F.w = { hip: { x: L.w.hip.x + T.x * o.t + N.x * o.n, y: L.w.hip.y + T.y * o.t + N.y * o.n }, th, T, N };
   } else F.w = placedAt(follow, place.follow, t);
   const who = { lead: L, follow: F }, free = { lead: L.pose, follow: F.pose };
@@ -7250,13 +7257,16 @@ export function pairAt(P, t) {
     const shoulder = r => toWorld(who[r].w, shoulderJoint(free[r], h[r] === 'RH' ? 1 : -1));
     let X;
     if (h.on) {
-      const o = h.lead ? 'follow' : 'lead', p = free[o], R = lateral(p.hipYaw);
-      X = toWorld(who[o].w, { t: p.sh.t * h.on.u + R[0] * (h.on.side ?? 0), n: p.sh.n * h.on.u + R[1] * (h.on.side ?? 0),
-                              z: p.hipZ + (p.sh.z - p.hipZ) * h.on.u + (h.on.up ?? 0) });
+      const o = h.lead ? 'follow' : 'lead', p = free[o], B = inBody(p), R = lateral(B.hipYaw), A = anterior(B.hipYaw);
+      const { u, side = 0, fwd = 0, up = 0 } = h.on;
+      X = toWorld(who[o].w, outOf(p, { t: B.sh.t * u + R[0] * side + A[0] * fwd, n: B.sh.n * u + R[1] * side + A[1] * fwd,
+                                       z: p.hipZ + (B.sh.z - p.hipZ) * u + up }));
     } else { const a = shoulder('lead'), b = shoulder('follow'); X = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 + (h.up ?? 0) }; }
     for (const r of ['lead', 'follow']) if (h[r]) {
       const q = fromWorld(who[r].w, X), c = who[r].pose[h[r]];
-      who[r].pose[h[r]] = { ...c, t: c.t + (q.t - c.t) * g, n: c.n + (q.n - c.n) * g, z: c.z + (q.z - c.z) * g };
+      const P1 = who[r].pose, hand = { ...c, t: c.t + (q.t - c.t) * g, n: c.n + (q.n - c.n) * g, z: c.z + (q.z - c.z) * g };
+      P1[h[r]] = hand;
+      if (P1.turn) P1.upright = { ...P1.upright, [h[r]]: intoBody(P1, hand) };
     }
   }
   return who;
@@ -7277,64 +7287,135 @@ const clocked = (keys, DUR) => keys.map(({ s, ...k }) => ({ t: s / DUR, ...k }))
 const leadHands = P => { const m = MOVES[P.lead];
   for (const k of m.keys) { const q = pairAt(P, k.t).lead.pose; for (const h of ['LH', 'RH']) k[h] = PH(q[h].t, q[h].n, q[h].z); } };
 
-/* THE PRESS LIFT, group 4: hand to hand, the arms straight, the lead turning underneath.
-   The footwork is the waltz eight's second circle, already set beside video: a forward
-   outside three, a step back, a step forward. */
+/* A carried body's key. Feet and arms are given in the body's own terms: a foot is [forward,
+   right, down] from the hip in cm, or an ON contact as it is; an arm [out, forward, up]. */
+const held = (s, hipZ, off, yaw, ph, x = {}) => { const A = anterior(yaw), R = lateral(yaw), torso = x.torso ?? 52, lean = x.lean ?? 0;
+  const foot = f => Array.isArray(f) ? P(A[0] * f[0] + R[0] * f[1], A[1] * f[0] + R[1] * f[1], hipZ - f[2], 0, POINTED) : f;
+  const k = { s, hipZ, hipYaw: yaw, shYaw: yaw + (x.sh ?? 0), sh: P(A[0] * lean, A[1] * lean, hipZ + torso), skate: x.skate ?? null, edge: x.edge ?? null, dir: x.dir ?? 'B',
+    L: foot(x.L), R: foot(x.R), off: { t: off[0], n: off[1] ?? 0 }, tip: x.tip ?? [0, x.way ?? 0], ph };
+  return reach(k, x.arms ?? [0, 20, -30], x.armR ?? x.arms); };
+
+/* THE PAIR LIFTS, one from each of the five groups. The groups are named by the hold, so the
+   lead's footwork is one footwork: the waltz eight's second circle, already set beside video, a
+   forward outside three, a step back, a step forward. What differs is where the hands are and
+   what the follow does above them. */
 {
-  const core = sliceMove(MOVES.waltzEight, 9, 16), IN = 1.9, OUT = 2.9, D = core.duration, DUR = IN + D + OUT;
-  const UP = [-3, 2, 56], two = z => ({ L: ON(sit(z), 3, 0, FLAT), R: ON(sit(z), 17, 0, FLAT) });
-  const g = (s, hipZ, sh, ph, feet = two(hipZ), up = [0, 34, -14]) => reach({ s, hipZ, hipYaw: 0, shYaw: 0, sh: P(sh, 0, hipZ + 52),
-    skate: 'L', edge: 'O', dir: 'F', ...feet, ph }, up);
-  const first = copyKey(core.keys[0]);
-  const lead = [
-    g(0, 93, 0, 'Gliding forwards hand to hand, the follow going backwards'),
-    g(0.6, 80, 6, 'Both knees bending together'),
-    g(1.0, 80, 6, 'Deepest: the hands low between them, ready to press'),
-    g(1.35, 90, 2, 'Rising: the lead presses up as the follow pushes down', two(90), [0, 26, 14]),
-    g(1.62, 94, -2, 'The arms going overhead', { L: ON(-1, 4, 0, FLAT), R: P(-12, 10, 8) }, UP),
-    ...core.keys.map((k, i) => { const c = reach(copyKey(k), UP); delete c.arm; delete c.t;
-      for (const y of ['hipYaw', 'shYaw']) c[y] += 360;
-      /* The back foot leaving the ice after the step has a little longer here. */
-      return { ...c, s: IN + k.t * D + (c.R.yaw === 60 ? 0.07 : 0), ph: `${i < 2 ? 'Arms straight, the follow overhead' : i < 6 ? 'Turning under the follow, the arms straight' : i < 10 ? 'Stepping back and round, the follow turning with the lead' : 'Stepping forwards, the arms still straight'}` }; }),
-    ...[
-    g(IN + D + 0.35, 92, -2, 'Forwards again, both feet down to take the weight', two(92), UP),
-    g(IN + D + 0.8, 86, 4, 'Lowering: the arms and the knees bending together', two(86), [0, 28, 20]),
-    g(IN + D + 1.15, 80, 7, 'Setting the follow down', two(80)),
-    g(IN + D + 1.45, 85, 6, 'Letting the follow run back to arm\'s length', two(86), [0, 48, -14]),
-    g(IN + D + 1.85, 91, 5, 'Rising', two(91), [0, 50, -13]),
-    g(IN + D + 2.25, 92, 5, 'The right foot lifting behind', { L: ON(2, 3, 0, FLAT), R: P(-14, 14, 7, 0, POINTED) }, [0, 50, -13]),
-    g(DUR, 91, 5, 'Out, still hand to hand', { L: ON(1, 4, 0, FLAT), R: P(-40, 6, 18) }, [0, 52, -12]),
-    ].map(k => ({ ...k, hipYaw: 360, shYaw: 360 })),
+  const core = sliceMove(MOVES.waltzEight, 9, 16), IN = 1.9, OUT = 2.9, D = core.duration, DUR = IN + D + OUT, T = s => s / DUR;
+  const two = z => ({ L: ON(sit(z), 3, 0, FLAT), R: ON(sit(z), 17, 0, FLAT) });
+  const leadOf = (up, words) => {
+    const g = (s, hipZ, sh, ph, feet = two(hipZ), arms = [0, 34, -14]) => reach({ s, hipZ, hipYaw: 0, shYaw: 0, sh: P(sh, 0, hipZ + 52),
+      skate: 'L', edge: 'O', dir: 'F', ...feet, ph }, arms);
+    const first = copyKey(core.keys[0]);
+    const keys = [
+      g(0, 93, 0, 'Gliding forwards face to face, the follow going backwards'),
+      g(0.6, 80, 6, 'Both knees bending together'),
+      g(1.0, 80, 6, 'Deepest, ready to lift'),
+      g(1.35, 90, 2, 'Rising: the lead lifts as the follow springs', two(90), [0, 26, 14]),
+      g(1.62, 94, -2, words.going, { L: ON(-1, 4, 0, FLAT), R: P(-12, 10, 8) }, up),
+      ...core.keys.map((k, i) => { const c = reach(copyKey(k), up); delete c.arm; delete c.t;
+        for (const y of ['hipYaw', 'shYaw']) c[y] += 360;
+        /* The back foot leaving the ice after the step has a little longer here. */
+        return { ...c, s: IN + k.t * D + (c.R.yaw === 60 ? 0.07 : 0), ph: i < 2 ? words.up : i < 6 ? `Turning underneath, ${words.arms}` : i < 10 ? 'Stepping back and round, the follow turning with the lead' : `Stepping forwards, ${words.arms}` }; }),
+      ...[
+        g(IN + D + 0.35, 92, -2, 'Forwards again, both feet down to take the weight', two(92), up),
+        g(IN + D + 0.8, 86, 4, 'Lowering: the arms and the knees bending together', two(86), [0, 28, 20]),
+        g(IN + D + 1.15, 80, 7, 'Setting the follow down', two(80)),
+        g(IN + D + 1.45, 85, 6, 'Letting the follow run back to arm\'s length', two(85), [0, 48, -14]),
+        g(IN + D + 1.85, 91, 5, 'Rising', two(91), [0, 50, -13]),
+        g(IN + D + 2.25, 92, 5, 'The right foot lifting behind', { L: ON(2, 3, 0, FLAT), R: P(-14, 14, 7, 0, POINTED) }, [0, 50, -13]),
+        g(DUR, 91, 5, 'Out, hand to hand', { L: ON(1, 4, 0, FLAT), R: P(-40, 6, 18) }, [0, 52, -12]),
+      ].map(k => ({ ...k, hipYaw: 360, shYaw: 360 })),
+    ];
+    keys[5].s = IN; keys[5].sh = first.sh;
+    const line = (sweep, span) => ({ kind: 'arc', foot: 'L', edge: 'O', dir: 'F', sweep, span, radius: 200 });
+    return { duration: DUR, radius: 200, frames: 420, path: [line(48, IN), ...core.path, line(52, OUT)], keys: clocked(keys, DUR) };
+  };
+  const down = z => ({ L: ON(-sit(z), 8, 0, FLAT), R: ON(-sit(z), -8, 0, FLAT) });
+  const split = { L: [-6, -80, 48], R: [-6, 80, 48] };
+  /* Up face to face off both feet, and down in front onto the right back outside edge. */
+  const enter = (near, arms, way = 0) => [
+    held(0, 91, [80], 180, 'Gliding backwards, face to face with the lead', { skate: 'R', ...down(91), arms: [0, 34, -14], way }),
+    held(0.6, 78, [near + 4], 180, 'Both knees bending together', { skate: 'R', ...down(78), lean: 4, arms, way }),
+    held(1.0, 77, [near], 180, 'Deepest', { skate: 'R', ...down(77), lean: 4, arms, way }),
+    held(1.22, 96, [near - 12], 180, 'Springing off both feet', { skate: 'R', L: ON(0, 8, 0, 3), R: ON(0, -8, 0, 3), arms, way }),
   ];
-  lead[5].s = IN; lead[5].sh = first.sh;
-  const line = (sweep, span) => ({ kind: 'arc', foot: 'L', edge: 'O', dir: 'F', sweep, span, radius: 200 });
-  MOVES.pairLiftLead = { name: 'Press lift, the lead', duration: DUR, radius: 200, frames: 420,
-    note: 'a forward outside three, a step back and a step forwards, the arms straight overhead',
-    path: [line(48, IN), ...core.path, line(52, OUT)], keys: clocked(lead, DUR) };
-  const f = (s, hipZ, off, feet, ph, x = {}) => reach({ s, hipZ, hipYaw: 180, shYaw: 180, sh: P(x.lean ?? 0, 0, hipZ + (x.torso ?? 52)),
-    skate: x.skate ?? null, edge: x.edge ?? null, dir: 'B', ...feet, off: { t: off, n: 0 }, ph }, x.arms ?? [-3, 2, -56]);
-  const split = z => ({ L: P(6, 80, z - 48, 0, POINTED), R: P(6, -80, z - 48, 0, POINTED) });
-  const down = z => ({ L: ON(-sit(z), 8, 0, FLAT), R: ON(-sit(z), -8, 0, FLAT) }), ice = { skate: 'R', arms: [0, 34, -14] };
-  CARRIED.pairLiftFollow = { name: 'Press lift, the follow', duration: DUR, keys: clocked([
-    f(0, 91, 80, down(91), 'Gliding backwards, hand to hand with the lead', ice),
-    f(0.6, 78, 76, down(78), 'Both knees bending together', { ...ice, lean: -4 }),
-    f(1.0, 77, 72, down(77), 'Deepest', { ...ice, lean: -4 }),
-    f(1.22, 96, 60, { L: P(2, 8, 0, 6), R: P(2, -8, 0, 6) }, 'Springing off both feet', { ...ice, arms: [0, 26, -30] }),
-    f(1.45, 140, 32, { L: P(12, 24, 52, 0, POINTED), R: P(12, -24, 52, 0, POINTED) }, 'Going up, the arms pressing down', { arms: [0, 14, -46] }),
-    f(1.78, 194, 8, split(188), 'Overhead, the arms straight, the legs opening'),
-    f(2.3, 205, 3, split(205), 'Held in a straddle over the lead'),
-    f(IN + D * 0.5, 207, 2, split(207), 'Turning with the lead'),
-    f(IN + D + 0.35, 203, 5, split(203), 'Held until the lead faces forwards'),
-    f(IN + D + 0.62, 168, 24, { L: P(20, 34, 96, 0, POINTED), R: P(10, -16, 76, 0, POINTED) }, 'Coming down in front, the legs closing', { arms: [0, 20, -50] }),
-    f(IN + D + 0.95, 104, 50, { L: P(28, 14, 34, 0, POINTED), R: P(0, -5, 8) }, 'The right foot reaching for the ice', { arms: [0, 30, -30] }),
-    f(IN + D + 1.1, 92, 56, { L: P(36, 12, 30, 0, POINTED), R: P(-1, -4, 0, 1) }, 'Down on the right back outside edge', { skate: 'R', edge: 'O', arms: [0, 34, -16] }),
-    f(IN + D + 1.4, 82, 72, { L: P(62, 10, 32, 0, POINTED), R: ON(-8, -4, 0, FLAT) }, 'The knee taking the landing', { skate: 'R', edge: 'O', lean: -9, torso: 51, arms: [2, 44, -10] }),
-    f(DUR, 91, 98, { L: P(80, 10, 48, 0, POINTED), R: ON(-2, -4, 0, FLAT) }, 'Running out backwards, the free leg behind', { skate: 'R', edge: 'O', lean: -9, torso: 51, arms: [2, 48, -10] }),
-  ], DUR) };
-  PAIRS.pairLift = { name: 'Press lift', lead: 'pairLiftLead', follow: 'pairLiftFollow', rides: 'lead', duration: DUR, tall: true,
-    holds: [{ lead: 'RH', follow: 'LH', from: 0, to: 1 }, { lead: 'LH', follow: 'RH', from: 0, to: 1 }],
-    note: 'a group 4 lift, hand to hand, the lead turning under the follow on a forward outside three, a step back and a step forwards' };
-  leadHands(PAIRS.pairLift);
+  const leave = (way = 0) => [
+    held(IN + D + 0.62, 165, [26], 180, 'Coming down in front, the legs closing', { L: [-20, -34, 74], R: [-8, 16, 90], arms: [0, 20, -46], way }),
+    held(IN + D + 0.95, 104, [50], 180, 'The right foot reaching for the ice', { L: [-28, -14, 70], R: P(0, -5, 8), arms: [0, 30, -30], way }),
+    held(IN + D + 1.1, 92, [56], 180, 'Down on the right back outside edge', { skate: 'R', edge: 'O', L: P(36, 12, 30, 0, POINTED), R: P(-1, -4, 0, 1), arms: [0, 34, -16], way }),
+    held(IN + D + 1.4, 82, [72], 180, 'The knee taking the landing', { skate: 'R', edge: 'O', L: P(62, 10, 32, 0, POINTED), R: ON(-10, -4, 0, FLAT), lean: 9, torso: 51, arms: [2, 44, -10], way }),
+    held(DUR, 91, [98], 180, 'Running out backwards, the free leg behind', { skate: 'R', edge: 'O', L: P(80, 10, 48, 0, POINTED), R: ON(-3, -4, 0, FLAT), lean: 9, torso: 51, arms: [2, 48, -10], way }),
+  ];
+  const out = IN + D, HANDS = [{ lead: 'RH', follow: 'LH' }, { lead: 'LH', follow: 'RH' }];
+  const lift = (id, name, short, note, words, up, keys, holds) => {
+    MOVES[`${id}Lead`] = { name: `${name}, the lead`, note: `a forward outside three, a step back and a step forwards, ${words.arms}`, ...leadOf(up, words) };
+    CARRIED[`${id}Follow`] = { name: `${name}, the follow`, duration: DUR, keys: clocked(keys, DUR) };
+    PAIRS[id] = { name, short, lead: `${id}Lead`, follow: `${id}Follow`, rides: 'lead', duration: DUR, tall: true, holds, note };
+    leadHands(PAIRS[id]);
+  };
+  const greet = HANDS.map(h => ({ ...h, from: 0, to: T(0.2) })), part = HANDS.map(h => ({ ...h, from: T(out + 1.35), to: 1 }));
+
+  lift('armpitLift', 'Armpit lift, group 1', 'Group 1: armpit', 'the lead\'s hands under the follow\'s arms, the follow\'s hands on the lead\'s shoulders, carried close with the hips no higher than the lead\'s shoulders',
+    { going: 'The hands under the follow\'s arms, lifting', up: 'The follow carried close, a head higher', arms: 'the follow held close' }, [0, 22, 30],
+    [...enter(56, [4, 34, -8]),
+      held(1.5, 124, [34], 180, 'Going up, pressing on the lead\'s shoulders', { L: [-10, -18, 86], R: [-10, 18, 86], arms: [0, 22, -40] }),
+      held(1.85, 142, [25], 180, 'Up, the legs opening', { L: [-14, -62, 68], R: [-14, 62, 68], arms: [0, 24, -46] }),
+      held(IN + D * 0.5, 144, [24], 180, 'Turning with the lead', { L: [-12, -72, 58], R: [-12, 72, 58], arms: [0, 24, -46] }),
+      held(out + 0.35, 142, [26], 180, 'Held until the lead faces forwards', { L: [-14, -58, 70], R: [-14, 58, 70], arms: [0, 24, -46] }),
+      ...leave().map((k, i) => i ? k : { ...k, hipZ: 128, sh: { ...k.sh, z: 180 }, L: { ...k.L, z: 54 }, R: { ...k.R, z: 38 }, LH: { ...k.LH, z: 140 }, RH: { ...k.RH, z: 140 }, off: { t: 34, n: 0 } })],
+    [...greet, { lead: 'RH', on: { u: 0.84, side: -17 }, from: T(0.8), to: T(out + 1.1), ease: 0.04 }, { lead: 'LH', on: { u: 0.84, side: 17 }, from: T(0.8), to: T(out + 1.1), ease: 0.04 },
+      { follow: 'LH', on: { u: 1, side: 17, up: 5 }, from: T(0.8), to: T(out + 1.1), ease: 0.04 }, { follow: 'RH', on: { u: 1, side: -17, up: 5 }, from: T(0.8), to: T(out + 1.1), ease: 0.04 }, ...part]);
+
+  lift('waistLift', 'Waist lift, group 2', 'Group 2: waist', 'both the lead\'s hands at the follow\'s waist, the follow upright above, the arms opening once the lift is steady',
+    { going: 'The hands at the waist going up', up: 'The follow upright above the lead', arms: 'both hands at the waist' }, [-6, 12, 48],
+    [...enter(50, [2, 40, -12]),
+      held(1.48, 144, [34], 180, 'Going up, the lead\'s hands at the waist', { L: [-12, -22, 84], R: [-12, 22, 84], arms: [6, 26, -34] }),
+      held(1.85, 186, [14], 180, 'Up, the legs opening', { ...split, arms: [30, 14, -10] }),
+      held(IN + 1.0, 190, [10], 180, 'The arms opening, nothing holding but the lead', { ...split, arms: [40, 4, 6] }),
+      held(IN + D * 0.6, 190, [10], 180, 'Turning with the lead', { ...split, arms: [38, 4, 22] }),
+      held(out + 0.3, 186, [13], 180, 'Held until the lead faces forwards', { ...split, arms: [28, 16, -6] }),
+      ...leave()],
+    [...greet, { lead: 'RH', on: { u: 0.12, side: -14 }, from: T(1.18), to: T(out + 1.13), ease: 0.04 }, { lead: 'LH', on: { u: 0.12, side: 14 }, from: T(1.18), to: T(out + 1.13), ease: 0.04 }, ...part]);
+
+  const FLY = { L: [0, -13, 103], R: [0, 13, 103], arms: [46, 6, 10] };
+  lift('hipLift', 'Platter lift, group 3', 'Group 3: hip', 'both the lead\'s hands at the follow\'s hips and the arms straight, the follow laid out flat over the lead\'s head',
+    { going: 'The arms straightening at the follow\'s hips', up: 'Arms straight, the follow flat overhead', arms: 'the arms straight' }, [-6, 6, 54],
+    [...enter(50, [2, 40, -12], 180),
+      held(1.42, 134, [38], 180, 'Going up over the lead, the hips leading', { L: [-14, -10, 88], R: [-14, 10, 88], arms: [8, 28, -20], tip: [14, 180] }),
+      held(1.75, 190, [16], 180, 'Tipping forward over the lead\'s head', { L: [-8, -10, 92], R: [-8, 10, 92], arms: [30, 14, 0], tip: [54, 180] }),
+      held(2.2, 208, [3], 180, 'Flat overhead, the arms out', { ...FLY, tip: [84, 180] }),
+      held(IN + D * 0.5, 208, [2], 180, 'Turning with the lead, long from the head to the toes', { ...FLY, tip: [86, 180] }),
+      held(out + 0.2, 206, [4], 180, 'Held until the lead faces forwards', { ...FLY, tip: [82, 180] }),
+      held(out + 0.45, 188, [18], 180, 'The legs coming down first', { L: [-10, -16, 90], R: [-6, 12, 92], arms: [24, 18, -8], tip: [48, 180] }),
+      ...leave(180).map((k, i) => i ? k : { ...k, s: out + 0.7, hipZ: 146, sh: { ...k.sh, z: 198 }, L: { ...k.L, z: 72 }, R: { ...k.R, z: 56 }, LH: { ...k.LH, z: 160 }, RH: { ...k.RH, z: 160 }, off: { t: 34, n: 0 }, tip: [12, 180] })],
+    [...greet, { lead: 'RH', on: { u: 0, side: -14, fwd: 9 }, from: T(1.18), to: T(out + 1.13), ease: 0.04 }, { lead: 'LH', on: { u: 0, side: 14, fwd: 9 }, from: T(1.18), to: T(out + 1.13), ease: 0.04 }, ...part]);
+
+  lift('pairLift', 'Press lift, group 4', 'Group 4: press', 'hand to hand with the arms straight, the follow turning only with the lead',
+    { going: 'The arms going overhead', up: 'Arms straight, the follow overhead', arms: 'the arms straight' }, [-3, 2, 56],
+    [...enter(72, [0, 34, -14]),
+      held(1.45, 140, [32], 180, 'Going up, the arms pressing down', { L: [-12, -24, 88], R: [-12, 24, 88], arms: [0, 14, -46] }),
+      held(1.78, 194, [8], 180, 'Overhead, the arms straight, the legs opening', { ...split, arms: [-3, 2, -56] }),
+      held(2.3, 205, [3], 180, 'Held in a straddle over the lead', { ...split, arms: [-3, 2, -56] }),
+      held(IN + D * 0.5, 207, [2], 180, 'Turning with the lead', { ...split, arms: [-3, 2, -56] }),
+      held(out + 0.35, 203, [5], 180, 'Held until the lead faces forwards', { ...split, arms: [-3, 2, -56] }),
+      ...leave()],
+    HANDS.map(h => ({ ...h, from: 0, to: 1 })));
+
+  /* The lasso: right hand to right hand and left to left, so the arms start crossed, and the
+     follow travels round the lead's side to behind on the way up, which uncrosses them. */
+  lift('lassoLift', 'Lasso lift, group 5', 'Group 5: lasso', 'right hand to right and left to left, the follow travelling round the lead on the way up to finish facing the same way',
+    { going: 'The arms swinging the follow round and overhead', up: 'Arms straight, the follow overhead', arms: 'the arms straight' }, [-3, 0, 56],
+    [...enter(66, [-8, 34, -10]),
+      held(1.42, 128, [34, -26], 218, 'Off the ice and starting round the lead\'s left side', { L: [-6, -26, 88], R: [-22, 20, 84], arms: [0, 20, -36] }),
+      held(1.7, 170, [4, -36], 280, 'Beside the lead and still rising', { L: [0, -52, 72], R: [-10, 44, 78], arms: [0, 14, -46] }),
+      held(2.0, 196, [-14, -16], 336, 'Behind the lead\'s head, the arms straightening', { ...split, arms: [-3, 6, -54] }),
+      held(2.4, 203, [-4, 0], 360, 'Overhead, facing the way the lead faces', { ...split, lean: 14, torso: 50, arms: [-3, 2, -56] }),
+      held(IN + D * 0.5, 204, [-6, 0], 360, 'Turning with the lead, the chest forward and the legs wide', { ...split, lean: 20, torso: 48, arms: [-3, -10, -55] }),
+      held(out + 0.05, 202, [-4, 0], 360, 'Held until the lead faces forwards', { ...split, lean: 12, torso: 50, arms: [-3, 2, -56] }),
+      held(out + 0.38, 176, [14, -20], 430, 'Coming down turning, round to the front', { L: [-10, -40, 80], R: [-6, 20, 90], arms: [0, 14, -46] }),
+      ...leave().map((k, i) => ({ ...k, s: i ? k.s : out + 0.7, hipYaw: k.hipYaw + 360, shYaw: k.shYaw + 360, ...(i ? {} : { hipZ: 142, sh: { ...k.sh, z: 194 }, L: { ...k.L, z: 68 }, R: { ...k.R, z: 52 }, LH: { ...k.LH, z: 150 }, RH: { ...k.RH, z: 150 }, off: { t: 34, n: -8 } }) }))],
+    [{ lead: 'RH', follow: 'RH', from: 0, to: T(out + 0.56), ease: 0.03 }, { lead: 'LH', follow: 'LH', from: 0, to: T(out + 0.56), ease: 0.03 },
+      ...HANDS.map(h => ({ ...h, from: T(out + 0.56), to: 1, ease: 0.03 }))]);
 }
 
 /* THE LEAD OF A TWIST AND OF A THROW. Both travel backwards, the follow in front of the lead
@@ -7380,33 +7461,27 @@ const senderKeys = (at, ph) => {
   ], {});
   MOVES.twistLiftLead = { name: 'Twist lift, the lead', duration: DUR, radius: 200, frames: 420, note: 'two feet backwards, a throw overhead, a turn on two feet and a catch',
     path: [{ kind: 'line', len: 560, span: DUR }], keys: clocked(lead, DUR) };
-  /* The body leaned `tilt` from upright towards `way` (degrees, 180 back along the travel):
-     the shoulders one way from the hip and the feet the other. */
-  const f = (s, hipZ, off, yaw, ph, x = {}) => { const a = (x.tilt ?? 0) * Math.PI / 180, w = (x.way ?? 0) * Math.PI / 180;
-    const D = [Math.sin(a) * Math.cos(w), Math.sin(a) * Math.sin(w), Math.cos(a)], R = lateral(yaw), A = anterior(yaw);
-    const at = (d, side, fwd = 0) => [D[0] * d + R[0] * side + A[0] * fwd, D[1] * d + R[1] * side + A[1] * fwd, hipZ + D[2] * d];
-    const sh = at(52, 0), l = at(-(x.leg ?? 94), -5, 3), r = at(-(x.leg ?? 94), 3, -3);
-    const k = { s, hipZ, hipYaw: yaw, shYaw: yaw + (x.sh ?? 0), sh: P(...sh), skate: x.skate ?? null, edge: x.edge ?? null, dir: 'B',
-      L: P(...l, 0, POINTED), R: P(...r, 0, POINTED), ...x.feet, off: { t: off, n: 0 }, ph };
-    return reach(k, x.arms ?? [-12, 20, -18]); };
-  const ice = { L: ON(0, 9, 0, FLAT), R: ON(0, -9, 0, FLAT) }, wrists = [2, 12, -44];
+  const ice = z => ({ L: ON(-sit(z), 9, 0, FLAT), R: ON(-sit(z), -9, 0, FLAT) }), wrists = [2, 12, -44], IN_ = { L: [2, -5, 100], R: [-2, 5, 100], arms: [-13, 19, -12] };
+  /* Two turns about the body's own length, the body close to flat: tipped back off the lead's
+     hands with the head over the lead, swinging round to come down feet first ahead. */
   const turns = [];
-  for (let i = 0; i <= 8; i++) { const u = i / 8, s = 2.3 + u * 1.15;                      // two turns, up and down under gravity's curve
-    turns.push(f(s, 200 + 34 * (1 - (2 * u - 1) ** 2), -14 + 20 * u, 180 + 720 * u, i < 8 ? 'Turning free above the lead, the arms in' : 'Two turns done, opening for the catch',
-      { tilt: 38 + 14 * Math.sin(Math.PI * u), way: 180 * u })); }
+  for (let i = 0; i <= 8; i++) { const u = i / 8, s = 2.3 + u * 1.15;
+    turns.push(held(s, 202 + 34 * (1 - (2 * u - 1) ** 2), [-14 + 20 * u], 180 + 720 * u, i < 8 ? 'Turning free above the lead, the arms in, the body close to flat' : 'Two turns done, opening for the catch',
+      { ...IN_, tip: [58 + 20 * Math.sin(Math.PI * u), 180 * u] })); }
+  const land = { L: P(80, 10, 48, 0, POINTED), R: ON(-3, -4, 0, FLAT) };
   CARRIED.twistLiftFollow = { name: 'Twist lift, the follow', duration: DUR, keys: clocked([
-    f(0, 90, -46, 180, 'Gliding backwards in front of the lead', { skate: 'L', feet: ice, arms: wrists }),
-    f(0.8, 76, -46, 180, 'Down together, deep in both knees', { skate: 'L', feet: { L: ON(-13, 7, 0, FLAT), R: ON(-13, -9, 0, FLAT) }, tilt: 8, way: 180, arms: wrists }),
-    f(1.25, 75, -45, 180, 'The right toe reaching back for the tap', { skate: 'L', feet: { L: ON(-13, 7, 0, FLAT), R: P(34, -9, 7, 0, POINTED) }, tilt: 9, way: 180, arms: wrists }),
-    f(1.55, 97, -42, 180, 'The tap, and up', { feet: { L: P(-2, 7, 6, 0, POINTED), R: P(14, -8, 6, 0, POINTED) }, arms: wrists }),
-    f(1.8, 142, -34, 180, 'Driven up by the lead\'s hands', { feet: { L: P(-34, 6, 58, 0, POINTED), R: P(-76, -8, 88, 0, POINTED) }, arms: [0, 20, -36] }),
-    f(2.1, 188, -20, 180, 'Leaving the lead\'s hands', { tilt: 34, way: 0, leg: 94, arms: [-8, 20, -24] }),
-    ...turns.map((k, i) => k),
-    f(3.72, 178, 14, 900, 'Caught at the waist, face to face', { tilt: 26, way: 180, arms: [22, 18, 6] }),
-    f(4.05, 126, 38, 900, 'Coming down in front of the lead', { feet: { L: P(26, 12, 50, 0, POINTED), R: P(4, -5, 34, 0, POINTED) }, arms: [16, 28, 2] }),
-    f(4.3, 95, 48, 900, 'Down on the right back outside edge', { skate: 'R', edge: 'O', feet: { L: P(34, 12, 28, 0, POINTED), R: P(-1, -4, 0, 1) }, arms: [14, 34, -2] }),
-    f(4.7, 82, 58, 900, 'The knee taking the landing', { skate: 'R', edge: 'O', feet: { L: P(62, 10, 32, 0, POINTED), R: ON(-8, -4, 0, FLAT) }, tilt: 10, way: 180, arms: [14, 40, -6] }),
-    f(DUR, 91, 104, 896, 'Running out, the free leg behind', { skate: 'R', edge: 'O', feet: { L: P(80, 10, 48, 0, POINTED), R: ON(-2, -4, 0, FLAT) }, tilt: 10, way: 180, arms: [46, 6, 0]}),
+    held(0, 90, [-46], 180, 'Gliding backwards in front of the lead', { skate: 'L', ...ice(90), arms: wrists }),
+    held(0.8, 76, [-46], 180, 'Down together, deep in both knees', { skate: 'L', ...ice(76), lean: 8, arms: wrists }),
+    held(1.25, 75, [-45], 180, 'The right toe reaching back for the tap', { skate: 'L', L: ON(-13, 7, 0, FLAT), R: P(34, -9, 7, 0, POINTED), lean: 9, arms: wrists }),
+    held(1.55, 97, [-42], 180, 'The tap, and up', { L: P(-2, 7, 6, 0, POINTED), R: P(14, -8, 6, 0, POINTED), arms: wrists }),
+    held(1.8, 142, [-34], 180, 'Driven up by the lead\'s hands, the legs swinging up in front', { L: [22, -8, 88], R: [46, 8, 80], arms: [0, 20, -36], tip: [8, 0] }),
+    held(2.1, 188, [-20], 180, 'Leaving the lead\'s hands, tipping back', { L: [8, -6, 93], R: [14, 6, 92], arms: [-8, 20, -24], tip: [38, 0] }),
+    ...turns,
+    held(3.72, 180, [14], 900, 'Caught at the waist, face to face', { L: [-4, -7, 93], R: [2, 7, 93], arms: [22, 18, 6], tip: [38, 180] }),
+    held(4.05, 126, [38], 900, 'Coming down in front of the lead', { L: [-26, -12, 76], R: P(4, -5, 34, 0, POINTED), arms: [16, 28, 2], tip: [4, 180] }),
+    held(4.3, 95, [48], 900, 'Down on the right back outside edge', { skate: 'R', edge: 'O', L: P(34, 12, 28, 0, POINTED), R: P(-1, -4, 0, 1), arms: [14, 34, -2], way: 180 }),
+    held(4.7, 80, [58], 900, 'The knee taking the landing', { skate: 'R', edge: 'O', L: P(62, 10, 32, 0, POINTED), R: ON(-11, -4, 0, FLAT), lean: 10, torso: 51, arms: [14, 40, -6], way: 180 }),
+    held(DUR, 91, [104], 896, 'Running out, the free leg behind', { skate: 'R', edge: 'O', ...land, lean: 10, torso: 51, arms: [46, 6, 0], way: 180 }),
   ], DUR) };
   const T = s => s / DUR, waist = side => ({ u: 0.12, side, up: 0 });
   PAIRS.twistLift = { name: 'Double twist lift', lead: 'twistLiftLead', follow: 'twistLiftFollow', rides: 'track', duration: DUR, tall: true, free: [T(2.12), T(3.68)],
@@ -7416,44 +7491,51 @@ const senderKeys = (at, ph) => {
     note: 'thrown from the waist, two turns free above the lead, caught at the waist and set down on the right back outside edge' };
   leadHands(PAIRS.twistLift);
 }
-{
-  /* THE THROW SALCHOW. The follow is the double Salchow from its back inside edge on, in the
-     guide's own drawing, sent higher and much further. */
-  const src = MOVES.doubleSalchow, from = src.keys.findIndex(k => k.t > 0.3), t0 = src.keys[from].t;
-  const S = k => (k.t - t0) * src.duration * (k.t < 0.72 ? 1 : 0.8) + (k.t < 0.72 ? 0 : (0.718 - t0) * src.duration * 0.2);
-  const DUR = S(src.keys[src.keys.length - 1]), up = src.keys.findIndex(k => !k.skate), HOLD = [2, 30, -34];
-  const take = S(src.keys[up - 1]);
+/* THE THROWS. The follow is the guide's own double jump from the edge before its take-off,
+   sent higher and much further; the lead holds the waist to the last, then turns to face the
+   landing with the arms wide. The Salchow goes off the left back inside edge, the loop off the
+   right back outside. */
+const throwOf = (id, jump, t0From, name, takeoff) => {
+  const src = MOVES[jump], from = src.keys.findIndex(k => k.t > t0From), t0 = src.keys[from].t, up = src.keys.findIndex(k => !k.skate);
+  const landAt = src.keys.findIndex((k, i) => i > up && k.skate), tl = src.keys[landAt].t;
+  const S = k => (k.t <= tl ? k.t - t0 : tl - t0 + (k.t - tl) * 0.8) * src.duration;
+  const DUR = S(src.keys[src.keys.length - 1]), take = S(src.keys[up - 1]), land = S(src.keys[landAt]), HOLD = [2, 30, -34], WIDE = [40, 8, 4];
   const lead = senderKeys(({ g, turn, slip }) => [
     reach({ ...g(0, 90, 10), ph: 'Both gliding backwards, the lead\'s hands at the follow\'s waist' }, HOLD),
     reach({ ...g(take * 0.55, 72, 24, { torso: 45 }), ph: 'Down together, deep in the knees' }, HOLD),
-    reach({ ...g(take * 0.82, 74, 22, { torso: 46 }), ph: 'The follow\'s free leg swinging through' }, HOLD),
+    reach({ ...g(take * 0.8, 74, 22, { torso: 46 }), ph: 'The follow\'s free leg swinging through' }, HOLD),
     reach({ ...g(take - 0.1, 86, 10), ph: 'Standing up into it' }, HOLD),
-    reach(slip(take + 0.02, 93, false, 'Sending the follow up and past'), [2, 36, -14]),
-    reach({ ...turn(take + 0.14, 0, 94), ph: 'Sending the follow up and past' }, [4, 40, -4]),
-    reach(turn(take + 0.32, 1, 94), [8, 48, 8]),
-    reach(turn(take + 0.55, 2, 96), [12, 48, 6]),
-    reach(turn(take + 0.8, 3, 95), [26, 34, 0]),
-    reach(slip(take + 1.1, 95, true, 'Left behind, facing the landing'), [36, 18, -4]),
-    reach({ ...g(take + 1.1004, 95, 0, { yaw: 360, fwd: true }), ph: 'Left behind, facing the landing' }, [36, 18, -4]),
-    reach({ ...g(DUR, 94, 2, { yaw: 360, fwd: true,  }), ph: 'Gliding after the follow' }, [38, 16, -4]),
+    reach(slip(take + 0.02, 93, false, 'Sending the follow up and past'), [2, 40, -4]),
+    reach({ ...turn(take + 0.14, 0, 94), ph: 'Sending the follow up and past' }, [6, 48, 10]),
+    reach(turn(take + 0.34, 1, 94), [16, 44, 12]),
+    reach(turn(take + 0.56, 2, 96), [28, 32, 8]),
+    reach(turn(take + 0.8, 3, 95), [38, 16, 6]),
+    reach(slip(take + 1.1, 95, true, 'Left behind, facing the landing'), WIDE),
+    reach({ ...g(take + 1.1004, 95, 0, { yaw: 360, fwd: true }), ph: 'Left behind, facing the landing' }, WIDE),
+    reach({ ...g(land + 0.5, 92, 4, { yaw: 360, fwd: true }), ph: 'Following on, the arms wide' }, WIDE),
+    { ...reach({ ...g(DUR, 92, 8, { yaw: 360, fwd: true, torso: 51 }), L: ON(2, 0, 0, FLAT), ph: 'Following on one foot, the free leg behind' }, [42, 10, 6]), R: P(-46, 10, 22) },
   ], {});
-  MOVES.throwJumpLead = { name: 'Throw Salchow, the lead', duration: DUR, radius: 200, note: 'backwards on two feet, a throw from the waist, a turn to face the landing',
+  MOVES[`${id}Lead`] = { name: `${name}, the lead`, duration: DUR, radius: 200, note: 'backwards on two feet, a throw from the waist, a turn to face the landing',
     path: [{ kind: 'line', len: 190, span: take }, { kind: 'line', len: 170, span: DUR - take }], keys: clocked(lead, DUR) };
-  const lift = [0, 12, 44, 26];
-  const land = S(src.keys.find((k, i) => i > up && k.skate));
-  const gone = s => s <= take ? -46 + 26 * smooth((s - take * 0.6) / (take * 0.4)) : s <= land ? -20 + 250 * (s - take) / (land - take) : 230 + 120 * (1 - (1 - (s - land) / (DUR - land)) ** 2);
-  CARRIED.throwJumpFollow = { name: 'Throw Salchow, the follow', duration: DUR, keys: clocked(src.keys.slice(from).map((k, i) => {
-    const c = copyKey(k), s = S(k), dz = lift[from + i - (up - 1)] ?? 0;
+  const rise = [0, 12, 44, 26];
+  const gone = s => s <= take ? -46 + 26 * smooth((s - take * 0.6) / (take * 0.4)) : s <= land ? -20 + 260 * (s - take) / (land - take) : 240 + 130 * (1 - (1 - (s - land) / (DUR - land)) ** 2);
+  const deep = Math.min(...src.keys.slice(landAt).map(k => k.hipZ));
+  CARRIED[`${id}Follow`] = { name: `${name}, the follow`, duration: DUR, keys: clocked(src.keys.slice(from).map((k, i) => {
+    const c = copyKey(k), s = S(k), n = from + i, dz = rise[n - (up - 1)] ?? 0;
     delete c.t; delete c.arm; c.hipZ += dz; for (const j of ['sh', 'L', 'R', 'LH', 'RH']) if (c[j]) c[j].z += dz;
+    /* From that high the landing knee goes deeper than a jump's own. */
+    if (n >= landAt && k.hipZ === deep) { c.hipZ -= 7; c.sh.z -= 8; c.LH.z -= 6; c.RH.z -= 6; c.sh.t -= 4; c.R.t -= 5; }
     for (const h of ['LH', 'RH']) c[h] = PH(c[h].t, c[h].n, c[h].z);
     return { ...c, s, off: { t: gone(s), n: 34 * smooth((s - take * 0.7) / (take * 0.3)) } };
   }), DUR) };
   const T = s => s / DUR;
-  PAIRS.throwJump = { name: 'Throw double Salchow', lead: 'throwJumpLead', follow: 'throwJumpFollow', rides: 'track', duration: DUR, wide: true, free: [T(take), T(land)],
-    holds: [{ lead: 'LH', on: { u: 0.12, side: -13 }, from: 0, to: T(take * 0.8), ease: 0.05 }, { lead: 'RH', on: { u: 0.12, side: 13 }, from: 0, to: T(take + 0.02), ease: 0.04 }],
-    note: 'the lead sends the follow up off the left back inside edge; the follow lands alone on the right back outside edge' };
-  leadHands(PAIRS.throwJump);
-}
+  PAIRS[id] = { name, short: name.replace('Throw double ', ''), lead: `${id}Lead`, follow: `${id}Follow`, rides: 'track', duration: DUR, wide: true, free: [T(take), T(land)],
+    holds: [{ lead: 'LH', on: { u: 0.12, side: -13 }, from: 0, to: T(take * 0.86), ease: 0.05 }, { lead: 'RH', on: { u: 0.12, side: 13 }, from: 0, to: T(take + 0.02), ease: 0.03 }],
+    note: `thrown off the ${takeoff}, two turns, and the follow lands alone on the right back outside edge` };
+  leadHands(PAIRS[id]);
+};
+throwOf('throwJump', 'doubleSalchow', 0.3, 'Throw double Salchow', 'left back inside edge');
+throwOf('throwLoop', 'doubleLoop', 0.1, 'Throw double loop', 'right back outside edge');
 
 /* THE STRAIGHT LINE LIFT, ice dance: the lead low and wide, side on to the travel, the
    follow laid across the thighs, held at the back and the hip. Nothing goes overhead. */
@@ -7472,26 +7554,67 @@ const senderKeys = (at, ph) => {
       g(5.8, 68, 35, 'Still low as the follow comes up', HOLD),
       g(6.8, 80, 29, 'Rising together', HOLD),
       g(DUR, 90, 24, 'Up, the follow back on the ice', HOLD)], DUR) };
-  const f = (s, hipZ, n, sh, L, R, ph, x = {}) => { const k = { s, hipZ, hipYaw: 0, shYaw: x.yaw ?? 0, sh: P(...sh), skate: x.skate ?? null, edge: null, dir: 'F', L, R, off: { t: x.t ?? 0, n }, ph };
-    reach(k, [6, 20, -30], [30, 0, -8]); if (x.RH) k.RH = PH(...x.RH); return k; };
-  const down = (a, b) => ({ L: ON(a, -7, 0, FLAT), R: ON(b, 7, 0, FLAT) });
-    CARRIED.danceLiftFollow = { name: 'Straight line lift, the follow', duration: DUR, keys: clocked([
-    f(0, 91, 44, [0, 0, 143], down(0, 0).L, down(0, 0).R, 'Gliding forwards in front of the lead', { skate: 'L' }),
-    f(1.0, 84, 40, [0, 0, 136], down(6, 4).L, down(6, 4).R, 'The knees bending, the weight going back to the lead', { skate: 'L' }),
-    f(1.6, 86, 33, [-20, 0, 134], P(42, -7, 14, 0, POINTED), P(40, 7, 10, 0, POINTED), 'Off the ice, the legs swinging up'),
-    f(2.4, 86, 27, [-49, 0, 101], P(103, -6, 90, 0, POINTED), P(103, 6, 93, 0, POINTED), 'Laid across the lead\'s thighs, held at the back and the hip', { RH: [-98, 16, 112] }),
-    f(3.7, 85, 27, [-49, 0, 99], P(103, -6, 90, 0, POINTED), P(103, 6, 93, 0, POINTED), 'Long from the hand to the toes', { RH: [-101, 16, 106] }),
-    f(4.4, 85, 27, [-49, 0, 99], P(103, -6, 90, 0, POINTED), P(46, 6, 84, 0, POINTED), 'The change of pose: one knee drawn up', { RH: [-96, 14, 124] }),
-    f(5.2, 86, 27, [-47, 0, 104], P(102, -6, 88, 0, POINTED), P(46, 6, 82, 0, POINTED), 'Held', { RH: [-88, 16, 130] }),
-    f(6.1, 88, 33, [-18, 0, 137], P(40, -7, 12, 0, POINTED), P(34, 7, 22, 0, POINTED), 'Coming up, the feet reaching for the ice'),
-    f(6.6, 88, 39, [-2, 0, 140], down(8, 4).L, P(10, 7, 6, 0, NEUTRAL), 'The left foot down', { skate: 'L' }),
-    f(DUR, 92, 44, [0, 0, 144], down(0, 0).L, down(0, 0).R, 'Gliding out together', { skate: 'L' }),
+  const down = z => ({ L: ON(sit(z), -7, 0, FLAT), R: ON(sit(z), 7, 0, FLAT), skate: 'L', dir: 'F', way: 180 }), LONG = { L: [2, -6, 103], R: [5, 6, 103] };
+  const lie = (s, z, n, deg, ph, x) => held(s, z, [0, n], 0, ph, { dir: 'F', tip: [deg, 180], arms: [4, 18, -20], ...x });
+  CARRIED.danceLiftFollow = { name: 'Straight line lift, the follow', duration: DUR, keys: clocked([
+    held(0, 91, [0, 44], 0, 'Gliding forwards in front of the lead', { ...down(91), arms: [6, 20, -30], armR: [30, 0, -8] }),
+    held(1.0, 84, [0, 40], 0, 'The knees bending, the weight going back to the lead', { ...down(84), arms: [6, 20, -30], armR: [30, 0, -8] }),
+    lie(1.6, 87, 33, 26, 'Off the ice, the legs swinging up', { L: [34, -7, 74], R: [38, 7, 72], armR: [26, 8, 10] }),
+    lie(2.4, 89, 27, 80, 'Laid across the lead\'s thighs, held at the back and the hip', { ...LONG, armR: [6, 6, 57] }),
+    lie(3.7, 88, 27, 86, 'Long from the hand to the toes', { ...LONG, armR: [6, 2, 59] }),
+    lie(4.4, 88, 27, 86, 'The change of pose: one knee drawn up', { L: [2, -6, 103], R: [16, 5, 52], armR: [14, 26, 48] }),
+    lie(5.2, 89, 27, 82, 'Held', { L: [2, -6, 103], R: [18, 5, 50], armR: [16, 30, 44] }),
+    lie(6.1, 89, 33, 24, 'Coming up, the feet reaching for the ice', { L: [30, -7, 78], R: [38, 7, 70], armR: [26, 8, 10] }),
+    held(6.6, 88, [0, 39], 0, 'The left foot down', { ...down(88), R: P(14, 7, 6, 0, NEUTRAL), arms: [6, 20, -30], armR: [30, 0, -8] }),
+    held(DUR, 92, [0, 44], 0, 'Gliding out together', { ...down(92), arms: [6, 20, -30], armR: [30, 0, -8] }),
   ], DUR) };
-  PAIRS.danceLift = { name: 'Straight line lift', lead: 'danceLiftLead', follow: 'danceLiftFollow', rides: 'track', duration: DUR,
-    holds: [{ lead: 'RH', on: { u: 0.7, side: 0, up: -8 }, from: 0, to: 1 }, { lead: 'LH', on: { u: 0.4, side: -12 }, from: 0, to: 1 }, { lead: 'LH', on: { u: -0.1, side: -8, up: -6 }, from: 2.4 / DUR, to: 5.2 / DUR, ease: 0.1 },
-      { follow: 'LH', on: { u: 0.98, side: 14, up: 4 }, from: 2.1 / DUR, to: 6 / DUR, ease: 0.06 }],
+  PAIRS.danceLift = { name: 'Straight line lift', short: 'Straight line', lead: 'danceLiftLead', follow: 'danceLiftFollow', rides: 'track', duration: DUR,
+    holds: [{ lead: 'RH', on: { u: 0.7, fwd: -8 }, from: 0, to: 1 }, { lead: 'LH', on: { u: 0.4, side: -12 }, from: 0, to: 1 }, { lead: 'LH', on: { u: -0.15, side: -4, fwd: -7 }, from: 2.4 / DUR, to: 5.2 / DUR, ease: 0.1 },
+      { follow: 'LH', on: { u: 0.98, side: 14, up: 4 }, from: 2.1 / DUR, to: 5.6 / DUR, ease: 0.06 }],
     note: 'the lead low and wide in a straight line, the follow laid across the thighs, with one change of pose' };
   leadHands(PAIRS.danceLift);
+}
+
+/* THE ROTATIONAL LIFT, ice dance: the follow carried across the lead's chest, one arm round the
+   neck, while the lead turns three times and more over the waltz eight's footwork, skated twice
+   and quicker. Set beside youtube Ve7VUs0SQdk. */
+{
+  const core = sliceMove(MOVES.waltzEight, 9, 16), IN = 1.4, OUT = 1.8, D = 3.3, DUR = IN + 2 * D + OUT, T = s => s / DUR, CRADLE = [4, 34, -22];
+  const two = z => ({ L: ON(sit(z), 3, 0, FLAT), R: ON(sit(z), 17, 0, FLAT) });
+  const g = (s, hipZ, sh, yaw, ph, feet = two(hipZ)) => reach({ s, hipZ, hipYaw: yaw, shYaw: yaw, sh: P(sh, 0, hipZ + 52), skate: 'L', edge: 'O', dir: 'F', ...feet, ph }, CRADLE);
+  const lap = n => core.keys.slice(n ? 1 : 0).map((k, i, all) => { const c = reach(copyKey(k), CRADLE); delete c.arm; delete c.t;
+    for (const y of ['hipYaw', 'shYaw']) c[y] += 360 * (n + 1);
+    /* Skated at twice the waltz eight's pace, the step's turned-out foot gets a little longer to come in. */
+      return { ...c, s: IN + n * D + k.t * D - (c.L.yaw === -72 ? 0.05 : 0), ph: i < 5 ? 'Turning with the follow held across the chest' : 'Stepping back and round, still turning' }; });
+  const keys = [
+    g(0, 92, 0, 0, 'Gliding forwards side by side'), g(0.6, 84, 6, 0, 'The knees bending, an arm under the follow\'s back and one under the knees'),
+    g(1.05, 90, 0, 0, 'Rising with the weight', { L: ON(sit(90), 3, 0, FLAT), R: ON(sit(90), 17, 0, FLAT) }),
+    ...lap(0), ...lap(1),
+    g(IN + 2 * D + 0.35, 92, 0, 720, 'Forwards again, both feet down'), g(IN + 2 * D + 0.85, 84, 6, 720, 'Setting the follow down alongside'), g(DUR, 92, 0, 720, 'Out side by side')];
+  const line = (sweep, span) => ({ kind: 'arc', foot: 'L', edge: 'O', dir: 'F', sweep, span, radius: 120 });
+  const lapPath = core.path.map(x => ({ ...x, radius: 120, span: x.span * D / core.duration }));
+  MOVES.rotationalLiftLead = { name: 'Rotational lift, the lead', duration: DUR, radius: 200, frames: 900, note: 'a forward outside three, a step back and a step forwards, twice round',
+    path: [line(34, IN), ...lapPath, ...lapPath.map(x => ({ ...x })), line(40, OUT)], keys: clocked(keys, DUR) };
+  /* Carried on the back across the lead's front, the head at the lead's right shoulder. */
+  const side = z => ({ L: ON(sit(z), -4, 0, FLAT), R: ON(sit(z), 12, 0, FLAT), skate: 'L', dir: 'F', way: 90 });
+  const lap2 = (s, z, off, yaw, deg, ph, x) => held(s, z, off, yaw, ph, { dir: 'F', tip: [deg, 90], arms: [2, 24, -14], ...x });
+  const CURL = { L: [30, -7, 72], R: [52, 7, 40] };
+  CARRIED.rotationalLiftFollow = { name: 'Rotational lift, the follow', duration: DUR, keys: clocked([
+    held(0, 91, [6, 46], 0, 'Gliding forwards at the lead\'s side', { ...side(91), arms: [8, 14, -34] }),
+    held(0.6, 82, [12, 40], 0, 'The knees bending, an arm round the lead\'s neck', { ...side(82), arms: [8, 14, -34] }),
+    lap2(1.0, 104, [24, 26], 46, 34, 'Swept off the feet, the legs swinging across', { L: [24, -8, 78], R: [34, 8, 72] }),
+    lap2(1.4, 116, [30, 6], 90, 66, 'Carried across the lead\'s chest', CURL),
+    lap2(IN + D, 117, [30, 4], 90, 74, 'Turning with the lead', { L: [8, -7, 93], R: [50, 7, 44] }),
+    lap2(IN + 2 * D, 116, [30, 6], 90, 66, 'Still turning', CURL),
+    lap2(IN + 2 * D + 0.45, 106, [24, 24], 48, 34, 'The legs coming down to the lead\'s side', { L: [22, -8, 80], R: [30, 8, 76] }),
+    held(IN + 2 * D + 0.9, 84, [14, 40], 0, 'Down on both feet', { ...side(84), arms: [8, 14, -34] }),
+    held(DUR, 91, [6, 48], 0, 'Out side by side', { ...side(91), arms: [8, 14, -34] }),
+  ], DUR) };
+  PAIRS.rotationalLift = { name: 'Rotational lift', short: 'Rotational', lead: 'rotationalLiftLead', follow: 'rotationalLiftFollow', rides: 'lead', even: 0.6, duration: DUR,
+    holds: [{ lead: 'RH', on: { u: 0.66, fwd: -9 }, from: 0, to: 1 }, { lead: 'LH', on: { u: 0.1, side: -14 }, from: T(0.8), to: T(DUR - 1.2), ease: 0.05 },
+      { lead: 'LH', on: { u: -0.55, fwd: 6 }, from: T(1.3), to: T(IN + 2 * D + 0.1), ease: 0.05 }, { follow: 'LH', on: { u: 1.0, side: 6, up: 5 }, from: T(0.8), to: T(DUR - 1.2), ease: 0.05 }],
+    note: 'the follow carried across the chest while the lead turns three times' };
+  leadHands(PAIRS.rotationalLift);
 }
 
 /* SIDE BY SIDE, NOT TOUCHING. Two copies of a drawn move, `apart` cm between them. */

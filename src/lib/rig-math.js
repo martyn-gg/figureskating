@@ -435,7 +435,37 @@ export const kneeFace = (pose, which) => {
   return anterior(pose.hipYaw + side * follow);
 };
 
+/* ═══ A BODY TIPPED OFF UPRIGHT AS A WHOLE — 23/12/2026 ═══════════════════════
+   Everything above turns a body about the vertical: hipYaw and shYaw are seen from overhead,
+   and `lateral` and `anterior` are level. That is every skater on the ice. A body held or
+   thrown in the air can lie on its side and spin about its own length, and a yaw cannot say
+   that: a twist drawn at 60 degrees off upright with its hips kept level looked broken.
+
+   So a carried body is authored STANDING UP, in its own frame, and then turned as one
+   rigid thing about its hip by `turn`, a 3x3 rotation of (t, n, z). The pose handed to the
+   renderer is the turned one, with every point where it really is, and it carries the
+   upright pose it came from as `upright`. Whatever is solved from joints (a knee, an elbow,
+   where a boot points) is solved on the upright pose, where "hanging down" means what it
+   says, and the answer is turned with the rest: `inBody` picks the pose to solve on,
+   `outOf` turns a point and `alongOf` a direction. A pose with no `turn` is its own upright
+   pose and both hand back what they were given, so nothing on the ice changes. */
+export const inBody = pose => pose.upright ?? pose;
+export const turnBy = (M, v) => [M[0]*v[0] + M[1]*v[1] + M[2]*v[2], M[3]*v[0] + M[4]*v[1] + M[5]*v[2], M[6]*v[0] + M[7]*v[1] + M[8]*v[2]];
+export const alongOf = (pose, v) => pose.turn ? turnBy(pose.turn, v) : v;
+export const outOf = (pose, q) => { if (!pose.turn || !q) return q;
+  const v = turnBy(pose.turn, [q.t, q.n, q.z - pose.hipZ]); return { ...q, t: v[0], n: v[1], z: v[2] + pose.hipZ }; };
+export const intoBody = (pose, q) => { if (!pose.turn) return q; const M = pose.turn;
+  const v = turnBy([M[0], M[3], M[6], M[1], M[4], M[7], M[2], M[5], M[8]], [q.t, q.n, q.z - pose.hipZ]);
+  return { ...q, t: v[0], n: v[1], z: v[2] + pose.hipZ }; };
+/** The rotation that tips an upright body `deg` towards `way` (degrees round from +t to +n). */
+export const tipTowards = (deg, way) => { const a = deg * D2R, w = way * D2R, c = Math.cos(a), s = Math.sin(a), x = Math.cos(w), y = Math.sin(w);
+  return [1 - (1 - c) * x * x, -(1 - c) * x * y, s * x, -(1 - c) * x * y, 1 - (1 - c) * y * y, s * y, -s * x, -s * y, c]; };
+export const tipped = (upright, M) => { const o = { ...upright, turn: M, upright };
+  for (const f of ['sh', 'spine', 'L', 'R', 'LH', 'RH']) if (o[f]) o[f] = outOf(o, upright[f]);
+  return o; };
+
 export const shoulderJoint = (pose, side) => {           // side −1 = left, +1 = right
+  if (pose.turn) return outOf(pose, shoulderJoint(pose.upright, side));
   const R = lateral(pose.shYaw);
   return {t:pose.sh.t + R[0]*SHOULDER_HALF*side, n:pose.sh.n + R[1]*SHOULDER_HALF*side, z:pose.sh.z};
 };
@@ -1099,9 +1129,11 @@ export const reframe = (k, D) => {
   /* t forward, n to the skater's right: the frame's forward axis turned anticlockwise
      by D is (cos D, -sin D) in the frame read, its right (sin D, cos D). */
   const turn = q => q && ({ ...q, t: q.t * c + q.n * s, n: -q.t * s + q.n * c });
-  for (const f of ['sh', 'LH', 'RH']) if (o[f]) o[f] = turn(o[f]);
+  for (const f of ['sh', 'spine', 'LH', 'RH']) if (o[f]) o[f] = turn(o[f]);   // the spine too, 23/12/2026: left behind, it bent the back of every leaning skater in a pair
   for (const f of ['L', 'R']) if (o[f]) o[f] = { ...turn(o[f]), yaw: (o[f].yaw ?? 0) + D };
   o.hipYaw += D; o.shYaw += D;
+  /* A tipped body turns with its frame; the upright pose it is solved on stays put. */
+  if (o.turn) { const M = o.turn; o.turn = [0, 1, 2].map(j => M[j]*c + M[j+3]*s).concat([0, 1, 2].map(j => -M[j]*s + M[j+3]*c), [M[6], M[7], M[8]]); }
   return o;
 };
 
@@ -1559,6 +1591,9 @@ const LIFT_SPARE = 1.1;                                        // cm, for the wi
 function carryFree(pose, w, a, b){
   const f = pose[w];
   if (!f || onIceOf(pose, w) || a.seat || b.seat) return;
+  /* A body lying in a partner's arms is authored standing (*a body tipped*, above), so its feet
+     may be under the ice there and are nowhere near it once it is turned. */
+  if (a.tip?.[0] || b.tip?.[0]) return;
   const ar = f.arrival;
   if (ar) ar.z = f.z;
   if (ar && ar.contact === 'boot') {
