@@ -288,8 +288,8 @@ const alternates = hasCopies ? [
      views: ErrorFrame already stands two sets side by side. */
   @media (min-width:66rem){
     .wrap{max-width:58rem}
-    main>:not(.bf,.ef,#rig-host,.bf-ctl){max-width:40rem}
-    .bf>.bf-views:has(>.bf-card + .bf-pair),#rig-host:has(>.bf-card + .bf-pair){grid-template-columns:minmax(0,1.2fr) minmax(0,2fr);align-items:start}
+    main>:not(.bf,.ef,#rig-host,.bf-ctl,.bf-steps){max-width:40rem}
+    .bf>.bf-views:has(>.bf-card + .bf-pair),#rig-host:has(>.bf-card + .bf-pair){grid-template-columns:minmax(0,1fr) minmax(0,2.35fr);align-items:start}
     .bf>.bf-views>.bf-pair,#rig-host>.bf-pair{gap:1.4rem}
     /* A tall pattern is capped, so the controls stay on the same screen. */
     .bf>.bf-views>.bf-card svg,#rig-host>.bf-card svg{max-height:20rem}
@@ -327,6 +327,11 @@ const alternates = hasCopies ? [
   .bf-phases span:nth-child(3){text-align:right}
   .bf-phase{margin:.45rem 0 0;font-size:.82rem;color:var(--ink-soft);
     font-family:var(--ui)}
+  /* Stepping between the key positions, either side of the caption that names each one. */
+  .bf-steps{display:flex;align-items:center;gap:.6rem;margin-top:.45rem}
+  .bf-steps .bf-phase{flex:1;margin:0;min-height:2.6em;display:flex;align-items:center;justify-content:center;text-align:center}
+  .bf-steps button{width:44px;height:44px;flex:none;border-radius:999px;border:1px solid var(--ice-line);
+    background:var(--paper);color:var(--ink);cursor:pointer;font-size:1.5rem;line-height:1;padding:0 0 .15em}
   .bf figcaption{margin-top:.6rem;font-family:var(--ui);
     font-size:.82rem;color:var(--ink-soft)}
   .bf-twist{display:inline-block;background:var(--ice);border:1px solid var(--ice-line);

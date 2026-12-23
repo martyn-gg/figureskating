@@ -62,14 +62,23 @@ const [, rateText, rateWords] = RATES[rate0];
     const phase = fig.querySelector('[data-phase]');
     /* The phase line is the faulty jump's: where it differs from the correct one's, that
        difference is the point of the figure. */
-    const start = (k, id) => mount(fig.querySelector(`[data-host=${k}]`), {
-      move: id, views: ['top', 'rear'], show: { body: body() }, autoplay: false,
+    const start = (k, id, width) => mount(fig.querySelector(`[data-host=${k}]`), {
+      move: id, width, views: ['top', 'rear'], show: { body: body() }, autoplay: false,
       onFrame: k === 'bad' ? (i, pose) => { if (phase.textContent !== pose.ph) phase.textContent = pose.ph; } : undefined });
-    const rigs = [start('good', fig.dataset.good), start('bad', fig.dataset.bad)];
+    /* One scale for both: whichever is drawn wider sets it. Never under 380, because these
+       cards are wide and stacked, and the controls have to stay near them. */
+    const rigs = [start('good', fig.dataset.good, 380), start('bad', fig.dataset.bad, 380)];
+    const level = () => {
+      const w = Math.max(rigs[0].width, rigs[1].width), bad = fig.querySelector('[data-err][aria-pressed=true]')?.dataset.err ?? fig.dataset.bad;
+      if (rigs[0].width < w) { rigs[0].destroy(); rigs[0] = start('good', fig.dataset.good, w); }
+      if (rigs[1].width < w) { rigs[1].destroy(); rigs[1] = start('bad', bad, w); }
+    };
+    level();
     for (const b of fig.querySelectorAll('[data-err]')) b.addEventListener('click', () => {
       if (b.getAttribute('aria-pressed') === 'true') return;
-      rigs[1].destroy(); rigs[1] = start('bad', b.dataset.err); seek(u);
+      rigs[1].destroy(); rigs[1] = start('bad', b.dataset.err, 380);
       for (const o of fig.querySelectorAll('[data-err]')) o.setAttribute('aria-pressed', String(o === b));
+      level(); seek(u);
       fig.querySelector('[data-label]').textContent = b.dataset.label;
       fig.querySelector('[data-call]').textContent = b.dataset.call;
       fig.querySelector('[data-note]').textContent = b.dataset.note;

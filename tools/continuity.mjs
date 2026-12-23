@@ -214,7 +214,10 @@ for (const [key, m] of Object.entries(MOVES)) {
         }
         if (p && pos && p.pos) {
           const box = num(svg.attrs.viewBox, /0 0 ([\d.]+) ([\d.]+)/) || [400, 400];
-          const travel = Math.hypot(pos[0] - p.pos[0], pos[1] - p.pos[1]) / Math.max(...box);
+          /* Of 430 units side-on and from behind, which every card was until 23/12/2026. A card
+             is now as wide as its move, and a share of that would call the same slide at the
+             same scale bigger in a narrow card. */
+          const travel = Math.hypot(pos[0] - p.pos[0], pos[1] - p.pos[1]) / (view === 'top' ? Math.max(...box) : 430);
           /* THE HANDOVER SEAM, REPORTED RATHER THAN FAILED — 20/09/2026. It was the
              rig's root moving: every drawn point was `p + (q - sk)` and changing which
              foot `sk` is moved the whole skater by the distance between the two blades,

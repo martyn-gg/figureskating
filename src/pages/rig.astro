@@ -48,21 +48,25 @@ const first = moves[0].id;
     <button type="button" class="spd" id="rig-speed" aria-label="Playback speed, currently full speed">1×</button>
     <input type="range" min="0" max="1000" value="0" id="rig-scrub" aria-label="Scrub" />
   </div>
-  <p class="bf-phase" id="rig-phase"></p>
+  <div class="bf-steps">
+    <button type="button" data-step="-1" aria-label="Previous position">‹</button>
+    <p class="bf-phase" id="rig-phase"></p>
+    <button type="button" data-step="1" aria-label="Next position">›</button>
+  </div>
 
   <div class="rig-toggles">
     {[['top','Top-down'],['side','Side'],['rear','From behind']].map(([k, l]) => (
       <label><input type="checkbox" data-view={k} checked /> {l}</label>
     ))}
     <span class="sep"></span>
-    {[['hip','Hip line'],['sh','Shoulder line'],['free','Free leg'],['arm','Arms']].map(([k, l]) => (
-      <label><input type="checkbox" data-show={k} checked /> {l}</label>
+    {[['body','Body'],['free','Free leg'],['arm','Arms'],['lines','Hip and shoulder lines']].map(([k, l]) => (
+      <label><input type="checkbox" data-show={k} checked={k !== 'lines'} /> {l}</label>
     ))}
   </div>
 
   <div class="bf-readouts">
     <span>shoulder to hip <b id="rig-twist">—</b></span>
-    <span>on the <b id="rig-blade">—</b></span>
+    <span><b id="rig-blade">—</b></span>
   </div>
 
   <div class="derived" id="twist">
@@ -106,6 +110,12 @@ const first = moves[0].id;
   const viewBoxes = [...document.querySelectorAll('[data-view]')];
   const showBoxes = [...document.querySelectorAll('[data-show]')];
 
+  /* The body or the stick figure, as chosen on any other page (BodyFrame's switch). This page
+     drew the stick figure alone until 23/12/2026. */
+  const bodyBox = showBoxes.find(b => b.dataset.show === 'body');
+  try { bodyBox.checked = localStorage.getItem('fsg-figure') !== 'stick'; } catch {}
+  bodyBox.addEventListener('change', () => { try { localStorage.setItem('fsg-figure', bodyBox.checked ? 'body' : 'stick'); } catch {} });
+
   const pick = document.getElementById('rig-move');
   let move = pick.value;
   let rig = null, lastWrite = 0;
@@ -120,7 +130,7 @@ const first = moves[0].id;
         /* Ten updates a second is unreadable. Write at most eight, and only when
            the string has actually changed. */
         const now = performance.now();
-        if (now - lastWrite < 130) { if (scrub && document.activeElement !== scrub) scrub.value = String(Math.round(i)); return; }
+        if (rig?.playing !== false && now - lastWrite < 130) { if (scrub && document.activeElement !== scrub) scrub.value = String(Math.round(i)); return; }
         lastWrite = now;
         if (document.activeElement !== scrub) scrub.value = String(Math.round(i));
         if (phase.textContent !== pose.ph) phase.textContent = pose.ph;
@@ -139,6 +149,10 @@ const first = moves[0].id;
   const RATES = [[1, '1×', 'full speed'], [.5, '½×', 'half speed'],
                  [.25, '¼×', 'quarter speed'], [.125, '⅛×', 'an eighth of full speed']];
   let rate = 0;
+  for (const b of document.querySelectorAll('[data-step]')) b.addEventListener('click', () => {
+    phase.setAttribute('aria-live', 'polite');
+    rig.step(Number(b.dataset.step)); play.textContent = '▶';
+  });
   speedBtn.addEventListener('click', () => {
     rate = (rate + 1) % RATES.length;
     const [v, text, words] = RATES[rate];

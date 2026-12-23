@@ -1626,6 +1626,73 @@ function carryFree(pose, w, a, b){
   }
 }
 
+/* THE MOVEMENT RUNS THROUGH THE KEYS — 23/12/2026, Martyn: move on to the fluid movements.
+
+   Every span was eased with a smoothstep, whose speed is nought at both ends, so every part of
+   the skater came to a stop at every key and set off again. A smoothstep is the cubic whose end
+   slopes are both nought, so nothing has to be thrown away: this adds the rest of the cubic, a
+   slope at each key, and where the slope is left at nought the span is what it always was.
+
+   THE SLOPE is the weighted harmonic mean of the speeds either side (Fritsch and Butland), and
+   nought where the part turns back or holds still. So a part that is going somewhere carries on
+   through the key, one that has arrived still arrives, and no value ever leaves the range of the
+   two keys it is between: a foot authored above the ice cannot be swung through it.
+
+   WHAT KEEPS ITS STOPS, because something else is worked out from it:
+     a foot at any key with the ice at it or at either neighbour: the tracing, the pins and the
+       picks are all solved from the contact's own span;
+     the hips' and shoulders' turn beside a one-foot turn, whose blade turns on the same
+       smoothstep (cuspAt);
+     a hand, and a foot, that are holding each other;
+     everything beside a turning step, where the keys are read in two frames.
+   buildPath reads only the foot on the ice, so no tracing moves. */
+const flowCache = new WeakMap();
+const FLOW = ['hipZ', 'hipYaw', 'shYaw', ...['sh', 'spine', 'LH', 'RH', 'L', 'R'].flatMap(p => ['t', 'n', 'z'].map(c => `${p}.${c}`))];
+const HOLDING = 16;                                   // cm, a hand this near a foot has hold of it
+const flowOf = move => {
+  if (flowCache.has(move)) return flowCache.get(move);
+  const K = move.keys, out = K.map(() => ({}));
+  const val = (k, ch) => { if (!ch.includes('.')) return k[ch];
+    const [p, c] = ch.split('.'), q = p === 'spine' ? spineOf(k) : k[p]; return q ? q[c] : undefined; };
+  const cusped = i => [0.02, 0.25, 0.5, 0.75, 0.98].some(f => cuspAt(move, K[i].t + (K[i + 1].t - K[i].t) * f));
+  const turning = K.slice(0, -1).map((_, i) => !!(move.path && cusped(i)));
+  const near = (p, q) => p && q && Math.hypot(p.t - q.t, p.n - q.n, p.z - q.z) < HOLDING;
+  for (let i = 1; i < K.length - 1; i++) {
+    const three = [K[i - 1], K[i], K[i + 1]], [a, k, b] = three;
+    if (hasStep(move) && stepAt(move, a.t) !== stepAt(move, b.t)) continue;
+    const h0 = k.t - a.t, h1 = b.t - k.t;
+    if (h0 < 1e-6 || h1 < 1e-6) continue;
+    const stop = new Set();
+    if (turning[i - 1] || turning[i]) { stop.add('hipYaw'); stop.add('shYaw'); }
+    for (const w of ['L', 'R']) if (three.some(q => onIceOf(q, w))) stop.add(w);
+    for (const h of ['LH', 'RH']) {
+      if (three.some(q => q[h]?.ice)) stop.add(h);
+      for (const w of ['L', 'R']) if (three.some(q => near(q[h], q[w]))) { stop.add(h); stop.add(w); } }
+    if (three.some(q => q.seat)) stop.add('hipZ');
+    for (const ch of FLOW) {
+      if (stop.has(ch) || stop.has(ch.split('.')[0])) continue;
+      const va = val(a, ch), vk = val(k, ch), vb = val(b, ch);
+      if (![va, vk, vb].every(Number.isFinite)) continue;
+      const d0 = (vk - va) / h0, d1 = (vb - vk) / h1;
+      if (d0 * d1 <= 0) continue;
+      const w0 = 2 * h1 + h0, w1 = h1 + 2 * h0;
+      out[i][ch] = (w0 + w1) / (w0 / d0 + w1 / d1);
+    }
+  }
+  flowCache.set(move, out);
+  return out;
+};
+/* The rest of the cubic, added to a pose the smoothstep has made: r is the fraction of the span. */
+const flowInto = (pose, ma, mb, r, span) => {
+  const ha = (r * r * r - 2 * r * r + r) * span, hb = (r * r * r - r * r) * span;
+  for (const ch of FLOW) {
+    const d = (ma[ch] || 0) * ha + (mb[ch] || 0) * hb;
+    if (!d) continue;
+    if (!ch.includes('.')) { pose[ch] += d; continue; }
+    const [p, c] = ch.split('.'); pose[p][c] += d;
+  }
+};
+
 /* `carry` is false for buildPath, which reads only the foot that is on the ice. */
 function poseFree(move, t, carry = true){
   const K = move.keys;
@@ -1682,6 +1749,7 @@ function poseFree(move, t, carry = true){
        away from it falsifies it. */
     ...(a.seat && (u <= 0 || b.seat) ? { seat: true } : {}),
   };
+  { const F = flowOf(move); flowInto(pose, F[i], F[Math.min(i + 1, K.length - 1)], raw, span); }
   /* A HAND ON THE ICE, by the same rule (18/12/2026): held across a span only where both
      keys put it there. */
   for (const h of ['LH', 'RH'])

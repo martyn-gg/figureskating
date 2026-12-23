@@ -735,17 +735,21 @@ function viewTop(svg, move, path, frames, SHOW, OPTS = {}){
         const Rl = alongOf(pose, lateral(B.hipYaw)), side = which === 'L' ? -1 : 1;
         const hj = {t: Rl[0] * 9 * side, n: Rl[1] * 9 * side, z: pose.hipZ + Rl[2] * 9 * side};
         const lw = contact != null ? 2.3 : 1.4;
-        items.push({ z: (hj.z + kn.z) / 2, paint: () => caps(hj, kn, 15, 10.5, 'var(--body)', lw, {'data-leg': 'thigh', 'data-foot': which}) });
-        items.push({ z: (kn.z + ank.z) / 2, paint: () => caps(kn, ank, 10.5, 6.5, 'var(--body)', lw, {'data-leg': 'shin', 'data-foot': which}) });
+        items.push({ z: (hj.z + kn.z) / 2, paint: () => caps(hj, kn, 15, 10.5, 'var(--legs)', lw, {'data-leg': 'thigh', 'data-foot': which}) });
+        items.push({ z: (kn.z + ank.z) / 2, paint: () => caps(kn, ank, 10.5, 6.5, 'var(--legs)', lw, {'data-leg': 'shin', 'data-foot': which}) });
       }
       /* the torso, from the hips' cross-section to the shoulders' */
       items.push({ z: (pose.hipZ + pose.sh.z) / 2, paint: () =>
-        shape([...oval(hipC, inBody(pose).hipYaw, 30, 20), ...oval(pose.sh, inBody(pose).shYaw, 36, 21)], 'var(--body)', 1.6, {'data-torso': ''}) });
+        shape([...oval(hipC, inBody(pose).hipYaw, 30, 20), ...oval(pose.sh, inBody(pose).shYaw, 36, 21)], `var(--${OPTS.who === 'follow' ? 'top-b' : 'top'})`, 1.6, {'data-torso': ''}) });
+      /* the top of the zip, from the neck to the front of the chest: which way the shoulders face */
+      items.push({ z: pose.sh.z - 0.5, paint: () => { const A = alongOf(pose, anterior(inBody(pose).shYaw)), to = d => rel({t: pose.sh.t + A[0]*d, n: pose.sh.n + A[1]*d, z: pose.sh.z}), a = to(2), b = to(10);
+        body.appendChild(el('line', {x1: a.x, y1: a.y, x2: b.x, y2: b.y, stroke: LIMB, 'stroke-width': 1.8 / s, 'stroke-linecap': 'round', 'data-seam': 'zip'})); } });
       if (SHOW.arm) for (const [side, which] of [[-1, 'L'], [1, 'R']]) {
         const j = shoulderJoint(pose, side), hand = pose[which + 'H'];
         const eb = elbowAt(pose, side, which);
-        items.push({ z: (j.z + eb.z) / 2, paint: () => caps(j, eb, 9, 7, 'var(--body)', 1.4, {'data-arm': 'upper'}) });
-        items.push({ z: (eb.z + hand.z) / 2, paint: () => caps(eb, hand, 7, 5.5, 'var(--body)', 1.4, {'data-arm': 'fore'}) });
+        items.push({ z: (j.z + eb.z) / 2, paint: () => caps(j, eb, 9, 7, `var(--${OPTS.who === 'follow' ? 'top-b' : 'top'})`, 1.4, {'data-arm': 'upper'}) });
+        items.push({ z: (eb.z + hand.z) / 2, paint: () => caps(eb, hand, 7, 5.5, `var(--${OPTS.who === 'follow' ? 'top-b' : 'top'})`, 1.4, {'data-arm': 'fore'}) });
+        items.push({ z: hand.z, paint: () => { const c = rel(hand); body.appendChild(el('circle', {cx: c.x, cy: c.y, r: W(7.5) / 2, fill: 'var(--body)', stroke: LIMB, 'stroke-width': 1.4 / s})); } });
       }
       /* the head, up the line of the upper back from the shoulders */
       const waist = pose.spine ?? {t: pose.sh.t / 2, n: pose.sh.n / 2, z: (pose.hipZ + pose.sh.z) / 2};
@@ -757,6 +761,9 @@ function viewTop(svg, move, path, frames, SHOW, OPTS = {}){
         /* Tipped over, the face may look up or down; from above it is the way it leans that shows. */
         const Fv = pose.turn && alongOf(pose, anterior(inBody(pose).shYaw)), a = Fv ? p.th + Math.atan2(Fv[1], Fv[0]) : p.th - pose.shYaw * D2R;
         const Lx = -Math.sin(a), Ly = Math.cos(a), f = v => v.toFixed(2);
+        const A = alongOf(pose, anterior(inBody(pose).shYaw)), at = d => ({t: headC.t + A[0]*d, n: headC.n + A[1]*d, z: headC.z + A[2]*d});
+        const nose = () => caps(at(8.5), at(13.4), 6.3, 3.2, 'var(--body)', 1.4, {'data-nose': ''});
+        if (A[2] <= 0) nose();
         body.appendChild(el('circle', {cx: c.x, cy: c.y, r, fill: 'var(--body-shade)', 'data-head': ''}));
         /* the front half pale: from one side, round through the face, to the other */
         const p1 = `${f(c.x + Lx*r)} ${f(c.y + Ly*r)}`, p2 = `${f(c.x - Lx*r)} ${f(c.y - Ly*r)}`;
@@ -765,12 +772,13 @@ function viewTop(svg, move, path, frames, SHOW, OPTS = {}){
         const sweep = ((fx - (c.x + Lx*r)) * (c.y - Ly*r - fy) - (fy - (c.y + Ly*r)) * (c.x - Lx*r - fx)) > 0 ? 1 : 0;
         body.appendChild(el('path', {d: `M ${p1} A ${f(r)} ${f(r)} 0 0 ${sweep} ${p2} Z`, fill: 'var(--body)', 'data-face': ''}));
         body.appendChild(el('circle', {cx: c.x, cy: c.y, r, fill: 'none', stroke: LIMB, 'stroke-width': 1.6 / s}));
+        if (A[2] > 0) nose();
       }});
     }
     /* The hip and shoulder bars sit on the body at their own heights, so the head is drawn
        over the shoulder line as it is seen from above. */
-    if (BODY && SHOW.hip) items.push({ z: pose.hipZ + 0.5, paint: () => bar(hip, inBody(pose).hipYaw, 17, 'var(--hip)') });
-    if (BODY && SHOW.sh) items.push({ z: pose.sh.z + 0.5, paint: () => bar(rel(pose.sh), inBody(pose).shYaw, 21, 'var(--shoulder)') });
+    if (BODY && SHOW.lines) items.push({ z: pose.hipZ + 0.5, paint: () => bar(hip, inBody(pose).hipYaw, 17, 'var(--hip)') });
+    if (BODY && SHOW.lines) items.push({ z: pose.sh.z + 0.5, paint: () => bar(rel(pose.sh), inBody(pose).shYaw, 21, 'var(--shoulder)') });
     for (const it of items.sort((a, b) => a.z - b.z)) it.paint();
     /* Arms belong here more than anywhere: seen from above, "out to the sides"
        is unambiguous, where a side view foreshortens them to nothing. */
@@ -798,23 +806,69 @@ const hullOf = pts => { const P = pts.slice().sort((a, b) => a.x - b.x || a.y - 
   for (const q of P) { while (lo.length > 1 && cr(lo[lo.length-2], lo[lo.length-1], q) <= 0) lo.pop(); lo.push(q); }
   for (const q of P.slice().reverse()) { while (up.length > 1 && cr(up[up.length-2], up[up.length-1], q) <= 0) up.pop(); up.push(q); }
   return lo.slice(0, -1).concat(up.slice(0, -1)); };
+/* TWO SHAPES DRAWN AS ONE — 23/12/2026, Martyn: the tops of the legs looked odd, each a tube
+   with a round end outlined on top of the hips. A leg and the hips are one body, so neither
+   draws the part of its outline that lies inside the other. This gives the dash pattern that
+   leaves that part out: `pts` is the outline walked round, `other` the other shape, and only
+   within `R` of the joint, so a thigh coming at the viewer keeps its own edge past the hip. */
+const within = (q, P) => { let c = false;
+  for (let i = 0, j = P.length - 1; i < P.length; j = i++)
+    if ((P[i].y > q.y) !== (P[j].y > q.y) && q.x < (P[j].x - P[i].x) * (q.y - P[i].y) / (P[j].y - P[i].y) + P[i].x) c = !c;
+  return c; };
+const joined = (pts, others) => {
+  const runs = [];                                   // alternating drawn, left out, from the start
+  let total = 0, any = false;
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length], L = Math.hypot(b.x - a.x, b.y - a.y), n = Math.max(1, Math.ceil(L / 1.5));
+    for (let k = 0; k < n; k++) { const u = (k + 0.5) / n, q = {x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u};
+      const hide = others.some(o => Math.hypot(q.x - o.at.x, q.y - o.at.y) < o.R && within(q, o.P));
+      any ||= hide; total += L / n;
+      if (!runs.length) runs.push(0);
+      if (hide === (runs.length % 2 === 0)) runs[runs.length - 1] += L / n; else runs.push(L / n); } }
+  if (!any) return {};
+  /* Round ends close the hairline between the two outlines. A pattern may not open with a dash
+     of nothing, though, which a round end draws as a dot: a start that is left out is moved to
+     the end and the pattern slid along to meet it. */
+  let slide = 0;
+  if (runs[0] === 0) { slide = runs[1]; runs.splice(0, 2); if (runs.length % 2) runs.push(slide); else runs[runs.length - 1] += slide; }
+  else { runs[runs.length - 1] += 5; if (runs.length % 2) runs.push(0); }
+  if (!runs.length) return {};
+  return {'stroke-dasharray': runs.map(v => v.toFixed(2)).join(' '), 'stroke-linecap': 'round', ...(slide ? {'stroke-dashoffset': (-slide).toFixed(2)} : {})}; };
+/* A capsule's outline, walked the way `capsule` draws it: along, round the far end, back, round
+   the near one. */
+const capsuleRound = (a, b, ra, rb) => { const L = Math.hypot(b.x - a.x, b.y - a.y) || 1e-6, t = Math.atan2(b.y - a.y, b.x - a.x);
+  const end = (c, r, from) => Array.from({length: 25}, (_, i) => { const w = from - i / 24 * Math.PI; return {x: c.x + r * Math.cos(w), y: c.y + r * Math.sin(w)}; });
+  /* from where the path starts, beside the near end: a dash pattern counts from there */
+  return [{x: a.x + ra * Math.cos(t + Math.PI / 2), y: a.y + ra * Math.sin(t + Math.PI / 2)}, ...end(b, rb, t + Math.PI / 2), ...end(a, ra, t - Math.PI / 2)]; };
 /* An elbow, solved standing up and turned with the body (rig-math.js, *a body tipped*). */
 const elbowAt = (pose, side, which) => { const B = inBody(pose);
   return outOf(pose, twoBone(shoulderJoint(B, side), B[which + 'H'], UPPER, FORE, elbowFace(B, side))); };
 
 /* ═══ views: side and rear (orthographic, cm) ════════════════ */
+const profileScale = (mode, maxZ, ground) => Math.min(mode === 'side' ? 1.45 : 1.65, (ground - 22) / Math.max(60, maxZ));
+/* EACH VIEW AS WIDE AS ITS MOVE — 23/12/2026, Martyn: make the skater bigger. Both views were
+   430 units wide whatever was in them, so an upright skater stood in a card two thirds empty.
+   The width is now what the move reaches, the same for both views so their cards match, and
+   never under 270, which is a metre either side of the hips and clears any knee or elbow. */
+const VW_MIN = 270, VW_MAX = 430;
+const reachWidth = (frames, maxZ) => Math.max(...['side', 'rear'].map(mode => {
+  const k = mode === 'side' ? 't' : 'n';
+  const ext = frames.reduce((hi, f) => { const p = f.cam;
+    return Math.max(hi, Math.abs(p.L[k]) + 20, Math.abs(p.R[k]) + 20, Math.abs(p.LH[k]) + 8, Math.abs(p.RH[k]) + 8, Math.abs(p.sh[k]) + 38); }, 0);
+  return Math.min(VW_MAX, Math.max(VW_MIN, Math.ceil(2 * (ext * profileScale(mode, maxZ, 270) + 10))));
+}));
 let profileCount = 0;
 function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   // mode 'side' | 'rear'
   /* One id per painter, for the head's clip path: several rigs can share a page, and a
      clip path is found by id across the whole document. */
   const uid = ++profileCount;
   // the rear view only needs ±1.5 m of width, so it can afford to zoom in
-  const VW=430, VH=OPTS.vh ?? 310, GROUND=VH-40;   // OPTS.vh: a pair scene's shorter card
+  const VW=OPTS.vw ?? 430, VH=OPTS.vh ?? 310, GROUND=VH-40;   // OPTS.vh: a pair scene's shorter card
   /* Fit the whole skater, at the tallest point of the move — the peak of a jump
      was pushing head and shoulders off the top of the card. Capped so a low move
      like a teapot does not blow up to fill the frame. */
   /* OPTS.scale (17/12/2026): a pair scene sets its own, wide enough for both skaters. */
-  const S = OPTS.scale ?? Math.min(mode==='side' ? 1.45 : 1.65, (GROUND - 22) / Math.max(60, maxZ));
+  const S = OPTS.scale ?? profileScale(mode, maxZ, GROUND);
   svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
   return frame => {
     const {p, dist} = frame, pose0 = frame.cam ?? frame.pose;
@@ -848,7 +902,7 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
         if(x>4&&x<VW-4) g.appendChild(el('line',{x1:x,y1:GROUND,x2:x,y2:GROUND+7,stroke:'var(--ice-line)','stroke-width':2}));
       }
     } else {
-      for(const k of [-100,-50,0,50,100]) g.appendChild(el('line',{x1:X(k),y1:GROUND,x2:X(k),y2:GROUND+ (k?5:9),
+      for(const k of [-100,-50,0,50,100]) if (X(k) > 4 && X(k) < VW - 4) g.appendChild(el('line',{x1:X(k),y1:GROUND,x2:X(k),y2:GROUND+ (k?5:9),
         stroke:'var(--ice-line)','stroke-width':2}));
       g.appendChild(el('line',{x1:originX,y1:20,x2:originX,y2:GROUND,stroke:'var(--ice-line)','stroke-width':1,'stroke-dasharray':'3 5'}));
     }
@@ -898,7 +952,24 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
     const HIP_HALF = 9;
     const hipJoint = side => { const R = alongOf(pose, lateral(inBody(pose).hipYaw));
       return {t: R[0]*HIP_HALF*side, n: R[1]*HIP_HALF*side, z: pose.hipZ + R[2]*HIP_HALF*side}; };
-    const fillOf = nearer => nearer ? 'var(--body)' : 'var(--body-shade)';
+    const fillOf = (nearer, kit = 'body') => nearer ? `var(--${kit})` : `var(--${kit}-shade)`;
+    /* The far limb's shade comes in along it, from the colour of the body it leaves. */
+    const fadeTo = (id, a, b, kit) => { const gr = el('linearGradient', {id, gradientUnits:'userSpaceOnUse',
+        x1:a.x.toFixed(2), y1:a.y.toFixed(2), x2:b.x.toFixed(2), y2:b.y.toFixed(2)});
+      gr.appendChild(el('stop', {offset:0.12, 'stop-color':fillOf(true, kit)}));
+      gr.appendChild(el('stop', {offset:0.6, 'stop-color':fillOf(false, kit)}));
+      g.appendChild(gr); return `url(#${id})`; };
+    /* The hips' outline and the two thighs', filled in below and read when they paint. */
+    const top = off.who === 'follow' ? 'top-b' : 'top';
+    const join = {torso: null, thighs: [], chest: null, arms: []};
+    /* SHOULDERS THAT ARE DOWN — 23/12/2026, Martyn: the skater should not look hunched. The arms
+       hung from the very top of a flat-topped chest, so a round shoulder stood up either side
+       of the neck, a shrug in every pose. They are drawn from DROP cm further down the back,
+       the chest slopes up to the neck above them, and the elbow and hand stay where they were. */
+    const DROP = 6.5;
+    const upTop = (() => { const w = pose.spine ?? {t: pose.sh.t/2, n: pose.sh.n/2, z: (pose.hipZ + pose.sh.z)/2};
+      return unit([pose.sh.t - 2*w.t + pose.sh.t/2, pose.sh.n - 2*w.n + pose.sh.n/2, pose.sh.z - 2*w.z + (pose.hipZ + pose.sh.z)/2]); })();
+    const dropped = q => ({t: q.t - upTop[0]*DROP, n: q.n - upTop[1]*DROP, z: q.z - upTop[2]*DROP});
 
     /* ═══ ONE sorted list, one granularity ═════════════════════
 
@@ -1092,14 +1163,31 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
       /* In the body the weight-bearing leg carries the heavier pen line, as the stick
          figure gave it the heavier stroke: weight still says which leg bears the skater. */
       const nearerLeg = which === byDepth[1], bodyLw = onIce ? 2.3 : 1.4;
+      const jp0 = P2(hipJoint(which === 'L' ? -1 : 1)), round = capsuleRound(jp0, kp, rad(15), rad(10.5));
+      /* As far as the join reaches: 15 cm, less as the thigh points at the viewer. */
+      const R = 15 * S * Math.min(1, Math.hypot(kp.x - jp0.x, kp.y - jp0.y) / (THIGH * S * 0.8));
+      join.thighs.push({P: round, at: jp0, R});
+      /* THE KNEE, joined the same way: two round ends one on the other left a ring and a loose arc.
+         Each other's outline a shade slimmer, so the round they share is drawn and not argued over;
+         and less of it as either half points at the viewer, where the ring is all that says knee. */
+      const bend = (a, j, b, La, Lb) => 9 * S * Math.min(1, Math.hypot(a.x - j.x, a.y - j.y) / (La * S * 0.6), Math.hypot(b.x - j.x, b.y - j.y) / (Lb * S * 0.6));
+      const Rk = bend(jp0, kp, pt, THIGH, SHIN), shinRound = capsuleRound(kp, pt, rad(10.5), rad(6.5));
+      const shinSlim = {P: capsuleRound(kp, pt, rad(10), rad(6)), at: kp, R: Rk}, thighSlim = {P: capsuleRound(jp0, kp, rad(14.5), rad(10)), at: kp, R: Rk};
       items.push({part:'leg'+which, depth:(hipD + kneeD)/2, paint: cased => {
-        if (BODY) capsule(P2(hipJoint(which === 'L' ? -1 : 1)), kp, rad(15), rad(10.5), fillOf(nearerLeg), bodyLw,
-          {'data-limb':role,'data-leg':'thigh'});
+        if (BODY) {
+          let fill = fillOf(nearerLeg, 'legs');
+          /* The far leg's shade comes in down the thigh, from the colour of the hips. */
+          if (!nearerLeg) {
+            fill = fadeTo(`thigh-${uid}-${off.who ?? 'one'}`, jp0, kp, 'legs');
+          }
+          capsule(jp0, kp, rad(15), rad(10.5), fill, bodyLw, {'data-limb':role,'data-leg':'thigh',
+            ...joined(round, [{P: join.torso, at: jp0, R}, shinSlim])});
+        }
         else seg(hipPt, kp, LIMB, wid, {'data-limb':role,'data-leg':'thigh'}, [0, back(wid)])(cased && SHOW.free);
       }});
 
       items.push({part:'leg'+which, depth:(kneeD + ankD)/2, paint: cased => {
-        if (BODY) capsule(kp, pt, rad(10.5), rad(6.5), fillOf(nearerLeg), bodyLw, {'data-limb':role,'data-leg':'shin'});
+        if (BODY) capsule(kp, pt, rad(10.5), rad(6.5), fillOf(nearerLeg, 'legs'), bodyLw, {'data-limb':role,'data-leg':'shin', ...joined(shinRound, [thighSlim])});
         else {
           seg(kp, pt, LIMB, wid, {'data-limb':role,'data-leg':'shin'}, [back(wid), 0])(cased && SHOW.free);
           g.appendChild(el('circle',{cx:kp.x,cy:kp.y,r:wid*0.62,fill:'var(--ice)',
@@ -1228,7 +1316,8 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
       };
       const yawAt = f => pose.hipYaw + (pose.shYaw - pose.hipYaw) * f;
       /* level: fraction up from hip to shoulder, width and depth in cm */
-      const LV = [[-0.08, 30, 20], [0.5, 25, 17], [0.86, 36, 21], [1.0, 30, 18]];
+      /* 33 at the hips, the width of two thighs side by side, so the legs carry on its line. */
+      const LV = [[-0.08, 33, 20], [0.5, 25, 17], [0.82, 36, 20], [0.92, 35, 19], [0.98, 31, 17], [1.04, 13, 12]];
       /* ONE CURVE THROUGH THE WAIST — 19/12/2026. The spine was two straight halves, hip to
          waist and waist to shoulders, so a layback bent at one point like a hinge. It is now
          the quadratic through all three (control 2·waist − (hip + shoulders)/2), which passes
@@ -1249,8 +1338,10 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
         const dx = pb.x - pa.x, dy = pb.y - pa.y, L = Math.hypot(dx, dy) || 1;
         return { l: {x: cp.x - dy / L * -e, y: cp.y + dx / L * -e}, r: {x: cp.x + dy / L * -e, y: cp.y - dx / L * -e} };
       };
-      const LOWER = [-0.08, 0, 0.1, 0.2, 0.3, 0.4, 0.5].map(dims);
-      const UPPER = [0.5, 0.6, 0.7, 0.78, 0.86, 0.93, 1.0].map(dims);
+      /* The halves overlap at the waist, so each one's edge there lies inside the other and
+         neither draws it. */
+      const LOWER = [-0.08, 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.56].map(dims);
+      const UPPER = [0.44, 0.5, 0.6, 0.7, 0.77, 0.82, 0.87, 0.92, 0.95, 0.98, 1.01, 1.04].map(dims);
       const ring = lv => { const pts = lv.map(at); const f = v => v.toFixed(2);
         return `M ${pts.map(p => `${f(p.l.x)} ${f(p.l.y)}`).join(' L ')} L ` +
           `${pts.slice().reverse().map(p => `${f(p.r.x)} ${f(p.r.y)}`).join(' L ')} Z`; };
@@ -1262,8 +1353,50 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
           for (let i = 0; i < 20; i++) { const u = i / 10 * Math.PI, x = Math.cos(u) * w / 2, y = Math.sin(u) * d / 2;
             pts.push(P2({ t: c.t + R[0]*x + A[0]*y, n: c.n + R[1]*x + A[1]*y, z: c.z + R[2]*x + A[2]*y })); } }
         return `M ${hullOf(pts).map(q => `${f2(q.x)} ${f2(q.y)}`).join(' L ')} Z`; };
-      const torsoPart = (lv, which) => () => g.appendChild(el('path',{d:pose.turn ? discs(lv) : ring(lv), fill:'var(--body)',
-        stroke:LIMB, 'stroke-width':1.6, 'stroke-linejoin':'round', 'data-torso':which, 'data-body':'',
+      const pathPts = d => d.slice(2, -2).split(' L ').map(s => { const [x, y] = s.split(' ').map(Number); return {x, y}; });
+      const lowerD = pose.turn ? discs(LOWER) : ring(LOWER);
+      join.torso = pathPts(lowerD);
+      const upperD = pose.turn ? discs(UPPER) : ring(UPPER);
+      join.chest = pathPts(upperD);
+      /* WHAT IT WEARS, AND WHERE THE TWIST SHOWS — 23/12/2026, Martyn: the two lines left from the stick
+         figure look odd on a body, and without them it is naked and its twist undefined. So a plain
+         top and trousers, and a zip. The zip lies on the front of the body from hem to neck, at the
+         hips' turn at the bottom and the shoulders' at the top, so it bends as far as the body is
+         wound; a fainter seam runs down the back. Whichever faces the viewer is drawn. */
+      const HEM = 0.21;          // above the round top of either thigh, which is trousers too
+      const seam = (front, from, to) => {
+        const q = [], sign = front ? 1 : -1;
+        for (let i = 0; i <= 12; i++) { const f = from + (to - from) * i / 12, A = alongOf(pose, anterior(inBody(pose).hipYaw + (inBody(pose).shYaw - inBody(pose).hipYaw) * Math.max(0, Math.min(1, f))));
+          const d = dims(f)[2] / 2 * sign, c = curve(f), facing = (mode === 'side' ? A[1] : -A[0]) * sign;
+          q.push({...P2({t: c.t + A[0]*d, n: c.n + A[1]*d, z: c.z + A[2]*d}), facing}); }
+        for (let i = 0; i < 12; i++) { const a = q[i], b = q[i + 1], see = Math.min(1, Math.max(0, ((a.facing + b.facing) / 2 - 0.04) / 0.2));
+          if (see > 0) g.appendChild(el('path', {d: `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} L ${b.x.toFixed(2)} ${b.y.toFixed(2)}`, fill: 'none', stroke: LIMB,
+            'stroke-width': front ? 1.8 : 1, opacity: (see * (front ? 1 : 0.45)).toFixed(2), 'data-seam': front ? 'zip' : 'back'})); }
+        /* the pull, near the top, so the front reads as a zip and not as a crease */
+        const z = q[12]; if (front && to > 0.9 && z.facing > 0.15) g.appendChild(el('circle', {cx: q[11].x, cy: q[11].y, r: 1.9, fill: LIMB, 'data-seam': 'pull'}));
+      };
+      /* The cut across the waist, as a band a little wider than the body: each half leaves out what is
+         in the band and the other half, which runs past it, draws the sides there. Tipped over, the
+         cut is a disc and not a line, so it is what falls inside the other half, a shade slimmer. */
+      const band = f0 => { const a = at(dims(f0 - 0.02)), b = at(dims(f0 + 0.02)), out = (p, q) => ({x: p.x + (p.x - q.x) * 0.2, y: p.y + (p.y - q.y) * 0.2});
+        return [out(a.l, a.r), out(b.l, b.r), out(b.r, b.l), out(a.r, a.l)]; };
+      const cut = lv => ({at: waistPt, R: 24 * S, P: pose.turn ? pathPts(discs((lv === LOWER ? UPPER : LOWER).map(([f, w, d]) => [f, w * 0.93, d * 0.93]))) : band(lv === LOWER ? 0.56 : 0.44)});
+      const torsoPart = (lv, which) => () => { torsoFill(lv, which);
+        if (lv === LOWER) {
+          /* the trousers, up to the hem, whose line dips as a band round a body does */
+          const E = 'none', legs = {fill: 'var(--legs)', stroke: E, 'data-hem': ''};
+          if (pose.turn) g.appendChild(el('path', {d: discs([-0.08, HEM].map(dims)), ...legs}));
+          else { const a = at(dims(-0.08)), m = at(dims(0)), b = at(dims(HEM)), f = v => v.toFixed(2), dip = {x: (b.l.x + b.r.x) / 2 + (m.l.x - b.l.x + m.r.x - b.r.x) * 0.18, y: (b.l.y + b.r.y) / 2 + (m.l.y - b.l.y + m.r.y - b.r.y) * 0.18};
+            const line = `${f(b.l.x)} ${f(b.l.y)} Q ${f(dip.x)} ${f(dip.y)} ${f(b.r.x)} ${f(b.r.y)}`;
+            g.appendChild(el('path', {d: `M ${line} L ${f(m.r.x)} ${f(m.r.y)} L ${f(a.r.x)} ${f(a.r.y)} L ${f(a.l.x)} ${f(a.l.y)} L ${f(m.l.x)} ${f(m.l.y)} Z`, ...legs}));
+            g.appendChild(el('path', {d: `M ${line}`, fill: 'none', stroke: LIMB, 'stroke-width': 1.2, 'data-hem': 'line'})); }
+          /* the outline again over the colour, which came to its middle */
+          g.appendChild(el('path', {d: lowerD, fill: 'none', stroke: LIMB, 'stroke-width': 1.6, 'stroke-linejoin': 'round', ...lowerJoin()}));
+          seam(true, HEM - 0.02, 0.57); seam(false, HEM, 0.57);
+        } else { seam(true, 0.43, 0.97); seam(false, 0.43, 0.97); } };
+      const lowerJoin = () => joined(join.torso, [...join.thighs, cut(LOWER)]);
+      const torsoFill = (lv, which) => g.appendChild(el('path',{d: lv === LOWER ? lowerD : upperD, fill:`var(--${top})`,
+        ...(lv === LOWER ? lowerJoin() : joined(join.chest, [...join.arms, cut(UPPER)])), stroke:LIMB, 'stroke-width':1.6, 'stroke-linejoin':'round', 'data-torso':which, 'data-body':'',
         'data-depth':curDepth.toFixed(2)}));
       items.push({part:'torso', depth:(hipD + waistD)/2, paint: torsoPart(LOWER, 'lower')});
       items.push({part:'torso', depth:(waistD + shD)/2, paint: torsoPart(UPPER, 'upper')});
@@ -1275,7 +1408,8 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
       const neckTop = {t: pose.sh.t + up[0]*9, n: pose.sh.n + up[1]*9, z: pose.sh.z + up[2]*9};
       const headC = {t: pose.sh.t + up[0]*22, n: pose.sh.n + up[1]*22, z: pose.sh.z + up[2]*22};
       items.push({part:'head', depth: shD + 0.01, paint: () => {
-        capsule(shPt, P2(neckTop), rad(10), rad(8.5), 'var(--body)', 1.4, {'data-neck':''});
+        capsule(shPt, P2(neckTop), rad(10), rad(8.5), 'var(--body)', 1.4, {'data-neck':'',
+          ...joined(capsuleRound(shPt, P2(neckTop), rad(10), rad(8.5)), [{P: join.chest, at: shPt, R: 9 * S}])});
         const hc = P2(headC), r = rad(21);
         const A = alongOf(pose, anterior(inBody(pose).shYaw));
         /* Tipped over, the face also looks up or down: the ball is drawn facing right and
@@ -1287,6 +1421,17 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
            between them is a great circle, which the view sees as an ellipse as tall as
            the head and |toward| as wide: face-on it is the whole head, side-on a half,
            from behind none of it. */
+        /* A NOSE — 23/12/2026, Martyn: the shading alone left the ball hard to read. A small
+           wedge, as on an artist's wooden figure, and nothing more: no eyes, mouth or hair, so
+           the skater says which way it faces and nothing about who it is. Drawn under the ball,
+           so from the side only the tip shows past the edge, and again over it, fading in as
+           the face comes round to the viewer. The outline round its two ends, so that face-on
+           it is one small round and not two. */
+        const at = d => P2({t: headC.t + A[0]*d, n: headC.n + A[1]*d, z: headC.z + A[2]*d});
+        const disc = (c, q) => Array.from({length: 16}, (_, i) => ({x: c.x + q*Math.cos(i*Math.PI/8), y: c.y + q*Math.sin(i*Math.PI/8)}));
+        const nose = o => g.appendChild(el('path', {d: `M ${hullOf([...disc(at(8.5), r*0.3), ...disc(at(13.4), r*0.15)]).map(q => `${q.x.toFixed(2)} ${q.y.toFixed(2)}`).join(' L ')} Z`,
+          fill:'var(--body)', stroke:LIMB, 'stroke-width':1.4, 'stroke-linejoin':'round', 'data-nose':'', ...(o < 1 ? {opacity: o.toFixed(2)} : {})}));
+        nose(1);
         g.appendChild(el('circle', {cx:hc.x, cy:hc.y, r, fill:'var(--body-shade)', 'data-head':''}));
         const s = fx >= 0 ? 1 : -1, rx = Math.max(0.01, r * Math.abs(toward));
         const f = v => v.toFixed(2), top = `${f(hc.x)} ${f(hc.y - r)}`, bot = `${f(hc.x)} ${f(hc.y + r)}`;
@@ -1296,6 +1441,8 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
           `A ${f(rx)} ${f(r)} 0 0 ${sweepBack} ${top} Z`, fill:'var(--body)', 'data-face':'',
           ...(lean ? { transform: `rotate(${f(lean)} ${f(hc.x)} ${f(hc.y)})` } : {})}));
         g.appendChild(el('circle', {cx:hc.x, cy:hc.y, r, fill:'none', stroke:LIMB, 'stroke-width':1.6}));
+        const over = Math.min(1, Math.max(0, (toward - 0.2) / 0.4));
+        if (over > 0) nose(over);
       }});
     } else {
       items.push({part:'torso', depth:(hipD + waistD)/2,
@@ -1356,11 +1503,19 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
              case here: an arm pointing at the camera draws as the knuckle of its own two
              capsules, which is what it looks like. */
           const nearerArm = near(shoulderJoint(pose, side)) >= near(shoulderJoint(pose, -side));
+          const js = P2(dropped(j)), round = capsuleRound(js, ep, rad(9), rad(7));
+          const R = 9 * S * Math.min(1, Math.hypot(ep.x - js.x, ep.y - js.y) / (31 * S * 0.7));
+          join.arms.push({P: round, at: js, R});
+          const Re = 6.5 * S * Math.min(1, Math.hypot(ep.x - js.x, ep.y - js.y) / (31 * S * 0.6), Math.hypot(hp.x - ep.x, hp.y - ep.y) / (29 * S * 0.6));
+          const foreRound = capsuleRound(ep, hp, rad(7), rad(5.5));
+          const foreSlim = {P: capsuleRound(ep, hp, rad(6.6), rad(5)), at: ep, R: Re}, upperSlim = {P: capsuleRound(js, ep, rad(8.6), rad(6.6)), at: ep, R: Re};
           items.push({part:'arm'+which, depth:(jd + ed)/2, paint: () => {
-            capsule(jp, ep, rad(9), rad(7), fillOf(nearerArm), 1.4, {'data-arm':'upper','data-arm-side':which});
+            let fill = fillOf(nearerArm, top);
+            if (!nearerArm) fill = fadeTo(`arm-${uid}-${off.who ?? 'one'}`, js, ep, top);
+            capsule(js, ep, rad(9), rad(7), fill, 1.4, {'data-arm':'upper','data-arm-side':which, ...joined(round, [{P: join.chest, at: js, R}, foreSlim])});
           }});
           items.push({part:'arm'+which, depth:(ed + hd)/2, paint: () => {
-            capsule(ep, hp, rad(7), rad(5.5), fillOf(nearerArm), 1.4, {'data-arm':'fore','data-arm-side':which});
+            capsule(ep, hp, rad(7), rad(5.5), fillOf(nearerArm, top), 1.4, {'data-arm':'fore','data-arm-side':which, ...joined(foreRound, [upperSlim])});
             if (ASYM) dot();
             else g.appendChild(el('circle',{cx:hp.x,cy:hp.y,r:rad(8.5),fill:fillOf(nearerArm),stroke:LIMB,
               'stroke-width':1.4,'data-hand':which}));
@@ -1397,8 +1552,8 @@ function viewProfile(svg, mode, SHOW, maxZ = 190, ASYM = false, OPTS = {}){   //
     for (let k = firstItem; k < items.length; k++) {
       items[k].depth += off.depth; items[k].paint = moved(items[k].paint); }
     bars.push(moved(() => {
-      if(SHOW.hip) bar(hipPt, inBody(pose).hipYaw, 17, 'var(--hip)', pose);
-      if(SHOW.sh)  bar(shPt,  inBody(pose).shYaw,  21, 'var(--shoulder)', pose);
+      if(BODY ? SHOW.lines : SHOW.hip) bar(hipPt, inBody(pose).hipYaw, 17, 'var(--hip)', pose);
+      if(BODY ? SHOW.lines : SHOW.sh)  bar(BODY ? P2(dropped(pose.sh)) : shPt,  inBody(pose).shYaw,  21, 'var(--shoulder)', pose);
     }));
     };
     if (frame.pair) for (const sk of frame.pair) drawSkater(sk.pose, sk.off);
@@ -1448,7 +1603,7 @@ export const rateIndex = move => {
 };
 
 export function mount(host, {
-  move = 'waltz', views = ['top', 'side', 'rear'], show = {}, onFrame, autoplay = true,
+  move = 'waltz', views = ['top', 'side', 'rear'], show = {}, onFrame, autoplay = true, width,
 } = {}) {
   const SHOWN = { hip: true, sh: true, free: true, arm: true, ...show };
   const m = MOVES[move];
@@ -1476,6 +1631,9 @@ export function mount(host, {
     const p = f.pose;
     return Math.max(hi, p.sh.z + 12, p.hipZ + 12, p.L.z + 12, p.R.z + 12, p.LH.z + 12, p.RH.z + 12, crown(p) + 4);
   }, 0);
+
+  /* `width` lets two skaters set side by side share one scale (ErrorFrame). */
+  const vw = Math.max(width ?? 0, reachWidth(frames, maxZ));
 
   /* A fact about the MOVE's data, read once. Testing the interpolated pose inside
      a painter instead makes the letters appear mid-glide on any move that reaches
@@ -1510,7 +1668,7 @@ export function mount(host, {
       if (!views.includes(mode)) continue;
       const { c, s } = card(title, sub);
       row.appendChild(c);
-      painters.push(viewProfile(s, mode, SHOWN, maxZ, asym));
+      painters.push(viewProfile(s, mode, SHOWN, maxZ, asym, { vw }));
     }
   }
 
@@ -1534,10 +1692,13 @@ export function mount(host, {
        says what it is on, as "on the ice, sitting", "on the knees", "on the hands". */
     const down = sk ? [] : groundedBy(f.pose);
     const knees = down.filter(d => d.endsWith('knee')).length;
-    const zone = sk ? bladeZone(f.pose[sk].pitch || 0)
-      : f.pose.seat ? 'ice, sitting'
-      : knees ? (knees === 2 ? 'knees' : down.some(d => d.endsWith('hand')) ? 'knee and hand' : 'knee')
-      : down.length ? 'hands' : 'in the air';
+    /* The whole phrase, because the pages used to put "on the" in front of it and a jump
+       read "on the in the air" (23/12/2026). */
+    const z = sk && bladeZone(f.pose[sk].pitch || 0);
+    const zone = sk ? (/^(forward of|behind|off) /.test(z) ? z : `on the ${z}`)
+      : f.pose.seat ? 'on the ice, sitting'
+      : knees ? (knees === 2 ? 'on the knees' : down.some(d => d.endsWith('hand')) ? 'on the knee and hand' : 'on the knee')
+      : down.length ? 'on the hands' : 'in the air';
     onFrame?.(i, f.pose, Math.round(f.pose.shYaw - f.pose.hipYaw), zone);
   };
   const tick = now => {
@@ -1553,8 +1714,23 @@ export function mount(host, {
   seek(0);
   raf = requestAnimationFrame(tick);
 
+  /* THE KEY POSITIONS — 23/12/2026: the frame where each caption begins, and the last one, for
+     the buttons that step between them. Rounded up, so the frame is past its key and wears
+     that key's caption. */
+  const N = frames.length - 1;
+  const steps = [...new Set([...m.keys.filter((k, j, K) => !j || k.ph !== K[j - 1].ph).map(k => Math.min(N, Math.ceil(k.t * N - 1e-6))), N])].sort((a, b) => a - b);
+
   return {
     frames: frames.length,
+    width: vw,
+    steps,
+    get at() { return i; },
+    /* The next or previous key position from here, stopped on it; past the end it comes round. */
+    step(d) {
+      const here = Math.round(i);
+      const to = d > 0 ? steps.find(s => s > here) ?? steps[0] : steps.findLast(s => s < here) ?? steps.at(-1);
+      playing = false; seek(to);
+    },
     seek,
     set playing(v) { playing = v; },
     get playing() { return playing; },
@@ -1639,12 +1815,19 @@ export function mountPair(host, {
     const tops = ['lead', 'follow'].map(role => {
       const g = el('g', { 'data-skater': role }); s.appendChild(g); gs.push(g);
       return viewTop(g, who[role], paths[role], own[role], SHOWN,
-        { box, pad, place: place[role], bs: 1 });
+        { box, pad, place: place[role], bs: 1, who: role });
     });
     /* Each half set its own viewBox on its group, the same one, since the box is shared. */
     s.setAttribute('viewBox', gs[0].getAttribute('viewBox'));
     painters.push(f => { tops[0](f.lead); tops[1](f.follow); });
   }
+  /* As wide as the two of them reach, like one skater's views (reachWidth). */
+  const S0 = P.tall ? 1 : P.wide ? 0.76 : P.rides ? 1.2 : scale;
+  let ext = 0;
+  for (let j = 0; j <= 60; j++) for (const role of ['lead', 'follow']) { const c = camFor(role, j / 60);
+    for (const [mode, k] of [['side', 't'], ['rear', 'n']]) { const { pose: q, off } = c[mode];
+      ext = Math.max(ext, Math.abs(off.x) + 38, Math.abs(off.x + q.sh[k]) + 38, ...['L', 'R'].map(w => Math.abs(off.x + q[w][k]) + 20), ...['LH', 'RH'].map(w => Math.abs(off.x + q[w][k]) + 8)); } }
+  const vw = Math.min(VW_MAX, Math.max(VW_MIN, Math.ceil(2 * (ext * S0 + 10))));
   if (views.includes('side') || views.includes('rear')) {
     const row = document.createElement('div');
     row.className = 'bf-pair';
@@ -1655,7 +1838,7 @@ export function mountPair(host, {
       const { c, s } = card(title, sub);
       row.appendChild(c);
       const paint = viewProfile(s, mode, SHOWN, 190, true,
-        P.tall ? { scale: 1, vh: 360 } : P.wide ? { scale: 0.76, vh: 250 } : P.rides ? { scale: 1.2, vh: 270 } : { scale, vh: 230 });
+        { vw, scale: S0, vh: P.tall ? 360 : P.wide ? 250 : P.rides ? 270 : 230 });
       painters.push(f => paint({ p: f.lead.p, dist: P.centre ? 0 : mid(f.t).x, pose: f.lead.pose, pair: f.pairs[mode] }));
     }
   }

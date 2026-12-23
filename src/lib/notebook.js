@@ -169,6 +169,7 @@ export const notebookCSS = fontBase => {
       border-bottom:1px dashed var(--rule)`),
     R('.bf-card .bf-h span', 'color:var(--ink)'),
     R('.bf-ctl', 'background:none;border:0;padding:.5rem 0'),
+    R('.bf-steps button', `background:none;border:1.5px solid var(--ink);font-family:${HEAD}`),
     R('.bf-ctl button', `background:none;border:1.5px solid var(--ink);font-family:${HEAD}`),
     R('.bf-entries button,.rig-pick select', `font-family:${HEAD};font-size:1rem`),
     R('.bf-phase,.bf figcaption,.jumptrace figcaption', `font-family:${HAND};font-size:1.15rem;line-height:1.3`),

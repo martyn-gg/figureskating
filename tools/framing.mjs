@@ -143,9 +143,35 @@ const rigBad = await page.evaluate(async ([n, tol, origin]) => {
   }
   return bad;
 }, [NFRAMES, TOL, origin]);
-checked += 3 * 3 * NFRAMES;
-for (const x of rigBad.slice(0, 12)) fail(`${x.move} ${x.view} @ ${x.frac}: ${x.who} ${x.over}px outside the panel`);
-if (rigBad.length > 12) console.error(`  … and ${rigBad.length - 12} more`);
+checked += Object.keys(ALL).length * 3 * NFRAMES;
+
+/* --- the pairs, both skaters in one box (23/12/2026) --- */
+rigBad.push(...await page.evaluate(async ([n, tol, origin]) => {
+  const { mountPair } = await import(`${origin}/src/lib/body-frame.js`);
+  const { PAIRS } = await import(`${origin}/src/lib/moves.js`);
+  const host = document.getElementById('host'), bad = [];
+  for (const pair of Object.keys(PAIRS)) {
+    host.textContent = '';
+    const rig = mountPair(host, { pair, show: { body: true } }); rig.playing = false;
+    for (let i = 0; i < n; i++) {
+      rig.seek(Math.round((rig.frames - 1) * (i / (n - 1))));
+      [...host.querySelectorAll('.bf-card svg')].forEach((svg, k) => {
+        const box = svg.getBoundingClientRect(); let worst = 0, who = '';
+        for (const el of svg.querySelectorAll('path,line,circle,polygon,polyline')) {
+          const r = el.getBoundingClientRect(); if (!r.width && !r.height) continue;
+          const over = Math.max(box.left - r.left, box.top - r.top, r.right - box.right, r.bottom - box.bottom);
+          if (over > worst) { worst = over; who = el.tagName; }
+        }
+        if (worst > tol) bad.push({ move: `pair ${pair}`, view: ['top', 'side', 'rear'][k], frac: +(i / (n - 1)).toFixed(2), over: Math.round(worst), who });
+      });
+    }
+    rig.destroy();
+  }
+  return bad;
+}, [NFRAMES, TOL, origin]));
+/* The worst moment of each move and view: a list of frames buries the second move. */
+const worstOf = l => Object.values(l.reduce((m, x) => { const k = x.move + x.view; if (!(m[k]?.over >= x.over)) m[k] = x; return m; }, {})).sort((a, b) => b.over - a.over);
+for (const x of worstOf(rigBad)) fail(`${x.move} ${x.view} @ ${x.frac}: ${x.who} ${x.over}px outside the panel`);
 if (!rigBad.length) console.log('  rig: all moves, all views, all frames inside');
 
 await b.close();

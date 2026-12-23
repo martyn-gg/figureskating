@@ -3548,3 +3548,43 @@ Martyn found the 22 Step's diagram, and the same archive holds the 1998 NISA she
 - **The 22 Step is not the Westminster Waltz**, which has 22 steps by coincidence and is on the British list at Gold Bar.
 - **The U.S. pair and free dance charts** for 2026-27 are read, so those pages have lengths and contents by
   level, solo free dance has a page, and `tools/dance-tests.mjs` holds the lengths to the charts.
+
+## The skater, bigger and easier to read (23/12/2026)
+
+Martyn asked what would improve the skater now the site is built, and took the first three.
+
+- **Bigger.** The side and rear views were 430 units wide whatever was in them. Each is now as wide as its
+  move reaches (`reachWidth` in `body-frame.js`), both the same, never under 270, and on a laptop they take more of
+  the row from the overhead view. The head went from 13 to 17 pixels across to 23 to 29. Pairs the same way.
+  The two skaters of an error figure share the wider one's width, so they stay at one scale.
+- **A nose**, a small wedge as on an artist's wooden figure, in every view. No eyes, mouth, hair or
+  clothes: it says which way the skater faces and nothing about who it is.
+- **Step buttons** either side of the caption, stopping on the frame where each caption begins (`steps`).
+- **The readout** put "on the" before everything, so a jump read "on the in the air". The rig now gives the
+  whole phrase.
+- **Legs that join the hips.** Each thigh was a tube with a round end outlined on top of the body. The thigh and
+  the hips now leave out the part of each outline that lies inside the other (`joined`), and the far leg's
+  shade comes in down the thigh. The hips are 33 cm across, two thighs, where they were 30.
+- **Shoulders that are down.** Martyn: a mannequin is fine, hunched is not. The arms hung from the top of a flat-topped
+  chest, a shrug in every pose. They are drawn 6.5 cm further down the back, the chest slopes to the neck, and
+  the arms and neck join the chest as the legs join the hips. Elbows and hands have not moved.
+- **A plain outfit, and a zip for the twist.** The hip and shoulder lines were left over from the stick figure and looked odd on a
+  body, but without them it was naked and its twist undefined (Martyn). It wears a top and trousers, a tone each
+  (`top`, `legs` in `tokens.js`). A zip follows the front of the body, at the hips' turn at the hem and the
+  shoulders' at the neck, so it bends as far as the body is wound; a fainter seam does it from behind. The
+  lines are still on the stick figure, and a tick box on Watch the moves puts them on the body.
+- **In a pair the follow's top is mustard** (`top-b`), because two alike could not be told apart in a lift. Not the first
+  colour tried, a peach, which was too near the skin.
+- **Knees, elbows and the waist** are joined like the hips: a ring and a loose arc at each bend are gone. Where a limb points at
+  the viewer the ring stays, since it is all that says there is a joint.
+- **Nobody leaves the frame.** `tools/framing.mjs` now covers the pairs, and names the worst moment of each move. At 41
+  moments of all 475 moves in three views, and every pair, no part of a skater is outside its card. It needs
+  a browser, so it is run by hand after a change to the views.
+- **Watch the moves** draws the body too, with the stick figure as a choice; it had only the stick figure.
+- The script stopped at the error figure on the flip, Lutz, toe loop and toe walley. Fixed.
+- **The movement runs through the keys** (`flowOf` in `rig-math.js`). Every span was a smoothstep, so every part stopped
+  at every key. The rest of the cubic is now added, with a slope at each key where a part carries on the same
+  way. Hands and shoulders that were travelling through a key at a standstill: 7,560 before, 187 after. No tracing
+  moved, and no pose at a key, except the lifting partners', whose hands are worked out from the follow's. A
+  foot on or next to the ice, a turn on one foot, a hand holding a foot and a turning step keep their stops,
+  because other things are solved from them.

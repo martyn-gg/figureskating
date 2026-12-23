@@ -57,6 +57,9 @@ export const LIGHT = {
      the nearer limb in `body` and the further in `body-shade`, so depth reads from tone
      where the stick figure used a casing. */
   body: '#e6edf3', 'body-shade': '#c9d6e1',
+  /* WHAT IT WEARS — 23/12/2026: a plain top and trousers, a tone each, further limb darker.
+     `top-b` is the follow's in a pair, so two skaters close together can be told apart. */
+  top: '#b9cfdc', 'top-shade': '#9db6c6', 'top-b': '#dcc27c', 'top-b-shade': '#c2a65e', legs: '#93a5bb', 'legs-shade': '#7c8fa7',
 };
 
 /* The dark ground is darker than a straight inversion would give, for two
@@ -72,6 +75,7 @@ export const DARK = {
   limb: '#e9e5ff', hip: '#e6f0f5', shoulder: '#8ba6b5',
   free: '#64748b',
   body: '#1b2a36', 'body-shade': '#111c25',
+  top: '#25475a', 'top-shade': '#1a3341', 'top-b': '#6a5522', 'top-b-shade': '#4e3e19', legs: '#34455f', 'legs-shade': '#263348',
 };
 
 export const SCHEMES = { light: LIGHT, dark: DARK };
@@ -127,6 +131,7 @@ export const NOTEBOOK_LIGHT = {
   /* The body on the page: warm paper tones, the further limb a shade darker, like pencil
      shading under the pen line. */
   body: '#f6efe1', 'body-shade': '#e3d7c1',
+  top: '#bcd3d6', 'top-shade': '#a0bbc0', 'top-b': '#dfc57e', 'top-b-shade': '#c6aa62', legs: '#9aa9bb', 'legs-shade': '#8293a8',
   dust: 'linear-gradient(transparent,transparent)', 'chalk-glow': 'none',
   'head-font': "Kalam,'Bradley Hand','Segoe Print',cursive",
   ...NB_SHARED,
@@ -155,6 +160,7 @@ export const NOTEBOOK_DARK = {
   /* The body in chalk: a faint chalk wash inside a chalk line, the further limb barely
      washed at all. */
   body: '#1d3027', 'body-shade': '#142219',
+  top: '#2c5550', 'top-shade': '#204039', 'top-b': '#6c5a26', 'top-b-shade': '#50431c', legs: '#3b4f63', 'legs-shade': '#2b3b4c',
   /* Chalk dust: three wiped patches, tiled. And the faintest bloom on handwriting,
      which is what makes white text on green read as chalk rather than paint. */
   dust: 'radial-gradient(ellipse 340px 120px at 22% 30%,rgba(255,255,255,.045),transparent 70%),' +
