@@ -44,4 +44,4 @@ The Blues asks for strong edges and deep knees from the opening cross rolls, for
 
 The rulebook singles out the four-beat back outside edge that both partners skate at step 5, which starts on the third beat of the bar, and the promenade of steps 8 to 11, a double progressive where the first and last steps get two beats and the middle two get one.
 
-British Ice Skating lists it at National 6, one of three dances to choose from at that level. US Figure Skating tests it at Pre-gold.
+British Ice Skating lists it at National 6, one of four dances to choose from at that level. US Figure Skating tests it at Pre-gold.

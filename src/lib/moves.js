@@ -5209,7 +5209,7 @@ MOVES.crossStrokes = crossStrokesOf('F');
 MOVES['crossStrokes~back'] = crossStrokesOf('B');
 VARIANTS.crossStrokes = { label: 'Direction', list: [{ id: '', name: 'Forward' }, { id: 'back', name: 'Backward' }] };
 /* CROSS STROKES ON A CIRCLE, the drill (src/data/drills/cross-stroke-circles.md): three cross
-   strokes and a one-foot circle, forwards and backwards (the outside forms only). */
+   strokes and a one-foot circle, forwards and backwards. */
 MOVES.crossStrokeCircles = { ...crossStrokesOf('F', 3, 250), name: 'Cross strokes and a circle' };
 MOVES['crossStrokeCircles~back'] = { ...crossStrokesOf('B', 3, 250), name: 'Backward cross strokes and a circle' };
 VARIANTS.crossStrokeCircles = { label: 'Direction', list: [{ id: '', name: 'Forward' }, { id: 'back', name: 'Backward' }] };

@@ -81,4 +81,4 @@ Tango Romantica is a soft, lyrical tango, though US Figure Skating still asks fo
 
 The rulebook singles out the lead partner's twizzle-like swing on Step 5, timed with the follow partner's open S step, and the matching crossed rockers on Step 22. On Steps 28 and 29 comes the "criss-cross", where the follow partner uses cross rolls to change sides and the pair finish close together on two feet. Late in the pattern the follow partner turns a rocker and a three against the lead partner's swing closed S step.
 
-Tango Romantica is not on the British Ice Skating pattern dance lists. US Figure Skating tests it at International level.
+British Ice Skating lists it at Gold Bar, one of five dances to choose from. US Figure Skating tests it at International level.

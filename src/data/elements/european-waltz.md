@@ -43,4 +43,4 @@ The European Waltz is a dance of steady turning. Each side lobe is three steps: 
 
 US Figure Skating asks for closed hold the whole way, with the partners close and turning around a shared axis that changes direction at the start of every lobe. The rulebook singles out checking on each three-turn to stop over-rotation, and it wants upright carriage, strong stroking and an even rise and fall of the knees to give the waltz its lilt.
 
-British Ice Skating lists it at National 6, one of three dances to choose from at that level. US Figure Skating tests it at Pre-silver.
+British Ice Skating lists it at National 6, one of four dances to choose from at that level. US Figure Skating tests it at Pre-silver.

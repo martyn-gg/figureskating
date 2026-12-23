@@ -221,8 +221,20 @@ const tests = defineCollection({
   schema: z.object({
     name: z.string(),
     governingBody: z.enum(['BIS', 'SkateCanada', 'USFS']),
-    discipline: z.enum(['skills', 'freeSkating', 'patternDance', 'freeDance', 'pairs', 'synchro']),
+    discipline: z.enum(['skills', 'freeSkating', 'patternDance', 'freeDance', 'iceDance', 'pairs', 'synchro']),
     level: z.union([z.number(), z.string()]),
+    /* Where the level comes on its own ladder, for ladders whose levels are names. */
+    order: z.number().optional(),
+    /* THE PATTERN DANCES A TEST ASKS FOR — 23/12/2026. All of them, or a number chosen from
+       the list. A dance with no page here is a name and no element. Held to the governing
+       body's document by tools/dance-tests.mjs. */
+    dances: z.object({
+      choose: z.union([z.literal('all'), z.number()]),
+      list: z.array(z.object({ name: z.string(), sequences: z.number(), element: reference('elements').optional() })),
+    }).optional(),
+    /* The pass marks, as the document gives them: the lowest total of the grades, the lowest
+       single grade and the lowest component. */
+    marks: z.array(z.object({ part: z.string(), combined: z.string().optional(), each: z.string(), components: z.string() })).optional(),
     /* An ordered list of references. The element itself is never duplicated,
        so one element can appear in a British, Canadian and American test at once.
 

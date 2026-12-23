@@ -76,4 +76,4 @@ The Yankee Polka is bouncy and quick, with one-beat edges and very short steps o
 
 It moves through several holds: open, a high Kilian with hands raised above shoulder level, arm-in-arm with the free hands on the hips, and a hand-to-hand version of closed. The rulebook singles out the forward outside three-turn with an immediate change of edge on step 16, which must not become a rocker, and the turns on steps 32 and 33, skated in opposite directions.
 
-It is not on the British Ice Skating pattern dance lists. US Figure Skating tests it at International level.
+British Ice Skating lists it at Gold Bar, one of five dances to choose from. US Figure Skating tests it at International level.

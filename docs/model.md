@@ -3499,3 +3499,11 @@ degrees off upright where the photographs show it nearly flat.
   3NwbCR2_rbs); the loop is drawn beside the Salchow.
 - **The dance lifts:** the straight line lift lies on the back with the face up, and a rotational
   lift is added (Ve7VUs0SQdk), the follow across the chest through three turns.
+
+## The dance and pair tests (23/12/2026)
+
+Ten British Ice Skating dance levels and eight U.S. pattern dance levels have a page each, with the
+dances, the sequences and the pass marks as data (`dances` and `marks` on the tests collection) and
+`tools/dance-tests.mjs` holding them to the two documents. The U.S. free dance and pair tests have one page
+each: their element lists are a season's chart that could not be read here, so the pages say where it
+is and give only what the rulebook itself says. No published British pairs criteria were found.

@@ -196,8 +196,7 @@ Still left, none of it drawing work that needs a rig change:
 
 - **Undrawn by design**: edge warm-up (its parts do not join without a made-up transition),
   Russian stroking (no fixed chart), perimeter stroking (a lap is too long to play). Cross-stroke circles
-  are drawn in their outside forms, forwards and backwards (19/12/2026: backward cross strokes from
-  coaches' public material); the inside forms wait on a description. Power pull lengths and the change-of-edge pull diagonals drawn 19/12/2026.
+  are drawn forwards and backwards (19/12/2026). Power pull lengths and the change-of-edge pull diagonals drawn 19/12/2026.
 - *Done 19/12/2026:* the body in the overhead view, and the crown of the head measured into the
   profile views' height (it was cut off the rear view of the inside three turns and 2,690 other
   frames). framing.mjs now measures the body, not the stick figure.
@@ -220,8 +219,12 @@ the choreographic spin and sequences (no one pose).
   section on the Dance tab, couple formations on the synchro rink, the Golden Waltz, and
   `watching/ice-dance/`, from ISU 2795, 2797, 2798 and 2803. BIS allows
   same-sex couples in every ice dance event from 2026/27.
-- **Pairs and dance tests**: BIS and US Figure Skating both run them. Read the syllabuses
-  before sizing the pairs section.
+- **Pairs and dance tests** *Done 23/12/2026:* ten BIS dance levels (National 1 to 8, Gold Bar, Gold
+  Star), eight US pattern dance levels, and one page each for the US free dance and pair tests, held to
+  the documents by `tools/dance-tests.mjs`. Still open: the US season charts for pairs and free dance (their
+  site refuses automated reading), BIS pairs criteria (none found published), and pages for the eleven
+  BIS dances with none: Novice Foxtrot, Festival Cha Cha, Golden Skaters Waltz, Canadian Cha Cha,
+  Riverside Rhumba, Festival Quickstep, Novice Waltz, 22 Step, Finnstep, Midnight Blues, Austrian Waltz.
 - **Equipment** *Done 04/10/2026: `/kit/` (blade, boot, care), the rocker and the hollow drawn by `BladeRocker` and `BladeHollow`.* (04/10/2026, from reading adultsskatetoo.com's guides for gaps). The
   guide has nothing on kit. First the blade's rocker, drawn from the geometry the rig
   already stands on (`blade.mjs`): the curve along the blade, the sweet spot, where a

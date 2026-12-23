@@ -41,4 +41,4 @@ The Rocker Foxtrot takes its name from one turn. After an opening crossed chass√
 
 Open hold returns for the rest of the sequence, which runs through a cross roll, strong outside edges and a closed C step for both partners aimed towards the side barrier. US Figure Skating asks for good knee action and changes of lean to bring out the foxtrot character.
 
-British Ice Skating lists it at National 6, one of three dances to choose from at that level. US Figure Skating tests it at Silver.
+British Ice Skating lists it at National 6, one of four dances to choose from at that level. US Figure Skating tests it at Silver.

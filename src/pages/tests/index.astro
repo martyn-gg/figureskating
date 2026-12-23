@@ -13,24 +13,36 @@ const count = t => {
     : t.data.elements.length;
 };
 const exCount = t => exercises.filter(x => x.data.test.id === t.id).length;
-/* The Skills ladder, then the National free skating ladder (17/12/2026), each in level order. */
-const ORDER = { skills: 0, freeSkating: 1 };
-tests.sort((a, b) => (ORDER[a.data.discipline] ?? 9) - (ORDER[b.data.discipline] ?? 9) || Number(a.data.level) - Number(b.data.level));
+/* One ladder to a list (23/12/2026): Skills, National free skating, then ice dance and the
+   U.S. dance and pair tests, each in level order. */
+const rank = t => t.data.order ?? Number(t.data.level);
+const LADDERS = [
+  ['Skills', 'BIS', ['skills'], 'British Ice Skating. Everyone takes these, whatever they skate.'],
+  ['Free skating', 'BIS', ['freeSkating'], 'British Ice Skating, National 1 to 8.'],
+  ['Ice dance', 'BIS', ['iceDance'], 'British Ice Skating, solo or as a couple.'],
+  ['US pattern dance', 'USFS', ['patternDance'], 'U.S. Figure Skating, as the lead or the follow, with a partner or solo.'],
+  ['US free dance and pairs', 'USFS', ['freeDance', 'pairs'], 'U.S. Figure Skating, five levels of each.'],
+].map(([name, body, kinds, note]) => ({ name, note, id: name.toLowerCase().replace(/\W+/g, '-'),
+  list: tests.filter(t => t.data.governingBody === body && kinds.includes(t.data.discipline)).sort((a, b) => rank(a) - rank(b)) }));
+const dancesOf = t => t.data.dances ? (t.data.dances.choose === 'all' ? `${t.data.dances.list.length} dances` : `two dances from ${t.data.dances.list.length}`) : null;
+const lineOf = t => dancesOf(t) ?? `${exCount(t) > 0 ? `${exCount(t)} exercises · ` : ''}${count(t)} elements`;
 ---
-<Base title="Tests" subtitle="British Ice Skating's Skills tests, exercise by exercise, and its National free skating tests, level by level, each linked to the elements it asks for.">
+<Base title="Tests" subtitle="British Ice Skating's Skills, free skating and ice dance tests and U.S. Figure Skating's dance and pair tests, each linked to the elements it asks for.">
   <h1>Tests</h1>
   <p class="lede">
-    British Ice Skating's Skills and National tests, level by level, with the elements each
-    one asks for.
+    British Ice Skating's tests and U.S. Figure Skating's dance and pair tests, level by level,
+    with what each one asks for.
   </p>
-  <ul class="plain">
-    {tests.map(t => (
-      <li>
-        <a href={url(`tests/${t.id}/`)}>{t.data.name}</a>
-        <span>{t.data.governingBody} · level {t.data.level}{exCount(t) > 0 && ` · ${exCount(t)} exercises`} · {count(t)} elements</span>
-      </li>
-    ))}
-  </ul>
+  <p class="jump">{LADDERS.map(l => <a href={`#${l.id}`}>{l.name}</a>)}</p>
+  {LADDERS.map(l => (
+    <>
+      <h2 id={l.id}>{l.name}</h2>
+      <p class="who">{l.note}</p>
+      <ul class="plain">
+        {l.list.map(t => <li><a href={url(`tests/${t.id}/`)}>{t.data.name}</a><span>{lineOf(t)}</span></li>)}
+      </ul>
+    </>
+  ))}
 
   <p class="addendum">
     <a href={url('grades/')}>Grades by country</a>: British Ice Skating's National free skating, Learn to Skate USA,
@@ -44,6 +56,9 @@ tests.sort((a, b) => (ORDER[a.data.discipline] ?? 9) - (ORDER[b.data.discipline]
 </Base>
 
 <style>
+  .jump{display:flex;flex-wrap:wrap;gap:0 1.2rem;font-family:var(--ui)}
+  .jump a{display:inline-flex;align-items:center;min-height:44px}
+  .who{color:var(--ink-soft);font-size:.9rem;margin:.1rem 0 .6rem}
   /* An addendum to the ladder rather than a rung of it, so it sits under the list
      and is set as an aside. */
   .addendum{font-family:var(--ui);font-size:.88rem;

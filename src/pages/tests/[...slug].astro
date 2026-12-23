@@ -33,7 +33,11 @@ const units = unit === 'section' ? 'Sections' : 'Exercises';
 const refs = exercises.length
   ? [...new Set(exercises.flatMap(x => x.data.elements.map(r => r.id)))]
   : d.elements.map(r => r.id);
-const items = refs.map(id => all.find(e => e.id === id)).filter(Boolean);
+/* The dances have a list of their own above, with their sequences. */
+const danceIds = new Set((d.dances?.list ?? []).map(x => x.element?.id).filter(Boolean));
+const times = n => ['', 'once', 'twice', 'three times', 'four times'][n];
+const signed = s => s.replace('-', '\u2212');
+const items = refs.filter(id => !danceIds.has(id)).map(id => all.find(e => e.id === id)).filter(Boolean);
 
 const WHEN = { current: 'before 01/10/2026 only', october2026: 'new 01/10/2026', both: null };
 ---
@@ -41,8 +45,8 @@ const WHEN = { current: 'before 01/10/2026 only', october2026: 'new 01/10/2026',
   <h1>{d.name}</h1>
   <div class="meta">
     <span class="chip">{d.governingBody}</span>
-    <span class="chip">{({ freeSkating: 'free skating', patternDance: 'pattern dance', freeDance: 'free dance' })[d.discipline] ?? d.discipline}</span>
-    <span class="chip">level <b>{d.level}</b></span>
+    <span class="chip">{({ freeSkating: 'free skating', patternDance: 'pattern dance', freeDance: 'free dance', iceDance: 'ice dance' })[d.discipline] ?? d.discipline}</span>
+    <span class="chip">{/^\d/.test(String(d.level)) ? 'level ' : ''}<b>{d.level}</b></span>
   </div>
   <Unverified verified={d.verified} what="requirements" title={d.name} />
   <Content />
@@ -63,15 +67,47 @@ const WHEN = { current: 'before 01/10/2026 only', october2026: 'new 01/10/2026',
     </>
   )}
 
-  <h2>Elements</h2>
+  {d.dances && (
+    <>
+      <h2>Pattern dances</h2>
+      <p class="note">{d.dances.choose === 'all' ? (d.dances.list.length === 2 ? 'Both are skated.' : 'All of them count towards the level.') : `Two chosen from these ${['', '', '', 'three', 'four', 'five'][d.dances.list.length]}.`}</p>
+      <ul class="plain">
+        {d.dances.list.map(x => (
+          <li>{x.element ? <a href={url(`elements/${x.element.id}/`)}>{x.name}</a> : <b class="nopage">{x.name}</b>}
+            <span>skated {times(x.sequences)} through{x.element ? '' : ', no page here yet'}</span></li>
+        ))}
+      </ul>
+    </>
+  )}
+  {d.marks && (
+    <>
+      <h2>To pass</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Pass marks">
+        <table class="marks">
+          <thead><tr><th scope="col">Part</th><th scope="col">Grades added up</th><th scope="col">Any one grade</th><th scope="col">Each component</th></tr></thead>
+          <tbody>{d.marks.map(m => (
+            <tr><th scope="row">{m.part}</th><td>{m.combined ? signed(m.combined) : 'not set'}</td><td>{signed(m.each)}</td><td>{m.components}</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <p class="note">The lowest marks that pass, after anything skated again.</p>
+    </>
+  )}
+
+  {items.length > 0 && <h2>{d.discipline === 'iceDance' ? 'Free dance elements' : 'Elements'}</h2>}
   {exercises.length > 0 && (
     <p class="note">Everything the {units.toLowerCase()} above ask for, with the edges each one starts on.</p>
   )}
-  <ElementList items={items} href={e => url(`elements/${e.id}/`)} />
+  {items.length > 0 && <ElementList items={items} href={e => url(`elements/${e.id}/`)} />}
   {d.sourceUrl && <p style="font-size:.85rem;margin-top:1.5rem"><a href={d.sourceUrl}>Governing body source</a></p>}
 </Base>
 
 <style>
+  .nopage{font-weight:600}
+  .scroll{overflow-x:auto;margin:.4rem 0}
+  .marks{border-collapse:collapse;font-family:var(--ui);font-size:.9rem;font-variant-numeric:tabular-nums}
+  .marks th,.marks td{text-align:left;padding:.45rem .9rem .45rem 0;border-bottom:1px dashed var(--rule)}
+  .marks thead th{font-weight:600;color:var(--ink-soft);font-size:.82rem}
   .note{color:var(--ink-soft);font-size:.9rem;margin:.2rem 0 1rem}
   .ex{margin:0 0 1.6rem;padding-left:1.4rem}
   .ex li{margin:0 0 .7rem;line-height:1.5}
