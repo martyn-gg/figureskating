@@ -146,6 +146,18 @@ const KNEEL = 'the toe of a kneeling boot on the ice as the knee goes down or co
 handover.fallingAndGettingUp = [
   { foot: 'R', from: 0.570, to: 0.594, cm: 0.4, why: KNEEL },
 ];
+/* 23/12/2026, the lunge and the side toe hop. A boot lying on its side is held to the ice by the
+   edge of its sole, and the glyph's leather is a little wider than the sole: held, it reaches this
+   far through the line too, so the frames either side of the contact match the contact. The hop's
+   pick is drawn end-on in the side view, where the boot round the teeth does the same. */
+const ON_ITS_SIDE = 'the boot settling onto its side or coming off it, the leather as low as it is while it lies there';
+handover.drag = [
+  { foot: 'R', from: 0.312, to: 0.330, cm: 1.3, why: ON_ITS_SIDE },
+  { foot: 'R', from: 0.700, to: 0.718, cm: 1.3, why: ON_ITS_SIDE },
+];
+handover.sideToeHop = [
+  { foot: 'R', from: 0.210, to: 0.220, cm: 0.3, why: 'the pick going in, end-on in the side view' },
+];
 handover.hipSlide = [
   { foot: 'R', from: 0.674, to: 0.692, cm: 0.4, why: KNEEL },
 ];

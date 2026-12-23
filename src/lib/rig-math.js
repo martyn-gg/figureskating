@@ -828,8 +828,11 @@ export function bootDir(pose, which, knee, foot){
        lower than that height would otherwise start its descent already half levelled. The
        height is the authored one (`arrival.z`): read off the lifted one, a boot that levels is
        lifted less and so levels more, and it dropped 6 cm in a frame. A foot that comes down
-       fast crosses that height in two frames, so the levelling also has LEVEL seconds. */
-    const w = Math.max(Math.min(1, Math.max(0, 1 - ((foot.arrival.z ?? foot.z) / Math.max(CLEAR, 1.2 * dipOf(free, 0) + 1))))
+       fast crosses that height in two frames, so the levelling also has LEVEL seconds.
+       `rest` is the height the point has once it is down: nought for a blade, and for a boot
+       on its side the blade's own height over the ice (23/12/2026, the lunge), without which
+       the boot was still a third untipped the frame before it touched. */
+    const w = Math.max(Math.min(1, Math.max(0, 1 - (((foot.arrival.z ?? foot.z) - (foot.arrival.rest ?? 0)) / Math.max(CLEAR, 1.2 * dipOf(free, 0) + 1))))
             * Math.min(1, Math.max(0, (foot.arrival.near ?? 1) / 0.6)), foot.arrival.tail ?? 0);
     if (w > 0) {
       /* Along the arc between the two (22/12/2026). It was a lerp, renormalised, which hurries
@@ -1491,10 +1494,10 @@ const arrivalOf = (a, b, which, move, t, u) => {
   const onA = onIceOf(a, which), onB = onIceOf(b, which);
   /* `contact` names what the foot is arriving at or leaving (18/12/2026): a boot coming
      off a knee on the ice is toe-down because the kneel was, and freefoot.mjs reads it. */
-  if (!onA && onB) return { phase: 'arriving',  contact: onB, near: u, tail: onB === 'blade' ? levelled((b.t - t) * D, (b.t - a.t) * D) : 0, dir: (b[which] && b[which].dir) || b.dir,
+  if (!onA && onB) return { phase: 'arriving',  contact: onB, rest: onB === 'boot' ? b[which].z : 0, near: u, tail: onB === 'blade' ? levelled((b.t - t) * D, (b.t - a.t) * D) : 0, dir: (b[which] && b[which].dir) || b.dir,
                             ...pickReach(onB, b[which], (b.t - t) * (move.duration || 1), u,
                                          (b.t - a.t) * (move.duration || 1)) };
-  if (onA && !onB) return { phase: 'departing', contact: onA, near: 1 - u, tail: onA === 'blade' ? levelled((t - a.t) * D, (b.t - a.t) * D) : 0, dir: (a[which] && a[which].dir) || a.dir,
+  if (onA && !onB) return { phase: 'departing', contact: onA, rest: onA === 'boot' ? a[which].z : 0, near: 1 - u, tail: onA === 'blade' ? levelled((t - a.t) * D, (b.t - a.t) * D) : 0, dir: (a[which] && a[which].dir) || a.dir,
                             ...pickReach(onA, a[which], (t - a.t) * (move.duration || 1), 1 - u,
                                          (b.t - a.t) * (move.duration || 1)) };
   return null;
@@ -1543,7 +1546,7 @@ const pickReach = (on, foot, dtSeconds, near, spanSeconds) => on !== 'pick' ? {}
    CLEAR OF THE ICE. What still dips is lifted by what it dips. The authored height says
    roughly where the leg is; a skater whose toe would catch carries the foot higher.
 
-   Neither applies to a boot rolling on or off its side, nor to a skater sitting on the ice. A
+   The turnout does not apply to a boot rolling on or off its side, nor either to a skater sitting on the ice. A
    foot coming off a kneel, whose toe starts on the ice, is only lifted, and by degrees. The turnout fades to nothing as the foot
    nears a contact, so every planted pose is what it was. Verified against a coach: NO. */
 export const TRAIL_OUT = 35, TRAIL_FROM = 5, TRAIL_TO = 40;   // degrees, cm, cm
@@ -1552,8 +1555,22 @@ function carryFree(pose, w, a, b){
   const f = pose[w];
   if (!f || onIceOf(pose, w) || a.seat || b.seat) return;
   const ar = f.arrival;
-  if (ar && ar.contact === 'boot') return;
   if (ar) ar.z = f.z;
+  if (ar && ar.contact === 'boot') {
+    /* GOING DOWN ONTO ITS SIDE (23/12/2026, the lunge): what would catch is the edge of the sole,
+       at whichever end is lower, so it is held on the line by that. On its side the edge is on
+       the ice already and this is nothing, so it runs into the contact without a step. */
+    const h = { t: 0, n: 0, z: pose.hipZ };
+    for (let i = 0; i < 3; i++) {
+      const k = twoBone(h, f, THIGH, SHIN, kneeFace(pose, w)), bd = bootDir(pose, w, k, f);
+      const an = ankleOf(pose, w, bd, [k.t - f.t, k.n - f.n, k.z - f.z]), back = ANKLE_BACK;
+      const up = [an.t - f.t + bd[0] * back, an.n - f.n + bd[1] * back, an.z - f.z + bd[2] * back];
+      const low = soleEdgeZ(pose, w, bd, up) - Math.max(-bd[2] * PICK_ALONG, bd[2] * BLADE_HEEL, 0);
+      if (low >= 0) break;
+      f.z -= low;
+    }
+    return;
+  }
   const near = ar ? ar.near : 0;
   const A = anterior(pose.hipYaw), behind = -(f.t * A[0] + f.n * A[1]);
   const out = TRAIL_OUT * S3(Math.min(1, Math.max(0, (behind - TRAIL_FROM) / (TRAIL_TO - TRAIL_FROM)))) * (1 - near)

@@ -1824,22 +1824,34 @@ export const MOVES = {
      reach) rather than folding at the knee, and the height is solved as before, 6.34, which
      is the runner a sole's half-width clear (twofoot.mjs now bands a side boot by that).
 
-     A HELD POSITION, and the entry is not drawn, for the reason toePick's is not: the
-     frames between a free foot and a boot on its side are a state the model has not
-     got, and inventing one to make a probe animate is authoring pose data to satisfy a
-     renderer. `twoFoot` does not draw stepping on either. */
+     DOWN AND UP AGAIN — 23/12/2026, off two coaches' videos. It had been held from the first
+     frame to the last, because the frames between a free foot and a boot on its side were a
+     state the model had not got; the boot's arrival has been drawn since the knee slides. The
+     free foot was also across behind the skating foot, 16 cm the wrong side of it
+     (crossing.mjs); it trails on its own side now. */
   drag: {
-    name:'Drag',
-    note:'forward outside edge, sunk deep · the free leg turned out, the boot on its inside, the blade clear',
-    path:[{kind:'arc', foot:'L', edge:'O', dir:'F', sweep:40}],
-    radius:400, duration:3.6,
+    name:'Lunge',
+    note:'forward outside edge, down from a glide and up again · the free leg turned out, the boot on its inside, the blade clear',
+    path:[{kind:'arc', foot:'L', edge:'O', dir:'F', sweep:60}],
+    radius:400, duration:5.4,
+    turnout:{ out:60, why:'the free leg of a lunge is turned out at the hip, so that the boot lies on its side' },
     keys:[
-      {t:0.00, ph:'Sunk into the skating knee, the free leg reaching back', hipZ:50, hipYaw:0, shYaw:-5,
-       sh:P(4,0,102), L:P(33,6,0,-0.5), R:{...SIDE(-85,-10,6.34,15), yaw:-90, turnout:40}, skate:'L', edge:'O', dir:'F'},
-      {t:0.45, ph:'The boot settling onto its side, the blade out of the ice', hipZ:50, hipYaw:0, shYaw:-4,
-       sh:P(4,0,102), L:P(33,6,0,-0.5), R:{...SIDE(-85,-10,6.34,15), yaw:-90, turnout:40}, skate:'L', edge:'O', dir:'F'},
-      {t:1.00, ph:'Held: the glide running, the trailing boot dragging on its inside', hipZ:50, hipYaw:0, shYaw:-3,
-       sh:P(5,0,102), L:P(33,6,0,-0.5), R:{...SIDE(-85,-10,6.34,15), yaw:-90, turnout:40}, skate:'L', edge:'O', dir:'F'},
+      {t:0.00, ph:'Gliding on one foot, the free leg stretched behind', hipZ:94, hipYaw:0, shYaw:-4,
+       sh:P(4,0,145), L:P(4,13,0,-0.5), R:{...P(-69,10,28,0,NEUTRAL), turnout:30}, skate:'L', edge:'O', dir:'F'},
+      {t:0.16, ph:'Sinking into the skating knee, the back straight', hipZ:72, hipYaw:0, shYaw:-4,
+       sh:P(6,0,124), L:P(24,9,0,-0.5), R:{...P(-82,10,18,0,NEUTRAL), turnout:40}, skate:'L', edge:'O', dir:'F'},
+      {t:0.27, ph:'Down, the free boot turned out and about to touch', hipZ:52, hipYaw:0, shYaw:-4,
+       sh:P(4,0,104), L:P(33,6,0,-0.5), R:{...P(-91,9,14,0,NEUTRAL), turnout:58, yaw:-90}, skate:'L', edge:'O', dir:'F'},
+      {t:0.33, ph:'The boot settling onto its side, the blade out of the ice', hipZ:50, hipYaw:0, shYaw:-4,
+       sh:P(4,0,102), L:P(33,6,0,-0.5), R:{...SIDE(-88.5,9,6.45,15), yaw:-90, turnout:40}, skate:'L', edge:'O', dir:'F'},
+      {t:0.70, ph:'Held: the glide running, the trailing boot dragging on its inside', hipZ:50, hipYaw:0, shYaw:-3,
+       sh:P(5,0,102), L:P(33,6,0,-0.5), R:{...SIDE(-88.5,9,6.45,15), yaw:-90, turnout:40}, skate:'L', edge:'O', dir:'F'},
+      {t:0.76, ph:'The weight coming forward over the skating foot, the boot lifting', hipZ:53, hipYaw:0, shYaw:-3,
+       sh:P(12,0,103), L:P(33,6,0,-0.5), R:{...P(-91,9,14,0,NEUTRAL), turnout:58, yaw:-90}, skate:'L', edge:'O', dir:'F'},
+      {t:0.88, ph:'Pushing up from the skating knee', hipZ:76, hipYaw:0, shYaw:-4,
+       sh:P(10,0,127), L:P(22,9,0,-0.5), R:{...P(-81,10,20,0,NEUTRAL), turnout:40}, skate:'L', edge:'O', dir:'F'},
+      {t:1.00, ph:'Up, gliding on one foot again', hipZ:94, hipYaw:0, shYaw:-4,
+       sh:P(4,0,145), L:P(4,13,0,-0.5), R:{...P(-69,10,28,0,NEUTRAL), turnout:30}, skate:'L', edge:'O', dir:'F'},
     ]},
 
   /* PROBE — a toe pick in the ice. Not an element page: it exists to hold the
@@ -2700,6 +2712,46 @@ MOVES.tapToeJump = halfJump({ name:'Tap toe jump',
   note:'RBO · left toe pick · half turn toward it · right toe lands · push off onto LFO',
   skate:'R', edge:'O', stepEdge:'O' });
 
+/* THE SIDE TOE HOP — 23/12/2026, off two coaches' videos: toe, toe, blade. From a standstill,
+   facing across the way the skater will go: the right toe pick goes in out to the side, the
+   skater springs sideways off it, the left toe comes in beside where it was and lands, and the
+   right blade goes down gliding forwards, the body turned to face the travel. Drawn to the
+   right; it goes either way. The travel is along +t throughout, so the skater stands at 90 to
+   it to begin with. Verified against a coach: NO. */
+{
+  const F = (t, n, z, to) => ({ ...P(t, n, z, 0, NEUTRAL), ...(to ? { turnout: to } : {}) });
+  const draft = { name: 'Side toe hop', radius: 200, duration: 3.4,
+    note: 'standing · right toe pick out to the side · a hop sideways · left toe lands · right blade down, gliding',
+    path: [{ kind: 'line', len: 3, span: 0.22 }, { kind: 'line', len: 74, span: 0.30 }, { kind: 'arc', foot: 'R', edge: 'I', dir: 'F', sweep: 34, span: 0.48 }],
+    keys: [
+      { t: 0, ph: 'Standing on both feet, facing across the way to go', hipZ: 95, hipYaw: 90, shYaw: 90, sh: P(0, 2, 147), arm: [60, 8, 14],
+        L: { ...SKID(-7, 0, 0, 90, 'I') }, R: { ...SKID(7, 0, 0, 90, 'O') }, skate: 'L', edge: 'I', dir: 'F' },
+      { t: 0.13, ph: 'The left knee bending, the right foot reaching out to the side', hipZ: 89, hipYaw: 90, shYaw: 88, sh: P(0, -3, 138), arm: [62, 8, 12],
+        L: { ...SKID(-6, -7, 0, 90, 'I') }, R: F(33, -4, 9), skate: 'L', edge: 'I', dir: 'F' },
+      { t: 0.22, ph: 'The right toe pick going in out to the side', hipZ: 89.5, hipYaw: 88, shYaw: 86, sh: P(4, -2, 140), arm: [62, 8, 10],
+        L: { ...SKID(-10, -6, 0, 90, 'I') }, R: { ...PIN(31, 0, 0, 45), dir: 'F', yaw: 80 }, skate: 'L', edge: 'I', dir: 'F' },
+      { t: 0.32, ph: 'The weight over the right toe, springing up off it', hipZ: 98, hipYaw: 82, shYaw: 78, sh: P(2, 0, 151), arm: [60, 8, 4],
+        L: F(-24, -2, 12), R: { ...PIN(9, 0, 0, 30), dir: 'F', yaw: 70 }, skate: null },
+      { t: 0.385, ph: 'In the air, the feet drawing together', hipZ: 110, hipYaw: 70, shYaw: 64, sh: P(0, 0, 163), arm: [58, 8, 0],
+        L: F(-5, -2, 18), R: F(6, 4, 20), skate: null },
+      { t: 0.44, ph: 'The left toe pick landing beside where the right one was', hipZ: 95, hipYaw: 50, shYaw: 44, sh: P(2, 0, 148), arm: [60, 8, 6],
+        L: { ...PIN(0, -4, 0, 30), dir: 'F', yaw: 25 }, R: F(14, 6, 14), skate: null },
+      { t: 0.52, ph: 'The right blade going down, gliding forwards', hipZ: 88, hipYaw: 20, shYaw: 16, sh: P(4, 0, 140), arm: [62, 8, 12],
+        L: { ...PIN(-18, -4, 0, 42), dir: 'F', yaw: 10 }, R: P(6, 11, 0, -0.5), skate: 'R', edge: 'I', dir: 'F' },
+      { t: 0.62, ph: 'The pick out, the left leg stretching behind', hipZ: 88, hipYaw: 4, shYaw: 6, sh: P(4, 0, 140), arm: [62, 8, 16],
+        L: F(-44, -6, 16, 20), R: P(6, 13, 0, -0.5), skate: 'R', edge: 'I', dir: 'F' },
+      { t: 1, ph: 'Gliding out on the right foot, the free leg behind', hipZ: 93, hipYaw: 0, shYaw: 4, sh: P(5, 0, 145), arm: [62, 6, 18],
+        L: F(-66, -8, 28, 30), R: P(2, 13, 0, -0.5), skate: 'R', edge: 'I', dir: 'F' },
+    ] };
+  const keys = draft.keys.map(x => ({ ...x }));
+  const probe = { ...draft, keys: draft.keys.map(x => ({ ...x, LH: x.sh, RH: x.sh })) };
+  for (const q of pinRuns(probe)) for (let i = q.keys[0] + 1; i <= q.keys[1]; i++) {
+    const at = pinnedAt(q, keys[i].t);
+    keys[i] = { ...keys[i], [q.foot]: { ...keys[i][q.foot], t: +at.t.toFixed(2), n: +at.n.toFixed(2) } };
+  }
+  MOVES.sideToeHop = { ...draft, keys };
+}
+/* END SIDE TOE HOP */
 /* THE LEAPS — 22/12/2026, Martyn: the small jumps missing from the guide. All five are half
    turns off a back edge and are the half jumps with a shape in the air, each off a coach's
    video (sources on the pages), turning anticlockwise:
@@ -4398,6 +4450,45 @@ MOVES.fallingAndGettingUp.views = ['side', 'rear'];
   });
 }
 /* END EDGES */
+/* THE TOE WALLEY — 23/12/2026, off a coach's video. A toe loop taken off from the back INSIDE
+   edge: a left forward outside three turn, a wide step onto the right back inside edge with the
+   shoulders held round towards the right hip, the left toe pick straight back, and from the
+   blade leaving the ice the toe loop's own flight and landing. The inside edge curves the other
+   way from the landing, so it takes off against the curve, as a Lutz does. It is one take-off and
+   no double: nobody counts it apart from the toe loop, so it is not in skating.js's jumps.
+   Verified against a coach: NO. */
+{
+  const T = MOVES.toeLoop, S = MOVES.salchow, total = 0.24 + 0.048 + 0.16 + 0.42 + 0.1 + 0.18 + 0.24, was = 1.288;
+  const path = [...S.path.slice(0, 2).map(g => ({ ...g })), { ...S.path[2], sweep: 40, span: 0.16 },
+    { kind: 'arc', foot: 'R', edge: 'I', dir: 'B', sweep: 86, span: 0.42 }, ...T.path.slice(3).map(g => ({ ...g }))];
+  const head = t => +(t * was / total).toFixed(5), tail = t => +(1 - (1 - t) * was / total).toFixed(5);
+  const step = +(0.448 / total).toFixed(5), up = +(0.868 / total).toFixed(5);
+  const near = (m, re) => m.keys.find(k => re.test(k.ph));
+  const flat = near(T, /^Held: the back outside/), F = (t, n, z) => P(t, n, z, 0, NEUTRAL);
+  const onR = { skate: 'R', edge: 'I', dir: 'B' };
+  const k = (t, ph, hipZ, hipYaw, shYaw, sh, L, R, arm) => ({ t: +t.toFixed(5), ph, hipZ, hipYaw, shYaw, sh, L, R, arm, ...onR });
+  const g = u => step + (up - step) * u;
+  const keys = [
+    ...S.keys.slice(0, 4).map(x => ({ ...copyKey(x), t: head(x.t) })),
+    k(step, 'Stepping wide onto the right back inside edge', 92, 177, 160, P(-2, 0, 144), ON(0, 17, 0, -0.5), P(0, -7, 0, -0.5), [58, 8, 18]),
+    k(g(0.20), 'The left foot lifting, the shoulders turning towards the right hip', 90, 176, 146, P(-4, 0, 142), F(24, 12, 12), P(-3, -13, 0, -0.5), [60, 10, 18]),
+    k(g(0.48), 'On the inside edge, the free leg stretched straight back', 88, 176, 138, P(-6, 0, 139), F(56, 8, 20), P(-7, -14, 0, -0.5), [60, 10, 18]),
+    k(g(0.78), 'The skating knee bent, reaching back for the pick', 84, 176, 144, P(-8, 0, 132), F(54, 7, 14), P(-20, -14, 0, -1), [58, 10, 18]),
+    k(g(0.89), 'The toe pick going in straight behind, still on the inside edge', 87, 180, 172, P(-6, 0, 137), { ...PIN(46, 6, 0, 48), yaw: 25 }, P(-15, -13, 0, 0), [54, 12, 18]),
+    k(g(0.975), 'Takeoff: the right leg kicking through, off the pick', 98, 198, 232, P(-2, 0, 152), { ...PIN(30, 6, 0, 43), yaw: 45 }, P(-4, -7, 2, 3), [40, 20, 8]),
+    ...T.keys.filter(x => x.t > 0.6).map(x => ({ ...copyKey(x), t: tail(x.t) })),
+  ];
+  const draft = { ...T, name: 'Toe walley', path, duration: +(T.duration * total / was).toFixed(3), frames: Math.round(320 * total / was * 1.15), keys,
+    note: 'LFO three turn · wide step onto RBI · off the left toe pick · one rotation · RBO landing' };
+  delete draft.entrance;
+  const probe = { ...draft, keys: keys.map(x => ({ ...x, LH: x.sh, RH: x.sh })) };
+  for (const q of pinRuns(probe)) for (let i = q.keys[0] + 1; i <= q.keys[1]; i++) {
+    const at = pinnedAt(q, keys[i].t);
+    keys[i] = { ...keys[i], [q.foot]: { ...keys[i][q.foot], t: +at.t.toFixed(2), n: +at.n.toFixed(2) } };
+  }
+  MOVES.toeWalley = draft;
+}
+/* END TOE WALLEY */
 /* THE CHANGES OF EDGE — 19/12/2026. One foot, no turn: a quarter circle on the first edge,
    the blade rolling flat under the hip, a quarter circle on the other edge with the lobe
    reversed. Built from the two edges' own keys, so the lean on each side is the edge's. */

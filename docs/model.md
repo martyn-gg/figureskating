@@ -3311,3 +3311,16 @@ Building the first showed that the back spin's "free leg crossed over the skatin
 the feet were side by side with the legs parallel. No checker measures a crossing. The free foot
 now goes past the skating foot in the back spin and in the upright spin's wind-up. The spins built on the upright's
 last keys follow it.
+
+## Legs cross only where they are meant to — 23/12/2026
+
+`crossing.mjs` measures the left foot against the right across the hips. With both feet on the ice
+neither may be more than 14 cm past the other unless the move is declared with a reason, and a key
+whose caption says crossed must be. Its `--break=swap` and `--break=uncross` put back the two
+faults it exists for, the backward plough and the back spin.
+
+The lunge had its back foot 16 cm across behind the skating one, on its side; it now trails on its own
+side and the move stands up again at the end. The page is still at `drag`. The side toe hop is
+new: a skater standing at 90 to the travel, toe, toe, blade. The toe walley is the toe loop's
+flight off a back inside edge. It is a basic here, not one of JUMPS in skating.js, because a jump there
+grows doubles and combinations the guide has no use for.

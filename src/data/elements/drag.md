@@ -1,27 +1,30 @@
 ---
-name: Drag
+name: Lunge
 kind: basic
-summary: The free leg extended behind and turned out, the inside of the boot on the ice and the blade lifted clear.
-aliases: ["forward drag", "toe drag", "lunge"]
+summary: A one-foot glide with the knee bent deep and the back leg stretched behind, its boot on its side on the ice.
+aliases: ["drag", "forward drag", "forward lunge", "toe drag", "lunge and drag"]
 rig: drag
 prerequisites: [one-foot-glide]
 sourceUrl: https://aussieskate.au/wp-content/uploads/2023/09/Aussie-Skate-Instructors-Manual_Updated-Jan-2020.pdf
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
+      - https://www.youtube.com/watch?v=FMWNmLUwrWU
+      - https://www.youtube.com/watch?v=uugr7OSG164
       - https://info.skatecanada.ca/index.php/en-ca/other-categories/defined-terms/111-drag.html
-      - https://icoachskating.com/?p=7995
-    note: "one leg bent, the other behind with the boot on the ice; the coach takes the lunge low until the back foot rides on the side of the boot: agrees"
+    note: "two coaches' videos: from a one-foot glide, back leg straight and turned out, the boot and not the blade on the ice, body upright, weight forward to stand up; the rig had the back foot crossed behind and now does not"
 ---
 
-You glide forwards on one foot with the skating knee bent deep and the other leg extended
-behind, turned out so that the inside of the boot lies on the ice and the blade is lifted clear
-of it. Coaches use the names drag and lunge for the same position. Ice Skating Australia
-describes it as the lunge: the hip no higher than the skating knee, about ninety degrees, the trailing leg straight and turned out, its blade clear of the ice, and the back upright, held for
-about two metres on each foot. New Zealand teaches the drag at its Novice 1 badge.
+From a glide on one foot, sink onto the skating leg until the thigh is about level, the other
+leg stretched out straight behind you and turned out. The turn-out rolls the back boot onto its
+side, so its leather slides along the ice and the blade stays clear. Coaches also call it a drag.
 
-The turn-out is what puts the boot on its side. With the leg turned out, the inside of the foot
-faces the ice, and the depth of the skating knee is what lets the leg reach back far enough for
-the blade to come up.
+Sit tall over the front foot with your chest up. The front knee goes well past the toe, further
+than in a gym lunge. The back foot trails to its own side, never across behind the front one.
+If the back blade catches, turn the leg out more before you go lower.
+
+To get up, move your weight forward over the front foot, stand, and bring the back leg in.
+Warm up first, because it stretches the groin. Go down from a two-foot dip at first, hands on the
+front knee. Ice Skating Australia asks for about two metres on each foot.

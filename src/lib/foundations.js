@@ -75,7 +75,7 @@ export const FOUNDATIONS = {
     { to: /^swing-roll$/, why: 'A swing roll is a one-foot edge held for several beats while the free leg swings past, so it rests on holding one foot that long.' },
     { to: /^power-change-of-edge-pulls$/, why: 'Every change of edge in the pulls is made on one foot, held for the length of the rink.' },
     { to: /^[lr]f[oi]$/, why: 'The one-foot glide runs on a flat. New Zealand teaches it straight and then on a curve, which is the blade on an edge.' },
-    { to: /^drag$/, why: 'The drag is a glide on one foot with the skating knee bent deep and the free leg extended behind, turned out.' },
+    { to: /^drag$/, why: 'The lunge is a glide on one foot with the skating knee bent deep and the free leg extended behind, turned out.' },
     { to: /^extended-edge$/, why: 'An extended edge holds one foot for a third of a circle. The one-foot glide is where holding one foot starts.' },
     { to: /^pivot$/, why: 'Ice Skating Australia teaches pivots at its last level, long after the one-foot glide. The circling foot glides on an inside edge.' },
     { to: /^spiral$/, why: 'A spiral is held on an edge, the free leg stretched out behind, turned out, and raised to hip height or higher.' },
@@ -163,6 +163,7 @@ export const FOUNDATIONS = {
     { to: /^forward-stroking$/, why: 'A scooter push repeats one push from a glide; forward stroking, a level later in Learn to Skate USA, alternates it between the feet.' },
   ],
   'bunny-hop': [
+    { to: /^side-toe-hop$/, why: 'Both land on one toe pick and step straight onto the other foot, gliding forwards. The side toe hop takes off from a pick as well.' },
     { to: /^half-flip$/, why: 'Landing on a toe pick and stepping straight on is the bunny hop, and it is how the half flip lands; the half flip adds a backward take-off and half a turn.' },
     { to: /^waltz-jump$/, why: 'Both leave the ice from a forward glide. New Zealand\'s KiwiSkate teaches them together, on its Free skating 1 badge.' },
   ],
