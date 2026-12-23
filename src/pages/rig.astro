@@ -1,20 +1,45 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 import { MOVES } from '../lib/moves.js';
-const moves = Object.entries(MOVES).map(([id, m]) => ({ id, name: m.name, note: m.note }));
+import { elementGroups, sectionOf } from '../lib/element-groups.js';
+/* A MENU, NOT A WALL OF BUTTONS — 23/12/2026. There were 465 buttons above the drawing, so
+   on a phone the skater was many screens down. The moves are grouped by the section their
+   element is in, in the order that section lists them; a variation (an entrance after `@`,
+   an arm position after `~`) follows its move. Anything no element or drill page uses, the
+   faults and the two halves of a pair among them, goes in the last group. */
+const elements = await getCollection('elements'), drills = await getCollection('drills');
+const { rest, SECTIONS } = elementGroups(elements, await getCollection('exercises'));
+const place = new Map();
+const ordered = [...elements.filter(e => !rest.includes(e)), ...rest];
+ordered.forEach((e, i) => { for (const id of [e.data.rig, e.data.alsoRig]) if (id && !place.has(id)) place.set(id, { sec: sectionOf(e.data), i }); });
+drills.forEach((x, i) => { if (x.data.rig && !place.has(x.data.rig)) place.set(x.data.rig, { sec: 'drill', i }); });
+const moves = Object.entries(MOVES).map(([id, m], n) => {
+  const at = place.get(id) ?? place.get(id.split(/[@~]/)[0]) ?? { sec: 'other', i: 0 };
+  return { id, name: m.name, n, ...at };
+});
+const groups = [...SECTIONS.map(s => [s.id, s.label]), ['drill', 'Drills'], ['other', 'Faults, pairs and others']]
+  .map(([id, label]) => ({ label, moves: moves.filter(m => m.sec === id).sort((a, b) => a.i - b.i || a.n - b.n) }))
+  .filter(g => g.moves.length > 0);
+const first = moves[0].id;
 ---
-<Base title="Body frame" subtitle="One rig, three orthogonal projections.">
+<Base title="Body frame" subtitle="Pick any move and watch the skater from above, from the side and from behind.">
   <h1>Body frame</h1>
   <p class="lede">
-    One marker rig, projected three ways from a single clock. Top-down owns rotation,
-    side owns the vertical mechanics, from behind owns lean, which is edge depth made visible.
+    Pick any move and watch the skater from three sides at once. From above shows the
+    rotation, the side shows the knees and the height, and from behind shows the lean.
   </p>
 
-  <div class="rig-pick" role="group" aria-label="Move">
-    {moves.map((m, i) => (
-      <button type="button" data-move={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>{m.name}</button>
-    ))}
-  </div>
+  <p class="rig-pick">
+    <label for="rig-move">Move</label>
+    <select id="rig-move">
+      {groups.map(g => (
+        <optgroup label={g.label}>
+          {g.moves.map(m => <option value={m.id} selected={m.id === first}>{m.name}</option>)}
+        </optgroup>
+      ))}
+    </select>
+  </p>
 
   <div id="rig-host" class="bf-views"></div>
 
@@ -40,26 +65,24 @@ const moves = Object.entries(MOVES).map(([id, m]) => ({ id, name: m.name, note: 
     <span>on the <b id="rig-blade">—</b></span>
   </div>
 
-  <div class="derived">
+  <div class="derived" id="twist">
     <p>
-      That number is the twist. Negative means the shoulders are held back against the
+      Shoulder to hip is the twist between the two, in degrees. Negative means the shoulders are held back against the
       hips, which is what stores rotation before a takeoff and stops it on a landing.
       Positive means rotation is leading the edge: on a Lutz entry, that is how an
       outside edge becomes an inside one.
     </p>
     <p>
-      The poses are a first draft and have not been checked by a coach. The machinery
-      is sound; the positions are not yet instruction.
+      The poses are a first draft and no coach has checked them yet.
     </p>
   </div>
 </Base>
 
 <style>
-  .rig-pick{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
-  .rig-pick button{border:1px solid var(--rule);background:transparent;color:var(--ink);
-    padding:.4rem .8rem;border-radius:9px;cursor:pointer;font:inherit;font-size:.86rem;
-    font-family:ui-sans-serif,-apple-system,sans-serif}
-  .rig-pick button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+  .rig-pick{margin:0 0 1rem;font-family:ui-sans-serif,-apple-system,sans-serif}
+  .rig-pick label{display:block;font-size:.83rem;color:var(--ink-soft);margin:0 0 .25rem}
+  .rig-pick select{width:100%;max-width:26rem;min-height:44px;font:inherit;font-size:1rem;color:var(--ink);
+    background:var(--ice);border:1px solid var(--rule);border-radius:9px;padding:.4rem .6rem}
   .rig-toggles{display:flex;flex-wrap:wrap;gap:.4rem .95rem;margin:.85rem 0 0;
     font-family:ui-sans-serif,-apple-system,sans-serif;font-size:.83rem;color:var(--ink-soft)}
   .rig-toggles label{display:flex;align-items:center;gap:.35rem;cursor:pointer}
@@ -83,7 +106,8 @@ const moves = Object.entries(MOVES).map(([id, m]) => ({ id, name: m.name, note: 
   const viewBoxes = [...document.querySelectorAll('[data-view]')];
   const showBoxes = [...document.querySelectorAll('[data-show]')];
 
-  let move = document.querySelector('.rig-pick button').dataset.move;
+  const pick = document.getElementById('rig-move');
+  let move = pick.value;
   let rig = null, lastWrite = 0;
 
   const build = () => {
@@ -125,13 +149,7 @@ const moves = Object.entries(MOVES).map(([id, m]) => ({ id, name: m.name, note: 
     if (!rig.playing) { rig.playing = true; play.textContent = '❚❚'; }
   });
 
-  for (const b of document.querySelectorAll('.rig-pick button'))
-    b.addEventListener('click', () => {
-      move = b.dataset.move;
-      for (const o of document.querySelectorAll('.rig-pick button'))
-        o.setAttribute('aria-pressed', String(o === b));
-      build();
-    });
+  pick.addEventListener('change', () => { move = pick.value; build(); });
   for (const b of viewBoxes) b.addEventListener('change', build);
   for (const b of showBoxes) b.addEventListener('change', () => rig.setShow(b.dataset.show, b.checked));
   play.addEventListener('click', () => { rig.playing = !rig.playing; play.textContent = rig.playing ? '❚❚' : '▶'; });

@@ -1,0 +1,48 @@
+---
+/* A LIST OF ELEMENTS, ONE LINE PER MOVEMENT — 23/12/2026, Martyn: check and clean up
+   every page. A Skills test page listed forty-seven elements down the page, the left and
+   the right of each as separate entries with a sentence apiece. The same movement from
+   different edges is one line here, with a link for each edge it is asked for from.
+
+   Grouping is familyOf's, the one the entry switcher on an element page uses. An element
+   with no family (a jump, a position) keeps its own line and its summary. */
+import { familyOf, teachRank } from '../lib/element-groups.js';
+import { label, ALL_TURNS, clusterOf } from '../lib/skating.js';
+const { items, href } = Astro.props;
+const nameOf = d => d.turns ? (clusterOf(d.turns)?.name ?? d.turns.map(t => ALL_TURNS[t].name.toLowerCase()).join(', '))
+  : d.turn ? ALL_TURNS[d.turn].name : 'Edge';
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const groups = [];
+for (const e of items) {
+  const key = familyOf(e.data);
+  const g = key && groups.find(x => x.key === key);
+  if (g) g.els.push(e); else groups.push({ key, els: [e] });
+}
+const families = groups.filter(g => g.key), singles = groups.filter(g => !g.key).map(g => g.els[0]);
+---
+{families.length > 0 && (
+  <ul class="fams">
+    {families.map(g => (
+      <li>
+        <span>{cap(nameOf(g.els[0].data))}</span>
+        <span class="on">{g.els.slice().sort((a, b) => teachRank(a.data) - teachRank(b.data)).map(e =>
+          <a href={href(e)} title={e.data.name}>{label(e.data.entry)}</a>)}</span>
+      </li>
+    ))}
+  </ul>
+)}
+{singles.length > 0 && (
+  <ul class="plain">
+    {singles.map(e => <li><a href={href(e)}>{e.data.name}</a><span>{e.data.summary}</span></li>)}
+  </ul>
+)}
+
+<style>
+  .fams{list-style:none;margin:0 0 1.2rem;padding:0}
+  .fams li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 1rem;
+    border-bottom:1px dashed var(--rule);min-height:44px}
+  .on{display:flex;flex-wrap:wrap}
+  .on a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;
+    padding:0 .3rem;font-variant-numeric:tabular-nums;letter-spacing:.03em;font-weight:600;text-decoration:none}
+  .on a:hover,.on a:focus-visible{text-decoration:underline}
+</style>

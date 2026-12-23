@@ -4,6 +4,7 @@
    (their "Drills" line), and tools/drills.mjs holds the two directions together. */
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ElementList from '../../components/ElementList.astro';
 import Unverified from '../../components/Unverified.astro';
 import PathThumb from '../../components/PathThumb.astro';
 import BodyFrame from '../../components/BodyFrame.astro';
@@ -43,9 +44,7 @@ const crumbs = [{ name: 'Practice drills', href: url('drills/') }, { name: d.nam
   <Content />
   {d.variants && <p class="drill-aside">{d.variants}</p>}
   <h2>This drill trains</h2>
-  <ul class="plain">
-    {trains.map(e => <li><a href={url(`elements/${e.id}/`)}>{e.data.name}</a><span>{e.data.summary}</span></li>)}
-  </ul>
+  <ElementList items={trains} href={e => url(`elements/${e.id}/`)} />
   {uses.length > 0 && (
     <>
       <h2>Built from</h2>

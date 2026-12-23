@@ -10,13 +10,14 @@ import EdgeDiagram from '../../../components/EdgeDiagram.astro';
 import PathThumb from '../../../components/PathThumb.astro';
 import { familyOf, teachRank, syllabusRank, sectionOf, sectionLabel } from '../../../lib/element-groups.js';
 import { FOUNDATIONS, reasonFor } from '../../../lib/foundations.js';
+import ElementList from '../../../components/ElementList.astro';
 import BodyFrame from '../../../components/BodyFrame.astro';
 import ErrorFrame from '../../../components/ErrorFrame.astro';
 import PairFrame from '../../../components/PairFrame.astro';
 import SynchroFrame from '../../../components/SynchroFrame.astro';
 import { DANCE_KEY, stepLink, patternBeats } from '../../../lib/dance.js';
 import Edge from '../../../components/Edge.astro';
-import { label, mirror, describeTurn, describeChain, describeEdge, exitState, chainStates, chainReturns, lobeContinues, lobeSense, LANDING, JUMPS, ALL_TURNS, confusableAt, jumpAt, maxCount, comboAt, ALL_COMBOS, SECONDS, AFTER_EULER } from '../../../lib/skating.js';
+import { label, mirror, describeTurn, describeChain, describeEdge, exitState, chainStates, chainReturns, lobeContinues, lobeSense, LANDING, JUMPS, ALL_TURNS, confusableAt, jumpAt, maxCount, comboAt, clusterOf, ALL_COMBOS, SECONDS, AFTER_EULER } from '../../../lib/skating.js';
 
 export async function getStaticPaths() {
   const elements = await getCollection('elements');
@@ -70,6 +71,21 @@ const myGrades = here
       .filter(x => x.levels.length > 0)
   : [];
 
+/* The same facts for the copy that belongs to no country: each country whose grades name
+   the element, linked to that country's copy of this page. Canada has grades and no copy,
+   so it links to the grade itself. */
+const allGrades = (await getCollection('grades')).sort((a, b) => a.data.order - b.data.order);
+const namesIt = g => g.data.levels.some(l => l.items.some(i => i.elements.some(r => r.id === entry.id)));
+const gradeLinks = here ? [] : [
+  ...COUNTRIES.filter(c => allGrades.some(g => g.data.country === c.grades && namesIt(g)))
+    .map(c => ({ name: c.short, cc: c.id, href: curl(c.id, `elements/${entry.id}/`) })),
+  ...[...new Map(allGrades.filter(g => !COUNTRIES.some(c => c.grades === g.data.country) && namesIt(g))
+    .map(g => [g.data.country, g])).values()].map(g => ({ name: g.data.country, href: url(`grades/${g.id}/`) })),
+];
+/* Skills tests with the exercises that ask for this, and the tests that are a flat list. */
+const skillsHere = tests.map(t => ({ t, xs: exercisesHere.filter(x => x.data.test.id === t.id) })).filter(x => x.xs.length > 0);
+const flatTests = tests.filter(t => !skillsHere.some(x => x.t.id === t.id));
+
 /* Nothing below is stored on the element. */
 const turnLine = d.entry && d.turn ? describeTurn(d.entry, d.turn) : null;
 const turnExit = d.entry && d.turn ? exitState(d.entry, d.turn) : null;
@@ -98,7 +114,9 @@ const sibling = jumpKey && maxCount(jumpKey) > 1
   : null;
 const allElements = await getCollection('elements');
 /* A jump, a combination or a spin links to its edges and does not draw them. */
-const lean = ['jump', 'combo', 'spin'].includes(d.kind);
+const lean = ['jump', 'combo', 'spin', 'position'].includes(d.kind);
+/* Everything that starts on an edge is listed once, on that edge's own page (23/12/2026). */
+const isEdge = d.kind === 'edge';
 const edgePage = s => allElements.find(e => e.data.kind === 'edge' && label(e.data.entry) === label(s));
 const edgeHref = s => url(`elements/${edgePage(s).id}/`);
 const edgeWords = s => `${s.foot === 'L' ? 'left' : 'right'} ${s.dir === 'F' ? 'forward' : 'back'} ${s.edge === 'O' ? 'outside' : 'inside'}`;
@@ -169,10 +187,12 @@ const KIND_NEAR = ['basic', 'edge', 'position', 'transition', 'turn', 'twizzle',
 const leadsToAll = allElements
   /* A jump's combinations are one link under Derived, not eight lines here (23/12/2026). */
   .filter(e => !(d.kind === 'jump' && e.data.kind === 'combo'))
+  /* An edge page lists what starts on it under its own heading. */
+  .filter(e => !(isEdge && e.data.entry && label(e.data.entry) === label(d.entry) && (e.data.turn || e.data.turns)))
   .filter(e => e.id !== entry.id && (e.data.prerequisites || []).some(r => r.id === entry.id))
   .sort((a, b) => (KIND_NEAR.indexOf(a.data.kind) - KIND_NEAR.indexOf(b.data.kind))
                   || a.data.name.localeCompare(b.data.name));
-const leadsTo = leadsToAll.slice(0, 8);
+const leadsTo = leadsToAll;
 
 /* WHY, AS WELL AS WHAT — 03/10/2026. On a basic, each element built on it carries the
    reason from lib/foundations.js, and a family that shares a reason (the four forward
@@ -196,15 +216,17 @@ const spin = d.entry ? (lobeSense(d.entry.foot, d.entry.edge, d.entry.dir) > 0 ?
 /* Everything else that starts on this entry edge. At six elements this was not worth
    having; at forty it is the main way anyone will move around the guide. The plain
    edge lists its four turns, a turn lists its three siblings and the edge itself. */
-const family = d.entry && !lean ? allElements.filter(e =>
+const family = isEdge ? allElements.filter(e =>
   e.data.entry && label(e.data.entry) === label(d.entry) && e.id !== entry.id
   && ['edge', 'turn', 'transition'].includes(e.data.kind)
-  && !prereqs.some(p => p.id === e.id)) : [];
+) : [];
 /* Clusters starting here get their own list. Folded into the one above they would
    bury the single turns, which are what most people arrive looking for. */
-const clusters = d.entry && !lean ? allElements.filter(e =>
+const clusters = isEdge ? allElements.filter(e =>
   e.data.kind === 'combination' && e.data.entry && label(e.data.entry) === label(d.entry)
   && e.id !== entry.id).sort((a, b) => a.data.turns.length - b.data.turns.length) : [];
+const twizzlesHere = isEdge ? allElements.filter(e => e.data.kind === 'twizzle' && label(e.data.entry) === label(d.entry))
+  .sort((a, b) => ALL_TURNS[a.data.turn].rotations - ALL_TURNS[b.data.turn].rotations) : [];
 /* Learning order, from the syllabus, as on the section pages (element-groups.js):
    the plain edge first, then each turn by the first exercise asking for it. */
 const SR = syllabusRank(allExercises);
@@ -298,7 +320,7 @@ const crumbs = [
       `trace` carries the segments instead, in a rig move's own vocabulary, and
       `PathThumb` runs them through `buildPath` — the function that draws the tracing
       under the body frame. Two blades draw two lines, because that is the element. */}
-  {!d.entry && d.trace && (
+  {!d.entry && d.trace && !d.rig && (
     <figure class="jumptrace">
       <PathThumb trace={d.trace} box={200} />
       <figcaption>
@@ -383,25 +405,13 @@ const crumbs = [
       empty box. Ask the same question the paragraphs ask before printing either.
       tools/sections.mjs asserts it against the built page. */}
   {(d.entry || d.jump || combo) && (<>
-  <h2>Derived</h2>
+  <h2>The edges</h2>
   <div class="derived">
     {d.entry && lean && (
-      <p>Turns on the <a href={edgeHref(d.entry)}>{edgeWords(d.entry)} edge</a> ({label(d.entry)}).</p>
-    )}
-    {d.entry && !lean && (
-      <p class="notation">
-        <b>{label(d.entry)}</b> is three letters (foot, direction, edge):
-        {' '}{describeEdge(d.entry)}. Every edge in the guide is written
-        that way, so <b>RBI</b> is a right foot travelling backwards on an inside edge.
-      </p>
+      <p>{d.kind === 'position' ? 'Starts' : 'Turns'} on the <a href={edgeHref(d.entry)}>{edgeWords(d.entry)} edge</a> ({label(d.entry)}).</p>
     )}
     {turnLine && <p>{turnLine}</p>}
     {chainLine && <p>{chainLine}</p>}
-    {chainRoute && (
-      <p>Nothing above is stored on this page. The cluster records its entry edge and the
-        order of its turns; every edge in between is chained out of the same rule that
-        draws a single turn.</p>
-    )}
     {d.entry && !lean && !d.turn && !d.turns && (
       <p>{label(d.entry)} traces {spin === 'anticlockwise' ? 'an' : 'a'} {spin} lobe seen from
         above the ice. Change any one of the three letters and it curves the other way;
@@ -457,14 +467,16 @@ const crumbs = [
       ].join('')}</p>
     )}
     {comboParts.length > 0 && (
-      <p>Made of the {comboParts.map(({ j, el }, i) => <>{i > 0 ? (i === comboParts.length - 1 ? ' and the ' : ', the ') : ''}{el ? <a href={url(`elements/${el.id}/`)}>{inText(j)}</a> : inText(j)}</>)}.
-        Nothing here is stored on the page beyond the {combo.jumps.length === 2 ? 'two' : 'three'} jumps and the count.</p>
+      <p>Made of the {comboParts.map(({ j, el }, i) => <>{i > 0 ? (i === comboParts.length - 1 ? ' and the ' : ', the ') : ''}{el ? <a href={url(`elements/${el.id}/`)}>{inText(j)}</a> : inText(j)}</>)}.</p>
     )}
     {combo && (
       <p>A skater who rotates clockwise takes off <b>{label(mirror(combo.first.takeoff))}</b> and
         lands on <b>{label(mirror(combo.landing))}</b>: the same combination, mirrored.</p>
     )}
-    {mirrored && <p>A skater who rotates the other way does the same thing from <b>{label(mirrored)}</b>. Same element, mirrored.</p>}
+    {mirrored && lean && <p>A skater who rotates the other way does the same thing from <b>{label(mirrored)}</b>. Same element, mirrored.</p>}
+    {d.entry && !isEdge && !lean && (
+      <p>Everything else that starts on {label(d.entry)} is on the <a href={edgeHref(d.entry)}>{edgeWords(d.entry)} edge</a> page.</p>
+    )}
     {mirrorJump && (
       <p>A skater who rotates clockwise takes off <b>{label(mirrorJump.takeoff)}</b> and lands
         {' '}<b>{label(mirrorJump.landing)}</b>: the same jump, mirrored.</p>
@@ -505,48 +517,35 @@ const crumbs = [
       <p class="lede">
         {leadsToAll.length === 1
           ? `One element in the guide is built on this one${d.kind === 'jump' ? ', besides its combinations' : ''}.`
-          : <>{leadsToAll.length} elements in the guide are built on this one{d.kind === 'jump' ? ', besides its combinations' : ''}{!isFoundation && leadsToAll.length > leadsTo.length
-              ? <>, and the {leadsTo.length} nearest are listed here</> : null}.</>}
+          : <>{leadsToAll.length} elements in the guide are built on this one{d.kind === 'jump' ? ', besides its combinations' : ''}.</>}
       </p>
-      <ul class="plain">
-        {isFoundation
-          ? leadsGroups.map(g => <li data-foundation>{g.items.map((p, i) => <>{i > 0 ? ', ' : ''}<a href={url(`elements/${p.id}/`)}>{p.data.name}</a></>)}<span>{g.why}</span></li>)
-          : leadsTo.map(p => <li><a href={url(`elements/${p.id}/`)}>{p.data.name}</a><span>{p.data.summary}</span></li>)}
-      </ul>
+      {isFoundation
+        ? <ul class="plain">{leadsGroups.map(g => <li data-foundation>{g.items.map((p, i) => <>{i > 0 ? ', ' : ''}<a href={url(`elements/${p.id}/`)}>{p.data.name}</a></>)}<span>{g.why}</span></li>)}</ul>
+        : <ElementList items={leadsTo} href={p => url(`elements/${p.id}/`)} />}
     </>
   )}
 
-  {family.length > 0 && (
+  {isEdge && (
     <>
       <h2>From {label(d.entry)}</h2>
-      <ul class="plain">
-        {family.map(f => (
-          <li>
-            <a href={url(`elements/${f.id}/`)}>{f.data.name}</a>
-            <span>{f.data.turn
-              ? `exits ${label(exitState(d.entry, f.data.turn))} · ${ALL_TURNS[f.data.turn].changesFoot ? 'changes foot' : 'same foot'}, the edge ${ALL_TURNS[f.data.turn].edgeChanges ? 'changes' : 'holds'}, ${ALL_TURNS[f.data.turn].reversesDir === false ? 'the direction holds' : 'the direction reverses'}, the lobe ${lobeContinues(d.entry, f.data.turn) ? 'continues' : 'reverses'}`
-              : 'the plain edge, with no turn on it'}</span>
-          </li>
-        ))}
-      </ul>
+      {[['Turns', family.filter(f => f.data.kind === 'turn')],
+        ['Twizzles', twizzlesHere],
+        ['Steps and changes of edge', family.filter(f => f.data.kind === 'transition')],
+        ['Clusters', clusters]].filter(([, els]) => els.length > 0).map(([head, els]) => (
+        <div class="from">
+          <h3>{head}</h3>
+          <p>{els.map(e => <a href={url(`elements/${e.id}/`)} title={e.data.name}>{e.data.turns ? clusterOf(e.data.turns)?.name ?? e.data.name : ALL_TURNS[e.data.turn].name}</a>)}</p>
+        </div>
+      ))}
     </>
   )}
 
-  {clusters.length > 0 && (
-    <>
-      <h2>Clusters from {label(d.entry)}</h2>
-      <ul class="plain">
-        {clusters.map(c => (
-          <li>
-            <a href={url(`elements/${c.id}/`)}>{c.data.name}</a>
-            <span>{chainStates(d.entry, c.data.turns).map(label).join(' → ')}</span>
-          </li>
-        ))}
-      </ul>
-    </>
-  )}
-
-  <h2>Appears in</h2>
+  {/* TESTS AND GRADES, ONE LINE EACH — 23/12/2026. The three turn's page listed eight
+      tests and then twelve exercises from the same eight tests, a sentence apiece. Each
+      Skills test is one line now with its exercises on it, the National tests share one,
+      and the countries named are the ones whose grades ask for the element. A page nothing
+      names has no heading, where it used to print one over "No test syllabus recorded". */}
+  {(here || tests.length > 0 || gradeLinks.length > 0) && <h2>Tests and grades</h2>}
   {here && (
     <div class="mygrades">
       <p class="mg-head">In {here.name}'s grades</p>
@@ -555,31 +554,25 @@ const crumbs = [
             <li><a href={url(`grades/${g.id}/`)}>{g.data.name}</a>:{' '}
               {levels.map((l, i) => <>{i > 0 ? ', ' : ''}<a href={url(`grades/${g.id}/#${slugOf(l.name)}`)}>{l.name}</a></>)}</li>
           ))}</ul>
-        : <p>None of the {here.adj} level lists in this guide name it{here.id === 'uk' ? ' outside the Skills tests below' : ''}.</p>}
+        : <p>None of the {here.adj} level lists in this guide name it{here.id === 'uk' && skillsHere.length > 0 ? ' outside the Skills tests below' : ''}.</p>}
     </div>
   )}
   {(!here || here.id === 'uk')
-    ? (tests.length === 0
-      ? <p style="color:var(--ink-soft);font-size:.9rem">No test syllabus recorded yet.</p>
-      : <ul class="plain">{tests.map(t => (
-          <li><a href={url(`tests/${t.id}/`)}>{t.data.name}</a><span>{t.data.governingBody} · level {t.data.level}</span></li>
-        ))}</ul>)
+    ? tests.length > 0 && (
+      <ul class="tests">
+        {skillsHere.map(({ t, xs }) => (
+          <li><a href={url(`tests/${t.id}/`)}>{t.data.name}</a>:{' '}
+            {xs.map((x, i) => <>{i > 0 ? '; ' : ''}<a href={url(`exercises/${x.id}/`)}>{x.data.order}. {x.data.name}</a></>)}</li>
+        ))}
+        {flatTests.length > 0 && <li>{flatTests.map((t, i) => <>{i > 0 ? ', ' : ''}<a href={url(`tests/${t.id}/`)}>{t.data.name}</a></>)}</li>}
+      </ul>)
     : tests.length > 0 && (
       <p class="also">In British Ice Skating's tests:{' '}
         {tests.map((t, i) => <>{i > 0 ? ', ' : ''}<a href={url(`tests/${t.id}/`)}>{t.data.name}</a></>)}.</p>
     )}
-  {!here && (
-    <p class="also">Where it sits in one country's grades is on that country's copy of this page:{' '}
-      {COUNTRIES.map((c, i) => <>{i > 0 ? (i === COUNTRIES.length - 1 ? ' or ' : ', ') : ''}<a href={curl(c.id, `elements/${entry.id}/`)} data-cc={c.id}>{c.short}</a></>)}.</p>
-  )}
-
-  {(!here || here.id === 'uk') && exercisesHere.length > 0 && (
-    <ul class="plain">{exercisesHere.map(x => (
-      <li>
-        <a href={url(`exercises/${x.id}/`)}>{testName(x.data.test.id)}, exercise {x.data.order}: {x.data.name}</a>
-        <span>{x.data.summary}</span>
-      </li>
-    ))}</ul>
+  {!here && gradeLinks.length > 0 && (
+    <p class="also">In the grades of:{' '}
+      {gradeLinks.map((c, i) => <>{i > 0 ? ', ' : ''}<a href={c.href} data-cc={c.cc}>{c.name}</a></>)}.</p>
   )}
 </Base>
 
@@ -591,4 +584,9 @@ const crumbs = [
   .mygrades li{margin:.2rem 0}
   .mygrades p{margin:0}
   .also{color:var(--ink-soft);font-size:.95rem}
+  .tests{margin:0 0 1rem;padding:0;list-style:none;font-size:.95rem}
+  .tests li{margin:.35rem 0;line-height:1.55}
+  .from h3{font-size:1rem;margin:1rem 0 .1rem}
+  .from p{display:flex;flex-wrap:wrap;gap:0 1.1rem;margin:0}
+  .from a{display:inline-flex;align-items:center;min-height:44px}
 </style>

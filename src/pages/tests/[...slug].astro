@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ElementList from '../../components/ElementList.astro';
 import Unverified from '../../components/Unverified.astro';
 
 export async function getStaticPaths() {
@@ -64,11 +65,9 @@ const WHEN = { current: 'before 01/10/2026 only', october2026: 'new 01/10/2026',
 
   <h2>Elements</h2>
   {exercises.length > 0 && (
-    <p class="note">Every element its {units.toLowerCase()} call for, gathered from them.</p>
+    <p class="note">Everything the {units.toLowerCase()} above ask for, with the edges each one starts on.</p>
   )}
-  <ul class="plain">
-    {items.map(e => <li><a href={url(`elements/${e.id}/`)}>{e.data.name}</a><span>{e.data.summary}</span></li>)}
-  </ul>
+  <ElementList items={items} href={e => url(`elements/${e.id}/`)} />
   {d.sourceUrl && <p style="font-size:.85rem;margin-top:1.5rem"><a href={d.sourceUrl}>Governing body source</a></p>}
 </Base>
 

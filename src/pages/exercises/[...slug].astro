@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import ElementList from '../../components/ElementList.astro';
 import Unverified from '../../components/Unverified.astro';
 import { url } from '../../lib/url.js';
 
@@ -54,11 +55,7 @@ const WHEN = {
   <Content />
 
   <h2>Elements</h2>
-  <ul class="plain">
-    {items.map(e => (
-      <li><a href={url(`elements/${e.id}/`)}>{e.data.name}</a><span>{e.data.summary}</span></li>
-    ))}
-  </ul>
+  <ElementList items={items} href={e => url(`elements/${e.id}/`)} />
 
   {d.notCovered.length > 0 && (
     <>

@@ -3411,3 +3411,23 @@ elements, jumps and spins to be listed in the order grading or a coach would tea
   layback, attitude and flying spins. Clusters and twizzles follow the spins.
 - No programme in the guide places the walley, tango stop, back outside edge stop, butterfly,
   illusion or Biellmann. Those places are judgement and no coach has checked them.
+
+## Every page looked over for clutter (23/12/2026)
+
+Martyn: check and clean up every page. Measured in dist/ by page type, then read.
+
+- Positions follow the jumps and spins: no edge diagram, the edge is a link.
+- What starts on an edge is listed on that edge's page only, as names under Turns, Twizzles,
+  Steps and Clusters. Turn, transition, twizzle and cluster pages link there. They had 40 to
+  80 links each and about half of them were that list.
+- components/ElementList.astro lists the same movement from different edges on one line, with a
+  link per edge. Skills tests, exercises, drills and "Leads to" use it.
+- "Appears in" is "Tests and grades": one line per Skills test with its exercises, the National
+  tests on one line, and only the countries whose grades name the element. No heading when
+  nothing does.
+- The twist is explained once, on the Body frame page, and each figure links to it.
+- The Body frame page had 465 buttons above the drawing; it has a menu grouped by section.
+- The front page no longer recites a count of every kind. Copy that described how the data is
+  stored, on the hub, tests, clusters, transitions and twizzles pages, now speaks to a skater.
+- Turn and edge pages KEEP the edge diagram beside the skater: the mark on the ice is the
+  thing being learned there.

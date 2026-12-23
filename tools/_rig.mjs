@@ -61,7 +61,7 @@ export async function openRig(page, { origin, move = 'waltz', views = ['top', 's
   await page.goto(`${origin}/rig/`);
   await page.waitForTimeout(450);
   await page.evaluate(([m, v]) => {
-    for (const b of document.querySelectorAll('.rig-pick button')) if (b.dataset.move === m) b.click();
+    const p = document.getElementById('rig-move'); p.value = m; p.dispatchEvent(new Event('change'));
     document.getElementById('rig-play').click();                      // pause
     for (const box of document.querySelectorAll('[data-view]'))
       if (box.checked !== v.includes(box.dataset.view)) box.click();

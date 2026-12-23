@@ -1,6 +1,7 @@
 ---
 import { MOVES, VARIANTS, entrancesOf, phasesOf } from '../lib/moves.js';
 import { RATES, rateIndex } from '../lib/body-frame.js';
+import { url } from '../lib/url.js';
 const { move, views = 'top,side,rear', controls = true } = Astro.props;
 const m = MOVES[move];
 /* ENTRANCES — 04/10/2026, Session 34 (moves.js ENTRIES). A jump or spin that has more than
@@ -59,12 +60,11 @@ const [, rateText, rateWords] = RATES[rate0];
     <p class="bf-phase" data-phase></p>
   </>)}
   <div class="bf-readouts">
-    <span>shoulder to hip <b data-twist>—</b></span>
+    <span><a href={url('rig/#twist')}>shoulder to hip</a> <b data-twist>—</b></span>
     <span>on the <b data-blade>—</b></span>
   </div>
   <figcaption>
-    <span data-note>{m.note}</span>. Negative twist means the shoulders are held back against the hips, which
-    stores rotation before a takeoff and checks it on a landing.
+    <span data-note>{m.note}</span>.
   </figcaption>
 </figure>
 )}

@@ -11,7 +11,6 @@ export function getStaticPaths() { return COPIES.map(cc => ({ params: { cc } }))
 const { cc } = Astro.params;
 const url = p => curl(cc, p);
 const elements = await getCollection('elements');
-const tests = await getCollection('tests');
 const byKind = k => elements.filter(e => e.data.kind === k);
 /* On a country copy the front page names that country's programmes and lists
    them; the root names all four countries and offers the copies. */
@@ -21,36 +20,10 @@ const myGrades = here
       .sort((a, b) => a.data.order - b.data.order)
   : [];
 
-/* Name the kinds this page counts rather than the kinds it hides. The old line
-   listed the exclusions, so the twenty-four twizzles added on 29/08/2026 fell
-   through it and landed alphabetically in amongst the jumps — a new kind should
-   not be able to appear here by not having been thought of. */
-const KINDS = ['basic', 'edge', 'turn', 'twizzle', 'transition', 'combination', 'jump', 'combo', 'position',
-               'spin', 'step', 'sequence', 'hold', 'dance', 'icedance', 'pair', 'synchro'];
-const counts = Object.fromEntries(KINDS.map(k => [k, byKind(k).length]));
 /* How many element pages draw the body as well as the tracing — counted, not claimed.
    The line below said every element had "the same three views of the body", which was never
    true: the twizzles, transitions and clusters draw a tracing and no body. */
 const rigged = elements.filter(e => e.data.rig).length;
-
-/* AN UNNAMED KIND IS A BUILD FAILURE, NOT A SENTENCE — 20/09/2026.
-
-   This list used to degrade politely: anything it did not name was counted and the
-   page printed "N of them in a category this page has not been taught to name". That
-   is a tripwire wired into the page instead of into the build, and it did exactly what
-   such a thing does. The spins went in on 19/09/2026 and **the live front page has been
-   saying "5 of them in a category this page has not been taught to name" ever since** —
-   shipped, visible, and read by nobody. A notice nobody reads is a decoration.
-
-   `element-groups.js` already settled the argument for its own ordering: a section with
-   no rank throws rather than sorting quietly to the bottom, because a hand-written list
-   of what to show is how twenty-four twizzles fell through the featured filter. This is
-   the same list one page along, so it gets the same answer. */
-const unnamedKinds = [...new Set(elements.map(e => e.data.kind))].filter(k => !KINDS.includes(k));
-if (unnamedKinds.length) throw new Error(
-  `index.astro: the kind${unnamedKinds.length > 1 ? 's' : ''} ${unnamedKinds.map(k => `"${k}"`).join(', ')} ` +
-  `${unnamedKinds.length > 1 ? 'are' : 'is'} not in KINDS, so the front page cannot name ` +
-  `${unnamedKinds.length > 1 ? 'them' : 'it'}. Add to KINDS rather than letting the count absorb it.`);
 
 /* THE OVERVIEW. Forwards before backwards, outside before inside, left before
    right — so the grid reads as the model rather than as an alphabetical accident,
@@ -94,7 +67,7 @@ const three = byKind('turn').find(e => e.data.turn === 'three' && label(e.data.e
   <p class="notation">
     Three letters: foot, direction, edge. <b>LFO</b> is a left foot travelling forwards
     on an outside edge; <b>RBI</b> is a right foot going backwards on an inside one.
-    There are {counts.edge} of them, the dot marks where the blade goes down, and almost
+    There are {edges.length} of them, the dot marks where the blade goes down, and almost
     everything else in skating is one of these followed by another.
   </p>
 
@@ -124,13 +97,8 @@ const three = byKind('turn').find(e => e.data.turn === 'three' && label(e.data.e
       </p>
       <EdgeDiagram entry={three.data.entry} turn={three.data.turn} />
       <p>
-        That is a {three.data.name.toLowerCase()}, and there are{' '}
-        <a href={url('elements/')}>{counts.turn - 1} more turns</a> where it came from,
-        plus {counts.basic} basics, {counts.twizzle} twizzles, {counts.transition} transitions,{' '}
-        {counts.combination} clusters, {counts.jump} jumps, {counts.combo} jump combinations,{' '}
-        {counts.spin} spins and{' '}
-        {counts.position} positions. Across all of them, {rigged} draw the skater's body in three
-        views as well as the tracing.
+        That is a {three.data.name.toLowerCase()}, one of {elements.length} elements in
+        the guide. {rigged} of them show the skater's body from three sides as well.
       </p>
     </>
   )}
@@ -138,48 +106,40 @@ const three = byKind('turn').find(e => e.data.turn === 'three' && label(e.data.e
   <h2>Start here</h2>
   <ul class="plain">
     <li>
-      <a href={url('elements/')}>Elements</a>
-      <span>
-        {/* A line that ends in an expression eats the newline after it, so the
-            spaces are explicit. Two counts ran together as "32 twizzles,36
-            transitions" before they were. */}
-        {counts.basic} basics, {counts.edge} edges, {counts.turn} turns,{' '}
-        {counts.twizzle} twizzles, {counts.transition} transitions,{' '}
-        {counts.combination} clusters, {counts.jump} jumps, {counts.combo} jump combinations,{' '}
-        {counts.spin} spins,{' '}
-        {counts.position} positions, {counts.step + counts.sequence} steps and sequences{' '}
-        {counts.dance} pattern dances with the {counts.hold} holds they use,{' '}
-        {counts.icedance} pages on competition ice dance,{' '}
-        {counts.pair} pages on pair skating and {counts.synchro} on synchro for watching them
-      </span>
-    </li>
-    <li>
-      <a href={url('tests/')}>Tests</a>
-      <span>which syllabus each element belongs to, {tests.length} recorded so far</span>
-    </li>
-    <li>
       <a href={url('first-session/')}>Your first session</a>
       <span>getting on and off the ice, which way to skate, and never standing on metal</span>
     </li>
     <li>
-      <a href={url('glossary/')}>Glossary</a>
-      <span>the words skaters and coaches use, each in a sentence or two</span>
-    </li>
-    <li>
-      <a href={url('kit/')}>Kit</a>
-      <span>the blade, the boot and looking after them</span>
-    </li>
-    <li>
-      <a href={url('off-ice/')}>Off the ice</a>
-      <span>what the body needs for the elements, and which elements need it</span>
+      <a href={url('elements/')}>Elements</a>
+      <span>every basic, edge, turn, jump and spin, in roughly the order a skater meets them</span>
     </li>
     <li>
       <a href={url('grades/')}>Grades</a>
       <span>{here ? `${here.adj} levels first, then every other country's` : 'each country\'s levels, from the first glide up'}</span>
     </li>
     <li>
+      <a href={url('tests/')}>Tests</a>
+      <span>British Ice Skating's Skills and National tests, and what each one asks for</span>
+    </li>
+    <li>
+      <a href={url('drills/')}>Drills</a>
+      <span>patterns to skate again and again, and what each one trains</span>
+    </li>
+    <li>
+      <a href={url('off-ice/')}>Off the ice</a>
+      <span>what the body needs for the elements, and which elements need it</span>
+    </li>
+    <li>
+      <a href={url('kit/')}>Kit</a>
+      <span>the blade, the boot and looking after them</span>
+    </li>
+    <li>
+      <a href={url('glossary/')}>Glossary</a>
+      <span>the words skaters and coaches use, each in a sentence or two</span>
+    </li>
+    <li>
       <a href={url('rig/')}>Body frame</a>
-      <span>one rig, three views, one clock: what the rest of the body is doing</span>
+      <span>pick any move and watch the skater from three sides</span>
     </li>
     <li>
       <a href={url('search/')}>Search</a>
@@ -228,9 +188,6 @@ const three = byKind('turn').find(e => e.data.turn === 'three' && label(e.data.e
     and it will not ever charge for access. <a href={url('about/')}>More about it here</a>.
   </p>
 
-  <p style="margin-top:1.5rem;font-size:.9rem;color:var(--ink-soft)">
-    {elements.length} elements recorded across {tests.length} tests.
-  </p>
 </Base>
 
 <style>
