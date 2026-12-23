@@ -34,7 +34,9 @@
    each other. */
 import { edgeOfCode } from '../lib/dance.js';
 
-const { slug, dance } = Astro.props;
+/* `only`: the runs of steps a page is about, [[33, 47], [1, 20]]; the rest is drawn faint. */
+const { slug, dance, only = null, title = null } = Astro.props;
+const inside = n => !only || only.some(([a, b]) => parseInt(n, 10) >= a && parseInt(n, 10) <= b);
 const files = import.meta.glob('../data/patterns/*.json', { eager: true });
 const P = files[`../data/patterns/${slug}.json`]?.default;
 
@@ -62,12 +64,13 @@ const startOf = steps => /^M\s*(-?[\d.]+)[ ,](-?[\d.]+)/.exec(steps[0].d);
 const layers = P ? [{ who: 'lead', steps: P.steps }, ...(P.follow ? [{ who: 'follow', steps: P.follow.steps }] : [])] : [];
 ---
 {P && (
-  <figure class="pattern">
+  <figure class:list={["pattern", { part: only }]}>
+    {title && <p class="part-title">{title}</p>}
     {P.follow && (
       <fieldset class="who">
         <legend>Steps for</legend>
-        <label><input type="radio" name="partner" value="lead" checked /> the lead</label>
-        <label><input type="radio" name="partner" value="follow" /> the follow</label>
+        <label><input type="radio" name={`partner-${slug}`} value="lead" checked /> the lead</label>
+        <label><input type="radio" name={`partner-${slug}`} value="follow" /> the follow</label>
       </fieldset>
     )}
     <svg viewBox="-17.5 -32 35 64" role="img"
@@ -86,17 +89,18 @@ const layers = P ? [{ who: 'lead', steps: P.steps }, ...(P.follow ? [{ who: 'fol
             {who === 'lead' && P.dashed && P.dashed.d.map(d => <path d={d} class="dashed" />)}
             <g class="steps">
               {steps.map(s => s.point
-                ? <circle cx={s.point[0]} cy={s.point[1]} r="0.55" class="hop"><title>{`Step ${s.n}, ${s.label || 'a hop'}`}</title></circle>
-                : <path d={s.d} stroke={ink(edgeOf(who, s.n, s.label))}><title>{`Step ${s.n}`}</title></path>)}
+                ? <circle cx={s.point[0]} cy={s.point[1]} r="0.55" class:list={['hop', { out: !inside(s.n) }]}><title>{`Step ${s.n}, ${s.label || 'a hop'}`}</title></circle>
+                : <path d={s.d} class:list={[{ out: !inside(s.n) }]} stroke={ink(edgeOf(who, s.n, s.label))}><title>{`Step ${s.n}`}</title></path>)}
             </g>
             {st && <circle cx={st[1]} cy={st[2]} r="0.7" class="start" />}
           </g>
           <g class="nums">
-            {steps.map(s => <text x={s.at[1]} y={-s.at[0]}>{s.n}</text>)}
+            {steps.filter(s => inside(s.n)).map(s => <text x={s.at[1]} y={-s.at[0]}>{s.n}</text>)}
           </g>
         </g>); })}
     </svg>
-    <figcaption>
+    {only ? <figcaption>The numbered steps are the part skated, and a faint line is the rest of the dance. The dot is
+      the start of step 1. Drawn on a 60 x 30 metre rink, anticlockwise. Measured from the diagram in {P.source}.</figcaption> : <figcaption>
       One sequence on a 60 x 30 metre rink, drawn upright as the rulebooks draw it,
       starting at the dot and travelling anticlockwise.
       {!dance.sameSteps && (P.follow
@@ -108,7 +112,7 @@ const layers = P ? [{ who: 'lead', steps: P.steps }, ...(P.follow ? [{ who: 'fol
       {' '}Rinks vary, and on a smaller one the pattern shrinks to fit.
       Measured from the diagram in {P.source}{P.follow && P.follow.source !== P.source ? `, and the follow's from ${P.follow.source.replace(/^U\.S\. Figure Skating 2026-27 Rulebook, /, '')}` : ''}.
       {X && ` Skate Canada's diagram of the same dance is drawn at a different size; allowing for that, its steps sit on average ${X.meanApartAfterScaling.toFixed(1)} m from these.`}
-    </figcaption>
+    </figcaption>}
   </figure>
 )}
 
@@ -131,6 +135,10 @@ const layers = P ? [{ who: 'lead', steps: P.steps }, ...(P.follow ? [{ who: 'fol
   .axis { stroke: var(--ink-soft); stroke-width: 0.08; stroke-dasharray: 1.2 0.5 0.2 0.5; opacity: 0.6; }
   path { fill: none; stroke-width: 0.38; stroke-linecap: round; stroke-linejoin: round; }
   .repeat path { opacity: 0.28; }
+  .steps .out { opacity: 0.25; }
+  .part .dashed { opacity: 0.35; }
+  .part { float: none; width: auto; margin: 0; }
+  .part-title { margin: 0 0 0.3rem; font-weight: 600; }
   .dashed { stroke: var(--ink-soft); stroke-dasharray: 0.6 0.45; stroke-width: 0.26; }
   .start { fill: var(--ink); }
   .hop { fill: var(--ice); stroke: var(--ink); stroke-width: 0.2; }

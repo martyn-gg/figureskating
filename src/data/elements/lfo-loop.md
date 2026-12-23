@@ -23,7 +23,7 @@ and carrying on. The foot, the edge and the direction all stay the same, and tha
 separates it from a turn.
 
 It is a figure, and it behaves like one: the whole thing is decided by the entry. The loop
-should sit inside the lobe, be about as wide as your blade is long, and rejoin the curve
+should sit inside the lobe, be only a little wider than your blade is long, and rejoin the curve
 so cleanly that the tracing reads as a single lobe with a knot in it.
 
 The free foot trails behind you until the tightest part of the loop, then comes through to the

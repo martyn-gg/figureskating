@@ -16,7 +16,7 @@ const [, rateText, rateWords] = RATES[rate0];
       <span>Which</span>
       {pairs.map((id, i) => (
         <button type="button" data-which={id} aria-pressed={i === 0 ? 'true' : 'false'}
-                data-name={PAIRS[id].name} data-note={PAIRS[id].note}>{PAIRS[id].name.replace(/ death spiral$/, '')}</button>
+                data-name={PAIRS[id].name} data-note={PAIRS[id].note}>{(PAIRS[id].short ?? PAIRS[id].name).replace(/ death spiral$/, '')}</button>
       ))}
     </div>
   )}
@@ -29,8 +29,10 @@ const [, rateText, rateWords] = RATES[rate0];
     <button type="button" class="fig" data-figure aria-pressed="true"
           aria-label="Draw the skaters as bodies; press for stick figures">Body</button>
   </div>
-  <figcaption><span data-cap>{P.name}: {P.note}</span>. The cameras beside the rink and at its end
-    stand still, so the follow is seen circling the lead.</figcaption>
+  <figcaption><span data-cap>{P.name}: {P.note}</span>. {P.centre
+    ? 'The cameras beside the rink and at its end stand still, so the follow is seen circling the lead.'
+    : P.rides ? 'The cameras travel with the pair. A dashed line is the follow off the ice.'
+    : 'The cameras travel with the two skaters.'}</figcaption>
 </figure>
 )}
 

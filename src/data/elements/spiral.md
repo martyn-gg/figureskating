@@ -17,8 +17,7 @@ verified:
 ---
 
 One long edge, the free leg extended behind and lifted, the body reaching forward to
-counterbalance it. It is a held position with no movement in it, which makes it one of the
-cheapest things in this guide to show properly.
+counterbalance it. Once it is up, nothing moves but the ice underneath.
 
 The leg stays straight. The turnout comes from the hip, so the knee faces down and the boot
 turns out. The knee does not fold. If it is folding, the height is coming from the wrong

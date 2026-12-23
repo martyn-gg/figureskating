@@ -1,6 +1,7 @@
 ---
 name: Twist lift
 kind: pair
+pair: twistLift
 summary: "The lead sends the follow up, the follow turns free of the lead's hands, and the lead catches the follow at the waist before landing."
 aliases: ["twist", "triple twist", "double twist"]
 sourceUrl: https://www.isu.org/en/figure-skating-rules/figure-skating-rule/handbooks-single-and-pair-skating

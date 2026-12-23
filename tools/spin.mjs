@@ -111,7 +111,7 @@ function mutated(m) {
    curve, and neither is a spin: they turn about a point between two people. A pair's
    members are judged as a pair by tools/hold.mjs, which fails if a pair names a move that
    is not in MOVES, so the exemption cannot outlive the pair it names. */
-const PAIRED = new Set(Object.values(PAIRS).flatMap(p => [p.lead, p.follow]));
+const PAIRED = new Set(Object.values(PAIRS).filter(p => !p.apart).flatMap(p => [p.lead, p.follow]));
 /* AND TURNING ABOUT A POINT UNDER THE SKATER (19/12/2026). A spin's revolutions are on a
    circle no wider than the blade's own offset from the axis; every spin here turns on 12
    cm. A loop (the transition, "a small circle traced on the same edge") also goes a full

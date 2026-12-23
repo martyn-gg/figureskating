@@ -25,4 +25,4 @@ from each foot. Learn to Skate USA has it at its sixth level, and New Zealand's 
 first on its Free skating 1 badge, beside the waltz jump and the toe loop.
 
 The pick takes the landing only for an instant: Australia asks for the return to the glide on
-the take-off foot to follow at once. It is the one basic in this guide that leaves the ice.
+the take-off foot to follow at once. It is usually the first jump off one foot that a skater learns.

@@ -338,6 +338,9 @@ const crumbs = [
   {d.rig && <ErrorFrame move={d.rig} />}
   {d.alsoRig && <BodyFrame move={d.alsoRig} />}
   {d.pair && <PairFrame pairs={d.pair.split(',').map(s => s.trim())} />}
+  {d.patternSections && <div class="parts">{d.patternSections.map(x => {
+    const of = allElements.find(e => e.id === x.dance);
+    return <DancePattern slug={x.dance} dance={{ ...of.data.dance, name: of.data.name }} only={x.steps} title={x.title} />; })}</div>}
   {d.synchro && <SynchroFrame ids={d.synchro.split(',').map(s => s.trim())} />}
 
   {/* A PATTERN DANCE'S STEPS — 03/10/2026. The rink pattern where it has been measured
@@ -577,6 +580,7 @@ const crumbs = [
 </Base>
 
 <style>
+  .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem 1.5rem; margin: 1rem 0 1.25rem; }
   /* The country's grades, in the dashed box from the notebook mockup. */
   .mygrades{border:1.5px dashed var(--ice-line);border-radius:6px;padding:.7rem 1rem;margin:0 0 1rem}
   .mygrades .mg-head{margin:0 0 .3rem;font-weight:600}

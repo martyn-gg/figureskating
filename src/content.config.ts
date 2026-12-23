@@ -136,6 +136,9 @@ const elements = defineCollection({
        PairFrame. tools/rig-names.mjs reads it as a claim on both partners' moves. Several,
        comma-separated, are offered as buttons, the first shown first. */
     pair: z.string().optional(),
+    /* The parts of set dances a page names, each drawn on the rink with the rest faint
+       (23/12/2026): the steps are inclusive runs of the dance's own numbers. */
+    patternSections: z.array(z.object({ dance: z.string(), title: z.string(), steps: z.array(z.tuple([z.number(), z.number()])) })).optional(),
     /* A SYNCHRO FORMATION — 17/12/2026: entries in src/lib/synchro.js's FORMATIONS, drawn
        from above by SynchroFrame, several comma-separated offered as buttons.
        tools/synchro.mjs holds every formation to the rink and to a body's width. */

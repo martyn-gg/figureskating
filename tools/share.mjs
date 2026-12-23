@@ -10,7 +10,7 @@
    file exists, the icon when it does not.
 
    A page is redrawn only when what the card is made from has changed: a hash of the built
-   page's title, description and first figure, read from dist/ without a browser, is kept in
+   page's title, description, first figure and the frame it draws, made without a browser, is kept in
    public/share/manifest.json. `--stamp` records the hashes without drawing anything.
 
    The deployment builds on GitHub without a browser, so the cards are made here and
@@ -25,6 +25,8 @@ import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
 import { browser, serveDist, ROOT } from './_rig.mjs';
+import { rigFor, pairFor, standalone } from './_dom.mjs';
+import { FORMATIONS } from '../src/lib/synchro.js';
 
 const DIST = join(ROOT, 'dist'), OUT = join(ROOT, 'public', 'share');
 const COUNTRY = /^(au|nz|uk|us)\//;
@@ -56,14 +58,28 @@ const b = await browser();
 const page = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1, colorScheme: 'light' });
 await page.addInitScript(() => { try { localStorage.setItem('scheme', 'light'); } catch (e) {} });
 
-/* What the card is made from, read from the built file: the title, the description and
-   the first figure's opening tag (which names its move, formation or pair) and markup. */
+/* THE DRAWING ITSELF IS IN THE HASH — 23/12/2026. A rig is drawn by its script, so the built
+   page only names the move, and a move redrawn under the same name left its card showing the
+   old picture: two days of redraws went by with every hash unchanged. So the frame the card
+   parks on is drawn here too, off the renderer the page uses, and hashed with the rest. */
+const drawnNow = fig => {
+  const of = k => new RegExp(`data-${k}="([^"]*)"`).exec(fig)?.[1];
+  const move = of('move'), pair = of('pair'), form = of('synchro');
+  try {
+    if (move || pair) { const { rig, byView } = move ? rigFor(move, ['side'], { body: true }) : pairFor(pair, ['side'], { body: true });
+      rig.seek(Math.round((rig.frames - 1) * 0.45)); return standalone(byView.side, 'light'); }
+    if (form) return JSON.stringify(FORMATIONS[form] ?? form);
+  } catch (e) { console.log(`  ${move || pair}: not hashed, ${e.message}`); }
+  return '';
+};
+/* What the card is made from: the title, the description, the first figure's opening tag
+   (which names its move, formation or pair) and markup, and what that figure draws. */
 const sourceHash = p => {
   const html = readFileSync(join(DIST, p, 'index.html'), 'utf8');
   const title = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] || '';
   const desc = /<meta name="description" content="([^"]*)"/.exec(html)?.[1] || '';
   const fig = /<figure[\s\S]*?<\/figure>/.exec(html)?.[0] || '';
-  return createHash('sha1').update(title + '\n' + desc + '\n' + fig).digest('hex').slice(0, 12);
+  return createHash('sha1').update(title + '\n' + desc + '\n' + fig + '\n' + drawnNow(fig)).digest('hex').slice(0, 12);
 };
 
 let made = 0, kept = 0;

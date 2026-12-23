@@ -22,6 +22,6 @@ and the old skating foot lifted with the blade parallel to the ice. The tracing 
 crossover's (same circle, same change of foot and edge) and the feet are doing something
 quite different.
 
-Worth stating plainly: this guide draws what the blades draw, and here the blades draw the
-same thing. The difference is placement, and placement is what the body-frame view is for.
+The marks on the ice are the same. The difference is where the foot goes down, so watch the
+skater's feet in the drawing.
 Open, slip and slide chassés differ from one another the same way.

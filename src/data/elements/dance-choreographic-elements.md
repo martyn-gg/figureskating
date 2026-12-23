@@ -1,6 +1,7 @@
 ---
 name: Choreographic elements in ice dance
 kind: icedance
+pair: danceHydroblade, danceSlide, danceTwizzle
 summary: "Two elements of the couple's own design in the free dance, chosen from seven kinds, and the creative dance element of the senior rhythm dance."
 aliases: ["choreographic character step sequence", "choreographic sliding movement", "ice dance creative dance element", "CDE"]
 sourceUrl: https://www.isu.org/isu-communications/

@@ -1,6 +1,7 @@
 ---
 name: One foot turns sequence
 kind: icedance
+pair: oneFootTurns
 summary: "Each partner skates a run of difficult turns on one foot, starting the first turn together, and each is given their own level."
 aliases: ["one foot turns", "OFT", "one-foot turn sequence"]
 sourceUrl: https://www.isu.org/isu-communications/

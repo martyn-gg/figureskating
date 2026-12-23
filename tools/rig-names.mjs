@@ -51,7 +51,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MOVES, PAIRS } from '../src/lib/moves.js';
+import { MOVES, PAIRS, CARRIED } from '../src/lib/moves.js';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ELEMENTS = join(ROOT, 'src/data/elements');
@@ -118,7 +118,9 @@ for (const [DIR, f, pre] of pages) {
     for (const one of val.split(',')) {
       const id = one.trim().replace(/^["']|["']$/g, ''), P = PAIRS[id];
       if (!P) { claims.push({ slug, rig: `PAIRS.${id}` }); continue; }
-      claims.push({ slug, rig: P.lead }, { slug, rig: P.follow });
+      claims.push({ slug, rig: P.lead });
+      /* A lifted or thrown follow is in CARRIED, not MOVES (23/12/2026). */
+      if (P.follow !== P.lead && !(P.rides && CARRIED[P.follow])) claims.push({ slug, rig: P.follow });
     }
   }
 }

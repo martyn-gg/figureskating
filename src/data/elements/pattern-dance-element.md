@@ -1,6 +1,9 @@
 ---
 name: Pattern dance element
 kind: icedance
+patternSections:
+  - {dance: westminster-waltz, title: "Juniors: Westminster Waltz, steps 1 to 22", steps: [[1, 22]]}
+  - {dance: golden-waltz, title: "Seniors: Golden Waltz, step 33 round to step 20", steps: [[33, 47], [1, 20]]}
 summary: "The part of the rhythm dance that is a set pattern dance, judged at key points where the steps, edges and timing have to be exactly as written."
 aliases: ["PDE", "key points", "rhythm dance pattern dance"]
 sourceUrl: https://www.isu.org/isu-communications/

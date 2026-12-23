@@ -16,8 +16,7 @@ verified:
     note: "a quick travelling turn on one foot, two rotations, the weight on the skating foot and the free foot close beside it: agrees"
 ---
 
-Two rotations backwards on an inside edge, exiting where it began. The hardest of
-the twelve, for the same reason the single is the hardest of its four: there is least to
+Two rotations backwards on an inside edge, exiting where it began. The hardest of the doubles, for the same reason the single is the hardest of its four: there is least to
 lean on and least to check against, and now it has to last twice as long.
 
 If it fails it usually fails between the curls, where the edge flattens and the second

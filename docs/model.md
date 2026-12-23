@@ -3448,3 +3448,31 @@ Martyn agreed six changes after a look at phone and laptop size, light, dark and
 - "Body frame" is "Watch the moves" ("Watch" in a phone's menu). The address is still /rig/.
 - From 66rem wide the three views stand in one row and the page is 58rem; everything but the
   drawings keeps a 40rem measure.
+
+## One partner held or thrown, and the last seven pages (23/12/2026)
+
+Martyn: draw the pages that still had no moving skaters. Seven: pair lift, twist lift, throw jump,
+dance lift, one foot turns, choreographic elements, pattern dance element. Not checked by a coach.
+
+- **Set beside video first.** The press lift: youtube HgcN6bGix2M (face to face, both deep in the
+  knees, the arms straight, a straddle, set down on a back outside edge). The twist: RyOj6RS18pU
+  (both backwards, hands at the waist, the lead's arms going out and up again, the lead turning
+  to face forwards under the flight, the follow landing ahead). The throw: 3NwbCR2_rbs and
+  YtUmlpHZ-as. The dance lift: 5exMyz1YCxY (the lead low and wide, the follow across the thighs).
+- **A carried follow has no path.** `CARRIED` holds the poses and `off`, the distance from the
+  lead's hip; `pairAt` places it in the way the lead faces (`rides: 'lead'`) or the way the lead
+  travels (`rides: 'track'`). The holds are solved every frame, hand to hand or hand to body.
+- **The lead is a solo move** in MOVES and passes every solo check: the lift is the waltz eight's
+  footwork, the twist and throw turn on the two-foot turn. Those checks found the first draft's
+  shins 64 degrees over the toe; `sit` puts the feet in front of a low hip.
+- tools/hold.mjs gained four claims for them: the arms reach, something holds the follow up, a
+  blade called down is down, the follow does not jump. It found the dance lift's hand 74 cm from
+  its shoulder on its first run.
+- **What is simplified.** One example of each. The twist's body leans 52 degrees at most, where
+  good ones are close to flat, because the rig turns a body about the vertical. The flights are
+  slower than life, as the jumps' are.
+- One foot turns and three choreographic movements are two copies of a drawn move side by side
+  (`apart`). The pattern dance element draws its sections on the rink (`patternSections`).
+- The wording of every drawn page was read against its new drawing; nine were corrected.
+- tools/share.mjs hashes the frame the card shows. It hashed only the page, which names a move and
+  does not draw it, so two days of redraws had left every card unchanged. 404 were redrawn, 15 are new.

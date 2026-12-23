@@ -2,7 +2,7 @@
    views are three projections of one state and cannot contradict each other.
    Top-down owns yaw, side owns pitch, from-behind owns roll. */
 
-import { MOVES, PAIRS, placedAt } from './moves.js';
+import { MOVES, PAIRS, CARRIED, placedAt, pairAt } from './moves.js';
 import {
   D2R, anterior, lateral, THIGH, SHIN, UPPER, FORE,
   ankleOf, twoBone, kneeFace, shoulderJoint, elbowFace, bootDir, buildPath, poseAt, profilePoseAt,
@@ -1543,19 +1543,34 @@ export function mountPair(host, {
   const SHOWN = { hip: true, sh: true, free: true, arm: true, ...show };
   const P = PAIRS[pair];
   if (!P) throw new Error(`unknown pair: ${pair}`);
-  const who = { lead: MOVES[P.lead], follow: MOVES[P.follow] };
+  const who = { lead: MOVES[P.lead], follow: P.rides ? CARRIED[P.follow] : MOVES[P.follow] };
   const N = 320;
+  /* A HELD OR THROWN FOLLOW HAS NO PATH OF ITS OWN (moves.js, *one partner held or thrown*),
+     so one is made from where the lead puts it: the skating blade's contact while there is
+     one, easing onto the hip over eight frames once there is not. */
+  const place = P.place ?? {};
+  for (const r of ['lead', 'follow']) place[r] ??= { x: 0, y: 0, deg: 0 };
+  const both = P.rides ? Array.from({ length: buildPath(who.lead).length }, (_, i, a = buildPath(who.lead)) => pairAt(P, i / (a.length - 1))) : null;
+  const rode = both && (() => {
+    const on = both.map(b => onIceOf(b.follow.pose, b.follow.pose.skate) ? b.follow.pose[b.follow.pose.skate] : null);
+    return both.map((b, i) => { let k = 0; while (k < 8 && !on[i - k] && !on[i + k]) k++;
+      const q = on[i - k] ?? on[i + k], g = q ? 1 - k / 8 : 0, w = b.follow.w, ot = q ? q.t * g : 0, n = q ? q.n * g : 0;
+      return { x: w.hip.x + w.T.x * ot + w.N.x * n, y: w.hip.y + w.T.y * ot + w.N.y * n, th: w.th, ot, on: n, d: 0 }; });
+  })();
   const sample = (role, t) => {
-    const m = who[role], path = buildPath(m), idx = Math.round(t * (path.length - 1));
-    return { m, path, idx, p: path[idx], pose: poseAt(m, t), w: placedAt(m, P.place[role], t) };
+    if (both) return both[Math.round(t * (both.length - 1))][role];
+    return { pose: poseAt(who[role], t), w: placedAt(who[role], place[role], t) };
   };
-  const paths = { lead: buildPath(who.lead), follow: buildPath(who.follow) };
+  const paths = { lead: buildPath(who.lead), follow: rode ?? buildPath(who.follow) };
   const framesOf = role => paths[role].map((p, i) => { const t = i / (paths[role].length - 1);
-    return { p, idx: i, dist: 0, pose: poseAt(who[role], t), cam: poseAt(who[role], t) }; });
+    const pose = both ? both[i][role].pose : poseAt(who[role], t);
+    return { p, idx: i, dist: 0, pose, cam: pose }; });
   const own = { lead: framesOf('lead'), follow: framesOf('follow') };
-  const C = P.centre;
+  /* A pair about a fixed centre is seen by cameras that stand still. Any other pair
+     travels, and the cameras go with it, midway between the two. */
+  const mid = t => { const a = sample('lead', t).w.hip, b = sample('follow', t).w.hip; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
   const camFor = (role, t) => {
-    const s = sample(role, t), D = -s.w.th * 180 / Math.PI;
+    const s = sample(role, t), D = -s.w.th * 180 / Math.PI, C = P.centre ?? mid(t);
     const pose = reframe(s.pose, D), dx = s.w.hip.x - C.x, dy = s.w.hip.y - C.y;
     return { side: { pose, off: { x: dx, depth: dy, who: role } },
              rear: { pose, off: { x: dy, depth: -dx, who: role } } };
@@ -1564,11 +1579,11 @@ export function mountPair(host, {
   /* One box for both, in the world. */
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const role of ['lead', 'follow']) for (const p of paths[role]) {
-    const pl = P.place[role], a = pl.deg * Math.PI / 180;
+    const pl = place[role], a = pl.deg * Math.PI / 180;
     const x = p.x * Math.cos(a) - p.y * Math.sin(a) + pl.x, y = p.x * Math.sin(a) + p.y * Math.cos(a) + pl.y;
     x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
   }
-  const box = { x0, y0, x1, y1 }, pad = 90;
+  const box = { x0, y0, x1, y1 }, pad = P.rides ? 118 : 90;
 
   const painters = [];
   host.textContent = '';
@@ -1583,13 +1598,13 @@ export function mountPair(host, {
     return { c, s };
   };
   if (views.includes('top')) {
-    const { c, s } = card('Top-down', 'both tracings, and the hold');
+    const { c, s } = card('Top-down', P.apart ? 'both tracings' : 'both tracings, and the hold');
     host.appendChild(c);
     const gs = [];
     const tops = ['lead', 'follow'].map(role => {
       const g = el('g', { 'data-skater': role }); s.appendChild(g); gs.push(g);
       return viewTop(g, who[role], paths[role], own[role], SHOWN,
-        { box, pad, place: P.place[role], bs: 1 });
+        { box, pad, place: place[role], bs: 1 });
     });
     /* Each half set its own viewBox on its group, the same one, since the box is shared. */
     s.setAttribute('viewBox', gs[0].getAttribute('viewBox'));
@@ -1599,13 +1614,14 @@ export function mountPair(host, {
     const row = document.createElement('div');
     row.className = 'bf-pair';
     host.appendChild(row);
-    for (const [mode, title, sub] of [['side', 'Beside the rink', 'height, knees and the hold'],
+    for (const [mode, title, sub] of [['side', 'Beside the rink', P.apart ? 'height and knees' : 'height, knees and the hold'],
                                       ['rear', 'From the end', 'lean and alignment']]) {
       if (!views.includes(mode)) continue;
       const { c, s } = card(title, sub);
       row.appendChild(c);
-      const paint = viewProfile(s, mode, SHOWN, 190, true, { scale, vh: 230 });
-      painters.push(f => paint({ p: f.lead.p, dist: 0, pose: f.lead.pose, pair: f.pairs[mode] }));
+      const paint = viewProfile(s, mode, SHOWN, 190, true,
+        P.tall ? { scale: 1, vh: 360 } : P.wide ? { scale: 0.76, vh: 250 } : P.rides ? { scale: 1.2, vh: 270 } : { scale, vh: 230 });
+      painters.push(f => paint({ p: f.lead.p, dist: P.centre ? 0 : mid(f.t).x, pose: f.lead.pose, pair: f.pairs[mode] }));
     }
   }
 

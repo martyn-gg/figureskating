@@ -1,6 +1,7 @@
 ---
 name: Pair lift
 kind: pair
+pair: pairLift
 summary: "The lead lifts the follow above head height and turns at least once, and the lead's hold as the follow passes the top of the lead's head names the group."
 aliases: ["lift", "lasso lift", "press lift", "Axel lift"]
 sourceUrl: https://www.isu.org/en/figure-skating-rules/figure-skating-rule/handbooks-single-and-pair-skating

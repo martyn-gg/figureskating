@@ -72,26 +72,6 @@ const cannotDraw = {
      them since 18/12/2026 (rig-math.js, *a body on the ice*). */
 };
 
-/* THE PAIRS PAGES — 17/12/2026, the watcher's guide. Each draws nothing until the
-   two-skater scene exists (docs/spec-pairs.md); the lifts, twist and throws until a body
-   in the air held up by another does, which the roadmap leaves until readers ask. */
-Object.assign(cannotDraw, {
-  'pair-lift':     'a body in the air held up by another: roadmap item 5, if readers ask',
-  'twist-lift':    'a body in the air thrown and caught by another: roadmap item 5, if readers ask',
-  'throw-jump':    'a jump launched by a partner: roadmap item 5, if readers ask',
-});
-
-/* THE ICE DANCE PAGES — 17/12/2026. A lift is a body in the air (roadmap item 5); the one
-   foot turns and the choreographic elements are a couple's choice of turns and movements
-   that a rink view cannot show; the pattern dance element is drawn on the pattern dance
-   pages it names. */
-Object.assign(cannotDraw, {
-  'dance-lift':                   'a body in the air held up by another: roadmap item 5, if readers ask',
-  'one-foot-turns-sequence':      'difficult turns by each partner, which the rink view shows only as a line',
-  'dance-choreographic-elements': 'a couple\'s choice of movement, which no one drawing stands for',
-  'pattern-dance-element':        'drawn on the Westminster Waltz and Golden Waltz pages it names',
-});
-
 /* A TRACING AND NO BODY — 19/12/2026, the roadmap's "tracing-only pages must declare
    themselves". A page can draw a tracing and still show no skater, and until today nothing
    told that apart from a page that draws both: the check above is satisfied by any <svg>.
@@ -105,6 +85,8 @@ for (const s of ['american-waltz', 'argentine-tango', 'baby-blues', 'blues', 'ca
   tracingOnly[s] = 'a pattern dance: the couple\'s steps drawn on the rink, where a body frame shows one skater';
 for (const s of ['closed-hold', 'hand-in-hand-hold', 'kilian-hold', 'open-hold', 'outside-hold', 'reversed-kilian-hold'])
   tracingOnly[s] = 'a dance hold, drawn from above and behind as the two skaters\' positions';
+
+tracingOnly['pattern-dance-element'] = 'the sections of the two set dances, drawn on the rink as their own pages draw them';
 
 if (BREAK === 'stale') cannotDraw.slalom = 'a deliberately stale exemption';
 

@@ -68,7 +68,7 @@ guide and tell us what is wrong with it.
    guidelines, not from memory**: the ISU renames and merges synchro element types every
    few seasons. Starting points: ISU Communication 38, Technical Guidelines SYS 2026/27, and
    NZIFSA's 2026/27 well-balanced programme summary.
-5. **Fully drawn lifts and throws**, only if readers ask. The rig assumes both blades are
+5. **Fully drawn lifts and throws.** Done 23/12/2026 (docs/spec-pairs.md, part E); what follows is why it waited. The rig assumes both blades are
    on the ice; a body in the air is new capability.
 
 ## Next session
@@ -208,8 +208,7 @@ Still left, none of it drawing work that needs a rig change:
   (body-frame.js), and drawn.mjs holding the 38 tracing-only pages to a declared reason.
 
 English Style waits: it is no longer practised (Martyn, 18/12/2026). Still undrawn by design:
-the choreographic spin and sequences (no one pose) and the lifts, twists and throws (parked
-until readers ask). 
+the choreographic spin and sequences (no one pose). 
 
 ## Also on the list, unordered
 

@@ -487,8 +487,7 @@ Nothing about it is new after a single; all of it is harder. The rotation has to
 so that the second turn is as strong as the first, and the check at the end has to arrive on
 an edge that has been running for twice as long.`,
 
-    BI: `Two rotations backwards on an inside edge, exiting where it began. The hardest of
-the twelve, for the same reason the single is the hardest of its four: there is least to
+    BI: `Two rotations backwards on an inside edge, exiting where it began. The hardest of the doubles, for the same reason the single is the hardest of its four: there is least to
 lean on and least to check against, and now it has to last twice as long.
 
 If it fails it usually fails between the curls, where the edge flattens and the second
@@ -626,8 +625,8 @@ crossed over it, and the old skating foot lifted with the blade parallel to the 
 tracing is a crossover's — same circle, same change of foot and edge — and the feet are
 doing something quite different.
 
-Worth stating plainly: this guide draws what the blades draw, and here the blades draw the
-same thing. The difference is placement, and placement is what the body-frame view is for.
+The marks on the ice are the same. The difference is where the foot goes down, so watch the
+skater's feet in the drawing.
 Open, slip and slide chassés differ from one another the same way.`,
 
     BO: `Backwards, the free foot set down beside the skating foot rather than across it.
