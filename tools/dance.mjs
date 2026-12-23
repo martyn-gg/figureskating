@@ -101,7 +101,7 @@ const partnerBeats = (S, i, who) => {
   for (let j = i + 1; j < S.length && !S[j][who] && !(who === 'follow' && S[j].leadBeats); j++) b += rowBeats(S[j]);
   return b;
 };
-const notes = [];
+const notes = [], uncounted = [];
 let first = true;
 for (const f of readdirSync(DIR).filter(f => f.endsWith('.md')).sort()) {
   const fm = (/^---\n([\s\S]*?)\n---/.exec(readFileSync(join(DIR, f), 'utf8')) || [])[1];
@@ -114,7 +114,7 @@ for (const f of readdirSync(DIR).filter(f => f.endsWith('.md')).sort()) {
        wrong: the step numbers run 1 to N in order, with a letter only where a step is
        split (35a, 35b), and the beats come to whole bars and to the timing chart. */
     const R = D.chart.map(r => ({ ...r }));
-    if (BREAK === 'beat') R[0].beats = R[0].beats + '+1';
+    if (BREAK === 'beat' && R[0].beats) R[0].beats = R[0].beats + '+1';
     steps += R.length;
     let want = 1;
     for (const r of R) {
@@ -145,8 +145,10 @@ for (const f of readdirSync(DIR).filter(f => f.endsWith('.md')).sort()) {
     });
     d.dance = { ...D, steps: S };
   }
+  /* null where the source prints no counts (the 22 Step): nothing to add up. */
   const beats = patternBeats(d.dance), per = PER_BAR[D.meter];
-  if (Math.abs(beats / per - Math.round(beats / per)) > 1e-9) fail(`${id}: ${beats} beats is not a whole number of ${D.meter} bars`);
+  if (beats === null) uncounted.push(id);
+  else if (Math.abs(beats / per - Math.round(beats / per)) > 1e-9) fail(`${id}: ${beats} beats is not a whole number of ${D.meter} bars`);
   /* THE TIMING CHART, which nobody read the steps from. One pattern at this tempo
      should take this many seconds; a step list that misses or doubles a step lands
      a bar or more away from it. */
@@ -157,7 +159,7 @@ for (const f of readdirSync(DIR).filter(f => f.endsWith('.md')).sort()) {
   const S = d.dance.steps || d.dance.chart;
   /* BOTH PARTNERS DANCE THE WHOLE PATTERN: the lead's steps and the follow's,
      each lasting as partnerBeats says, come to the same number of beats. */
-  if (D.chart && !D.sameSteps) for (const who of ['lead', 'follow']) {
+  if (beats !== null && D.chart && !D.sameSteps) for (const who of ['lead', 'follow']) {
     const t = S.reduce((a, r, i) => a + (r[who] ? partnerBeats(S, i, who) : 0), 0);
     if (Math.abs(t - beats) > 1e-9) fail(`${id}: the ${who}'s steps come to ${t} beats and the pattern to ${beats}`);
   }
@@ -209,12 +211,13 @@ for (const f of readdirSync(DIR).filter(f => f.endsWith('.md')).sort()) {
     }
   };
   if (P) { drawn++;
-    layer('lead', P.steps, P.check);
+    layer(D.chart && !S.some(r => r.lead) ? 'follow' : 'lead', P.steps, P.check);
     if (P.follow) { follows++; layer('follow', P.follow.steps, P.follow.check); }
   }
-  console.log(`  ${bad ? '  ' : 'ok'} ${id.padEnd(20)} ${String(S.length).padStart(2)} steps, ${beats} beats in ${D.meter}${ex ? `, timing chart ${ex.beats.toFixed(1)}` : ''}`);
+  console.log(`  ${bad ? '  ' : 'ok'} ${id.padEnd(20)} ${String(S.length).padStart(2)} steps, ${beats ?? 'no'} beats${beats === null ? ' given' : ''} in ${D.meter}${ex ? `, timing chart ${ex.beats.toFixed(1)}` : ''}`);
 }
 
+if (uncounted.length) console.log(`\nno beat counts in the source: ${uncounted.join(', ')}`);
 if (notes.length) {
   console.log(`\n${notes.length} step${notes.length === 1 ? '' : 's'} where the dance and the guide's model disagree, reported:`);
   for (const n of notes) console.log(`  ${n}`);

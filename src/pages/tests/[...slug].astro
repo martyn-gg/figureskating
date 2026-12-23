@@ -79,6 +79,21 @@ const WHEN = { current: 'before 01/10/2026 only', october2026: 'new 01/10/2026',
       </ul>
     </>
   )}
+  {d.programme && (
+    <>
+      <h2>The programme</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="Programme by level">
+        <table class="marks prog">
+          <thead><tr><th scope="col">Level</th><th scope="col">Longest</th><th scope="col">What it holds</th></tr></thead>
+          <tbody>{d.programme.levels.map(l => (
+            <tr><th scope="row">{l.level}</th><td>{l.max}</td><td>{l.holds}</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <p class="note">For the {d.programme.season} season, in this guide's words. The chart is set again every year, and the{' '}
+        <a href={d.sourceUrl}>official one</a> has the limits on each element.</p>
+    </>
+  )}
   {d.marks && (
     <>
       <h2>To pass</h2>
@@ -105,6 +120,8 @@ const WHEN = { current: 'before 01/10/2026 only', october2026: 'new 01/10/2026',
 <style>
   .nopage{font-weight:600}
   .scroll{overflow-x:auto;margin:.4rem 0}
+  .prog th,.prog td{vertical-align:top}
+  .prog th[scope=row]{min-width:5.5rem}
   .marks{border-collapse:collapse;font-family:var(--ui);font-size:.9rem;font-variant-numeric:tabular-nums}
   .marks th,.marks td{text-align:left;padding:.45rem .9rem .45rem 0;border-bottom:1px dashed var(--rule)}
   .marks thead th{font-weight:600;color:var(--ink-soft);font-size:.82rem}

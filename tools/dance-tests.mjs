@@ -15,10 +15,13 @@
         British Ice Skating did not list them (it does, at Gold Bar) and three that counted
         National 6's four dances as three.
 
-   sources/ is gitignored, so claims 1 and 2 skip with a notice where it is missing.
+     4  THE LONGEST PROGRAMMES ARE THE CHART'S, level by level, on the U.S. pair and free dance
+        pages (the season's charts, added the same day).
+
+   sources/ is gitignored, so claims 1, 2 and 4 skip with a notice where it is missing.
 
        node tools/dance-tests.mjs
-       node tools/dance-tests.mjs --break=dance|mark|page
+       node tools/dance-tests.mjs --break=dance|mark|page|length
 */
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -28,7 +31,7 @@ const BREAK = (/--break=(\w+)/.exec(process.argv.join(' ')) || [])[1];
 const DIR = 'src/data/tests', EL = 'src/data/elements';
 let bad = 0;
 const fail = s => { bad++; console.log('  FAIL  ' + s); };
-const textOf = pdf => { try { return existsSync(pdf) ? execFileSync('pdftotext', ['-layout', pdf, '-'], { encoding: 'utf8', maxBuffer: 1 << 26 }) : null; } catch { return null; } };
+const textOf = pdf => { try { return existsSync(pdf) ? execFileSync('pdftotext', ['-layout', pdf, '-'], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'ignore'] }) : null; } catch { return null; } };
 
 const pages = readdirSync(DIR).filter(f => /^(bis|usfs)-dance-/.test(f)).map(f => {
   const s = readFileSync(join(DIR, f), 'utf8');
@@ -74,6 +77,19 @@ if (book) for (const p of pages.filter(p => p.body === 'USFS')) {
   if (want !== mine) fail(`${p.f}: the page has ${mine}; the rulebook has ${want}`);
 }
 
+/* Claim 4. A chart prints one time for each level, in order, and no other m:ss. */
+let lengths = 0;
+for (const [f, pdf] of [['usfs-pairs', 'Pair'], ['usfs-free-dance', 'Partnered_Free_Dance'], ['usfs-solo-free-dance', 'Solo_Free_Dance']]) {
+  const chart = textOf(`sources/usfs/${pdf}_Test_Requirements_2026-27.pdf`);
+  const mine = [...readFileSync(join(DIR, `${f}.md`), 'utf8').matchAll(/level: "[^"]+", max: "(\d:\d\d)"/g)].map(m => m[1]);
+  if (BREAK === 'length') mine[0] = '9:59';
+  if (!mine.length) fail(`${f}.md: no programme lengths`);
+  if (!chart) continue;
+  const theirs = [...chart.matchAll(/(?<![\d:])([1-5]:\d\d)(?!\d)/g)].map(m => m[1]);
+  lengths += mine.length;
+  if (theirs.slice(0, mine.length).join() !== mine.join()) fail(`${f}.md: longest programmes ${mine.join(', ')}; the chart has ${theirs.join(', ')}`);
+}
+
 /* Claim 3. */
 const NUM = { two: 2, three: 3, four: 4, five: 5 };
 let said = 0;
@@ -104,5 +120,5 @@ for (const p of pages.filter(p => p.body === 'BIS')) {
   const b = p.dances.map(d => row(d.name, d.seq, d.id)).sort().join(', ');
   if (a !== b) fail(`grades/bis-ice-dance.md, ${p.level}: ${a || 'missing'}; the test page has ${b}`);
 }
-console.log(`\n${pages.length} dance test pages${manual ? ' against the British Ice Skating manual' : ' (no manual here: skipped)'}${book ? ' and the U.S. rulebook' : ' (no rulebook here: skipped)'}, ${said} dance pages against them: ${bad ? `${bad} faults` : 'every dance, sequence, pass mark and level agrees'}`);
+console.log(`\n${pages.length} dance test pages${manual ? ' against the British Ice Skating manual' : ' (no manual here: skipped)'}${book ? ' and the U.S. rulebook' : ' (no rulebook here: skipped)'}, ${lengths} programme lengths, ${said} dance pages: ${bad ? `${bad} faults` : 'every dance, sequence, pass mark and level agrees'}`);
 process.exit(bad ? 1 : 0);

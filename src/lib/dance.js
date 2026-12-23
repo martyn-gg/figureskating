@@ -67,8 +67,8 @@ export const totalBeats = steps =>
 /** A chart row's beats as written, "2+1" or "0.5+0.5", summed. */
 export const rowBeats = r => r.beats.split('+').reduce((a, b) => a + Number(b), 0);
 
-/** Beats in one pattern, whichever form the dance is written in. */
-export const patternBeats = D => D.chart ? D.chart.reduce((a, r) => a + rowBeats(r), 0) : totalBeats(D.steps);
+/** Beats in one pattern, whichever form the dance is written in; null where its source gives none. */
+export const patternBeats = D => D.chart && !D.chart[0].beats ? null : D.chart ? D.chart.reduce((a, r) => a + rowBeats(r), 0) : totalBeats(D.steps);
 
 /** Beats the timing chart says one pattern should take, and how far off a step list
     may be: the seconds are rounded to whole seconds, which at these tempi is up to

@@ -84,7 +84,7 @@ export const LEARN = {
   dance: [
     'novice-foxtrot', 'rhythm-blues', 'dutch-waltz', 'canasta-tango', 'baby-blues', 'festival-cha-cha', 'fiesta-tango',
     'golden-skaters-waltz', 'cha-cha', 'riverside-rhumba', 'hickory-hoedown', 'festival-quickstep',
-    'willow-waltz', 'swing-dance', 'foxtrot', 'fourteenstep', 'rocker-foxtrot',
+    'willow-waltz', 'swing-dance', 'foxtrot', 'fourteenstep', 'british-waltz', 'twenty-two-step', 'rocker-foxtrot',
     'european-waltz', 'blues', 'silver-samba', 'american-waltz', 'tango', 'kilian',
     'quickstep', 'argentine-tango', 'starlight-waltz', 'paso-doble', 'rhumba',
     'cha-cha-congelado', 'westminster-waltz', 'viennese-waltz', 'yankee-polka', 'tango-romantica', 'tea-time-foxtrot',

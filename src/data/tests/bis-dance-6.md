@@ -4,11 +4,11 @@ governingBody: BIS
 discipline: iceDance
 level: 6
 order: 6
-elements: [rocker-foxtrot, european-waltz, blues, dance-lift, dance-spin, dance-twizzles, dance-step-sequence, one-foot-turns-sequence, dance-choreographic-elements]
+elements: [twenty-two-step, rocker-foxtrot, european-waltz, blues, dance-lift, dance-spin, dance-twizzles, dance-step-sequence, one-foot-turns-sequence, dance-choreographic-elements]
 dances:
   choose: 2
   list:
-    - { name: "22 Step", sequences: 3 }
+    - { name: "22 Step", sequences: 3, element: twenty-two-step }
     - { name: "Rocker Foxtrot", sequences: 4, element: rocker-foxtrot }
     - { name: "European Waltz", sequences: 2, element: european-waltz }
     - { name: "Blues", sequences: 2, element: blues }

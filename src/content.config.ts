@@ -169,7 +169,9 @@ const elements = defineCollection({
         hold: z.string().optional(),
         lead: z.string().optional(),
         follow: z.string().optional(),
-        beats: z.string().regex(/^[0-9.]+(\+[0-9.]+)*$/),
+        /* Every row or none: the 22 Step's diagram prints no counts (23/12/2026), and a
+           guess at them would read like a fact. */
+        beats: z.string().regex(/^[0-9.]+(\+[0-9.]+)*$/).optional(),
         /* Where the two partners' steps under one number last different times and
            no follow-only row carries the difference (the Tango Romantica's 35a and
            35b: the lead 2 and 4, the follow 1+3 and 1), the chart gives the lead its
@@ -185,7 +187,8 @@ const elements = defineCollection({
         how: z.enum(['Pr', 'Ch', 'SlCh', 'SwR', 'sw', 'CR', 'XB', 'XF', 'CSt', 'opCSt']).optional(),
         opt: z.string().optional(),
       })).min(1).optional(),
-    }).refine(d => !!d.steps !== !!d.chart, 'a dance has steps or a chart, not both').optional(),
+    }).refine(d => !!d.steps !== !!d.chart, 'a dance has steps or a chart, not both')
+      .refine(d => !d.chart || new Set(d.chart.map(r => !!r.beats)).size === 1, 'a chart gives beats for every step or for none').optional(),
     /* A TRACING FOR AN ELEMENT THAT HAS NO ENTRY EDGE — added 19/09/2026.
 
        Everything with an `entry` draws itself: the page hands foot, edge and
@@ -237,6 +240,13 @@ const tests = defineCollection({
     /* The pass marks, as the document gives them: the lowest total of the grades, the lowest
        single grade and the lowest component. */
     marks: z.array(z.object({ part: z.string(), combined: z.string().optional(), each: z.string(), components: z.string() })).optional(),
+    /* THE PROGRAMME A TEST ASKS FOR, level by level — 23/12/2026: the longest it may last and
+       what it holds, in our words. Set each season in a chart, so `season` is printed with
+       it, and tools/dance-tests.mjs holds the times to the chart. */
+    programme: z.object({
+      season: z.string(),
+      levels: z.array(z.object({ level: z.string(), max: z.string().regex(/^\d:\d\d$/), holds: z.string() })),
+    }).optional(),
     /* An ordered list of references. The element itself is never duplicated,
        so one element can appear in a British, Canadian and American test at once.
 

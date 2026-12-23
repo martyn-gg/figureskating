@@ -223,7 +223,7 @@ the choreographic spin and sequences (no one pose).
   Star), eight US pattern dance levels, and one page each for the US free dance and pair tests, held to
   the documents by `tools/dance-tests.mjs`. Still open: the US season charts for pairs and free dance (their
   site refuses automated reading), BIS pairs criteria (none found published), and pages for two BIS
-  dances, the 22 Step and the Novice Waltz. *Nine of the eleven done 23/12/2026* (the Canadian Cha Cha is the Cha Cha).
+  dances, the 22 Step and the Novice Waltz. *Done 23/12/2026* but for the Novice Waltz, whose steps have not been found, and the 22 Step's beats and lead's steps.
   No published steps were found for these two: British Ice Skating's ice dance officials would have the sheets.
 - **Equipment** *Done 04/10/2026: `/kit/` (blade, boot, care), the rocker and the hollow drawn by `BladeRocker` and `BladeHollow`.* (04/10/2026, from reading adultsskatetoo.com's guides for gaps). The
   guide has nothing on kit. First the blade's rocker, drawn from the geometry the rig

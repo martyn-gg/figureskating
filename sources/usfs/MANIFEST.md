@@ -16,9 +16,9 @@ The most openly published of the three. Direct PDF links, no login seen.
 
 | ✓ | Document | URL |
 |---|---|---|
-| ☐ | Pairs Test Requirements 2026-27 | https://usfigureskating.org/documents/2026/5/27/Pair_Test_Requirements_2026-27.pdf |
-| ☐ | Partnered Free Dance Test Requirements 2026-27 | https://usfigureskating.org/documents/2026/5/27/Partnered_Free_Dance_Test_Requirements_2026-27.pdf |
-| ☐ | Solo Free Dance Test Requirements 2026-27 | https://usfigureskating.org/documents/2026/6/18/Solo_Free_Dance_Test_Requirements_2026-27.pdf |
+| ☑ 23/12/2026 | Pairs Test Requirements 2026-27 | https://usfigureskating.org/documents/2026/5/27/Pair_Test_Requirements_2026-27.pdf |
+| ☑ 23/12/2026 | Partnered Free Dance Test Requirements 2026-27 | https://usfigureskating.org/documents/2026/5/27/Partnered_Free_Dance_Test_Requirements_2026-27.pdf |
+| ☑ 23/12/2026 | Solo Free Dance Test Requirements 2026-27 | https://usfigureskating.org/documents/2026/6/18/Solo_Free_Dance_Test_Requirements_2026-27.pdf |
 
 ## Learn to Skate USA — the floor below everything else, added 06/09/2026
 

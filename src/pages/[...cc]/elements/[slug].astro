@@ -348,24 +348,25 @@ const crumbs = [
       the steps come from and when a step links to an element. */}
   {d.dance && (() => {
     const D = d.dance, ids = new Set(allElements.map(e => e.id));
+    const beats = patternBeats(D), noLead = D.chart && !D.chart.some(r => r.lead);
     const used = D.steps ? [...new Set(D.steps.map(s => s.how).filter(Boolean))] : [];
     return (<>
       <h2>The dance</h2>
       <p>{D.rhythm} in {D.meter}, {D.bpm} beats a minute. The hold is {holdParts(D.hold).map(h =>
         h.slug && ids.has(h.slug) ? <a href={url(`elements/${h.slug}/`)}>{h.text}</a> : h.text)}.
-        {' '}{D.sameSteps ? 'Both partners skate the same steps.' : 'The partners skate different steps.'}
-        {' '}{(D.steps || D.chart).length} steps and {patternBeats(D)} beats to one pattern.</p>
+        {' '}{D.sameSteps ? 'Both partners skate the same steps.' : noLead ? "The diagram names the follow's steps only." : 'The partners skate different steps.'}
+        {' '}{(D.steps || D.chart).length} steps{beats ? ` and ${beats} beats` : ''} to one pattern{beats ? '' : ', and the diagram gives no beat counts'}.</p>
       <DancePattern slug={entry.id} dance={{ ...D, name: d.name }} />
       {D.chart && (<>
         <table class="grid steps">
           <thead><tr><th>Step</th><th>Hold</th>
-            {D.sameSteps ? <th>Both partners</th> : <><th>Lead</th><th>Follow</th></>}
-            <th>Beats</th></tr></thead>
+            {D.sameSteps ? <th>Both partners</th> : <>{!noLead && <th>Lead</th>}<th>Follow</th></>}
+            {beats && <th>Beats</th>}</tr></thead>
           <tbody>
-            {D.chart.map(r => <tr><td>{r.n}</td><td>{r.hold}</td><td><b>{r.lead}</b></td>
-              {!D.sameSteps && <td><b>{r.follow}</b></td>}<td>{r.leadBeats
+            {D.chart.map(r => <tr><td>{r.n}</td><td>{r.hold}</td>{!noLead && <td><b>{r.lead}</b></td>}
+              {!D.sameSteps && <td><b>{r.follow}</b></td>}{beats && <td>{r.leadBeats
                 ? `${r.leadBeats.replace(/\+/g, ' + ')} lead, ${r.beats.replace(/\+/g, ' + ')} follow`
-                : r.beats.replace(/\+/g, ' + ')}</td></tr>)}
+                : r.beats.replace(/\+/g, ' + ')}</td>}</tr>)}
           </tbody>
         </table>
         <p class="small">The steps are in {D.source ? 'the usual dance' : "the rulebook's own"} notation: foot, direction and edge,

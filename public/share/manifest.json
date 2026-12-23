@@ -615,8 +615,8 @@
  "tests/usfs-dance-pre-silver": "8ab268decfe2",
  "tests/usfs-dance-preliminary": "5936444a5bdf",
  "tests/usfs-dance-silver": "6a08dd870167",
- "tests/usfs-free-dance": "2a1df391be2c",
- "tests/usfs-pairs": "7c489fb1d5b3",
+ "tests/usfs-free-dance": "34f942bd7da5",
+ "tests/usfs-pairs": "b067a3f0a8a7",
  "elements/austrian-waltz": "ab104c38ded8",
  "elements/festival-cha-cha": "e87c5d934a5c",
  "elements/festival-quickstep": "b798807a83b4",
@@ -624,5 +624,8 @@
  "elements/golden-skaters-waltz": "de6dcd246ba2",
  "elements/midnight-blues": "4c747c37c9bc",
  "elements/novice-foxtrot": "5efe968d2952",
- "elements/riverside-rhumba": "1c5134c48c00"
+ "elements/riverside-rhumba": "1c5134c48c00",
+ "elements/british-waltz": "ea7e1ac12fd5",
+ "elements/twenty-two-step": "3070e0471a15",
+ "tests/usfs-solo-free-dance": "706690779cec"
 }

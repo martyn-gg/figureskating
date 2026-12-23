@@ -111,3 +111,98 @@ def scanned(slug, linepath, anchor, f2):
            'check': {'method': 'strokes matched to steps by eye (scans.py)', 'maxGap': f2(max(gaps)), 'repeatGap': f2(rep)}}
     if 'fitted' in S: out['fitted'] = True
     return out
+
+
+"""TWO MORE BRITISH DANCES — 23/12/2026, both from sheets Martyn found the archive for.
+
+The British Waltz sheet (NISA's Ice Dance Manual, 1998) draws the lobes up a straight line,
+each partner in a column of their own, every step a separate stroke. It shows no barrier and
+not how the lobes go round the ends, so they are laid along one side at a chosen length and
+the caption says both.
+
+The 22 Step is one circuit with the two partners' strokes crossing each other, so the follow's
+line, the thin one, is read off by eye in the diagram's own pixels and joined by a curve. It
+draws no barrier. Its scale is the same both ways, which keeps the shape drawn, and is set so
+the widest step is 12.5 m from the midline. That makes a lap of about 80 m; a skater filmed in it
+covers the 9 m between two of the rink's lines in 1.75 s and a lap in 14.6 s, which is 75 m."""
+BRITISH = {
+ 'lead': (513, [(1000, 1985), (888, 1873), (827, 1792), (905, 1657), (1120, 1592), (1256, 1508), (1272, 1336), (1151, 1151), (948, 1100), (863, 994), (932, 844), (1155, 747), (1284, 668), (1293, 534)]),
+ 'follow': (165, [(298, 1998), (189, 1877), (134, 1793), (214, 1666), (416, 1595), (548, 1507), (574, 1366), (459, 1160), (245, 1107), (148, 994), (220, 852), (448, 759), (575, 673), (562, 531)]),
+}
+
+
+def codes_of(slug):
+    import yaml
+    return yaml.safe_load(open(f'src/data/elements/{slug}.md').read().split('---')[1])['dance']['chart']
+
+
+def bends(P, c):
+    """False where a stroke curves against the edge its step names."""
+    import re
+    e = re.search(r'([LR])([FB])(O|I)(?![OI3])', c)
+    if not e: return True
+    a, b, z = P[0], P[len(P)//2], P[-1]
+    turn = (b[0]-a[0])*(z[1]-b[1]) - (b[1]-a[1])*(z[0]-b[0])
+    left = (e[1] == 'L') == (e[3] == 'O')
+    if e[2] == 'B': left = not left
+    return abs(turn) / (np.linalg.norm(z - a) + 1e-9) <= 0.12 or (turn < 0) == left
+
+
+def report(slug, who, pieces, codes, f2):
+    gaps = [float(np.linalg.norm(pieces[i][-1] - pieces[i+1][0])) for i in range(len(pieces) - 1)]
+    wrong = [f'{i+1} {c}' for i, (P, c) in enumerate(zip(pieces, codes)) if not bends(P, c)]
+    print(f'  {slug}, {who}: widest gap {max(gaps):.2f} m, bends against its edge: {", ".join(wrong) or "none"}')
+    return {'method': 'by eye (scans.py)', 'maxGap': f2(max(gaps))}
+
+
+def british_waltz(linepath, anchor, f2):
+    im = Image.open('sources/other/british-waltz-pattern.png').convert('L').resize((1742, 2400), Image.LANCZOS)
+    lab, _ = ndi.label(np.array(im) < 140, structure=np.ones((3, 3)))
+    chart, out = codes_of('british-waltz'), {}
+    k = 48 / 882
+    for who, (axis, pts) in BRITISH.items():
+        m = lambda P: np.stack([(593 - P[:, 1] / 2) * k, 6.3 + (P[:, 0] / 2 - axis) * k], 1)
+        ids = [int(lab[y, x]) for x, y in pts]
+        assert 0 not in ids and len(set(ids)) == 14, who
+        pieces = []
+        for i, c in enumerate(ids):
+            P = order_skeleton(lab == c)
+            if i == 0: P = P[P[:, 1] < 2058]          # the ruled start line runs into step 1
+            if P[0][1] < P[-1][1]: P = P[::-1]        # every step travels up the page
+            pieces.append(m(P))
+        codes = [r[who] for r in chart]
+        out[who] = ([{'n': str(i+1), 'label': c, 'd': linepath(P), 'at': anchor(P)} for i, (P, c) in enumerate(zip(pieces, codes))],
+                    report('british-waltz', who, pieces, codes, f2))
+    src = "the National Ice Skating Association's Ice Dance Manual, 1998"
+    return {'source': src, 'measured': 'raster', 'circuit': 'side', 'fitted': True,
+            'note': 'The sheet sets the lobes out along a straight line, so how they bend round the ends of the rink is not shown.',
+            'steps': out['lead'][0], 'check': out['lead'][1], 'follow': {'source': src, 'steps': out['follow'][0], 'check': out['follow'][1]}}
+
+
+TWENTY_TWO = [
+ [(537,652),(556,639),(576,617)], [(589,599),(602,578),(612,557)], [(611,545),(618,515),(619,490),(614,455),(603,430),(584,406)],
+ [(588,401),(574,375),(567,345),(567,325),(572,303),(582,282),(600,266),(626,250)], [(622,241),(634,220),(641,197),(641,180),(634,157)],
+ [(624,163),(612,137),(594,112)], [(584,116),(570,98),(550,84),(525,74),(503,70),(488,71)], [(470,66),(450,59),(430,56),(409,55)],
+ [(407,50),(390,47),(370,47),(351,49)], [(349,55),(332,53),(310,55),(285,61),(262,70),(241,81),(225,94),(211,106)],
+ [(208,100),(190,109),(172,126),(160,141),(156,153)], [(157,155),(140,164),(122,182),(109,202),(100,224)], [(105,226),(95,250),(87,273),(83,301)],
+ [(85,303),(80,330),(77,357),(77,375)], [(81,378),(82,410),(88,451)], [(91,447),(98,473),(109,498)], [(123,499),(131,522),(144,544),(159,563),(174,578)],
+ [(181,583),(200,602),(219,617)], [(218,620),(240,637),(260,647),(280,655)], [(282,660),(305,669),(335,677),(352,681)], [(360,686),(376,685),(400,687),(424,685)],
+ [(431,695),(455,692),(490,684),(515,674),(538,656)]]
+
+
+def twenty_two_step(linepath, anchor, f2):
+    from scipy.interpolate import splprep, splev
+    ink = np.array(Image.open('sources/other/twenty-two-step-diagram.gif').convert('L')) < 150
+    ys, xs = np.nonzero(ink); k = 12.5 / 301
+    codes = [r['follow'] for r in codes_of('twenty-two-step')]
+    pieces, off = [], []
+    for pts in TWENTY_TWO:
+        Q = np.array(pts, float)
+        t, _ = splprep(Q.T, s=len(Q) * 0.6, k=min(3, len(Q) - 1)); P = np.stack(splev(np.linspace(0, 1, 24), t), 1)
+        off += [float(np.hypot(xs - x, ys - y).min()) for x, y in P]
+        pieces.append(np.stack([(371 - P[:, 1]) * k, (P[:, 0] - 378) * k], 1))
+    print(f'  twenty-two-step: the curves lie {np.mean(off):.1f} px from ink on average, {max(off):.1f} at most, of {k*100:.0f} cm each')
+    assert max(off) < 4
+    return {'source': "the dance's own sheet, kept by the Skate Dance Diagrams archive", 'measured': 'raster', 'circuit': 'full', 'fitted': True,
+            'steps': [{'n': str(i+1), 'label': c, 'd': linepath(P), 'at': anchor(P)} for i, (P, c) in enumerate(zip(pieces, codes))],
+            'check': report('twenty-two-step', 'follow', pieces, codes, f2)}

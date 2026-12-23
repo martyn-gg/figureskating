@@ -105,8 +105,9 @@ const layers = P ? [{ who: 'lead', steps: P.steps }, ...(P.follow ? [{ who: 'fol
       starting at the dot and travelling anticlockwise.
       {!dance.sameSteps && (P.follow
         ? ' The two partners skate side by side on one track; the switch shows where each one\'s steps fall and on which edge.'
-        : ' These are the lead\'s steps.')}
+        : dance.chart && !dance.chart.some(r => r.lead) ? ' These are the follow\'s steps.' : ' These are the lead\'s steps.')}
       {P.circuit === 'half' && ' The faint half is the same steps skated again.'}
+      {P.note && ` ${P.note}`}
       {P.dashed && ` The dashed line is ${P.dashed.is}.`}
       {layers.some(l => l.steps.some(s => s.point)) && ' A ring marks a hop or a toe pick, which leaves no tracing of its own.'}
       {layers.some(l => l.steps.some(s => s.tag)) && ' Several steps danced on the spot share one ring and one number.'}

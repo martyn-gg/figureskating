@@ -517,9 +517,11 @@ if not only or 'baby-blues' in only:
 if not only or 'finnstep' in only:
     out['finnstep'] = finnstep()
 # FIVE BRITISH TEST DANCES — 23/12/2026, from scanned diagrams (scans.py).
-from scans import SCANS, scanned
+from scans import SCANS, scanned, british_waltz, twenty_two_step
 for slug in SCANS:
     if not only or slug in only: out[slug] = scanned(slug, linepath, anchor, f2)
+if not only or 'british-waltz' in only: out['british-waltz'] = british_waltz(linepath, anchor, f2)
+if not only or 'twenty-two-step' in only: out['twenty-two-step'] = twenty_two_step(linepath, anchor, f2)
 for rec in out.values():
     keep_on_ice(rec)
     half = rec['circuit'] == 'half'

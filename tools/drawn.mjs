@@ -82,7 +82,7 @@ const cannotDraw = {
        --break=traceonly  strip the rig from lfo-three, leaving its tracing ... 1 page */
 const tracingOnly = {};
 for (const s of ['american-waltz', 'argentine-tango', 'baby-blues', 'blues', 'canasta-tango', 'cha-cha-congelado', 'cha-cha', 'dutch-waltz', 'european-waltz', 'fiesta-tango', 'fourteenstep', 'foxtrot', 'golden-waltz', 'hickory-hoedown', 'kilian', 'paso-doble', 'quickstep', 'ravensburger-waltz', 'rhumba', 'rhythm-blues', 'rocker-foxtrot', 'silver-samba', 'starlight-waltz', 'swing-dance', 'tango-romantica', 'tango', 'tea-time-foxtrot', 'ten-fox', 'viennese-waltz', 'westminster-waltz', 'willow-waltz', 'yankee-polka',
-  'austrian-waltz', 'festival-cha-cha', 'festival-quickstep', 'finnstep', 'golden-skaters-waltz', 'midnight-blues', 'novice-foxtrot', 'riverside-rhumba'])
+  'austrian-waltz', 'festival-cha-cha', 'festival-quickstep', 'finnstep', 'golden-skaters-waltz', 'midnight-blues', 'novice-foxtrot', 'riverside-rhumba', 'british-waltz', 'twenty-two-step'])
   tracingOnly[s] = 'a pattern dance: the couple\'s steps drawn on the rink, where a body frame shows one skater';
 for (const s of ['closed-hold', 'hand-in-hand-hold', 'kilian-hold', 'open-hold', 'outside-hold', 'reversed-kilian-hold'])
   tracingOnly[s] = 'a dance hold, drawn from above and behind as the two skaters\' positions';

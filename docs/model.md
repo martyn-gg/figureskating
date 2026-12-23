@@ -3505,8 +3505,7 @@ degrees off upright where the photographs show it nearly flat.
 Ten British Ice Skating dance levels and eight U.S. pattern dance levels have a page each, with the
 dances, the sequences and the pass marks as data (`dances` and `marks` on the tests collection) and
 `tools/dance-tests.mjs` holding them to the two documents. The U.S. free dance and pair tests have one page
-each: their element lists are a season's chart that could not be read here, so the pages say where it
-is and give only what the rulebook itself says. No published British pairs criteria were found.
+each; their charts for the season came later the same day (last entry). No published British pairs criteria were found.
 
 ## Eight more pattern dances (23/12/2026)
 
@@ -3523,7 +3522,7 @@ their size on the ice is chosen, and the caption says so.
   calls it a second run, and the stroke bends as an RFI does, so it is RFI.
 - **The Austrian Waltz is 48 seconds**, where the rulebook prints 49: its step chart and its prose
   both come to 144 beats.
-- **Not found:** the 22 Step and the Novice Waltz. No published steps for either.
+- **Not found then:** the 22 Step and the Novice Waltz. See the next entry.
 
 **The corners.** Martyn saw the Finnstep's step 31 off the ice. The U.S. rulebook draws rinks with corners
 of about 4.4 m and ours are 8.5 m, so sixteen dances ran outside a corner, by up to 1.3 m, and a
@@ -3534,3 +3533,18 @@ round-cornered barrier (`--break=corner`).
 
 The 8.5 m is settled (Martyn, 23/12/2026). The IIHF rule book allows 7.0 to 8.5 m, and the ISU documents
 held here give no corner radius; 8.5 is the strictest case, so a pattern that clears it clears any of them.
+
+## The 22 Step, the British Waltz and the U.S. charts (23/12/2026)
+
+Martyn found the 22 Step's diagram, and the same archive holds the 1998 NISA sheet for the British Waltz.
+
+- **The 22 Step has no beat counts and no lead's steps**, because its sheet gives neither. A chart may now
+  leave beats out, for every step or none. A 2008 film gives about 28 beats to a pattern and is too soft
+  to share them out. The sheet numbers step 5 as a second 7, and writes RC after steps 5 and 9
+  without saying what it means, so RC is left off.
+- **The Novice Waltz is not the British Waltz.** Martyn, 23/12/2026: the Novice and Preliminary Waltzes are
+  separate dances, and the Novice is learned first. The British Waltz carries the Preliminary name on one
+  skater's forum post. The Novice Waltz still has no page, because no steps for it have been found.
+- **The 22 Step is not the Westminster Waltz**, which has 22 steps by coincidence and is on the British list at Gold Bar.
+- **The U.S. pair and free dance charts** for 2026-27 are read, so those pages have lengths and contents by
+  level, solo free dance has a page, and `tools/dance-tests.mjs` holds the lengths to the charts.
