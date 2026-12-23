@@ -9,12 +9,13 @@ prerequisites: [lfo, two-foot-turn]
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://www.usfigureskating.org/sites/default/files/media-files/Glossary.pdf
       - https://en.wikipedia.org/wiki/List_of_figure_skating_turns
       - https://en.wikipedia.org/wiki/Three-turn
-    note: "one foot, edge changes, the exit on the same lobe, turned into the circle: agrees"
+      - https://www.youtube.com/watch?v=njqJC85X8U0
+    note: "one foot, edge changes, the exit on the same lobe, turned into the circle: agrees; coach's video: upper body facing the circle in and out, the check with the turn: agrees"
 ---
 
 You glide forwards on the outside edge, rotate half a turn towards the centre of

@@ -1076,7 +1076,9 @@ export const stepsOf = move => stepTimes(move).map(s => ({ ...s }));
     has no camera to turn. */
 export const STEP_CAMERA = 0.3;
 export const cameraLag = (move, t) => {
-  let lag = 0;
+  /* `camera`: a move whose path is not the body's line (the snowplough's blade slides out from
+     under it) says how far to turn the two views back, degrees. */
+  let lag = move.camera ?? 0;
   for (const s of stepTimes(move)) {
     const w = STEP_CAMERA / (move.duration || 1), u = (t - s.t) / w;
     if (u >= -1e-9 && u < 1) lag += s.step * (1 - S3(Math.max(0, u)));
@@ -1825,8 +1827,11 @@ export function trackRuns(move){
       const spans = tr.path.map(s => s.span ?? 1 / tr.path.length);
       const sum = spans.reduce((a, b) => a + b, 0);
       const h = hipOnPath(path, tr.from), q = k0[tr.foot];
-      const head = h.th - (q.yaw || 0) * D2R;           // the foot's own heading, path units
-      out.push({ foot: tr.foot, from: tr.from, to: tr.to, path, shape, segs: tr.path,
+      /* `off` (the snowplough): a blade sliding across its own line. The track is the way it
+         slides, `off` degrees clockwise of the path; which way the blade points stays authored. */
+      const slides = tr.off !== undefined;
+      const head = slides ? h.th + tr.off * D2R : h.th - (q.yaw || 0) * D2R;   // the foot's own heading, path units
+      out.push({ foot: tr.foot, from: tr.from, to: tr.to, slides, path, shape, segs: tr.path,
                  bounds: spans.map((_, i) => spans.slice(0, i + 1).reduce((a, b) => a + b, 0) / sum),
                  x: h.x + h.T[0]*q.t + h.N[0]*q.n, y: h.y + h.T[1]*q.t + h.N[1]*q.n, head });
     }
@@ -1848,7 +1853,8 @@ export const trackedAt = (run, t) => {
   let si = run.bounds.findIndex(e => u <= e + 1e-12); if (si < 0) si = run.segs.length - 1;
   /* At a boundary the segment being LEFT holds, as a key's state does in poseFree. */
   const seg = run.segs[si];
-  return { t: dx*h.T[0] + dy*h.T[1], n: dx*h.N[0] + dy*h.N[1],
+  const at = { t: dx*h.T[0] + dy*h.T[1], n: dx*h.N[0] + dy*h.N[1] };
+  return run.slides ? at : { ...at,
            yaw: wrap180(-(run.head + lth - h.th) / D2R),
            edge: seg.kind === 'arc' ? seg.edge : null, dir: seg.dir };
 };

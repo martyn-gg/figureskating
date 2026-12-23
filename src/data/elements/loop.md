@@ -19,7 +19,8 @@ verified:
       - https://theweek.com/uk/articles/450782/peculiar-figure-skating-terms-explained
       - https://www.youtube.com/watch?v=yqGcZ6WBZnY
       - https://www.youtube.com/watch?v=5LgY0eEsluQ
-    note: "back outside takeoff with the free leg already crossed in front, no pick, same-foot landing, crossover entrance: agrees; two slow-motion videos: the legs long under the body in the air (rig redrawn)"
+      - https://www.youtube.com/watch?v=vh02N7nHJuo
+    note: "back outside takeoff with the free leg already crossed in front, no pick, same-foot landing, crossover entrance: agrees; two slow-motion videos: the legs long under the body in the air (rig redrawn); slow-motion landings: the free leg comes down in front and swings back past the skating foot (it went straight back; rig redrawn)"
 ---
 
 A back outside edge, no pick, and the rotation comes entirely from the edge and

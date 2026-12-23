@@ -10,13 +10,14 @@ sourceUrl: https://www.isu.org/figure-skating-rules
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://en.wikipedia.org/wiki/Sit_spin
       - https://icoachskating.com/all-about-sit-spins-bobbe-shire/
       - https://icoachskating.com/?p=20498
       - https://icoachskating.com/?p=2391
-    note: "thigh parallel, free leg in front, entry with the free leg behind then round: agrees"
+      - https://www.youtube.com/watch?v=VaW60XAsV5Q
+    note: "thigh parallel, free leg in front, entry with the free leg behind then round: agrees; coach's video: hip, knee and ankle all bending, free foot turned out and pointed: agrees"
 ---
 
 The skating knee folds until the thigh is at least parallel to the ice, and the

@@ -8,12 +8,13 @@ sourceUrl: https://usfigureskating.org/documents/2026/8/13/2026-27_Rulebook.pdf
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://en.wikipedia.org/wiki/Spread_eagle_(figure_skating)
       - https://info.skatecanada.ca/index.php/en-ca/component/aglossary/179-spread-eagle.html
       - https://icoachskating.com/figure-skating-tips-spread-eagles-and-ina-bauers-page-lipe/
-    note: "heels facing, toes out, forward and matching back edge; needs trained open hips (turnout declared)"
+      - https://www.youtube.com/watch?v=NSixRsYYbEs
+    note: "heels facing, toes out, forward and matching back edge; needs trained open hips (turnout declared); coach's video: both heels on one circle, knees straight, hips pressed in over the circle: agrees"
 ---
 
 Both feet stay on the ice with the heels towards each other and the toes pointing opposite

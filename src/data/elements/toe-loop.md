@@ -20,7 +20,8 @@ verified:
       - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
       - https://www.youtube.com/watch?v=yqGcZ6WBZnY
       - https://www.youtube.com/watch?v=5LgY0eEsluQ
-    note: "pick goes in as the feet draw together, not at full reach (rig changed); pick foot turned out (already so); two slow-motion videos: the legs long under the body in the air (rig redrawn)"
+      - https://www.youtube.com/watch?v=vh02N7nHJuo
+    note: "pick goes in as the feet draw together, not at full reach (rig changed); pick foot turned out (already so); two slow-motion videos: the legs long under the body in the air (rig redrawn); slow-motion landings: the free leg comes down in front and swings back past the skating foot (it went straight back; rig redrawn)"
 ---
 
 Backwards on a back outside edge, the free toe pick placed behind, and the vault carries

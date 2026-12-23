@@ -116,7 +116,10 @@ for (const [key, m] of Object.entries(MOVES))
            excuse a pose, so assert from both sides. A skid is exempt from lean.mjs;
            what holds it is that it is turned across its line, and 180 is along the
            line as surely as nought is. */
-        const w180 = Math.abs(wrap(yaw)), off = Math.min(w180, 180 - w180);
+        /* A move whose path is one blade's own slide out from the body (`camera`, the
+           snowplough): the other blade slides out the other way, so it is read against the
+           body's line, not against its partner's. */
+        const w180 = Math.abs(wrap(yaw + (w === k.skate ? 0 : m.camera ?? 0))), off = Math.min(w180, 180 - w180);
         if (off < SKID_MIN_YAW) {
           bad++;
           console.log(`  TRUE    ${key.padEnd(13)} ${w} t=${k.t.toFixed(2)}  declared a skid and yawed ` +

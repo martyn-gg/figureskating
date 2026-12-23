@@ -393,6 +393,8 @@ const mirrorMove = (m, name, note) => ({ ...m, name, note,
    item the move itself (id ''), each other `<move>~<id>`. The arms on the Lutz were the first;
    the cross strokes' direction the second (19/12/2026). */
 export const VARIANTS = {};
+/* How far each blade of a snowplough slides out from the body's line, degrees. */
+const PLOUGH_OUT = 8.35;
 export const MOVES = {
   waltz: {
     name:'Waltz jump',
@@ -486,13 +488,13 @@ export const MOVES = {
       {arm:[22,14,12], t:0.39, ph:'Peak: legs pass', hipZ:132, hipYaw:110, shYaw:98,
        sh:P(0,0,184), L:P(-10,8,42,0,NEUTRAL), R:P(12,-8,44,0,NEUTRAL), skate:null},
       {arm:[26,14,12], t:0.42, ph:'Descending, reaching for the ice', hipZ:114, hipYaw:158, shYaw:142,
-       sh:P(-2,0,166), L:{...P(59,10,46,0,NEUTRAL), turnout:35}, R:P(-2,0,26,0,NEUTRAL), skate:null},
+       sh:P(-2,0,166), L:P(-28,-2,42,0,NEUTRAL), R:P(-2,0,26,0,NEUTRAL), skate:null},
       {arm:[34,14,14], t:0.44, ph:'Front of the blade touches down', hipZ:98, hipYaw:180, shYaw:162,
-       sh:P(-4,0,148), L:P(60,12,36,0,NEUTRAL), R:P(-4,11,1,3,NEUTRAL), skate:'R', edge:'O', dir:'B'},
-      {arm:[46,12,16], t:0.48, ph:'Rolling back along the blade', hipZ:96, hipYaw:178, shYaw:158,
-       sh:P(-6,0,146), L:P(66,14,32,0,NEUTRAL), R:P(-4,15,0,1), skate:'R', edge:'O', dir:'B'},
+       sh:P(-4,0,148), L:P(-36,18,28,0,NEUTRAL), R:P(-4,11,1,3,NEUTRAL), skate:'R', edge:'O', dir:'B'},
+      {arm:[46,12,16], t:0.48, ph:'Rolling back along the blade, the free leg passing the skating foot', hipZ:96, hipYaw:178, shYaw:158,
+       sh:P(-6,0,146), L:P(-4,27,16,0,NEUTRAL), R:P(-4,15,0,1), skate:'R', edge:'O', dir:'B'},
       {arm:[58,10,18], t:0.55, ph:'Knee absorbs: deepest landing position', hipZ:84, hipYaw:176, shYaw:152,
-       sh:P(-8,0,136), L:P(86,16,42,0,NEUTRAL), R:P(-20,17,0,-1), skate:'R', edge:'O', dir:'B'},
+       sh:P(-8,0,136), L:P(68,18,34,0,NEUTRAL), R:P(-20,17,0,-1), skate:'R', edge:'O', dir:'B'},
       {arm:[62,8,18], t:0.70, ph:'Check holds, edge running', hipZ:91, hipYaw:174, shYaw:150,
        sh:P(-10,0,143), L:P(87,16,46,0,NEUTRAL), R:P(-0.8,18,0,-0.5), skate:'R', edge:'O', dir:'B'},
       {arm:[63,9,18], t:0.86, ph:'Rising out of the landing knee', hipZ:96, hipYaw:174, shYaw:154,
@@ -686,13 +688,13 @@ export const MOVES = {
       {arm:[22,14,12], t:0.6312, ph:'Peak: arms in, legs together', hipZ:130, hipYaw:390, shYaw:396,
        sh:P(0,0,182), L:P(3,-5,34,0,NEUTRAL), R:P(7,5,33,0,NEUTRAL), skate:null},
       {arm:[26,14,12], t:0.6545, ph:'Descending, the landing leg reaching for the ice', hipZ:112, hipYaw:500, shYaw:492,
-       sh:P(-2,0,164), L:P(18,24,38,0,NEUTRAL), R:P(3,-5,23,0,NEUTRAL), skate:null},
+       sh:P(-2,0,164), L:P(-20,-14,38,0,NEUTRAL), R:P(3,-5,23,0,NEUTRAL), skate:null},
       {arm:[34,14,14], t:0.6739, ph:'Toe of the blade touches down', hipZ:98, hipYaw:540, shYaw:522,
-       sh:P(-4,0,148), L:P(38,12,26,0,NEUTRAL), R:P(-4,11,1,3,NEUTRAL), skate:'R', edge:'O', dir:'B'},
-      {arm:[46,12,16], t:0.7127, ph:'Rolling back along the blade', hipZ:96, hipYaw:538, shYaw:518,
-       sh:P(-6,0,146), L:P(66,14,32,0,NEUTRAL), R:P(-4,15,0,1), skate:'R', edge:'O', dir:'B'},
+       sh:P(-4,0,148), L:P(-36,18,26,0,NEUTRAL), R:P(-4,11,1,3,NEUTRAL), skate:'R', edge:'O', dir:'B'},
+      {arm:[46,12,16], t:0.7127, ph:'Rolling back along the blade, the free leg passing the skating foot', hipZ:96, hipYaw:538, shYaw:518,
+       sh:P(-6,0,146), L:P(-4,27,16,0,NEUTRAL), R:P(-4,15,0,1), skate:'R', edge:'O', dir:'B'},
       {arm:[58,10,18], t:0.7671, ph:'Knee absorbs: deepest landing position', hipZ:84, hipYaw:536, shYaw:512,
-       sh:P(-10,0,136), L:P(86,16,42,0,NEUTRAL), R:P(-15,17,0,-1), skate:'R', edge:'O', dir:'B'},
+       sh:P(-10,0,136), L:P(68,18,34,0,NEUTRAL), R:P(-15,17,0,-1), skate:'R', edge:'O', dir:'B'},
       {arm:[62,8,18], t:0.8758, ph:'Check holds, edge running', hipZ:91, hipYaw:534, shYaw:510,
        sh:P(-10,0,143), L:P(87,16,46,0,NEUTRAL), R:P(-0.8,18,0,-0.5), skate:'R', edge:'O', dir:'B'},
       {arm:[64,10,18], t:1.0, ph:'Run-out: still on the back outside edge', hipZ:98, hipYaw:532, shYaw:518,
@@ -1331,20 +1333,27 @@ export const MOVES = {
      stop is drawn as three: most of the ground in the first half of the clock, a little in the
      next quarter, and a few centimetres in the last, where the move's own key says it is held.
      The tango stop was the first to do this; the others now match it. */
+  /* 23/12/2026, off a coach's video: the feet start under the hips and are pushed out wide, the
+     knees bending as they go. It opened only from 30 cm to 56. The body goes straight and each
+     blade slides out from under it, so the left blade's line, which the path is, runs PLOUGH_OUT
+     degrees left of the body's: the keys are written in the body's frame and turned into the
+     path's, and `camera` turns the side and rear views back (rig-math.js, cameraLag). */
   snowplough: {
     name:'Snowplough stop',
-    note:'both blades skidding · toes turned in, inside edges, scraping straight',
+    note:'both blades skidding · pushed out wide, toes turned in, inside edges, scraping straight',
     path:[{kind:'line', len:110, span:0.45}, {kind:'line', len:36, span:0.3}, {kind:'line', len:4, span:0.25}],
-    radius:200, duration:2.6,
+    radius:200, duration:3.0, heading:PLOUGH_OUT, camera:PLOUGH_OUT,
     keys:[
-      {t:0.00, ph:'Gliding, the feet starting to push out, the toes turning in', hipZ:95, hipYaw:0, shYaw:0,
-       sh:P(10,0,147), L:SKID(12,-15,0,-17,'I'), R:SKID(12,15,0,17,'I'), skate:'L', edge:'I', dir:'F'},
-      {t:0.34, ph:'Both blades pushed out and turned in, pressed down', hipZ:92, hipYaw:0, shYaw:0,
-       sh:P(14,0,143), L:SKID(15,-27,0,-38,'I'), R:SKID(15,27,0,38,'I'), skate:'L', edge:'I', dir:'F'},
-      {t:0.50, ph:'Scraping: the knees driving the blades down', hipZ:92, hipYaw:0, shYaw:0,
-       sh:P(14,0,143), L:SKID(15,-28,0,-40,'I'), R:SKID(15,28,0,40,'I'), skate:'L', edge:'I', dir:'F'},
-      {t:1.00, ph:'Held: the scrape taking the speed off', hipZ:92, hipYaw:0, shYaw:0,
-       sh:P(14,0,143), L:SKID(15,-28,0,-40,'I'), R:SKID(15,28,0,40,'I'), skate:'L', edge:'I', dir:'F'},
+      {t:0.00, ph:'Gliding, the feet under the hips, the toes starting to turn in', hipZ:97, hipYaw:0, shYaw:0,
+       sh:P(10,0,149), L:SKID(12,-12,0,-16,'I'), R:SKID(12,12,0,16,'I'), skate:'L', edge:'I', dir:'F'},
+      {t:0.22, ph:'The knees bending, the feet pushing out and a little forward', hipZ:94, hipYaw:0, shYaw:0,
+       sh:P(12,0,145), L:SKID(13,-19.9,0,-27,'I'), R:SKID(13,19.9,0,27,'I'), skate:'L', edge:'I', dir:'F'},
+      {t:0.45, ph:'Pushed wider, the heels further out than the toes, scraping', hipZ:92, hipYaw:0, shYaw:0,
+       sh:P(14,0,143), L:SKID(15,-28.1,0,-33,'I'), R:SKID(15,28.1,0,33,'I'), skate:'L', edge:'I', dir:'F'},
+      {t:0.75, ph:'Both blades wide, the knees driving them down', hipZ:91, hipYaw:0, shYaw:0,
+       sh:P(14,0,142), L:SKID(16,-33.4,0,-36,'I'), R:SKID(16,33.4,0,36,'I'), skate:'L', edge:'I', dir:'F'},
+      {t:1.00, ph:'Held: the scrape taking the speed off, the weight over the arches', hipZ:91, hipYaw:0, shYaw:0,
+       sh:P(14,0,142), L:SKID(16,-34,0,-36,'I'), R:SKID(16,34,0,36,'I'), skate:'L', edge:'I', dir:'F'},
     ]},
 
   /* A BACKWARD SNOWPLOUGH STOP — the forward one's mirror in everything except
@@ -1379,9 +1388,9 @@ export const MOVES = {
       {t:0.36, ph:'Both feet pushing out, the toes turning out', hipZ:94, hipYaw:180, shYaw:180,
        sh:P(-16,0,147), L:SKID(-2,30,0,36,'I'), R:SKID(-2,-30,0,-36,'I'), skate:'L', edge:'I', dir:'B'},
       {t:0.60, ph:'Scraping on the inside edges, the weight held forward against the stop', hipZ:93, hipYaw:180, shYaw:180,
-       sh:P(-15,0,146), L:SKID(-2,34,0,40,'I'), R:SKID(-2,-34,0,-40,'I'), skate:'L', edge:'I', dir:'B'},
+       sh:P(-15,0,146), L:SKID(-2,34,0,36,'I'), R:SKID(-2,-34,0,-36,'I'), skate:'L', edge:'I', dir:'B'},
       {t:1.00, ph:'Stopped, the weight even between the feet', hipZ:93, hipYaw:180, shYaw:180,
-       sh:P(-14,0,146), L:SKID(-2,34,0,40,'I'), R:SKID(-2,-34,0,-40,'I'), skate:'L', edge:'I', dir:'B'},
+       sh:P(-14,0,146), L:SKID(-2,34,0,36,'I'), R:SKID(-2,-34,0,-36,'I'), skate:'L', edge:'I', dir:'B'},
     ]},
 
   /* A T-STOP — the rig for t-stop, and the first thing in this file that SKIDS.
@@ -1427,16 +1436,23 @@ export const MOVES = {
   tStop: {
     name:'T-stop',
     note:'forward outside edge · the trailing blade across it, on its outside edge, sliding',
-    path:[{kind:'arc', foot:'R', edge:'O', dir:'F', sweep:30, span:0.45}, {kind:'arc', foot:'R', edge:'O', dir:'F', sweep:9, span:0.3},
-          {kind:'arc', foot:'R', edge:'O', dir:'F', sweep:1, span:0.25}],
-    radius:400, duration:3.0,
+    path:[{kind:'arc', foot:'R', edge:'O', dir:'F', sweep:32, span:0.42}, {kind:'arc', foot:'R', edge:'O', dir:'F', sweep:11, span:0.3},
+          {kind:'arc', foot:'R', edge:'O', dir:'F', sweep:1, span:0.28}],
+    radius:400, duration:4.0,
     turnout: { out: 75, why: 'a T-stop puts the braking foot at a right angle with the hips only slightly turned, so that foot is turned out about seventy degrees at the hip, as a trained skater holds it' },
     keys:[
-      {t:0.00, ph:'The trailing blade set down across the glide', hipZ:88, hipYaw:18, shYaw:4,
+      /* IT WAS A HELD POSE until 23/12/2026. The order is a coach's video's: glide with the free
+         leg behind and turned out, bend, set the back blade down across the glide on its outside
+         edge, then draw it in to the heel while the body leans back over it. */
+      {t:0.00, ph:'Gliding, the hips a little open, the free leg behind and turned out', hipZ:92, hipYaw:18, shYaw:4,
+       sh:P(-2,0,145), R:P(4,-19,0,-0.5), L:{...P(-44,-17,14,0,NEUTRAL), dir:'F', yaw:72}, skate:'R', edge:'O', dir:'F'},
+      {t:0.20, ph:'The knees bending, the free foot coming in behind the heel', hipZ:90, hipYaw:18, shYaw:4,
+       sh:P(-6,0,142), R:P(8,-20,0,-0.5), L:{...P(-32,-20,6,0,NEUTRAL), dir:'F', yaw:84}, skate:'R', edge:'O', dir:'F'},
+      {t:0.34, ph:'The back blade set down across the glide, on its outside edge', hipZ:90, hipYaw:18, shYaw:4,
+       sh:P(-11,0,143), R:P(12,-20,0,-0.5), L:SKID(-18,-20,0,90,'O'), skate:'R', edge:'O', dir:'F'},
+      {t:0.62, ph:'Drawn in to the heel, the body leaning back over it, scraping', hipZ:88, hipYaw:18, shYaw:5,
        sh:P(-8,0,141), R:P(12,-20,0,-0.5), L:SKID(-14,-20,0,90,'O'), skate:'R', edge:'O', dir:'F'},
-      {t:0.45, ph:'Weight easing onto it, the outside edge shaving', hipZ:88, hipYaw:18, shYaw:5,
-       sh:P(-8,0,141), R:P(12,-20,0,-0.5), L:SKID(-14,-20,0,90,'O'), skate:'R', edge:'O', dir:'F'},
-      {t:1.00, ph:'Held: the glide holding its line, the trailing blade scraping', hipZ:88, hipYaw:18, shYaw:6,
+      {t:1.00, ph:'Held: stopped in the T, the weight a little back', hipZ:88, hipYaw:18, shYaw:6,
        sh:P(-8,0,141), R:P(12,-20,0,-0.5), L:SKID(-14,-20,0,90,'O'), skate:'R', edge:'O', dir:'F'},
     ]},
 
@@ -2160,13 +2176,13 @@ export const MOVES = {
       {arm:[22,14,12], t:0.525, ph:'Peak: arms in, legs together', hipZ:130, hipYaw:390, shYaw:396,
        sh:P(0,0,182), L:P(3,-5,34,0,NEUTRAL), R:P(7,5,33,0,NEUTRAL), skate:null},
       {arm:[26,14,12], t:0.555, ph:'Descending, the landing leg reaching for the ice', hipZ:112, hipYaw:500, shYaw:492,
-       sh:P(-2,0,164), L:P(18,24,38,0,NEUTRAL), R:P(3,-5,23,0,NEUTRAL), skate:null},
+       sh:P(-2,0,164), L:P(-20,-14,38,0,NEUTRAL), R:P(3,-5,23,0,NEUTRAL), skate:null},
       {arm:[34,14,14], t:0.58, ph:'Toe of the blade touches down', hipZ:98, hipYaw:540, shYaw:522,
-       sh:P(-4,0,148), L:P(38,12,26,0,NEUTRAL), R:P(-4,11,1,3,NEUTRAL), skate:'R', edge:'O', dir:'B'},
-      {arm:[46,12,16], t:0.63, ph:'Rolling back along the blade', hipZ:96, hipYaw:538, shYaw:518,
-       sh:P(-6,0,146), L:P(66,14,32,0,NEUTRAL), R:P(-4,15,0,1), skate:'R', edge:'O', dir:'B'},
+       sh:P(-4,0,148), L:P(-36,18,26,0,NEUTRAL), R:P(-4,11,1,3,NEUTRAL), skate:'R', edge:'O', dir:'B'},
+      {arm:[46,12,16], t:0.63, ph:'Rolling back along the blade, the free leg passing the skating foot', hipZ:96, hipYaw:538, shYaw:518,
+       sh:P(-6,0,146), L:P(-4,27,16,0,NEUTRAL), R:P(-4,15,0,1), skate:'R', edge:'O', dir:'B'},
       {arm:[58,10,18], t:0.70, ph:'Knee absorbs: deepest landing position', hipZ:84, hipYaw:536, shYaw:512,
-       sh:P(-10,0,136), L:P(86,16,42,0,NEUTRAL), R:P(-15,17,0,-1), skate:'R', edge:'O', dir:'B'},
+       sh:P(-10,0,136), L:P(68,18,34,0,NEUTRAL), R:P(-15,17,0,-1), skate:'R', edge:'O', dir:'B'},
       {arm:[62,8,18], t:0.84, ph:'Check holds, edge running', hipZ:91, hipYaw:534, shYaw:510,
        sh:P(-10,0,143), L:P(87,16,46,0,NEUTRAL), R:P(-0.8,18,0,-0.5), skate:'R', edge:'O', dir:'B'},
       {arm:[64,10,18], t:1.00, ph:'Run-out: still on the back outside edge', hipZ:98, hipYaw:532, shYaw:518,
@@ -2207,15 +2223,15 @@ export const MOVES = {
       {arm:[18,12,12], t:0.38, ph:'Peak: arms in tight, legs together', hipZ:134, hipYaw:330, shYaw:330,
        sh:P(0,0,186), L:P(3,-5,42,0,NEUTRAL), R:P(-3,5,42,0,NEUTRAL), skate:null},
       {arm:[20,12,12], t:0.41, ph:'Still turning, starting down', hipZ:122, hipYaw:470, shYaw:466,
-       sh:P(-2,0,174), L:{...P(14,14,36,0,NEUTRAL), turnout:20}, R:P(-2,-4,29,0,NEUTRAL), skate:null},
+       sh:P(-2,0,174), L:P(-16,-12,38,0,NEUTRAL), R:P(-2,-4,29,0,NEUTRAL), skate:null},
       {arm:[26,14,12], t:0.425, ph:'Opening out, reaching for the ice', hipZ:112, hipYaw:518, shYaw:502,
-       sh:P(-2,0,164), L:{...P(52,10,44,0,NEUTRAL), turnout:20}, R:P(-2,0,24,0,NEUTRAL), skate:null},
+       sh:P(-2,0,164), L:P(-28,-4,42,0,NEUTRAL), R:P(-2,0,24,0,NEUTRAL), skate:null},
       {arm:[34,14,14], t:0.44, ph:'Front of the blade touches down', hipZ:98, hipYaw:540, shYaw:522,
-       sh:P(-4,0,148), L:{...P(60,12,36,0,NEUTRAL), turnout:35}, R:P(-4,11,1,3,NEUTRAL), skate:'R', edge:'O', dir:'B'},
-      {arm:[46,12,16], t:0.48, ph:'Rolling back along the blade', hipZ:96, hipYaw:538, shYaw:518,
-       sh:P(-6,0,146), L:P(66,14,32,0,NEUTRAL), R:P(-4,15,0,1), skate:'R', edge:'O', dir:'B'},
+       sh:P(-4,0,148), L:P(-36,18,28,0,NEUTRAL), R:P(-4,11,1,3,NEUTRAL), skate:'R', edge:'O', dir:'B'},
+      {arm:[46,12,16], t:0.48, ph:'Rolling back along the blade, the free leg passing the skating foot', hipZ:96, hipYaw:538, shYaw:518,
+       sh:P(-6,0,146), L:P(-4,27,16,0,NEUTRAL), R:P(-4,15,0,1), skate:'R', edge:'O', dir:'B'},
       {arm:[58,10,18], t:0.55, ph:'Knee absorbs: deepest landing position', hipZ:84, hipYaw:536, shYaw:512,
-       sh:P(-8,0,136), L:P(86,16,42,0,NEUTRAL), R:P(-20,17,0,-1), skate:'R', edge:'O', dir:'B'},
+       sh:P(-8,0,136), L:P(68,18,34,0,NEUTRAL), R:P(-20,17,0,-1), skate:'R', edge:'O', dir:'B'},
       {arm:[62,8,18], t:0.70, ph:'Check holds, edge running', hipZ:91, hipYaw:534, shYaw:510,
        sh:P(-10,0,143), L:P(87,16,46,0,NEUTRAL), R:P(-0.8,18,0,-0.5), skate:'R', edge:'O', dir:'B'},
       {arm:[63,9,18], t:0.86, ph:'Rising out of the landing knee', hipZ:96, hipYaw:534, shYaw:514,
@@ -2920,7 +2936,9 @@ const marchKeys = () => {
 const crossoverMove = () => {
   const N = 3, CYC = 1.2, END = 0.8, HZ = 94, R = 400, SPEED = 260;      // cm/s round the circle
   const keys = [], path = [];
-  const base = { hipZ: HZ, hipYaw: 180, shYaw: 188, sh: P(-6, 0, HZ + 51), arm: [58, 10, 20], dir: 'B' };
+  /* THE UPPER BODY FACES THE CIRCLE, 23/12/2026, off coaches' videos of both crossovers: the outside
+     hand in front and the inside hand behind, along the circle, held still. It was 8 degrees. */
+  const base = { hipZ: HZ, hipYaw: 180, shYaw: 214, sh: P(-6, 0, HZ + 51), arm: [62, 8, 18], dir: 'B' };
   const total = N * CYC + END, T = u => +(u / total).toFixed(5);
   const deg = s => SPEED * s / R * 180 / Math.PI;
   const HAND = 0.64;                                                      // fraction of a crossover on the left
@@ -2978,7 +2996,7 @@ MOVES.rboCrossover = mirrorMove(MOVES.lboCrossover, 'Backward crossovers, anticl
    flips with it), the crossing foot still crosses on the skater's front, and every push,
    under-push and handover lands where it did. So LFO inside, the right foot crossing in
    front onto RFI, the left pushing out from under it; the anticlockwise one mirrored. The
-   shoulders keep their small turn into the circle. Verified against a coach: NO. */
+   shoulders keep their turn into the circle. Verified against a coach: NO. */
 {
   const turn = f => f && typeof f === 'object' && 't' in f ? { ...f, t: -f.t, n: -f.n } : f;
   const B = MOVES.lboCrossover;
@@ -2992,6 +3010,44 @@ MOVES.rboCrossover = mirrorMove(MOVES.lboCrossover, 'Backward crossovers, anticl
   };
   MOVES.rfoCrossover = mirrorMove(MOVES.lfoCrossover, 'Forward crossovers, clockwise',
     'right forward outside edge inside, the left foot crossing in front onto its forward inside edge, three times');
+}
+
+/* A STRAIGHT SKATING LEG IN THE CAMEL AND THE SPIRALS — 23/12/2026, off a coach's video of the
+   camel, which asks for one, and the rulebook's words for the charlotte. The hip stood at 95, which
+   bends that knee about 43 degrees. With the free leg up, the hip and everything above it go up
+   to STRAIGHT_HIP: about 26 degrees, a soft knee. Everything built from these inherits it. */
+const STRAIGHT_HIP = 98.5;
+const straighten = M => {
+  M.keys = M.keys.map(k => {
+    const f = k.skate === 'L' ? 'R' : 'L', d = STRAIGHT_HIP - k.hipZ;
+    if (!k.skate || !(k[f].z > 85) || d <= 0) return k;
+    const up = q => q && { ...q, z: +(q.z + d).toFixed(2) };
+    return { ...k, hipZ: STRAIGHT_HIP, sh: up(k.sh), ...(k.spine ? { spine: up(k.spine) } : {}),
+      ...(k.LH ? { LH: up(k.LH) } : {}), ...(k.RH ? { RH: up(k.RH) } : {}), [f]: up(k[f]) };
+  });
+  return M;
+};
+for (const id of ['camelSpin', 'spiral']) straighten(MOVES[id]);
+/* THE SNOWPLOUGH'S FEET SLIDE OUT EVENLY WITH THE GROUND COVERED — 23/12/2026. Five keys eased
+   between would push the blades out in five shoves and draw the scrape as ripples, so the
+   authored keys are filled in every twentieth of the clock, the width read off the distance. */
+{
+  const M = MOVES.snowplough, K = M.keys, W0 = Math.abs(K[0].L.n), tan = Math.tan(PLOUGH_OUT * Math.PI / 180);
+  const gone = t => { let c = 0, d = 0;
+    for (const g of M.path) { const u = Math.min(1, Math.max(0, (t - c) / g.span)); d += u * g.len; c += g.span; } return d; };
+  const at = t => {
+    const i = Math.max(0, K.findLastIndex(k => k.t <= t + 1e-9)), a = K[i], b = K[Math.min(K.length - 1, i + 1)];
+    const u = b.t > a.t ? (t - a.t) / (b.t - a.t) : 0, mix = (x, y) => +(x + (y - x) * u).toFixed(3);
+    const o = { ...a, t, hipZ: mix(a.hipZ, b.hipZ), sh: { ...a.sh, t: mix(a.sh.t, b.sh.t), z: mix(a.sh.z, b.sh.z) } };
+    for (const h of ['LH', 'RH']) if (a[h]) o[h] = { ...a[h], t: mix(a[h].t, b[h].t), n: mix(a[h].n, b[h].n), z: mix(a[h].z, b[h].z) };
+    const w = +(W0 + gone(t) * tan).toFixed(2);
+    for (const [f, s] of [['L', -1], ['R', 1]]) o[f] = { ...a[f], t: mix(a[f].t, b[f].t), n: s * w, yaw: mix(a[f].yaw, b[f].yaw) };
+    return reframe(o, -PLOUGH_OUT);
+  };
+  const ts = [...new Set([...K.map(k => k.t), ...Array.from({ length: 16 }, (_, i) => +(i * 0.05).toFixed(2))])].sort((x, y) => x - y)
+    .filter((t, i, l) => K.some(k => k.t === t) || !K.some(k => Math.abs(k.t - t) < 0.03));
+  M.keys = ts.map(at);
+  M.tracks = [{ foot: 'R', from: 0, to: 1, path: M.path, off: 2 * PLOUGH_OUT }];
 }
 
 /* THE PIVOT — 04/10/2026, Session 32. One toe pick set in the ice at the centre while the
@@ -4007,8 +4063,9 @@ VARIANTS.inaBauer = { label: 'Version', list: [{ id: '', name: 'Upright' }, { id
 
    Drawn on the spiral's left forward outside edge, from the spiral: the spiral's entry and
    its held line, then the fold, the torso going down towards the skating leg while the
-   free leg rises behind on its arc about the hip, straight, to about 157 degrees from the
-   skating leg. The torso folds to about 145 degrees from upright, rounded through the
+   free leg rises behind on its arc about the hip, straight, to about 140 degrees from the
+   skating leg (157 until 23/12/2026: a near split, which is what a flexible skater reaches and
+   not what a general skater is working towards; the rulebook's line is 135). The torso folds to about 145 degrees from upright, rounded through the
    middle of the back (`spine`). Supported: both hands take the skating leg at the shin,
    which is the commonest form; an unsupported one has the arms free.
 
@@ -4017,22 +4074,22 @@ VARIANTS.inaBauer = { label: 'Version', list: [{ id: '', name: 'Upright' }, { id
    fall to. Verified against a coach: NO. */
 {
   const S = MOVES.spiral, sk = S.keys, held = sk[sk.length - 1];
-  const fold = { hipZ: 95, hipYaw: -6, shYaw: -10, spine: P(14, 0, 80), sh: P(29, 0, 55),
+  const fold = { hipZ: 98.5, hipYaw: -6, shYaw: -10, spine: P(14, 0, 83.5), sh: P(29, 0, 58.5),
     L: P(0, 14, 0), skate: 'L', edge: 'O', dir: 'F' };
   const hands = { LH: PH(4, 20, 34), RH: PH(4, 8, 34) };
   MOVES.charlotte = {
     name: 'Charlotte',
-    note: 'held position · the body folded forward to the skating leg, the free leg straight up behind',
+    note: 'held position · the body folded forward to the skating leg, the free leg high behind',
     path: [{ kind: 'arc', foot: 'L', edge: 'O', dir: 'F', sweep: 190 }],
     radius: 170, duration: 6.4,
     keys: [
       { ...copyKey(sk[0]), t: 0 },
       { ...copyKey(held), t: 0.24, ph: 'The spiral: the free leg above the hip' },
-      { ...fold, t: 0.46, ph: 'Folding forward, the free leg rising behind', spine: P(18, 0, 92), sh: P(40, 0, 88),
-        R: P(-83, -3, 153, 0, POINTED), arm: [40, 30, 20] },
-      { ...fold, t: 0.64, ph: 'The Charlotte: the chest to the skating leg, the free leg straight up behind',
-        R: P(-42, -4, 187, 0, POINTED), ...hands },
-      { ...fold, t: 1, ph: 'Held, the hands on the skating leg', R: P(-42, -4, 187, 0, POINTED), ...hands },
+      { ...fold, t: 0.46, ph: 'Folding forward, the free leg rising behind', spine: P(18, 0, 95.5), sh: P(40, 0, 91.5),
+        R: P(-83, -3, 156.5, 0, POINTED), arm: [40, 30, 20] },
+      { ...fold, t: 0.64, ph: 'The Charlotte: the chest to the skating leg, the free leg high behind',
+        R: P(-64, -4, 176.5, 0, POINTED), ...hands },
+      { ...fold, t: 1, ph: 'Held, the hands on the skating leg', R: P(-64, -4, 176.5, 0, POINTED), ...hands },
     ] };
 }
 /* END CHARLOTTE */
@@ -4055,8 +4112,9 @@ VARIANTS.inaBauer = { label: 'Version', list: [{ id: '', name: 'Upright' }, { id
   };
   const make = (sk, edge, name, note) => ({ name, note, path: [{ kind: 'arc', foot: sk, edge, dir: 'B', sweep: 170 }], radius: 165, duration: 5.4,
     turnout: { out: 60, why: 'the free leg of a spiral is turned out at the hip' }, keys: rise(sk, edge) });
-  MOVES.backwardSpiral = make('R', 'O', 'Backward spiral', 'held position · right back outside edge, the free leg above the hip');
-  MOVES['backwardSpiral~inside'] = make('L', 'I', 'Backward inside spiral', 'held position · left back inside edge, the free leg above the hip');
+  const make2 = (...a) => straighten(make(...a));
+  MOVES.backwardSpiral = make2('R', 'O', 'Backward spiral', 'held position · right back outside edge, the free leg above the hip');
+  MOVES['backwardSpiral~inside'] = make2('L', 'I', 'Backward inside spiral', 'held position · left back inside edge, the free leg above the hip');
   VARIANTS.backwardSpiral = { label: 'Edge', list: [{ id: '', name: 'Outside' }, { id: 'inside', name: 'Inside' }] };
 }
 /* END BACKWARD SPIRAL */
@@ -5438,7 +5496,12 @@ const riseCamelLeg = M => {
     radius: E.radius, duration: D,
     path: [E.path[0], { ...E.path[1], sweep: E.path[1].sweep * (D - E.path[0].span) / E.path[1].span, span: D - E.path[0].span }],
     keys: [...keep.map(k => ({ ...copyKey(k), t: +(k.t * sc).toFixed(5) })),
-      { ...copyKey(last), t: 1, ph: 'Gliding out on the back inside edge, the right foot over the tracing' }] };
+      /* THE EXIT MIRRORS THE ENTRANCE, 23/12/2026, off a coach's video: the free leg goes back
+         out behind, long and turned out. It stayed tucked at the heel. */
+      { ...copyKey(last), t: 0.86, hipYaw: 152, shYaw: 140, ph: 'The free leg stretching back over the tracing, the check holding',
+        R: P(38, 9, 19, 0, NEUTRAL) },
+      { ...copyKey(last), t: 1, hipYaw: 158, shYaw: 144, ph: 'Gliding out on the back inside edge, the right leg stretched behind over the tracing',
+        R: P(58, 8, 26, 0, NEUTRAL) }] };
   MOVES.lfiMohawk = mirrorMove(MOVES.rfiMohawk, 'Left forward inside mohawk', FI_MOHAWK + ' · LFI to RBI on one circle');
   /* THE FORWARD OUTSIDE MOHAWK, from the inside one. The open mohawk is the same at the feet
      on either edge (BIS: the free heel at the inner side of the skating foot; coaches' FO
@@ -5613,6 +5676,7 @@ export const CORES = {};
       { ...base, ...held, t: 0.64, ph: 'Lifting the foot with the hand, the arm in front', R: { ...F(-68, 10, 136, 0), held: true }, RH: H(-56, 12, 140) },
       { ...base, ...held, t: 1, ph: 'Held: the foot at the height of the head, the edge running', R: { ...F(-68, 10, 139, 0), held: true }, RH: H(-56, 12, 143) },
     ] };
+  straighten(MOVES.catchFootSpiral);
 }
 /* END CATCH-FOOT SPIRAL */
 /* THE FLYING SIT SPIN — 23/12/2026, off a coach's lesson and the ISU's own video. In on the forward

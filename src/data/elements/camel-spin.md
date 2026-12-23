@@ -10,12 +10,13 @@ sourceUrl: https://www.isu.org/figure-skating-rules
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-23
     sources:
       - https://en.wikipedia.org/wiki/Camel_spin
       - https://icoachskating.com/?p=23541
       - https://gofigureskating.com/skills/spins/figure-skating-camel-spin
-    note: "free leg back with the knee above the hip, body forward, toe turned out: agrees"
+      - https://www.youtube.com/watch?v=PCROWY0l3v8
+    note: "free leg back with the knee above the hip, body forward, toe turned out: agrees; coach's video: skating leg straight, free leg at or a little above the hip: the leg agreed, the skating knee was bent about 43 degrees and is now a soft 26 (rig redrawn)"
 ---
 
 The free leg extends behind and the body folds forward over the skating leg to counter it.

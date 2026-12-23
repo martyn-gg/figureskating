@@ -3352,3 +3352,20 @@ each was legal and wrong.
   It is two strokes now, toe turned in and heel pressed out, the free leg stretched in front.
   The same turned-out toe was in the push backs and in the back stroke between lobes that the backward
   crossover drills use, and is turned in there too. The backward crossovers and pumps already had it right.
+
+## Landings, stops, crossovers and a straight skating leg, set against video — 23/12/2026
+
+- **Every jump landing** sent the free leg straight back at touchdown. In slow motion it comes down in
+  front, knee soft, passes the skating foot as that knee bends, and only then stretches behind. The shared
+  landing keys (waltz, Salchow, loop, Axel) say so now and the other jumps inherit them.
+- **The T-stop** was a held pose. It glides, bends, sets the blade across and draws it in. `balance.mjs`
+  holds the brake from the key both feet are down.
+- **The snowplough** opens from under the hips to 68 cm. Its body goes straight and both blades slide out
+  from it, so the path (the left blade) runs 8.35 degrees off the body's line: `camera` turns the two
+  profile views back, and a track with `off` slides the right blade without setting which way it points.
+- **Crossovers**: the upper body was 8 degrees into the circle and is 34. The backward pages told the
+  skater to keep the shoulders out of the circle, which the video contradicts; corrected.
+- **The forward inside mohawk** runs out with the free leg stretched behind, the mirror of its entrance.
+- **The charlotte** is drawn at 140 degrees between the legs, not 157: the general skater's aim.
+- **Camels and spirals** stood on a knee bent 43 degrees. The hip is at 98.5 (`straighten`): 26 degrees.
+- Sit, change-of-foot spin, spread eagle and three turn agreed and are unchanged.

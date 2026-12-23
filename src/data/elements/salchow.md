@@ -18,7 +18,8 @@ verified:
       - https://en.wikipedia.org/wiki/Figure_skating_jumps
       - https://www.youtube.com/watch?v=yqGcZ6WBZnY
       - https://www.youtube.com/watch?v=5LgY0eEsluQ
-    note: "forward outside three entry, back inside takeoff on a bent knee, free leg extended behind then round to the front: agrees; two slow-motion videos: the legs long under the body in the air (rig redrawn)"
+      - https://www.youtube.com/watch?v=vh02N7nHJuo
+    note: "forward outside three entry, back inside takeoff on a bent knee, free leg extended behind then round to the front: agrees; two slow-motion videos: the legs long under the body in the air (rig redrawn); slow-motion landings: the free leg comes down in front and swings back past the skating foot (it went straight back; rig redrawn)"
 ---
 
 From a back inside edge, no pick, the free leg swinging through to carry you

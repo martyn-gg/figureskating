@@ -22,7 +22,8 @@ verified:
       - https://icoachskating.com/?p=18435
       - https://www.youtube.com/watch?v=yqGcZ6WBZnY
       - https://www.youtube.com/watch?v=5LgY0eEsluQ
-    note: "LFO, half turn, RBO, the free leg through; the free leg was stretched straight back at the knee bend, which coaches teach against: now drawn in behind first (rig changed); two slow-motion videos: the legs long under the body in the air (rig redrawn)"
+      - https://www.youtube.com/watch?v=vh02N7nHJuo
+    note: "LFO, half turn, RBO, the free leg through; the free leg was stretched straight back at the knee bend, which coaches teach against: now drawn in behind first (rig changed); two slow-motion videos: the legs long under the body in the air (rig redrawn); slow-motion landings: the free leg comes down in front and swings back past the skating foot (it went straight back; rig redrawn)"
 ---
 
 Forward on a left outside edge, the free leg swings through, and you turn half a rotation in
@@ -35,6 +36,6 @@ same movements you will need later with another full turn added on top. A few co
 treat it as a jump with its own takeoff and teach the Axel's entry separately, so ask yours
 how they use it.
 
-Watch the run-out. Holding a checked back outside edge after the landing, without the free
-leg swinging round, is the part that takes time. The landing itself is the smaller
-difficulty.
+Watch the run-out. The free leg comes down in front of you, then passes the skating foot and
+stretches out behind. Holding that checked back outside edge, without the free leg swinging
+round, is the part that takes time.

@@ -84,7 +84,11 @@ ok(Math.abs(b2.contactOnBlade - want) < 0.3, `5. blade pitched 2°: contact ${b2
 /* Session 34 moved the snowplough's feet 7 cm ahead, to sit back against the stop (Martyn's
    stop target, below). The expectation keeps the pose it was written against: the feet 8 cm
    ahead of the hip, as authored on 04/10/2026 in Session 32. */
-const SP32 = { ...MOVES.snowplough, keys: MOVES.snowplough.keys.map(k => ({ ...k, L: { ...k.L, t: 8 }, R: { ...k.R, t: 8 } })) };
+const sp32 = (t, hipZ, sh, n, yaw) => ({ ...MOVES.snowplough.keys[0], t, hipZ, hipYaw: 0, shYaw: 0, sh,
+  L: { ...MOVES.snowplough.keys[0].L, t: 8, n: -n, yaw: -yaw }, R: { ...MOVES.snowplough.keys[0].R, t: 8, n, yaw } });
+/* Written out in full since 23/12/2026, when the stop itself was redrawn. */
+const SP32 = { path: [{ kind: 'line', len: 150 }], radius: 200, duration: 2.6, keys: [
+  sp32(0, 95, { t: 10, n: 0, z: 147, pitch: 0 }, 15, 17), sp32(0.34, 92, { t: 14, n: 0, z: 143, pitch: 0 }, 27, 38), sp32(1, 92, { t: 14, n: 0, z: 143, pitch: 0 }, 28, 40)] };
 const sp = SP32.keys.map(k => balanceOf(poseAt(SP32, k.t)).along);
 ok(sp.every(a => Math.abs(a) <= 1.5), `6. the Session 32 snowplough over the middle of its blades (${sp.map(a => a.toFixed(1)).join(', ')} cm)`);
 
@@ -199,10 +203,13 @@ TARGETS.push({ family: 'jumps', ids: JUMP_IDS, phases: jumpPhases,
   touchdown: { onBlade: [0, 20] }, landing: {}, exit: { along: [-2, 2], onBlade: [-3, 0] }, entrance: {} });
 
 /* THE STOPS — Martyn, Session 34: through the brake, the mass 3 to 8 cm behind the braking
-   contact, against the direction of travel. All three are held at the braking instant, so
-   every frame is the brake. Two feet down: from the midpoint of the contacts. The hockey
+   contact, against the direction of travel. Every frame from
+   both feet down is the brake. Two feet down: from the midpoint of the contacts. The hockey
    stop does not draw (drawn.mjs). */
-TARGETS.push({ family: 'stops', ids: ['snowplough', 'ploughBack', 'tStop'], phases: () => () => 'brake',
+TARGETS.push({ family: 'stops', ids: ['snowplough', 'ploughBack', 'tStop'], phases: mv => {
+  /* The T-stop glides on one foot first (23/12/2026); it brakes from the key both feet are down. */
+  const from = mv.keys.find(k => k[k.skate === "L" ? "R" : "L"].onIce).t;
+  return i => i / (NF - 1) < from - 1e-9 ? 'glide' : 'brake'; }, glide: {},
   brake: { behind: [3, 8] } });
 
 /* DECLARED, NOT SKIPPED: moves this rig cannot put inside a family's targets, each with the
