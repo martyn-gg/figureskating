@@ -30,9 +30,21 @@ export const FOUNDATIONS = {
   'half-flip': [
     { to: /^tap-toe-jump$/, why: "The tap toe jump is the half flip's take-off and half turn, landing toe to toe and pushing straight off onto the other foot." },
     { to: /^half-lutz$/, why: 'The half Lutz is the half flip taken off from a back outside edge.' },
+    { to: /^split-jump$/, why: 'The split jump is the half flip with the legs kicked open front and back in the air. The take-off, the half turn and the landing are the same.' },
+    { to: /^stag-jump$/, why: 'The stag jump takes off, turns and lands as the half flip does, with the front knee pulled up and the back leg kicked out.' },
+    { to: /^ballet-jump$/, why: 'The ballet jump ends as the half flip does: one toe down, then forwards onto the inside edge of the other foot.' },
+    { to: /^falling-leaf$/, why: 'The falling leaf lands as the half flip does, on one toe and forwards onto the other foot. The take-off is from an outside edge with no pick.' },
+  ],
+  'tap-toe-jump': [
+    { to: /^mazurka$/, why: 'The mazurka lands and pushes off as the tap toe jump does; the pick is set across behind, and the legs cross in the air.' },
+    { to: /^ballet-jump$/, why: 'Both set the free toe behind from a back edge and turn half way. The ballet jump comes down on the toe it left from, with the other leg out to the side.' },
+  ],
+  'split-jump': [
+    { to: /^stag-jump$/, why: 'The stag is the split jump with the front leg bent: the knee leads where the toe would, and the foot tucks under.' },
   ],
   'pivot': [
     { to: /^butterfly$/, why: 'The butterfly is entered through a pivot: one toe set, the other blade round it on a forward inside edge, before the weight goes across and the legs swing up.' },
+    { to: /^mazurka$/, why: 'The mazurka sets its pick as the back outside pivot does, across behind, with the skating foot sliding round in front of it.' },
     { to: /^back-spin$/, why: "KiwiSkate's Free skating 1 badge enters the back spin from a pivot." },
     { to: /^toe-loop$/, why: 'The back outside pivot, entered from a forward inside three turn, is the toe loop\'s entry and pick without the jump: the pick set behind on a back outside edge while the skating foot goes round it.' },
   ],

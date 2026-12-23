@@ -41,7 +41,7 @@ export const LEARN = {
     'half-swizzle-pumps', 'two-foot-change-of-edge', 'slalom', 'backward-one-foot-glide',
     'backward-half-swizzle-pumps', 'backward-snowplough-stop', 'backward-slalom',
     'backward-two-foot-turn', 'backward-stroking', 't-stop', 'bunny-hop', 'hockey-stop', 'pivot', 'drag',
-    'half-flip', 'half-lutz', 'tap-toe-jump', 'cross-strokes', 'power-change-of-edge-pulls', 'power-pulls',
+    'half-flip', 'half-lutz', 'tap-toe-jump', 'mazurka', 'ballet-jump', 'falling-leaf', 'split-jump', 'stag-jump', 'cross-strokes', 'power-change-of-edge-pulls', 'power-pulls',
     'tango-stop', 'back-outside-edge-stop'],
   spin: ['two-foot-spin', 'upright-spin', 'back-spin', 'sit-spin', 'camel-spin', 'layback-spin', 'biellmann-spin', 'change-of-foot-spin', 'combination-spin',
     'flying-spin', 'butterfly', 'flying-camel-spin', 'choreographic-spin'],

@@ -3289,3 +3289,12 @@ with the feet under the hips and press out. The swing roll, the progressive, the
 edges, the slip chassés and the backward mohawks and choctaws have the free leg stretched where
 the videos have it, and the slip chassé's old foot stays in front once it has slid there. The hip
 slide leans back onto one hand with the lower leg along the ice; it had been the fall's seat.
+
+## The leaps: five half jumps with a shape in the air — 22/12/2026
+
+The split jump, stag jump, ballet jump, mazurka and falling leaf are `halfJump` with the two keys
+in the air replaced. `lands: 'pick'` brings the skater down on the foot that picked (the ballet
+jump) or that swung (the falling leaf), and `edgeOff` takes off with no pick set. The pages'
+sources are coaches' videos. The split opens to about 110 degrees, for an ordinary skater.
+balance.mjs counts the falling leaf as loading from its deepest knee, since it has no pick to
+start the vault from. All the half jumps now finish with the free leg stretched.

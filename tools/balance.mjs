@@ -151,9 +151,12 @@ const TARGETS = [
   /* The half jumps: the glide into the pick and the glide out of the landing. Between the
      first key with a foot on a pick and the first key after the last one, the skater is
      vaulting, in the air or landing, and nothing is held. */
-  { family: 'half jumps', ids: ['halfFlip', 'tapToeJump'], phases: mv => {
+  { family: 'half jumps', ids: ['halfFlip', 'tapToeJump', 'splitJump', 'stagJump', 'balletJump', 'mazurka', 'fallingLeaf', 'fallingLeaf~split'], phases: mv => {
       const picked = mv.keys.filter(k => ['L', 'R'].some(w => k[w] && k[w].onIce === 'pick'));
-      const from = picked[0].t, last = picked[picked.length - 1].t;
+      /* The falling leaf sets no pick to take off: it is loading from its deepest knee. */
+      const up = mv.keys.findIndex(k => k.skate === null), on = mv.keys.slice(0, up);
+      const from = picked[0].t < mv.keys[up].t ? picked[0].t : on.reduce((a, k) => k.hipZ < a.hipZ ? k : a).t;
+      const last = picked[picked.length - 1].t;
       const to = (mv.keys.find(k => k.t > last + 1e-9) || { t: 1 }).t;
       return i => { const t = i / (NF - 1); return t < from || t >= to ? 'glide' : 'vault'; };
     }, glide: { along: [-2, 2] }, vault: {} },

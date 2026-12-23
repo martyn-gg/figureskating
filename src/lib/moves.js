@@ -2639,38 +2639,48 @@ MOVES.powerCoePulls = {
    they say where the foot is and continuity.mjs holds them to it.
 
    Verified against a coach: NO. */
-const halfJump = ({ name, note, skate, edge, step, stepEdge }) => {
-  const pick = skate === 'L' ? 'R' : 'L';
+/* `air` (22/12/2026) replaces the two keys in the air: given F it returns [t, ph, hipZ, hipYaw,
+   shYaw, sh, skating foot, other foot, arm] rows. `lands: 'pick'` lands on the foot that
+   picked and steps onto the one that glided (the ballet jump, the falling leaf). `edgeOff`
+   takes off from the edge with no pick set (the falling leaf). */
+const halfJump = ({ name, note, skate, edge, stepEdge, air: airKeys, lands = 'skate', edgeOff, land = {} }) => {
+  const pick = skate === 'L' ? 'R' : 'L', same = lands === 'pick';
+  const lander = same ? pick : skate, stepper = same ? skate : pick;
+  const word = w => w === 'L' ? 'left' : 'right';
   const path = [{kind:'arc', foot:skate, edge, dir:'B', sweep:50, span:0.40},
                 {kind:'line', len:70, span:0.22},
-                {kind:'arc', foot:pick, edge:stepEdge, dir:'F', sweep:40, span:0.38}];
+                {kind:'arc', foot:stepper, edge:stepEdge, dir:'F', sweep:40, span:0.38}];
   const F = (t, n, z) => P(t, n, z, 0, NEUTRAL);
   const k = (t, ph, hipZ, hipYaw, shYaw, sh, feet, ref, arm) =>
     ({ t, ph, hipZ, hipYaw, shYaw, sh, arm, [skate]: feet[0], [pick]: feet[1], ...ref });
-  const onT = { skate, edge, dir:'B' }, air = { skate:null }, onS = { skate:pick, edge:stepEdge, dir:'F' };
+  const onT = { skate, edge, dir:'B' }, air = { skate:null }, onS = { skate:stepper, edge:stepEdge, dir:'F' };
+  /* The landing rows are written lander first. */
+  const down = (x, y) => same ? [y, x] : [x, y];
   const draft = { name, note, path, radius:150, duration:3.6, keys:[
     k(0.00, `Gliding on the back ${edge === 'I' ? 'inside' : 'outside'} edge`, 94, 180, 176, P(-2,0,146),
       [P(-1,14,0,-0.5), F(30,6,18)], onT, [60,6,18]),
     k(0.18, 'Skating knee bends, the free leg reaching back', 88, 180, 180, P(-16,0,134),
       [P(-5,15,0,-1), F(48,6,12)], onT, [58,10,20]),
+    ...(edgeOff ? edgeOff(k, onT, F) : [
     k(0.27, 'The toe pick goes in behind', 89, 180, 186, P(-16,0,136),
       [P(-5,15,0,-0.5), {...PIN(48,6,0,48), yaw:20}], onT, [54,12,19]),
     k(0.36, 'Vaulting off the pick, the turn starting', 96, 214, 240, P(-2,0,150),
-      [P(-4,10,2,3), {...PIN(0,0,0,33), yaw:30}], onT, [40,20,8]),
+      [P(-4,10,2,3), {...PIN(0,0,0,33), yaw:30}], onT, [40,20,8])]),
+    ...(airKeys ? airKeys(F).map(([t, ph, hz, hy, sy, sh, x, y, arm]) => k(t, ph, hz, hy, sy, sh, [x, y], air, arm)) : [
     k(0.40, 'In the air, turning half way', 112, 260, 290, P(0,0,166),
       [F(0,6,26), F(4,4,28)], air, [32,16,10]),
     k(0.48, 'Coming down, facing forwards', 104, 340, 352, P(0,0,156),
-      [F(6,8,10), F(-2,0,24)], air, [44,16,14]),
-    k(0.53, `The ${skate === 'L' ? 'left' : 'right'} toe pick lands first`, 88, 360, 360, P(4,0,142),
-      [{...PIN(6,8,0,29), dir:'F'}, F(-6,0,18)], air, [52,14,16]),
-    k(0.58, `Over the pick, the ${pick === 'L' ? 'left' : 'right'} foot coming down`, 85, 360, 360, P(4,0,140),
-      [{...PIN(0,0,0,42), dir:'F'}, F(6,10,8)], air, [54,12,18]),
-    k(0.62, `Onto the ${pick === 'L' ? 'left' : 'right'} blade going forwards`, 91, 360, 360, P(4,0,142),
-      [{...PIN(0,0,0,42), dir:'F'}, P(2,14,0,-1)], onS, [56,10,20]),
+      [F(6,8,10), F(-2,0,24)], air, [44,16,14])]),
+    k(0.53, `The ${word(lander)} toe pick lands${same ? '' : ' first'}`, 88, 360, 360, P(4,0,142),
+      down({...PIN(6,8,0,29), dir:'F'}, land.behind ? F(...land.behind) : F(-6,0,18)), air, [52,14,16]),
+    k(0.58, `Over the pick, the ${word(stepper)} foot coming down`, 85, 360, 360, P(4,0,140),
+      down({...PIN(0,0,0,42), dir:'F'}, F(6,10,8)), air, [54,12,18]),
+    k(0.62, `Onto the ${word(stepper)} blade going forwards`, 91, 360, 360, P(4,0,142),
+      down({...PIN(0,0,0,42), dir:'F'}, P(2,14,0,-1)), onS, [56,10,20]),
     k(0.70, 'The pick out, the free foot lifting behind', 90, 360, 360, P(2,0,142),
-      [F(-24,6,12), P(2,14,0,-0.5)], onS, [58,8,20]),
-    k(1.00, `Gliding on the forward ${stepEdge === 'I' ? 'inside' : 'outside'} edge`, 94, 360, 360, P(2,0,146),
-      [F(-34,6,18), P(0,14,0,-0.5)], onS, [60,8,20]),
+      down(F(-30,8,14), P(2,14,0,-0.5)), onS, [58,8,20]),
+    k(1.00, `Gliding on the forward ${stepEdge === 'I' ? 'inside' : 'outside'} edge, the free leg stretched behind`, 93, 360, 360, P(6,0,145),
+      down(F(-66,12,28), P(0,14,0,-0.5)), onS, [60,8,20]),
   ]};
   /* The pinned runs' later keys read back off their pins. */
   const keys = draft.keys.map(x => ({ ...x }));
@@ -2689,6 +2699,67 @@ MOVES.halfFlip = halfJump({ name:'Half flip',
 MOVES.tapToeJump = halfJump({ name:'Tap toe jump',
   note:'RBO · left toe pick · half turn toward it · right toe lands · push off onto LFO',
   skate:'R', edge:'O', stepEdge:'O' });
+
+/* THE LEAPS — 22/12/2026, Martyn: the small jumps missing from the guide. All five are half
+   turns off a back edge and are the half jumps with a shape in the air, each off a coach's
+   video (sources on the pages), turning anticlockwise:
+
+     split jump      the half flip, the front leg kicked forward and the back leg kicked back
+     stag jump       the same, the front knee pulled up with the foot tucked under
+     ballet jump     RBO, left pick, up and down on the SAME toe, the right leg out to the side
+     mazurka         RBO, left pick crossed behind, the legs crossed in the air, lands right toe
+     falling leaf    RBO, no pick set (the loop's take-off), lands left toe
+
+   Drawn for a learner, not a champion: the split opens to about 110 degrees and the falling
+   leaf to about 80, both short of level; `fallingLeaf~split` is the larger one. The hips are
+   square to the side at the top of the leap, so the legs lie along the travel. */
+const LIFTED = [64, 4, -14];
+const split = (front, back, top, zf, zb) => F => [
+  [0.395, 'The front leg kicking through, the back leg following', top - 13, 244, 262, P(0, 0, top + 42), F(26, 6, 30), F(3, 3, 29), [54, 8, 4]],
+  [0.44, 'Split in the air, both legs stretched', top, 316, 320, P(-2, 0, top + 54), F(front, 4, zf), F(-back, 0, zb), LIFTED],
+  [0.49, 'The front leg coming down to land', top - 16, 346, 350, P(1, 0, top + 37), F(34, 8, 24), F(-50, -2, 38), [58, 10, 6]],
+];
+MOVES.splitJump = halfJump({ name: 'Split jump',
+  note: 'LBI · right toe pick · half turn, the legs split · left toe lands · step forwards onto RFI',
+  skate: 'L', edge: 'I', stepEdge: 'I', land: { behind: [-34, -2, 26] }, air: split(87, 85, 120, 71, 70) });
+MOVES.stagJump = halfJump({ name: 'Stag jump',
+  note: 'LBI · right toe pick · half turn, the front knee up and the back leg stretched · left toe lands · step onto RFI',
+  skate: 'L', edge: 'I', stepEdge: 'I', land: { behind: [-34, -2, 26] }, air: F => [
+    [0.395, 'The front knee pulling up, the back leg following', 107, 244, 262, P(0, 0, 162), F(16, 6, 40), F(3, 3, 29), [54, 8, 4]],
+    [0.44, 'The front foot tucked under, the back leg stretched', 120, 326, 328, P(-2, 0, 174), F(20, 4, 84), F(-85, 0, 70), LIFTED],
+    [0.49, 'The front foot coming down to land', 104, 348, 352, P(1, 0, 157), F(20, 8, 26), F(-50, -2, 38), [58, 10, 6]],
+  ] });
+MOVES.balletJump = halfJump({ name: 'Ballet jump',
+  note: 'RBO · left toe pick · up and down on the same toe, the right leg out to the side · step forwards onto RFI',
+  skate: 'R', edge: 'O', stepEdge: 'I', lands: 'pick', land: { behind: [-48, 0, 34] }, air: F => [
+    [0.395, 'Springing up off the left toe, the right leg lifting to the side', 108, 236, 252, P(0, 0, 163), F(-34, 4, 34), F(6, 4, 16), [54, 8, 4]],
+    [0.44, 'In the air, the right leg stretched out to the side', 116, 268, 276, P(4, 0, 170), F(-81, 2, 60), F(2, 4, 17), LIFTED],
+    [0.49, 'Coming down on the same toe', 103, 318, 326, P(3, 0, 157), F(-68, 0, 50), F(6, 8, 10), [58, 10, 4]],
+  ] });
+MOVES.mazurka = halfJump({ name: 'Mazurka',
+  note: 'RBO · left toe pick crossed behind · half turn, the legs crossed in the air · right toe lands · step forwards onto LFO',
+  skate: 'R', edge: 'O', stepEdge: 'O', air: F => [
+    [0.395, 'The right leg sliding through in front of the left', 106, 240, 256, P(0, 0, 161), F(8, 10, 22), F(0, 0, 24), [54, 8, 4]],
+    [0.44, 'In the air, the legs crossed at the shins', 114, 276, 286, P(0, 0, 168), F(24, 12, 19), F(-25, -4, 20), LIFTED],
+    [0.49, 'Coming down onto the right toe', 102, 330, 340, P(1, 0, 156), F(10, 9, 11), F(-14, -2, 24), [58, 10, 6]],
+  ] });
+{
+  /* The loop's own way off the ice: the knee bends, the skater rises through the ball of the
+     foot and the free leg swings open. */
+  const off = (k, onT, F) => [
+    k(0.29, 'Rising off the ball of the foot, the shoulders opening', 93, 198, 222, P(-4, 0, 146), [P(-6, 13, 0, 0.5), F(40, 8, 22)], onT, [56, 10, 14]),
+    k(0.355, 'Leaving the edge, the free leg kicking open', 101, 216, 240, P(-2, 0, 155), [P(-3, 8, 2, 1.6), F(46, 6, 34)], onT, [54, 10, 6]),
+  ];
+  const leaf = (front, back, top, zf, zb) => F => split(front, back, top, zf, zb)(F).map(([t, ph, hz, hy, sy, sh, x, y, arm], i) =>
+    [t, i === 1 ? 'In the air, both knees straight' : ph, hz, hy, sy, sh, y, i === 0 ? F(48, 6, 44) : x, arm]);
+  const at = { skate: 'R', edge: 'O', stepEdge: 'I', lands: 'pick', land: { behind: [-34, -2, 26] }, edgeOff: off };
+  MOVES.fallingLeaf = halfJump({ ...at, name: 'Falling leaf',
+    note: 'RBO, no pick · half turn, the legs opening · left toe lands · step forwards onto RFI', air: leaf(68, 66, 113, 39, 39) });
+  MOVES['fallingLeaf~split'] = halfJump({ ...at, name: 'Split falling leaf',
+    note: 'RBO, no pick · half turn, the legs split · left toe lands · step forwards onto RFI', air: leaf(87, 85, 119, 70, 69) });
+}
+VARIANTS.fallingLeaf = { label: 'Size', list: [{ id: '', name: 'Small' }, { id: 'split', name: 'Split' }] };
+/* END LEAPS */
 
 /* MARCHING — 04/10/2026, Session 32. Walking on the ice, each foot lifted clear in turn
    (Ice Skating Australia: eight to ten steps, every foot lifted). Four steps here,
