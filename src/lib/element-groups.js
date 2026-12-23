@@ -43,9 +43,9 @@ export const LEARN = {
     'backward-two-foot-turn', 'backward-stroking', 't-stop', 'bunny-hop', 'hockey-stop', 'pivot', 'drag',
     'half-flip', 'half-lutz', 'tap-toe-jump', 'mazurka', 'ballet-jump', 'falling-leaf', 'split-jump', 'stag-jump', 'cross-strokes', 'power-change-of-edge-pulls', 'power-pulls',
     'tango-stop', 'back-outside-edge-stop'],
-  spin: ['two-foot-spin', 'upright-spin', 'back-spin', 'sit-spin', 'camel-spin', 'layback-spin', 'biellmann-spin', 'change-of-foot-spin', 'combination-spin',
+  spin: ['two-foot-spin', 'upright-spin', 'back-spin', 'sit-spin', 'camel-spin', 'cross-foot-spin', 'attitude-spin', 'layback-spin', 'biellmann-spin', 'change-of-foot-spin', 'combination-spin',
     'flying-spin', 'butterfly', 'flying-camel-spin', 'choreographic-spin'],
-  position: ['extended-edge', 'teapot', 'spiral', 'charlotte', 'spread-eagle', 'ina-bauer', 'outside-ina-bauer', 'hydroblade', 'knee-slide', 'hip-slide'],
+  position: ['extended-edge', 'teapot', 'spiral', 'backward-spiral', 'charlotte', 'spread-eagle', 'ina-bauer', 'outside-ina-bauer', 'hydroblade', 'knee-slide', 'hip-slide'],
   step: ['slip-step', 'progressive', 'swing-roll', 'crossed-step-in-front'],
   sequence: ['step-sequence', 'choreographic-sequence'],
   /* The holds in the order U.S. Figure Skating's rule 8107 builds them: the Kilian

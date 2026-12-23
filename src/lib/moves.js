@@ -915,9 +915,9 @@ export const MOVES = {
       {arm:[44,6,18], t:0.7050, ph:'Upright, free foot drawing in', hipZ:97, hipYaw:180, shYaw:178,
        sh:P(0,0,147), L:P(-3.0,12,0,2.2), R:P(-16,14,16), skate:'L', edge:'I', dir:'B'},
       {arm:[34,4,18], t:0.7759, ph:'Held - spinning upright', hipZ:98, hipYaw:180, shYaw:180,
-       sh:P(0,0,148), L:P(-2.3,12,0,2.2), R:P(-22,11,9,0,NEUTRAL), skate:'L', edge:'I', dir:'B'},
+       sh:P(0,0,148), L:P(-2.3,12,0,2.2), R:P(-22,20,10,0,NEUTRAL), skate:'L', edge:'I', dir:'B'},
       {arm:[18,2,12], t:0.9200, ph:'Wind-up - everything to the axis, and it quickens', hipZ:99, hipYaw:180, shYaw:180,
-       sh:P(0,0,149), L:P(-1.5,12,0,2.2), R:P(-24,6,6,0,NEUTRAL), skate:'L', edge:'I', dir:'B'},
+       sh:P(0,0,149), L:P(-1.5,12,0,2.2), R:P(-20,22,8,0,NEUTRAL), skate:'L', edge:'I', dir:'B'},
       {arm:[52,8,18], t:1.0000, ph:'Exit - opening out and stepping off', hipZ:96, hipYaw:180, shYaw:176,
        sh:P(0,0,146), L:P(-3.9,15,0,1.6), R:P(-18,20,20), skate:'L', edge:'I', dir:'B'},
     ]}),
@@ -964,11 +964,11 @@ export const MOVES = {
       {arm:[54,8,18], t:0.3800, ph:'Centred - the hip stops travelling', hipZ:96, hipYaw:180, shYaw:174,
        sh:P(5,0,146), R:P(0,12,0,2.2), L:P(-14,10,30), skate:'R', edge:'O', dir:'B'},
       {arm:[44,6,18], t:0.5800, ph:'The free leg crossed over the skating leg', hipZ:97, hipYaw:180, shYaw:178,
-       sh:P(5,0,147), R:P(0,12,0,2.2), L:P(-16,16,20,0,NEUTRAL), skate:'R', edge:'O', dir:'B'},
+       sh:P(5,0,147), R:P(0,12,0,2.2), L:P(-20,6,20,0,NEUTRAL), skate:'R', edge:'O', dir:'B'},
       {arm:[34,4,18], t:0.7400, ph:'Held - spinning, the legs crossed', hipZ:98, hipYaw:180, shYaw:180,
-       sh:P(5,0,148), R:P(0,12,0,2.2), L:P(-24,17,8,0,NEUTRAL), skate:'R', edge:'O', dir:'B'},
+       sh:P(5,0,148), R:P(0,12,0,2.2), L:P(-22,2,10,0,NEUTRAL), skate:'R', edge:'O', dir:'B'},
       {arm:[18,2,12], t:0.9100, ph:'Wind-up - everything to the axis, and it quickens', hipZ:99, hipYaw:180, shYaw:180,
-       sh:P(5,0,149), R:P(0,12,0,2.2), L:P(-24,15,6,0,NEUTRAL), skate:'R', edge:'O', dir:'B'},
+       sh:P(5,0,149), R:P(0,12,0,2.2), L:P(-20,2,8,0,NEUTRAL), skate:'R', edge:'O', dir:'B'},
       {arm:[60,8,18], t:1.0000, ph:'Exit - the free leg extending behind on the back outside edge', hipZ:96, hipYaw:180, shYaw:176,
        sh:P(3,0,146), R:P(0,15,0,1.6), L:P(28,-4,22), skate:'R', edge:'O', dir:'B'},
     ]}),
@@ -3794,6 +3794,40 @@ VARIANTS.inaBauer = { label: 'Version', list: [{ id: '', name: 'Upright' }, { id
     keys };
 }
 /* END LAYBACK */
+/* THE ATTITUDE SPIN — 23/12/2026, off a coach's video. The layback's entrance, centring, rates
+   and way out, with the body upright: the free thigh lifted behind and turned out, the knee
+   bent, the knee and the foot at one height with the shin across behind. The right arm is over
+   the head and the left out to the side. Drawn with the knee below the hip, where a learner's
+   is. Above it the position would be a camel by the ISU's definition.
+   Verified against a coach: NO. */
+{
+  const B = MOVES.laybackSpin, held = k => /laid back|^Layback|^Arching/.test(k.ph);
+  const att = (k, frac, ph) => {
+    const c = B.keys.find(q => /^Centred/.test(q.ph)), mix = (a, b) => +(a + (b - a) * frac).toFixed(2);
+    return { ...copyKey(c), t: k.t, ph, hipZ: mix(c.hipZ, 98.5), arm: [mix(54, 62), mix(8, 0), mix(18, 2)], armR: [mix(54, 14), mix(8, 6), mix(18, -52)],
+      sh: P(-7 * frac, 0, c.hipZ + 51), L: { ...c.L, t: mix(c.L.t, 2) },
+      R: { ...P(mix(c.R.t, 80), mix(c.R.n, 18), mix(c.R.z, 80), 0, 10), turnout: 70 * frac } };
+  };
+  const keys = B.keys.map(k => !held(k) ? copyKey(k)
+    : /^Arching/.test(k.ph) ? att(k, 0.55, 'The free leg lifting behind, the knee bending, one arm rising')
+    : att(k, 1, /^Layback/.test(k.ph) ? 'Attitude: the knee and foot level behind, one arm over the head' : 'Held: upright, turning in the attitude'));
+  /* The free leg stays behind through the entrance (the coach's own point), and comes round the
+     right side to the front for the wind-up: straight through under the hip, the boot points
+     straight down and has no direction (continuity.mjs). */
+  const put = (re, R) => { const k = keys.find(q => re.test(q.ph)); k.R = R; return k; };
+  put(/^The circle tightening/, { ...P(38, 2, 26, 0, 10), turnout: 30 });
+  { const c = put(/^Centred/, { ...P(56, 6, 44, 0, 10), turnout: 50 }); c.sh = P(-7, 0, 146); c.L = { ...c.L, t: 0 }; }
+  { const c = put(/^The free leg lifting/, { ...P(70, 13, 64, 0, 10), turnout: 62 }); c.sh = P(-7, 0, 147); c.L = { ...c.L, t: 1 }; }
+  const h = keys.findIndex(k => /^Held/.test(k.ph)), a0 = keys[h], a1 = keys[h + 1];
+  const between = (u, ph, R) => ({ ...copyKey(a0), t: +(a0.t + (a1.t - a0.t) * u).toFixed(5), ph, R,
+    arm: [40, 2, 6], armR: [30, 6, -16], sh: P(-2.5, 0, 149) });
+  keys.splice(h + 1, 0, between(0.34, 'The free leg coming down round the side', { ...P(34, -34, 52, 0, 10), turnout: 60 }),
+    { ...between(0.66, 'The free foot coming in to the front', { ...P(-6, -28, 34, 0, 10), turnout: 40 }), sh: P(6, 0, 149), L: { ...a0.L, t: -1 }, arm: [32, 2, 10], armR: [30, 4, 8] });
+  MOVES.attitudeSpin = { ...B, name: 'Attitude spin',
+    turnout: { out: 70, why: 'in an attitude the free leg is turned out at the hip, the knee to the side, as a trained skater holds it' },
+    note: 'back inside edge: entered, centred, held upright with the free leg bent behind, wound up and stepped out', keys };
+}
+/* END ATTITUDE */
 /* THE BIELLMANN SPIN — 18/12/2026. The ISU's singles and pairs handbooks take the Biellmann
    position after a layback (a level feature once the layback's revolutions are done) and
    count it as an upright spin, category UB; U.S. Figure Skating's rulebook says what it is:
@@ -3915,6 +3949,30 @@ VARIANTS.inaBauer = { label: 'Version', list: [{ id: '', name: 'Upright' }, { id
     ] };
 }
 /* END CHARLOTTE */
+/* THE BACKWARD SPIRAL — 23/12/2026, off a coach's video of spirals on all four edges. The
+   spiral's held shape facing the other way, on a right back outside edge, risen into from a
+   backward glide; `~inside` is the left back inside edge. The hip and shoulder of the lifted
+   leg open a little, which is what puts the skater on the edge. Verified against a coach: NO. */
+{
+  const rise = (sk, edge, open) => {
+    const fr = sk === 'R' ? 'L' : 'R', d = sk === 'R' ? 1 : -1;
+    const k = (t, ph, hipZ, o, sh, foot, arm) => ({ t, ph, hipZ, hipYaw: 180 + d * o, shYaw: 180 + d * (o + 8) * 1, sh, arm,
+      [sk]: P(0, foot[0], 0, 0), [fr]: { ...P(foot[1], foot[2] * d, foot[3], 0, foot[4]), turnout: foot[5] }, skate: sk, edge, dir: 'B' });
+    return [
+      k(0, 'Gliding back on the edge, the free leg stretched behind', 94, 2, P(-6, 0, 146), [13, 70, 0, 30, 0, 35], [62, 6, 16]),
+      k(0.16, 'The free leg lifting from the hip, the chest coming forward', 94, 4, P(-14, 0, 143), [13, 88, -1, 58, 0, 45], [64, 8, 16]),
+      k(0.30, 'The free leg rising through the height of the hip', 94, 6, P(-22, 0, 137), [13, 96, -2, 90, 0, 45], [66, 10, 18]),
+      k(0.46, 'The spiral: the free leg above the hip, the back strong', 94, 8, P(-32, 0, 126), [14, 98, -2, 116, 10, 35], [66, 12, 20]),
+      k(1, 'Held on the edge, travelling backwards', 94, 8, P(-34, 0, 124), [14, 98, -2, 119, 10, 35], [66, 12, 20]),
+    ];
+  };
+  const make = (sk, edge, name, note) => ({ name, note, path: [{ kind: 'arc', foot: sk, edge, dir: 'B', sweep: 170 }], radius: 165, duration: 5.4,
+    turnout: { out: 60, why: 'the free leg of a spiral is turned out at the hip' }, keys: rise(sk, edge) });
+  MOVES.backwardSpiral = make('R', 'O', 'Backward spiral', 'held position · right back outside edge, the free leg above the hip');
+  MOVES['backwardSpiral~inside'] = make('L', 'I', 'Backward inside spiral', 'held position · left back inside edge, the free leg above the hip');
+  VARIANTS.backwardSpiral = { label: 'Edge', list: [{ id: '', name: 'Outside' }, { id: 'inside', name: 'Inside' }] };
+}
+/* END BACKWARD SPIRAL */
 /* FALLING AND GETTING UP — 18/12/2026. Ice Skating Australia and KiwiSkate: sink into a dip
    with the arms in, sit down to one side of the bottom, roll forwards onto hands and knees,
    bring the feet up, stand. Martyn's coach, the same order with the detail of the getting up
@@ -5343,7 +5401,7 @@ export const CORES = {};
   const entry = withEntry(wide, three, 'Forward outside edge and three turn', '');
   delete entry.entrance;
   ENTRANCES.spinEntry = entry;
-  for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin', 'laybackSpin', 'biellmannSpin', 'camelSpin']) {
+  for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin', 'laybackSpin', 'attitudeSpin', 'biellmannSpin', 'camelSpin']) {
     const m = CORES[id] = MOVES[id];
     MOVES[id] = withEntry(entry, m, m.name, `forward outside edge and three turn · ${m.note}`, {}, 'entry');
     if (id === 'camelSpin') riseCamelLeg(MOVES[id]);
@@ -5378,6 +5436,42 @@ export const CORES = {};
   ENTRIES.backSpin = { join: entry.path.length, list: [{ id: 'three', name: 'Right forward inside three turn', from: ['backSpinEntry', entry.path.length] }] };
 }
 /* END BACK SPIN ENTRANCE */
+/* THE CROSS-FOOT SPIN — 23/12/2026. Skate Canada: an upright spin with both feet on the ice,
+   the feet crossed in front or behind. Entered here from the back spin, which a skater known
+   for it gives as one of the easier ways in: the crossed free foot is put down, the weight goes
+   even between the two, and lifting it again leaves the back spin's exit. The two blades are
+   across the axis from each other as the two-foot spin's are, on the other sides: the right
+   foot is on the skater's left. Verified against a coach: NO. */
+{
+  const B = CORES.backSpin, n = B.path.length, arc = (sweep, rate, o = {}) =>
+    ({ kind: 'arc', foot: 'R', edge: 'O', dir: 'B', sweep, radius: 12, rate, span: sweep / 360 / rate, ...o });
+  const pre = B.path.slice(0, n - 4).map(g => ({ ...g }));
+  const path = [...pre, arc(400, 1.8), arc(180, 1.7), arc(900, 1.8, { position: 'upright' }),
+    arc(540, 2.5, { windup: true }), arc(120, 1.7), { ...B.path[n - 1] }];
+  const dur = path.reduce((x, g) => x + g.span, 0); let c = 0; const b = [0, ...path.map(g => (c += g.span) / dur)];
+  const p = pre.length, find = re => B.keys.find(k => re.test(k.ph));
+  const K = (t, k, o = {}) => ({ ...copyKey(k), t: +t.toFixed(5), ...o });
+  const early = B.keys.filter(k => k.t * B.duration <= pre.reduce((x, g) => x + g.span, 0) + 1e-3).map(k => K(k.t * B.duration / dur, k));
+  early[early.length - 1].t = +b[p].toFixed(5);
+  const held = find(/^Held/), exit = B.keys[B.keys.length - 1];
+  const both = (t, ph, o = {}) => K(t, held, { ph, edge: null, sh: P(0, 0, 148), arm: [40, 6, 18], R: P(3, 12, 0, 1.4), L: ON(-3, -12, 0, 0.5), ...o });
+  const keys = [...early,
+    K(b[p] + (b[p + 1] - b[p]) * 0.55, find(/^The free leg crossed/)),
+    K(b[p + 1], held, { ph: 'Spinning on the right foot, the left crossed low in front', L: P(-14, -4, 7, 0, NEUTRAL) }),
+    both(b[p + 2], 'The left blade put down, the feet crossed, the weight going even'),
+    both(b[p + 3], 'Held: spinning on both feet, the legs crossed'),
+    both(b[p + 3] + (b[p + 4] - b[p + 3]) * 0.55, 'Wind-up: the arms drawn in, and it quickens', { hipZ: 99, sh: P(0, 0, 149), arm: [17, 2, 12] }),
+    both(b[p + 4], 'The last turn, still centred', { edge: 'O', hipZ: 99, sh: P(0, 0, 149), arm: [18, 2, 12] }),
+    K(b[p + 5], held, { ph: 'The left foot lifting, the weight back on the right', arm: [44, 6, 18], L: P(-14, 0, 10, 0, NEUTRAL) }),
+    K(1, exit)];
+  const m = CORES.crossFootSpin = { ...B, name: 'Cross-foot spin', path, duration: +dur.toFixed(4), keys,
+    note: 'the back spin, then the left foot put down crossed in front: both feet, wound up, and out on the right back outside edge' };
+  const into = ENTRANCES.backSpinEntry, from = ENTRIES.backSpin;
+  MOVES.crossFootSpin = withEntry(into, m, m.name, `right forward inside three turn · ${m.note}`, {}, 'entry');
+  MOVES.crossFootSpin.frames = Math.max(MOVES.crossFootSpin.frames, Math.round(ENTRY_FPS * MOVES.crossFootSpin.duration));
+  ENTRIES.crossFootSpin = { join: from.join, list: from.list.map(v => ({ ...v })) };
+}
+/* END CROSS-FOOT SPIN */
 /* THE TWO-FOOT SPIN FROM BACKWARD CROSSOVERS — 18/12/2026 (Ice Skating Australia). Tried
    first by joining the crossovers to the spin where they stood: at the instant the left foot
    takes the weight crossed in front, the left blade is INSIDE the right, and the spin opens
@@ -5531,7 +5625,7 @@ const STEP_ANGLE = -72;
   ENTRANCES.rboCrossoverThree = run;
   /* Registered since 06/10/2026 (Session 36): drawn in Session 35 with the blades opposed,
      which turnout.mjs refused, and now on the turning step. */
-  if (STEP_FORWARD_DRAWN) for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin', 'laybackSpin', 'biellmannSpin', 'camelSpin']) {
+  if (STEP_FORWARD_DRAWN) for (const id of ['uprightSpin', 'sitSpin', 'changeFootSpin', 'combinationSpin', 'laybackSpin', 'attitudeSpin', 'biellmannSpin', 'camelSpin']) {
     const m = CORES[id];
     MOVES[`${id}@crossovers`] = withEntry(sliceMove(run, 0, run.path.length), m,
       `${m.name}, from backward crossovers`, `${BACK_X} and a step forward, forward outside three turn · ${m.note}`, {}, 'entry');

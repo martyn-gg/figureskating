@@ -3298,3 +3298,16 @@ jump) or that swung (the falling leaf), and `edgeOff` takes off with no pick set
 sources are coaches' videos. The split opens to about 110 degrees, for an ordinary skater.
 balance.mjs counts the falling leaf as loading from its deepest knee, since it has no pick to
 start the vault from. All the half jumps now finish with the free leg stretched.
+
+## Three positions, and the back spin's legs were not crossed — 23/12/2026
+
+The cross-foot spin is the back spin with the free blade put down across the axis from the skating
+one, as the two-foot spin's is, on the other side. The attitude spin is the layback's path with the
+body upright and the free leg kept behind from the three turn on; for the wind-up the leg comes
+round the right side, because a boot swung straight through under the hip points at the ice and
+its glyph flips (continuity.mjs). The backward spiral is the spiral on the back edges.
+
+Building the first showed that the back spin's "free leg crossed over the skating leg" was not:
+the feet were side by side with the legs parallel. No checker measures a crossing. The free foot
+now goes past the skating foot in the back spin and in the upright spin's wind-up. The spins built on the upright's
+last keys follow it.

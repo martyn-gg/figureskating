@@ -146,6 +146,9 @@ const TARGETS = [
      over the contact; and every glide, on any move, the mass over the contact ±2. */
   { family: 'spins', ids: ['backSpin', 'uprightSpin', 'changeFootSpin'], phases: spinPhases,
     held: { along: [-2, 2], onBlade: [6, 10] }, edge: { along: [-2, 2] }, entrance: {} },
+  /* Held only: their edges in and out are other spins' own, or a foot coming off the ice. */
+  { family: 'spin positions', ids: ['attitudeSpin', 'crossFootSpin'], phases: spinPhases,
+    held: { along: [-2, 2] }, edge: {}, entrance: {} },
   { family: 'glides', ids: ['powerCoePulls'], phases: () => () => 'glide',
     glide: { along: [-2, 2] } },
   /* The half jumps: the glide into the pick and the glide out of the landing. Between the
