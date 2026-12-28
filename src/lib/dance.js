@@ -6,8 +6,8 @@
    roll). The step lists here are read off the dance diagrams in US Figure Skating's
    2026-27 rulebook, which carries every pattern dance with its step numbers, edges and
    beats, and the words for the abbreviations come from the key printed before them. The
-   step list is recorded as facts; the rink pattern is measured off the diagram and drawn
-   by components/DancePattern.astro, which says why.
+   step list is recorded as facts; the rink patterns, measured off the diagrams,
+   are withheld for now (components/DancePattern.astro says why).
 
    `how` is the abbreviation the diagram writes after or before the edge. Where the guide
    has an element for that kind of step, `turn` names it, and a step is linked to that

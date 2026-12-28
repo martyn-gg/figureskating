@@ -13,7 +13,6 @@ verified:
   soft:
     on: 2026-12-19
     sources:
-      - https://icoachskating.com/?p=6845
       - https://www.usfigureskating.org/sites/default/files/media-files/Basic%20Techniques.pdf
     note: "slow basics as a warm-up for the knees and ankles: agrees"
 ---

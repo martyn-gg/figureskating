@@ -13,7 +13,6 @@ verified:
     sources:
       - https://www.usfigureskating.org/sites/default/files/media-files/Basic%20Techniques.pdf
       - https://ice-blog.riedellskates.com/?p=9930
-      - https://icoachskating.com/?p=7318
       - https://www.youtube.com/watch?v=K1Kf0DOrb0I
     note: "outside edge, stopping foot drawn into the heel, weight shifting back onto it; shoulders now square to the line (were turned with the hips); the braking hip slightly behind, neither in line nor flat (Martyn); a coach's video gives the order: glide, bend, set the blade across, draw it in, lean back; rig animated from it (was a held pose)"
 ---

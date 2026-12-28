@@ -46,15 +46,21 @@
 
        node tools/dance.mjs
 */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 import { stepLink, totalBeats, patternBeats, expectedBeats, rowBeats, edgeOfCode } from '../src/lib/dance.js';
 
 const DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data', 'elements');
-const PAT = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data', 'patterns');
-const patterns = Object.fromEntries(readdirSync(PAT).filter(f => f.endsWith('.json'))
+/* The patterns are withheld (28/12/2026, components/DancePattern.astro), so the site has none
+   and neither has the build on GitHub. Where the withheld files are on this machine they are
+   still held to the step lists, ready to go back. */
+const REPO = join(dirname(fileURLToPath(import.meta.url)), '..');
+const jsons = d => existsSync(d) ? readdirSync(d).filter(f => f.endsWith('.json')) : [];
+const LIVE = join(REPO, 'src', 'data', 'patterns'), HELD = join(REPO, 'sources', 'withheld-patterns');
+const PAT = jsons(LIVE).length ? LIVE : HELD;
+const patterns = Object.fromEntries(jsons(PAT)
   .map(f => [f.replace(/\.json$/, ''), JSON.parse(readFileSync(join(PAT, f), 'utf8'))]));
 let drawn = 0, follows = 0, firstPattern = true;
 /* Points along an SVG path of M, L and C commands: the ends of each piece and, on a
@@ -224,5 +230,5 @@ if (notes.length) {
 }
 console.log(bad
   ? `\n${bad} problem${bad === 1 ? '' : 's'} in the step lists`
-  : `\n${dances} pattern dances, ${steps} steps: numbered in order, whole bars, ${timed} of them against the timing chart,\nand the step lists alternating feet. ${drawn} patterns measured onto the rink (${follows} with the follow's steps too), each step joined to the next,\non the ice, on the edge its diagram names and, where the diagram prints them, on its beats`);
+  : `\n${dances} pattern dances, ${steps} steps: numbered in order, whole bars, ${timed} of them against the timing chart,\nand the step lists alternating feet. ${!drawn ? 'No rink patterns here to check: they are withheld' : `${drawn} ${PAT === HELD ? 'withheld ' : ''}patterns measured onto the rink (${follows} with the follow's steps too), each step joined to the next,\non the ice, on the edge its diagram names and, where the diagram prints them, on its beats`}`);
 process.exit(bad ? 1 : 0);

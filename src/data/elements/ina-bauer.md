@@ -11,8 +11,6 @@ verified:
     on: 2026-12-23
     sources:
       - https://en.wikipedia.org/wiki/Ina_Bauer_(element)
-      - https://icoachskating.com/?p=7169
-      - https://icoachskating.com/figure-skating-tips-spread-eagles-and-ina-bauers-page-lipe/
       - https://reference.org/facts/Ina_Bauer_(element)/ApNs5NAD
       - https://www.youtube.com/watch?v=NIpgkfEPx_0
       - https://www.youtube.com/watch?v=Il3Cr-sFE9Y

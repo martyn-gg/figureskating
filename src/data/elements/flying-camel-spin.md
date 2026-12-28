@@ -9,12 +9,11 @@ sourceUrl: https://www.isu.org/figure-skating-rules
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-28
     sources:
-      - https://icoachskating.com/?p=21382
-      - https://icoachskating.com/charyl-brusch-flying-camel/
-      - https://icoachskating.com/flying-camel-suggestions-jackie-brenner/
-    note: "the forward outside edge ridden onto the toe pick, a pivot on the pick (about a quarter turn in one coach's account), then the fly; jumping early off the edge is the error named. The rig now does this (19/12/2026)"
+      - https://www.youtube.com/shorts/D8-c9XykZrc
+      - https://www.goldenskate.com/forum/threads/timing-on-a-flying-camel-spin.74894/
+    note: "a coach's video has the pivot on the toe pick and then the jump: agrees, and the rig does this (19/12/2026). That jumping early off the blade is the fault wants a source"
 ---
 
 A flying spin whose landing position is a camel: the free leg backwards with the knee higher

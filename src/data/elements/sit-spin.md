@@ -13,9 +13,6 @@ verified:
     on: 2026-12-23
     sources:
       - https://en.wikipedia.org/wiki/Sit_spin
-      - https://icoachskating.com/all-about-sit-spins-bobbe-shire/
-      - https://icoachskating.com/?p=20498
-      - https://icoachskating.com/?p=2391
       - https://www.youtube.com/watch?v=VaW60XAsV5Q
     note: "thigh parallel, free leg in front, entry with the free leg behind then round: agrees; coach's video: hip, knee and ankle all bending, free foot turned out and pointed: agrees"
 ---

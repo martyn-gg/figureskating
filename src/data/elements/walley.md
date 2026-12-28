@@ -15,8 +15,7 @@ verified:
       - https://www.youtube.com/watch?v=qX_1PeLY9Bw
       - https://www.youtube.com/watch?v=A0lA15RW8gw
       - https://issuu.com/professionalskatersassociation/docs/mayjune21/s/12234592
-      - https://icoachskating.com/learning-a-walley-step-by-step-amy-brolsma/
-    note: "back inside edge, one rotation against the curve, back outside edge of the same foot, from a change of edge pull or a hop between inside edges: agrees across four sources"
+    note: "back inside edge, one rotation against the curve, back outside edge of the same foot, from a change of edge pull or a hop between inside edges: agrees across three sources"
 ---
 
 The walley is a loop jump from the other edge. You leave the ice from a back inside edge, turn

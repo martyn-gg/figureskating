@@ -18,8 +18,6 @@ verified:
     sources:
       - https://adultsskatetoo.com/pages/waltz-jump-guide-beginners
       - https://gofigureskating.com/skills/jumps/figure-skating-waltz-jump
-      - https://icoachskating.com/joan-orvis-waltz-jump-part-3/
-      - https://icoachskating.com/?p=18435
       - https://www.youtube.com/watch?v=yqGcZ6WBZnY
       - https://www.youtube.com/watch?v=5LgY0eEsluQ
       - https://www.youtube.com/watch?v=vh02N7nHJuo

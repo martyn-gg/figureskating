@@ -11,7 +11,6 @@ verified:
   soft:
     on: 2026-12-23
     sources:
-      - https://icoachskating.com/amy-brolsma-back-outside-figure-loops/
       - https://en.wikipedia.org/wiki/Glossary_of_figure_skating_terms
       - https://www.youtube.com/watch?v=I5orcOcsmXU
       - https://www.youtube.com/watch?v=PleG5BHFVMg

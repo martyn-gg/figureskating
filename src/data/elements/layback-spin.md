@@ -11,9 +11,6 @@ verified:
     on: 2026-12-23
     sources:
       - https://info.skatecanada.ca/index.php/en-ca/other-categories/defined-terms/132-layback-spin.html
-      - https://icoachskating.com/layback-spin-development-lesson-charyl-brusch/
-      - https://icoachskating.com/?p=23196
-      - https://icoachskating.com/?p=4681
       - https://www.youtube.com/watch?v=wDqyipDB-nc
     note: "from an upright with the free foot in front, turning away from it to put it behind, the hips pressed forward, the head and shoulders back: agrees; the skating leg long once centred (it was bent about 40 degrees, now 26; rig redrawn)"
 ---

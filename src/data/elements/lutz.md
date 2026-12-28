@@ -15,7 +15,6 @@ verified:
     on: 2026-12-23
     sources:
       - https://en.wikipedia.org/wiki/Lutz_jump
-      - https://icoachskating.com/?p=2365
       - https://en.wikipedia.org/wiki/Brian_Boitano
       - https://www.goldenskate.com/forum/goto/post?id=1026036
       - https://www.youtube.com/watch?v=yqGcZ6WBZnY

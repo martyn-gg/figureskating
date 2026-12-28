@@ -12,8 +12,6 @@ verified:
   soft:
     on: 2026-12-23
     sources:
-      - https://icoachskating.com/?p=23541
-      - https://icoachskating.com/?p=19346
       - https://www.youtube.com/watch?v=7F9SaSoQJDQ
       - https://www.youtube.com/watch?v=2Zy_NU95V3Y
       - https://www.youtube.com/watch?v=G6gcWeC5zhs

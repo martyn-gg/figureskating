@@ -19,7 +19,6 @@ verified:
     sources:
       - https://en.wikipedia.org/wiki/Lutz_jump
       - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
-      - https://icoachskating.com/?p=2365
     note: "the Lutz with a second rotation; the pick change and the arm variations carry"
 ---
 

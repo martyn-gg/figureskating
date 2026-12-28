@@ -12,11 +12,11 @@ sources: 3
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-28
     sources:
-      - https://icoachskating.com/?p=22769
-      - https://icoachskating.com/?p=15084
-    note: "jumping into or out of a back spin to train the crossed air and landing position: agrees"
+      - https://online.flexafit.com/axel/season:1/videos/video-2023-08-08-8-41-02-am-dbox-id-idl5cxhuecn-aaaaaaaaaj1w
+      - https://gofigureskating.com/skills/jumps/figure-skating-axel-jump/
+    note: "a waltz jump landed straight in a back spin, the feet already crossed, to prepare the Axel, and the once-around: agrees"
 ---
 
 You take off forwards as for a waltz jump or a single Axel, and instead of landing and gliding

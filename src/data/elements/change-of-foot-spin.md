@@ -13,9 +13,8 @@ verified:
     on: 2026-12-23
     sources:
       - https://en.wikipedia.org/wiki/Glossary_of_figure_skating_terms
-      - https://icoachskating.com/back-spin-to-forward-spin-transition-charyl-brusch
       - https://www.youtube.com/watch?v=OTUzIDQkNsI
-    note: "back inside on one foot to back outside on the other, same rotation: agrees (the coach's page is the reverse change); coach's video: arms open and weight to the middle as the feet change, two feet down only while learning: agrees"
+    note: "back inside on one foot to back outside on the other, same rotation: agrees; coach's video: arms open and weight to the middle as the feet change, two feet down only while learning: agrees"
 ---
 
 You step from one foot to the other without going anywhere. The blade you leave

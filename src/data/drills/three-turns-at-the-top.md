@@ -21,11 +21,10 @@ sources: 2
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-28
     sources:
-      - https://icoachskating.com/jump-development-exercises-pt-5-hop-arounds-chris-conte/
-      - https://icoachskating.com/?p=6564
-    note: "the hop around: the hop at the cusp of the three, rocking heel to toe, the free leg to the side: agrees (the drill was built from it)"
+      - https://dream2skate.wordpress.com/tag/3-turns/
+    note: "alternating three turns with a small hop added, landing on the same foot, from the notes of an adult skating camp: agrees with the hopped version. The slow version wants a source"
 ---
 
 The three turn done very slowly, exactly half way round each lobe, with the free foot drawn in

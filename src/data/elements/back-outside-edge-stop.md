@@ -10,9 +10,8 @@ verified:
   soft:
     on: 2026-12-19
     sources:
-      - https://icoachskating.com/?p=4445
       - https://cdn2.sportngin.com/attachments/document/0138/6333/CEP_Technical_Skating.pdf
-    note: "the one-foot back outside edge stop is taught under that name in hockey and among a coach's advanced stops: agrees that it exists; the technique wants a coach"
+    note: "the one-foot back outside edge stop is taught under that name in hockey: agrees that it exists; the technique wants a coach"
 ---
 
 Travelling backwards on one foot, you swing the heel out so the blade turns across the line

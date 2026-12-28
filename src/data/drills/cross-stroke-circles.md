@@ -10,11 +10,6 @@ rig: crossStrokeCircles
 sources: 5
 verified:
   checked: false
-  soft:
-    on: 2026-12-19
-    sources:
-      - https://icoachskating.com/?p=4654
-    note: "three cross strokes and a circle, on outside edges"
 ---
 
 A cross stroke pushes from the outside edge of the foot that is leaving, with the legs crossed,

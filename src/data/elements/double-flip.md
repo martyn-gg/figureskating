@@ -17,8 +17,6 @@ verified:
   soft:
     on: 2026-12-19
     sources:
-      - https://icoachskating.com/?p=2365
-      - https://icoachskating.com/?p=2367
       - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
     note: "the flip with a second rotation"
 ---

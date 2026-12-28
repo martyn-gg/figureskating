@@ -12,7 +12,6 @@ verified:
     sources:
       - https://info.skatecanada.ca/index.php/en-ca/other-categories/defined-terms/568-hydroblading.html
       - https://en.wikipedia.org/wiki/Hydroblading
-      - https://icoachskating.com/?p=18794
     note: "low counter-balanced sit, skating knee at least ninety degrees, torso in towards the centre, free leg outside the circle, one foot on an edge; singles often on a back inside edge with a hand on the ice: agrees"
 ---
 

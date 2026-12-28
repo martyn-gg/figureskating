@@ -2502,7 +2502,7 @@ Each join agreed with Martyn before it was built.
   second jump of every combination.
 - **The Lutz** (`lutz@crossovers`, and its double): three anticlockwise crossovers, then a
   backward step from RBO onto LBO, which curves the other way, into the Lutz's long edge.
-  Agreed as the cheaper join; the public teaching found (Kori Ade, icoachskating) has a step
+  Agreed as the cheaper join; the public teaching found (Kori Ade) has a step
   forward and a right forward mohawk in between, and no public source was found for the
   direct step. The step is T stroking's, backwards: the left blade down beside the right
   (LBI, derived), one key on the flat with both blades within the sole's 8 cm of the hip at
@@ -2633,7 +2633,7 @@ cleared it. Verified against a coach: NO.
 
 `lutz@crossovers` and `doubleLutz@crossovers`, offered beside the long edge as "Backward
 crossovers and a mohawk"; the Lutz and its double are no longer declared waiting in
-`entries.mjs`. Martyn chose the entrance on 05/10 (icoachskating: back crossovers, a step
+`entries.mjs`. Martyn chose the entrance on 05/10 (back crossovers, a step
 forward, a right forward mohawk, then diagonally into the corner on the long LBO edge). How
 each piece was drawn was decided here, unattended:
 

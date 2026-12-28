@@ -338,7 +338,7 @@ const crumbs = [
   {d.rig && <ErrorFrame move={d.rig} />}
   {d.alsoRig && <BodyFrame move={d.alsoRig} />}
   {d.pair && <PairFrame pairs={d.pair.split(',').map(s => s.trim())} />}
-  {d.patternSections && <div class="parts">{d.patternSections.map(x => {
+  {d.patternSections?.some(x => patternFiles[`../../../data/patterns/${x.dance}.json`]) && <div class="parts">{d.patternSections.map(x => {
     const of = allElements.find(e => e.id === x.dance);
     return <DancePattern slug={x.dance} dance={{ ...of.data.dance, name: of.data.name }} only={x.steps} title={x.title} />; })}</div>}
   {d.synchro && <SynchroFrame ids={d.synchro.split(',').map(s => s.trim())} />}

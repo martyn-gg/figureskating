@@ -19,7 +19,6 @@ verified:
     sources:
       - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
       - https://en.wikipedia.org/wiki/Figure_skating_jumps
-      - https://icoachskating.com/joan-orvis-waltz-jump-part-3/
     note: "the Axel with a second rotation; the Axel's free-leg change carries"
 ---
 

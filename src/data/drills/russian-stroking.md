@@ -13,11 +13,11 @@ sources: 3
 verified:
   checked: false
   soft:
-    on: 2026-12-19
+    on: 2026-12-28
     sources:
-      - https://icoachskating.com/?p=6340
-      - https://icoachskating.com/?p=6845
-    note: "a warm-up of pushes, steps and turns joined and built up lap by lap: agrees"
+      - https://online.flexafit.com/videos/tsp3005
+      - https://www.skatingforum.co.uk/index.php?topic=2476.0
+    note: "a warm-up of strokes and crossovers changing from side to side, no two versions the same: agrees. Neither has the three turns and mohawks added lap by lap, so that part wants a source"
 ---
 
 A lap of the rink built from the pieces a skater already has: strokes, crossovers, three

@@ -12,8 +12,6 @@ verified:
     on: 2026-12-23
     sources:
       - https://skateisi.org/coach-connection-may-21-2018/
-      - https://icoachskating.com/?p=2303
-      - https://icoachskating.com/backspin-lesson-charyl-brusch/
       - https://www.youtube.com/watch?v=7F9SaSoQJDQ
     note: "forward inside three onto the back outside edge, staying low, the free leg in by stages: page text added (it said no source named the edge); the skating leg long once centred (it was bent about 40 degrees, now 26; rig redrawn)"
 ---

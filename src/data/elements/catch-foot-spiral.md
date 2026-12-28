@@ -15,7 +15,6 @@ verified:
       - https://www.youtube.com/watch?v=TvUJ2gmpC5c
       - https://www.youtube.com/watch?v=-2sDJDRJTh0
       - https://en.wikipedia.org/wiki/Figure_skating_spirals
-      - https://icoachskating.com/catch-foot-spiral-tips-kate-charbonneau
     note: "the free skate held in one or both hands, by the same-side or the opposite hand: agrees. The grip, the bent knee and the forward arm are from the two videos"
 ---
 

@@ -11,7 +11,6 @@ verified:
   soft:
     on: 2026-12-23
     sources:
-      - https://icoachskating.com/amy-brolsma-back-outside-figure-loops/
       - https://en.wikipedia.org/wiki/Glossary_of_figure_skating_terms
       - https://www.youtube.com/watch?v=SJmcV4UeP3Q
     note: "a small circle on one foot and edge inside the lobe, rejoining it: agrees; videos: the loop about a blade across (it was drawn over a metre), the free foot trailing until the tightest part and then coming through, the shoulders unwinding (rig redrawn)"

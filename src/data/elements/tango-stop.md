@@ -10,9 +10,8 @@ verified:
   soft:
     on: 2026-12-22
     sources:
-      - https://icoachskating.com/?p=4424
       - https://www.youtube.com/watch?v=qNuzdmWCubc
-    note: "the front T-stop or tango stop, harder than the T-stop it follows: agrees. The foot sliding through from the T-stop's place behind is from a coach's video"
+    note: "the foot sliding through from the T-stop's place behind is from a coach's video"
 ---
 
 Gliding forward on one foot, you bring the free foot past the skating one from where a T-stop

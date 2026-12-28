@@ -11,11 +11,8 @@ verified:
   soft:
     on: 2026-12-19
     sources:
-      - https://icoachskating.com/?p=4654
-      - https://icoachskating.com/?p=5982
-      - https://icoachskating.com/?p=5913
       - https://www.fscrrnm.org/wp-content/uploads/2021/08/MITF-Standard-21-22.pdf
-    note: "backward cross strokes built from these: stroke as they cross, step behind, rocker not pick, free leg not round"
+    note: "backward cross strokes: stroke as they cross, step behind, rocker not pick, free leg not round. The backward technique wants a second source"
 ---
 
 Each stroke starts with the feet crossed, the power from the outside edge of the foot becoming

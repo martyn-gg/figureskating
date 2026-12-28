@@ -13,8 +13,6 @@ verified:
     on: 2026-12-23
     sources:
       - https://skateisi.org/coach-connection-may-21-2018/
-      - https://icoachskating.com/charyl-brusch-forward-inside-three-turn-entrance-for-forward-spins/
-      - https://icoachskating.com/ijs-spin-gateways-opposite-direction-part-2-kim-ryan/
       - https://www.youtube.com/watch?v=G6gcWeC5zhs
     note: "forward outside entry, three turn, centred on it, spun on the back inside edge: agrees; the skating leg long once centred (it was bent about 40 degrees, now 26; rig redrawn)"
 ---

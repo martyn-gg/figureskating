@@ -13,10 +13,7 @@ verified:
     sources:
       - https://www.youtube.com/watch?v=w9LtpLnr874
       - https://www.youtube.com/watch?v=w8-v5T2FqQ0
-      - https://icoachskating.com/flying-sit-spin-lesson-part-1-kim-ryan
-      - https://icoachskating.com/?p=7942
-      - https://icoachskating.com/?p=13513
-    note: "the ISU video and one coach video for the entry, the thigh pulled up and the same-foot landing; three coaching pages agree on the open free leg, the small turn in the air and closing the leg after landing"
+    note: "the ISU video and one coach video for the entry, the thigh pulled up and the same-foot landing"
 ---
 
 Take off and land on the same foot. Skate the edge you would use for a sit spin, deep in the knee

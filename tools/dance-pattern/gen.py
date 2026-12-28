@@ -1,4 +1,7 @@
-"""Measure the pattern-dance diagrams into src/data/patterns/<slug>.json.
+"""Measure the pattern-dance diagrams into sources/withheld-patterns/<slug>.json.
+
+NOT INTO THE SITE since 28/12/2026: the patterns are withheld until the governing bodies
+whose diagrams they are measured from give permission (components/DancePattern.astro).
 
 Run from the repository root:  python3 tools/dance-pattern/gen.py
 Needs pymupdf, numpy, scipy, scikit-image, networkx and Pillow, and the PDFs in
@@ -526,7 +529,8 @@ for rec in out.values():
     keep_on_ice(rec)
     half = rec['circuit'] == 'half'
     place_labels([(rec['steps'], half)] + ([(rec['follow']['steps'], half)] if 'follow' in rec else []))
-os.makedirs('src/data/patterns', exist_ok=True)
+OUT = 'sources/withheld-patterns'  # git ignores it; src/data/patterns would publish them
+os.makedirs(OUT, exist_ok=True)
 for k, v in out.items():
-    json.dump(v, open(f'src/data/patterns/{k}.json', 'w'), indent=1)
+    json.dump(v, open(f'{OUT}/{k}.json', 'w'), indent=1)
     print(k, len(v['steps']), 'follow' if 'follow' in v else '')

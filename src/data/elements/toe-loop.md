@@ -15,8 +15,6 @@ verified:
   soft:
     on: 2026-12-23
     sources:
-      - https://icoachskating.com/?p=4390
-      - https://icoachskating.com/?p=4387
       - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
       - https://www.youtube.com/watch?v=yqGcZ6WBZnY
       - https://www.youtube.com/watch?v=5LgY0eEsluQ

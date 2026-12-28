@@ -26,5 +26,22 @@ https://figureskating.guide.
 
 The code in this repository is under the MIT licence instead — see LICENSE.
 
-The governing-body syllabus documents in sources/ are not part of this work, are
+What this licence does not cover
+--------------------------------
+
+The pattern dances' rink patterns. Drawings of where each step falls on the ice, and
+the measurements behind them, were in this repository and on the site until 28
+December 2026. They were redrawn from diagrams published by U.S. Figure Skating,
+British Ice Skating, Skate Canada, Ice Skating Australia and others, whose rights in
+those diagrams are their own. They have been withdrawn, and no licence to them is
+offered here. That applies to any copy in an earlier version of this repository, and
+to pictures of them, including share cards and social media posts.
+
+Material belonging to other people. Names of governing bodies, programmes, tests and
+awards, their trade marks, and any short quotation from their documents in the pages,
+the code comments or the notes remain theirs. Step lists, edges, beats and test
+requirements are recorded as facts from published sources, and this licence claims
+nothing in those sources.
+
+The governing-body syllabus documents in sources/. They are not part of this work, are
 not included in this repository, and are not licensed here.

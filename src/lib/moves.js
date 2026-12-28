@@ -5583,7 +5583,7 @@ const riseCamelLeg = M => {
 
 /* The Lutz from backward crossovers by a direct backward step onto LBO was built and drawn
    on 04/10/2026 (Session 35) and taken down on 05/10: no source has that step, and Martyn
-   asked for Kori Ade's entrance (icoachskating: back crossovers, a step forward, a right
+   asked for Kori Ade's entrance (back crossovers, a step forward, a right
    forward mohawk, then diagonally into the corner), which waits on the turning step. It is
    in git at 9452c05 if its T-stroking step is wanted for anything else. */
 
@@ -6176,7 +6176,7 @@ const STEP_ANGLE = -72;
 /* END CHOCTAWS */
 /* KORI ADE'S LUTZ ENTRANCE — 06/10/2026, Session 36, as Martyn chose on 05/10: back
    crossovers, a step forward, a right forward mohawk, then diagonally into the corner on the
-   long back outside edge (icoachskating, the traditional Lutz entry). Built unattended; the
+   long back outside edge (the traditional Lutz entry). Built unattended; the
    pieces in between are this session's reading of that sentence (docs/model.md):
 
    1. The crossovers and the step forward onto LFO, as the spins have them, the whole of
@@ -6772,7 +6772,7 @@ const THREE_STEP = 72;
   m.note = 'RFI mohawk to LBI · step down to RBO · cross behind to LBI · step forward to RFI';
   MOVES.fiveStepMohawk = m;
 }
-/* THE HOP AROUND — 19/12/2026. A jump-development exercise (Chris Conte, icoachskating): the
+/* THE HOP AROUND — 19/12/2026. A jump-development exercise (Chris Conte): the
    skater hops up at the cusp of the three turn, not after it, the hop started by rocking from
    the heel to the toe there, and the free leg moves to the side of the skating leg. So the
    three's own path with its cusp replaced by a short flight on the same line, taking off on

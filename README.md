@@ -141,4 +141,5 @@ and draws it is MIT. `LICENSE` covers the code and explains the split;
 `LICENSE-CONTENT` covers the content.
 
 The syllabus documents in `sources/` are neither: they are not in the repository
-and are not ours to license.
+and are not ours to license. Nor are the pattern dances' rink patterns, redrawn from governing
+bodies' diagrams and withdrawn on 28/12/2026 while permission is sought.

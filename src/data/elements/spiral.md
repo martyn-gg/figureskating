@@ -11,7 +11,6 @@ verified:
     on: 2026-12-19
     sources:
       - https://en.wikipedia.org/wiki/Figure_skating_spirals
-      - https://icoachskating.com/?p=23062
       - https://theartoflivingandskating.blogspot.com/2019/01/skating-technique-spiral-or-arabesc.html
     note: "one foot, the free leg straight behind at or above the hip, turned out from the hip, hips square: agrees"
 ---

@@ -17,7 +17,6 @@ verified:
   soft:
     on: 2026-12-19
     sources:
-      - https://icoachskating.com/?p=4390
       - https://www.bgsu.edu/content/dam/BGSU/ice-arena/documents/Identifying-Different-Jumps-Aspire.pdf
     note: "the toe loop with a second rotation; the pick change carries"
 ---
