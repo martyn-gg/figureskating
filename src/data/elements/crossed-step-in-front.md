@@ -1,7 +1,7 @@
 ---
 name: Crossed step in front
 kind: step
-summary: "A step put down on the outer edge side of the skating foot with the free leg crossed in front, below the knee."
+summary: "A step that crosses the free leg in front, below the knee, and sets the new foot down beyond the skating foot's outside edge."
 aliases: ["cross step", "crossed step", "XF", "cross in front"]
 rig: lfoCrossover
 prerequisites: [lfo-crossbehind, lfo-chasse]
@@ -15,9 +15,9 @@ verified:
       - https://en.wikipedia.org/wiki/Glossary_of_figure_skating_terms
     note: "the free foot down on the outer side of the skating foot, the leg crossed in front below the knee: agrees"
 ---
-The free foot goes down on the outer edge side of the skating foot with the free leg crossed
-tightly in front of the skating leg, the legs crossing below the knees. The ISU, British Ice
-Skating and U.S. Figure Skating define it in the same words.
+Your free leg crosses close in front of the leg you are skating on, below the knee, and the new
+foot lands past the skating foot, beyond its outside edge. The ISU, British Ice Skating and
+U.S. Figure Skating all define it that way.
 
 Neither definition names an edge, and the dances use all four: a forward outside one opens the
 Tango, and backward inside ones turn up in the Fourteenstep and the Fiesta Tango. What does not

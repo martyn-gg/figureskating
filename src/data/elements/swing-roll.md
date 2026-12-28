@@ -16,8 +16,8 @@ verified:
     note: "a roll of several beats, the free leg swinging past and back before stepping beside: agrees (one source). The low start, the rise as the feet pass and the stretched free leg are from a coach's video"
 ---
 
-A long edge, held for several beats, during which the free leg swings past the skating foot and
-returns beside it for the next step. Going forwards it swings back, then forward, then back
+A long edge, held for several beats while your free leg swings through and comes back beside the
+skating foot, ready for the next step. Going forwards it swings back, then forward, then back
 beside; going backwards it swings forward, then back past the skating foot, then beside. The
 ISU's wording is that the swing gives the sense of a rolling movement. The roll starts on a bent
 knee, rises as the feet pass, and has the free leg stretched at both ends of the swing.

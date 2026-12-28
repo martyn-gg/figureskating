@@ -639,7 +639,7 @@ If the lobe opens out as the feet change, the edge was never deep.`,
 
   crossbehind: {
     FO: `Crossed behind rather than in front, and the difference is the whole element. The foot
-still goes down on the outer edge side of the skating foot and the legs still cross below the
+still lands beyond the skating foot's outside edge, and the legs still cross below the
 knee; what changes is that you are stepping past your own heel, onto a blade you cannot see.
 
 Turnout is what it costs. Crossing behind closes the hips towards the circle, so a skater who

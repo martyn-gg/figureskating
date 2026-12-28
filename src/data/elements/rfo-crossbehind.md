@@ -17,7 +17,7 @@ verified:
 ---
 
 Crossed behind the skating foot, and that one detail is the whole element. The foot still
-goes down on the outer edge side of the skating foot and the legs still cross below the
+lands beyond the skating foot's outside edge, and the legs still cross below the
 knee; what changes is that you are stepping past your own heel, onto a blade you cannot see.
 
 Turnout is what it costs. Crossing behind closes the hips towards the circle, so a skater who

@@ -16,8 +16,8 @@ synchro: pivotingBlock, pivotingLine
 
 The block or line turns about a point while it moves, all the skaters attached, in one
 rotational direction, continuously, and without changing configuration. The skaters do it on
-steps: everyone on the same turns, steps and edges, on the same foot and in the same skating
-direction at the lower levels.
+steps: everyone does the same turns, steps and edges, and at the lower levels the feet and the
+direction of travel match too.
 
 That is what makes it hard. The skater at the pivot barely moves while the one at the far
 corner covers the most ice, all of them on the same steps at the same time, so the lines have

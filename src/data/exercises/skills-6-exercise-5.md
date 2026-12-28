@@ -19,8 +19,8 @@ run together with no glide between them.
 The change of edge in the middle is doing the work everyone underestimates. It is what puts
 the skater onto the edge the choctaw needs, and it has to happen while the check from the turn
 is still being held. Do it early and the check breaks; do it late and the choctaw is placed
-off the lobe, which the second learning objective is pointing at when it asks for body
-position and edges in preparation for the choctaw.
+off the lobe, which the second learning objective is pointing at when it asks you to
+set up the choctaw with your body and your edges.
 
 It then does the same thing on the other foot and ends with a plain 3-turn. That reads like
 a formality. It is the last element after a full circuit of the rink, and a tired 3-turn is

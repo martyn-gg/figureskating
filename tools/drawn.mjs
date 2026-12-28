@@ -39,6 +39,7 @@
        node tools/drawn.mjs --break=blank|stale|rig|traceonly
 */
 import { readFile, readdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const DIST = resolve('dist/elements');
@@ -88,6 +89,20 @@ for (const s of ['closed-hold', 'hand-in-hand-hold', 'kilian-hold', 'open-hold',
   tracingOnly[s] = 'a dance hold, drawn from above and behind as the two skaters\' positions';
 
 tracingOnly['pattern-dance-element'] = 'the sections of the two set dances, drawn on the rink as their own pages draw them';
+
+/* WITHHELD, NOT MISSING — 28/12/2026. The rink patterns are down until the governing bodies
+   whose diagrams they were measured from give permission (components/DancePattern.astro).
+   A dance with no file in src/data/patterns moves from tracingOnly to cannotDraw, so it is
+   still held to account: if its page draws anything, that is STALE. When a file goes back,
+   its dance is a tracing-only page again and has to draw. */
+const hasPattern = s => existsSync(resolve('src/data/patterns', `${s}.json`));
+const SECTIONS = ['westminster-waltz', 'golden-waltz'];   /* the two dances pattern-dance-element shows */
+for (const s of Object.keys(tracingOnly)) {
+  const dance = tracingOnly[s].startsWith('a pattern dance');
+  if (dance ? hasPattern(s) : s !== 'pattern-dance-element' || SECTIONS.some(hasPattern)) continue;
+  delete tracingOnly[s];
+  cannotDraw[s] = 'its rink pattern is withheld until the governing body gives permission';
+}
 
 if (BREAK === 'stale') cannotDraw.slalom = 'a deliberately stale exemption';
 

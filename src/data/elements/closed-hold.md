@@ -15,7 +15,7 @@ verified:
 
 The partners stand directly opposite each other, so one faces the way the couple travels and
 skates forwards while the other skates backwards. The lead's right hand sits on the follow's
-back at the shoulder blade, with the elbow raised and bent enough to keep the follow close.
+shoulder blade, and that elbow stays lifted, bent far enough to keep the follow close.
 The follow's left arm rests along the lead's upper arm, elbow to elbow, with the hand on the
 lead's shoulder. The other two arms are extended to the side at shoulder height, hands
 joined. The shoulders stay parallel.

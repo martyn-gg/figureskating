@@ -16,7 +16,7 @@ verified:
     note: "forward inside three onto the back outside edge, staying low, the free leg in by stages: page text added (it said no source named the edge); the skating leg long once centred (it was bent about 40 degrees, now 26; rig redrawn)"
 ---
 
-You spin upright on a back edge with the free leg crossed over the skating leg, and leave on
+You spin upright on a back edge with your free leg crossed in front, and leave on
 a back outside edge with the free leg extended. Ice Skating Australia asks for three
 revolutions at its Freeskate 3 level, on the correct part of the blade; U.S. Figure Skating's
 adaptive Silver test asks for four.

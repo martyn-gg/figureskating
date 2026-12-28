@@ -50,7 +50,7 @@ verified:
     note: "tempo and pattern length agree with a coach's timing chart, and the step table agrees with Skate Canada's handbook step for step, in edges and beats"
 ---
 
-The Paso Doble draws on bullring music, and US Figure Skating asks for strong body control and precise footwork. It opens in outside hold with a progressive and two chassés, then reaches its oddest moment: steps 8 and 9 are slip steps, skated on the flat with both blades on the ice while the free foot slides past to full extension, knees bent or straight.
+The Paso Doble draws on bullring music, and US Figure Skating asks for strong body control and precise footwork. It opens in outside hold with a progressive and two chassés, then reaches its oddest moment: steps 8 and 9 are slip steps. Neither blade leaves the ice or takes an edge, and the free foot slides forward until that leg is fully stretched, with the knees bent or straight.
 
 The rulebook singles out the change of edge on step 11, which should push the pattern into a clear outward bulge, and calls the cross rolls on steps 26 to 28 the hardest part of the dance, since deep edges need supple knees at this tempo. The follow partner restarts with a quick open C step on the "and" count.
 

@@ -16,8 +16,8 @@ verified:
     note: "the free foot passes the skating foot before it goes down: agrees (one source). The feet close to the ice as they pass and the trailing leg stretched are from a coach's video"
 ---
 
-The free foot passes the skating foot before it is placed on the ice, which leaves the foot you
-were skating on trailing behind the new one. In the dances it is usually outside then inside on
+The new foot travels past the one you are skating on and lands ahead of it, so the old foot is
+left trailing behind. In the dances it is usually outside then inside on
 the same lobe, and the ISU asks for the feet to be lifted a small distance from the ice. In the
 Dutch Waltz it takes two beats, one, then three.
 

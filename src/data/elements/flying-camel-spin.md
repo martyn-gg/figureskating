@@ -16,8 +16,8 @@ verified:
     note: "a coach's video has the pivot on the toe pick and then the jump: agrees, and the rig does this (19/12/2026). That jumping early off the blade is the fault wants a source"
 ---
 
-A flying spin whose landing position is a camel: the free leg backwards with the knee higher
-than the hip. The ISU names a flying spin by where it lands, so the shape in the air is the
+A flying spin whose landing position is a camel: the free leg stretched out behind, its knee
+above hip height. The ISU names a flying spin by where it lands, so the shape in the air is the
 skater's, and its junior short programme for 2026–27 asks for this spin with any air position
 and eight revolutions in the camel. The skater rides the edge onto the toe pick and
 pivots there before jumping; jumping off the blade is a fault.
